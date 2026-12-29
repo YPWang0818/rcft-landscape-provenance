@@ -32,13 +32,15 @@ def singular():
 
 def singular_version(exe):
     """(major, minor) of a Singular executable, or None."""
-    try:
-        r = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=60)
-        out = r.stdout + r.stderr
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    m = re.search(r"version (\d+)\.(\d+)", out)
-    return (int(m.group(1)), int(m.group(2))) if m else None
+    for _ in range(2):                                     # once more after a failed start (a busy machine)
+        try:
+            r = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+            m = re.search(r"version (\d+)\.(\d+)", r.stdout + r.stderr)
+        except (OSError, subprocess.TimeoutExpired):
+            m = None
+        if m:
+            return (int(m.group(1)), int(m.group(2)))
+    return None
 
 
 _CACHED = None

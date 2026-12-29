@@ -5,7 +5,7 @@
 #   make check-deps   test the dependencies (Python packages, FLINT headers and libraries, the C programs, Singular >= 4.3)
 #   make clean        remove the builds
 #
-# Without conda: install FLINT >= 3 (with Arb), GMP, MPFR and Singular >= 4.3 from the system and run `make PREFIX=/usr`
+# Without conda: install FLINT 3.0 (with Arb), GMP, MPFR and Singular >= 4.3 from the system and run `make PREFIX=/usr`
 # (or the prefix of your FLINT); Singular is found on PATH, or set SINGULAR=/path/to/Singular.
 
 ENV_DIR ?= $(CURDIR)/.env

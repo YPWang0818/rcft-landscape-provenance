@@ -20,21 +20,47 @@ independently (`voaclass.viable`, `doc/stage-b-viable.md`).
 The paper gives the argument; `doc/trust-base.md` lists what it takes on trust (software, cited theorems, preprints,
 hypotheses, data).
 
+## Building
+
+Linux on x86-64 (the C programs are compiled with `-march=native` and OpenMP). Two tested routes:
+
+**A. Ubuntu 24.04 / Debian packages** (they ship exactly the versions needed: FLINT 3.0.1, Singular 4.3.2):
+
+```bash
+sudo apt install build-essential python3.12-venv libflint-dev libgmp-dev libmpfr-dev singular
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+make PREFIX=/usr                                # the C programs of c-src/ (about a minute)
+make check-deps PYTHON=.venv/bin/python         # Python packages, the 23 C programs, Singular: all present?
+source .venv/bin/activate
+```
+
+**B. Any Linux with conda, mamba or micromamba** (everything from conda-forge, in `./.env`):
+
+```bash
+make env                                        # ./.env from environment.yml: Python 3.12, FLINT 3.0, Singular 4.3.2
+make                                            # the C programs, against ./.env
+make check-deps
+export PATH=$PWD/.env/bin:$PATH
+```
+
+Versions matter: the C programs need **FLINT 3.0** (they use matrix internals that later versions changed; FLINT 3.6, for one, does
+not work), Singular must be **4.3 or later** (found on `PATH`, or set `SINGULAR=/path/to/Singular`), and
+python-flint is **0.9** (pinned in `requirements.txt`; its wheel carries its own FLINT, independent of the system one).
+Tested with Python 3.12, numpy 2.6, scipy 1.18, sympy 1.14, mpmath 1.3, gcc 13.3. `make clean` removes the builds.
+
+To check the build: `pytest` (the 1806 fast tests, about 40 minutes; tests that need a missing C program are skipped).
+`pytest -m slow` runs the slow tests in addition.
+
 ## Reproducing the results
 
 ```bash
-make env                                        # ./.env from environment.yml: Python 3.12, FLINT 3.0, Singular 4.3.2 (conda-forge)
-make                                            # the C programs of c-src/, against ./.env
-make check-deps                                 # Python packages, C programs, Singular: all present?
-export PATH=$PWD/.env/bin:$PATH                 # (or call .env/bin/python)
-python -m voaclass                              # recomputes the 10 exclusions and the 12 vectors of stage B
-python -m voaclass --identifications            # recomputes the 574 identifications, about 40 s
-python -m voaclass.classify all --jobs 4        # the classification of these 574 candidates
+python -m voaclass                              # recomputes the 10 exclusions and the 12 vectors of stage B (7 min)
+python -m voaclass --identifications            # recomputes the 574 identifications (about 1 min)
+python -m voaclass.classify all --jobs 4        # the classification of these 574 candidates (about 10 min)
 python -m voaclass.exotic 333                   # an exotic candidate; long computations are read from shipped records
+python -m voaclass.stage_a.run --jobs 5         # stage A: the 608 character vectors from the modular data (after
+                                                #   python -m voaclass.stage_a.spaces --jobs 5, 16 min)
 ```
-
-Without conda, install the same from the system (FLINT 3.0 with Arb, GMP, MPFR, Singular >= 4.3, `pip install -r
-requirements.txt`) and run `make PREFIX=/usr`; Singular is found on `PATH`, or set `SINGULAR=/path/to/Singular`.
 
 Candidate numbers are those of the papers: 596 candidates, numbered 1..596. Vectors without a number (excluded before the
 list is made) are named `<Atlas identifier>/<a>` by their datum and principal coordinates.

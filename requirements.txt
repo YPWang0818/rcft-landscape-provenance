@@ -1,6 +1,6 @@
 numpy
 scipy
 mpmath
-python-flint
+python-flint==0.9.*
 pytest
 sympy

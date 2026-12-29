@@ -24,11 +24,7 @@ theorems, preprints, hypotheses, data) is listed in [trust-base.md](trust-base.m
 ## Quick start
 
 ```bash
-pip install -r requirements.txt        # numpy, scipy, mpmath, sympy, python-flint, pytest
-make -C c-src/vvmf                     # the C programs of the modular-form engine (needs FLINT >= 3 with Arb)
-make -C c-src/residue                  # optional: a faster solver for the residue test
-make -C c-src/ranks                    # No. 341: certified rank bounds modulo p (built on first use; FLINT)
-make -C c-src/c298                     # No. 298: certificate, bound and exact gap (built on first use; FLINT)
+# build first: ../README.md, section "Building" (FLINT 3.0, Singular >= 4.3, python-flint 0.9; make; make check-deps)
 python -m voaclass.stage_a.atlas --check  # stage A, input: the 614 Atlas data of rank <= 12, axioms checked exactly (15 s)
 python -m voaclass.stage_a.spaces --jobs 5  # stage A, step 1: the fundamental matrices of the 542 data (16 min; resumable)
 python -m voaclass.stage_a.run --jobs 5     # stage A, steps 2-5: selection, gluing, MLDE check, exclusion tests -> 608 vectors (5 min)
