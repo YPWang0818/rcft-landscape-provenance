@@ -1,0 +1,119 @@
+\section{The proof on five small examples}\label{sec:glance}
+
+This section shows the proof at work on five examples.  The first is complete: it goes from a modular datum to the list of all its VOAs.  The others show, one at a time, how a candidate is excluded, how it is identified, how uniqueness is proved, and how an exotic algebra is found.  The rest of the paper does the same for all candidates; the last subsection says where.
+
+\subsection{From a modular datum to a complete answer}\label{sec:glance-first}
+
+We take the datum \texttt{B02-00003} of Section~\ref{sec:background-example}, with central charge $c=\frac{14}5$, and prove that exactly one VOA is on it.
+
+\paragraph{Step 1: the characters.}  Let $V$ be a VOA on this datum, with simple modules $V$ and $M$.  The characters are determined by their terms with exponent $\le0$ (Lemma~\ref{lem:principal}).  As we saw in Section~\ref{sec:background-example}, the only such term is $q^{-7/60}$ in the character of $V$, with the coefficient $\dim V_0=1$.  So there is only one possible vector, the one given there.  It is candidate \cand{2}, the only candidate on the datum.
+
+\paragraph{Step 2: the currents.}  The character of $V$ says that $\dim V_1=14$.  The Lie algebra $V_1$ is a sum of simple and abelian ones, and its rank is at most $c=2.8$, hence at most $2$.  The simple Lie algebras of rank at most $2$ are $A_1$, $A_2$, $B_2$ and $G_2$, of dimensions
+$3$, $8$, $10$ and $14$.  The sums of rank at most $2$ have dimension at most $6$.  So $V_1=\mathfrak g_2$.  Let $k$ be its level.  The central charge of the subalgebra $G_{2,k}$ is
+$\frac{14k}{k+4}$.  It cannot exceed $\frac{14}5$, because the central charge $c'$ of the commutant is not negative (Section~\ref{sec:background-commutant}).  This forces $k=1$.
+
+\paragraph{Step 3: the algebra.}  Now $V$ contains $G_{2,1}$, and both have central charge $\frac{14}5$.  So the commutant of $G_{2,1}$ has central charge $0$, and $V$ is an extension of $G_{2,1}$ (Section~\ref{sec:background-commutant}).  It splits into simple modules of $G_{2,1}$ of integral
+weight.  But $G_{2,1}$ has only one simple module besides itself, and its weight is $\frac25$.  Hence $V=G_{2,1}$, and \voa{2} is the only VOA on this datum. \hfill$\square$
+
+\paragraph{What was used.}  Three facts did all the work: few coefficients determine the characters, the currents form a very restricted Lie algebra, and an algebra is largely determined by the subalgebra its currents generate.  In harder cases the first two leave several possibilities, and the third leaves a part of $V$ that the
+currents do not generate.
+
+\subsection{Excluding a candidate}\label{sec:glance-exclusion}
+
+The candidates have passed tests that are necessary but not sufficient.  In particular the tests on $V_1$ of Section~\ref{sec:candidates} do not ask whether the lowest space of every module is a sum of representations of $V_1$ with the right weights.  The vector \vect{B09-00082}{3,4} fails this.  It is one of the twelve vectors that the tests of the companion paper remove before the list is made (Section~\ref{sec:stageb}), and it shows the simplest form of the arguments of Section~\ref{sec:exclusions}.
+
+\paragraph{The vector.}  It lies on the datum \texttt{B09-00082}, with nine simple objects and $c=7$.  The vacuum character has $n_1=\dim V_1=14$.  One of the modules has lowest weight $\frac14$ and a lowest space of dimension $3$.
+
+\paragraph{The contradiction.}  There are many Lie algebras of dimension $14$ and rank at most $7$.  Section~\ref{sec:candidates} compares each of them, at every level, with the characters, and leaves only one: $\mathfrak g_2$ at level $4$.  We take this from there.  Its central charge is $\frac{14\cdot4}{4+4}=7=c$, so, as in Step 3 above, a VOA $V$ with these characters would be an extension of $G_{2,4}$.
+Every module of $V$ is then a sum of modules $L(\lambda)$ of $G_{2,4}$, and the weights must match: the lowest space of weight $\frac14$ is a sum of representations of $\mathfrak g_2$ with $h_\lambda=\frac14$.  The nine simple modules of $G_{2,4}$ have, by \eqref{eq:background-hlambda}, the following lowest weights and dimensions of the lowest space:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c c c c c@{}}\toprule
+$h_\lambda$ & $0$ & $\frac14$ & $\frac12$ & $\frac7{12}$ & $\frac78$ & $1$ & $\frac54$ & $\frac43$ & $\frac32$ \\
+dimension & $1$ & $7$ & $14$ & $27$ & $64$ & $77$ & $77$ & $189$ & $182$ \\\bottomrule
+\end{tabular}
+\end{center}
+There is only one representation with $h_\lambda=\frac14$, and its
+dimension is $7$.  A space of dimension $3$ cannot be a sum of copies of it.  So \vect{B09-00082}{3,4} is excluded.
+
+\paragraph{A neighbour that exists.}  The same datum carries candidate \cand{200} with the same vacuum character, but with a lowest space of dimension $7$ at weight $\frac14$.  It is realised by \voa{200}.  The character of $V$ alone does not decide the question; the characters of the modules do.
+
+\subsection{Identifying a candidate}\label{sec:glance-identification}
+
+\paragraph{The candidate.}  \cand{14} lies on the datum \texttt{B04-00002}, with $c=\frac{10}3$ and four simple objects, of lowest weights $0,\frac29,\frac13,\frac23$.  Its lowest spaces have the dimensions $1,3,4,13$ in the same order, and $n_1=6$.
+
+\paragraph{The algebra.}  Section~\ref{sec:background-extension} constructed \voa{14}.  It has the same central charge and the same four weights.  Its modules are represented by $L(0)\otimes L(j)$ with $j=0,2,6,4$ (in the order of the weights above), and no module is fixed by the simple current.  So the entries of its $S$-matrix are twice those of $A_{1,1}\otimes A_{1,7}$:
+\[
+  S_{jj'}=2\cdot\tfrac1{\sqrt2}\cdot\sqrt{\tfrac29}\,\sin\tfrac{\pi(j+1)(j'+1)}9=\tfrac23\sin\tfrac{\pi(j+1)(j'+1)}9 .
+\]
+Here $\frac1{\sqrt2}$ is the entry of $A_{1,1}$ for $L(0)$ with itself, and the rest is the $S$-matrix of $A_{1,7}$ (Section~\ref{sec:background-affine}).  The Atlas gives the fusion rules of the datum, and with the weights they determine its $S$-matrix by~\eqref{eq:background-balancing}.  It is the same matrix.  For example, the quantum dimensions of the datum are $1$, $2.532$, $1.879$, $2.879$, rounded, and these are the quotients $S_{0j}/S_{00}=\sin\frac{\pi(j+1)}9/\sin\frac\pi9$ for $j=0,2,6,4$.
+
+\paragraph{Why the characters agree.}  Now that the modular datum is right, very little has to be compared.  Exponents $\le0$ need weights $\le\frac c{24}=\frac5{36}$, and only the vacuum has such a weight.  So the characters are determined by the coefficient $1$ of $q^{-c/24}$, as in Step 1 above, and both vectors
+have it.  Therefore they agree in \emph{all} coefficients.
+
+\paragraph{When the $S$-matrix is not known.}  For the more complicated constructions we know the number of modules and their weights, but not the full $S$-matrix.  Then we use that no two of our modular data have the same number of objects, the same central charge and the same twists.  If the list of data is
+complete, which is Hypothesis~\ref{hyp:atlas}, these numbers identify the datum.  (An orbifold by automorphisms that come from currents has the category of the algebra it is made from, and a commutant in a holomorphic algebra that of its partner with the braiding reversed.  When the matrix $S$ of that algebra is known, no hypothesis is needed to find the datum.)
+
+\subsection{Proving uniqueness by gluing}\label{sec:glance-gluing}
+
+\paragraph{The idea.}  Suppose that the currents do not determine $V$.  We can still try to complete $V$ to a larger algebra that is known.  Suppose that $W$ is a VOA whose module category is that of $V$ with the braiding reversed.  Then the simple modules $M_i$ of $V$ correspond to simple modules $M_i'$ of $W$.  The \emph{gluing principle} (Section~\ref{sec:gluing}) says that
+$\bigoplus_iM_i\otimes M_i'$ is a holomorphic VOA, and that $V$ is the commutant of $W$ in it.  This is the converse of \eqref{eq:background-dualpair}.  Such a $W$ is called a \emph{partner} of $V$.
+
+\paragraph{Example.}  We begin with a case in which the currents would also be enough, because everything is explicit.  Let $V$ be a VOA on the datum \texttt{B02-00000}, with $c=\frac{26}5$.  Its simple modules are $V$ and a module $M$ of weight $\frac35$ modulo $1$.  This datum is the complex conjugate of the one in Section~\ref{sec:glance-first}, so \voa{2}, with its second module $M'$ of weight $\frac25$, is a partner of $V$.
+The space
+\[
+  H=(V\otimes G_{2,1})\oplus(M\otimes M')
+\]
+has integral weights, because the weights of $M$ and $M'$ are $\frac35$ and $\frac25$ modulo $1$.  By the gluing principle it is a holomorphic VOA of central charge $\frac{26}5+\frac{14}5=8$, in which $V=\Com(G_{2,1},H)$.  This uses that the two categories, and not only the matrices, are conjugate to each other; for Fibonacci categories it is
+known that the datum determines the category \cite{Ostrik:2003}.  There is only one holomorphic VOA with $c=8$, so $H=V_{E_8}$.
+
+\paragraph{The enumeration.}  So $V$ is the commutant in $V_{E_8}$ of a subalgebra $\mathfrak g_2$ of $\mathfrak e_8$ of level $1$.  All such subalgebras are conjugate \cite{Dynkin:1952}, and conjugate subalgebras have isomorphic commutants, because the automorphisms of $\mathfrak e_8$ that conjugate them extend to $V_{E_8}$.  Hence there is exactly one VOA on this datum.  It is \voa{1}, by the example at the end of Section~\ref{sec:background-commutant}.
+
+\paragraph{A case that needs it.}  For \voa{89} the currents are not enough.  Let $V$ be any VOA with this datum and these characters.  Its $24$ currents form an $\mathfrak{sl}_5$ of level $1$, the only possibility that the tests of Section~\ref{sec:candidates} leave.  This $A_{4,1}$ has the central charge $4$, while $c=\frac{58}{11}$, and nothing we know about commutants of central charge $\frac{14}{11}$ tells us what the
+remaining part is.  But there is a partner, an extension of $A_{1,20}$ (Theorem~\ref{thm:category} shows that its category is that of $V$ with the braiding reversed).  Its central charge is $\frac{30}{11}$, and $\frac{58}{11}+\frac{30}{11}=8$.  So the glued algebra is again $V_{E_8}$, and $V$ is the commutant of the partner in it.  This partner and $A_{1,20}$ have the same conformal vector, and a commutant depends only on the conformal vector (Section~\ref{sec:background-commutant}).  So we may replace the partner by $A_{1,20}$.  Up to conjugacy there are only finitely many subalgebras $\mathfrak{sl}_2\subset\mathfrak e_8$ of level $20$, and they can be listed.  Exactly one conjugacy class gives the characters of the candidate.  So $V$ is isomorphic to \voaname{89}: there is at most one VOA with these characters.  (That \voaname{89} is such a VOA is its identification, which uses Hypothesis~\ref{hyp:commutant}.)
+
+\subsection{Finding an exotic algebra}\label{sec:glance-exotic}
+
+\paragraph{The candidate.}  \cand{297} lies on the datum \texttt{B10-00224}, with ten simple objects and $c=6$.  The vacuum character begins with $q^{-1/4}(1+3q+54q^2+277q^3+\cdots)$.  So there are three currents.  The tests of Section~\ref{sec:candidates} leave two possibilities for them, $\mathfrak u(1)^3$ and an $\mathfrak{sl}_2$ of level $56$.  One algebra is enough for existence, and we look for one with the second.
+
+\paragraph{Where to look.}  The category of this datum contains a condensable algebra (Section~\ref{sec:background-extension}): the unit together with one more object $N$.  The character of $N$ in the candidate starts at weight $1$ with the coefficient $45$.  Suppose that a VOA $U$ on this datum has these characters.  Then $U\oplus N$ is an extension of $U$ with $3+45=48$ currents.  Its modules are the local modules of the condensable algebra, which can be found in the category: there are seven simple ones, all simple currents.  Lattice algebras have this property; their number of simple modules is the determinant, and $c$ is the rank.  So we look for a lattice
+of rank $6$ and determinant $7$.  The obvious one is the root lattice $A_6$, and $V_{A_6}=A_{6,1}$ has indeed $\dim\mathfrak{sl}_7=48$ currents.
+
+\paragraph{The construction.}  So we look for $U$ inside $V_{A_6}$.  Its currents should be an $\mathfrak{sl}_2$ inside $\mathfrak{sl}_7$; we take the one that acts irreducibly on $\C^7$, which has level $56$ (Section~\ref{sec:background-affine}).  It generates $9$ of the $54$ states of weight two: the derivatives of the three currents and the six products of two currents.  The other $45$, also of weight two, must be found.  If $a$ and $b$ have weight two, so has $a_{(1)}b$.  So the nine known states and the missing ones together must form a space of dimension $54$ that is closed under this product, and this condition is a system of polynomial equations for the coefficients of the missing states.  It has an exact solution with coefficients in $\Q(\sqrt{-11})$.  From now on $U$ is the subalgebra of $V_{A_6}$ generated by the currents and these states.  It will turn out to be \voa{297}.
+
+\paragraph{What remains to be proved.}  So far we only searched where necessary conditions pointed.  In the earlier examples the building blocks were known to be rational; about $U$ we only know that it sits inside a lattice algebra.  We must show that $U$ has no more states than the candidate allows, that it is $C_2$-cofinite and rational, and that its modules are the ten expected ones.  Only five of the ten occur in the modules of $V_{A_6}$.  But these five and the extension $V_{A_6}$ of $U$ restrict the category of $U$ so much that the number of the other modules and the modular datum follow, given Hypothesis~\ref{hyp:atlas} (Section~\ref{sec:ex-methods}).  That all modules are unitary is not proved; it is Hypothesis~\ref{hyp:ex-unitary}.  Part~\ref{part:exotic}
+develops the methods.
+
+\subsection{From the examples to the general proof}\label{sec:glance-map}
+
+\paragraph{Where each step is done.}  Table~\ref{tab:glance} follows the parts of the paper; the letters are those of Theorem~\ref{thm:main}.  It lists what replaces each step above when all candidates are treated, and for how many candidates each method is responsible.
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{4.0cm} p{6.0cm} r p{2.7cm}@{}}\toprule
+step in the examples & what is done in general & candidates & where \\\midrule
+\multicolumn{4}{@{}l}{\emph{(a) The list and (b) the exclusions: Part~\ref{part:exclusions}}} \\[2pt]
+few coefficients determine the characters & all vectors of characters on each datum are listed, by solving systems of linear inequalities with exact proofs & & Section~\ref{sec:candidates} \\
+dimension and rank determine $V_1$ & all Lie algebras of the right dimension are tested against the characters; four further vectors are excluded separately, and the tests of the companion paper remove twelve & $596$ & Sections~\ref{sec:candidates}, \ref{sec:fourmore} \\
+a lowest space has the wrong dimension & further contradictions, from characters that also record the eigenvalues of the currents & $10$ & Section~\ref{sec:exclusions} \\\midrule
+\multicolumn{4}{@{}l}{\emph{(c) Existence, standard constructions: Part~\ref{part:identifications}}} \\[2pt]
+an extension of known algebras & products, extensions, gluings, fixed points, commutants, orbifolds & $574$ & Sections~\ref{sec:standard}--\ref{sec:special} \\
+the same modular datum gives the same characters & two routes, with and without the $S$-matrix & $574$ & Section~\ref{sec:identmethods} \\
+(assumed in the examples) & the modules carry inner products & $574$ & Section~\ref{sec:identstatus} \\\midrule
+\multicolumn{4}{@{}l}{\emph{(d) Classification: Part~\ref{part:classification}}} \\[2pt]
+$V$ is an extension of the subalgebra generated by its currents & theorems for the case that the currents, if necessary with a Virasoro algebra of $c<1$, generate a subalgebra with the same conformal vector & $387$ & Section~\ref{sec:clcurrent} \\
+(no example above) & the datum forces a lattice algebra or fixed points of one & $33$ & Section~\ref{sec:cllattice} \\
+gluing with a partner & the principle, and lists of all embeddings into holomorphic algebras; two candidates have two VOAs & $100+2$ & Sections~\ref{sec:gluing}, \ref{sec:clgluing}, \ref{sec:clgluing24}, \ref{sec:cltwo} \\
+(no example above) & $V$ is recovered from a larger or smaller VOA that is already classified, or from an orbifold of $V$ & $36$ & Sections~\ref{sec:clreduction}, \ref{sec:clorbifold} \\
+(no example above) & $V$, or a part of it, is found inside a known VOA, mostly by equations for a few vectors & $14$ & Section~\ref{sec:clexplicit} \\
+ & uniqueness not decided & $2$ & Section~\ref{sec:clopen} \\\midrule
+\multicolumn{4}{@{}l}{\emph{(c), continued: existence of the exotic algebras, Part~\ref{part:exotic}}} \\[2pt]
+polynomial equations in a lattice algebra & a common method, then each algebra separately & $12$ & Part~\ref{part:exotic} \\\bottomrule
+\end{tabular}
+\caption{From the examples to the general proof.  In the last row, eleven algebras are constructed here and one is taken from the literature.}\label{tab:glance}
+\end{table}
+
+\paragraph{How a finite computation can prove such statements.}  Three patterns come back throughout the paper.
+\begin{enumerate}
+\item \emph{A modular function is determined by few coefficients.}  So finitely many terms prove an equality of infinite series.
+\item \emph{A bound makes a search finite.}  Dimensions, levels and norms are bounded by a proof; then all remaining cases are listed.
+\item \emph{A computation modulo a prime gives an inequality.}  The rank of a matrix with integer entries can only drop when the entries are reduced modulo a prime $p$.  So a rank computed modulo $p$ is a proved lower bound for the true rank.  For a system of linear equations this bounds the dimension of the space of solutions from above, for example a space of states with a given property.  Part~\ref{part:exotic} uses this for large systems.
+\end{enumerate}

@@ -1,0 +1,60 @@
+{
+ "source": "computed",
+ "vectors": {
+  "spinor_3": {
+   "terms": 2654,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "3",
+   "charge_eigenvector": true,
+   "seconds": 38.6
+  },
+  "spinor_-3": {
+   "terms": 2654,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "-3",
+   "charge_eigenvector": true,
+   "seconds": 62.5
+  },
+  "spinor_1": {
+   "terms": 5236,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "1",
+   "charge_eigenvector": true,
+   "seconds": 377.6
+  },
+  "spinor_-1": {
+   "terms": 5236,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "-1",
+   "charge_eigenvector": true,
+   "seconds": 399.0
+  },
+  "singlet_2": {
+   "terms": 10702,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "2",
+   "charge_eigenvector": true,
+   "seconds": 1171.0
+  },
+  "singlet_-2": {
+   "terms": 10702,
+   "nonzero": true,
+   "weight_four": true,
+   "residual_zero": true,
+   "charge": "-2",
+   "charge_eigenvector": true,
+   "seconds": 815.3
+  }
+ },
+ "params": {}
+}

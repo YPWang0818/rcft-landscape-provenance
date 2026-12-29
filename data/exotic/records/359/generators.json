@@ -1,0 +1,73 @@
+{
+ "source": "computed",
+ "p": 2097097,
+ "weights": {
+  "3": {
+   "source": "computed",
+   "p": 2097097,
+   "weight": 3,
+   "generators_below": [
+    16,
+    21
+   ],
+   "neutral_below": [
+    4,
+    1
+   ],
+   "dim_C1": 469,
+   "a_n": 640,
+   "g_n": 171,
+   "orbits": 103,
+   "randomized_kernels": 0,
+   "total_failure_bound": 0,
+   "seconds": 5.1
+  },
+  "4": {
+   "source": "computed",
+   "p": 2097097,
+   "weight": 4,
+   "generators_below": [
+    16,
+    21,
+    171
+   ],
+   "neutral_below": [
+    4,
+    1,
+    3
+   ],
+   "dim_C1": 3244,
+   "a_n": 3549,
+   "g_n": 305,
+   "orbits": 162,
+   "randomized_kernels": 0,
+   "total_failure_bound": 0,
+   "seconds": 33.7
+  },
+  "5": {
+   "source": "computed",
+   "p": 2097097,
+   "weight": 5,
+   "generators_below": [
+    16,
+    21,
+    171,
+    305
+   ],
+   "neutral_below": [
+    4,
+    1,
+    3,
+    5
+   ],
+   "dim_C1": 17317,
+   "a_n": 17342,
+   "g_n": 25,
+   "orbits": 237,
+   "randomized_kernels": 7,
+   "total_failure_bound": 7.238589688245065e-25,
+   "seconds": 718.7
+  }
+ },
+ "code_commit": "pre-release"
+}

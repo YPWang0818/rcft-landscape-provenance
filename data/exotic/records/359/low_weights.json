@@ -1,0 +1,26 @@
+{
+ "source": "computed",
+ "p": 2097097,
+ "nmax": 4,
+ "dims": [
+  1,
+  16,
+  89,
+  640,
+  3549
+ ],
+ "words": [
+  1,
+  16,
+  89,
+  640,
+  3549
+ ],
+ "blocks_checked": 2512,
+ "blocks_mismatched": 0,
+ "pull_back_checked": true,
+ "randomized_kernels": 7,
+ "total_failure_bound": 7.238589688245065e-25,
+ "seconds": 2224.1,
+ "code_commit": "pre-release"
+}

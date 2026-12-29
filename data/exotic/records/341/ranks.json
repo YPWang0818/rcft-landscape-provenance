@@ -1,0 +1,193 @@
+{
+ "candidate": 341,
+ "source": "computed",
+ "inclusion": true,
+ "blocks": [
+  {
+   "sector": "0",
+   "p": 16777141,
+   "components": 2905,
+   "largest": 105,
+   "states": 9924,
+   "restricted": 3477,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "4",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 3477,
+    "nnz": 748316,
+    "p": 16777141,
+    "seed": 1,
+    "length": 7018,
+    "complexity": 3470,
+    "nullity_at_most": 7,
+    "matrix_and_seed_sha256": "71a8e62386e694e2d2e9d8cef0667576eddf97fbc63784c1b77ead9505e3973d",
+    "sequence_sha256": "bbc28b62c1de3d21e4b2f9cc992b87b7debec0b3ae97f5177d7e6d747157362b"
+   },
+   "kerLA": {
+    "t": 15156390,
+    "n": 3477,
+    "nnz": 748316,
+    "p": 16777141,
+    "seed": 1,
+    "length": 7018,
+    "complexity": 3474,
+    "nullity_at_most": 3,
+    "matrix_and_seed_sha256": "5652babe2ff95f0439fac2d33a4216b87f455b65f3687026bbe9c3c4f06a4075",
+    "sequence_sha256": "c920e32fb114d20b3ac79e82cf79fbfaba9860c4f745d6874e0065093f42de59"
+   }
+  },
+  {
+   "sector": "0",
+   "p": 16777141,
+   "components": 10741,
+   "largest": 240,
+   "states": 46368,
+   "restricted": 14038,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "5",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 14038,
+    "nnz": 7398071,
+    "p": 16777141,
+    "seed": 1,
+    "length": 28140,
+    "complexity": 14029,
+    "nullity_at_most": 9,
+    "matrix_and_seed_sha256": "1363a55db75708dba260abc1808d6d5f0887d83b38349b97f1d3c72fd5252d61",
+    "sequence_sha256": "23056ecac9244c1283c6c31fbd2cf4f7e885c40124d86ace99fd6654e2bf17b1"
+   },
+   "kerLA": {
+    "t": 15156390,
+    "n": 14038,
+    "nnz": 7398071,
+    "p": 16777141,
+    "seed": 1,
+    "length": 28140,
+    "complexity": 14035,
+    "nullity_at_most": 3,
+    "matrix_and_seed_sha256": "fd1f4aafa1e96409b2b3734ceb4448b2108a44a84afd3f0444f8f6d32f1e3798",
+    "sequence_sha256": "36885d08e76ae238b074de12f3f81a4f1eb8c7d8d5a3cbacd0eae4b0a84cef31"
+   }
+  },
+  {
+   "sector": "0",
+   "p": 16777141,
+   "components": 35454,
+   "largest": 533,
+   "states": 190208,
+   "restricted": 50675,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "6",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 50675,
+    "nnz": 63335068,
+    "p": 16777141,
+    "seed": 1,
+    "length": 101414,
+    "complexity": 50650,
+    "nullity_at_most": 25,
+    "matrix_and_seed_sha256": "c36f5e59223cc7d3e218b4d3ada4cc8460804db7c166057d5755d28e2b74a67a",
+    "sequence_sha256": "4c11be0c0d240f15c14670a0917ef9e9f7c5015454e5c2dfd62ff88e061c4d05"
+   },
+   "kerLA": {
+    "t": 15156390,
+    "n": 50675,
+    "nnz": 63335068,
+    "p": 16777141,
+    "seed": 1,
+    "length": 101414,
+    "complexity": 50668,
+    "nullity_at_most": 7,
+    "matrix_and_seed_sha256": "9b45a11141bd419a5e1d64547687cfe4cd5a79ba7667e9a155124cab743a2d15",
+    "sequence_sha256": "0c612c694b6907fe5f56b461f8e7cbcd2900e1d2592e6882b848cf1d4f10fe8b"
+   }
+  },
+  {
+   "sector": "c",
+   "p": 16777141,
+   "components": 1410,
+   "largest": 40,
+   "states": 4248,
+   "restricted": 1616,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "7/2",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 1616,
+    "nnz": 213803,
+    "p": 16777141,
+    "seed": 1,
+    "length": 3296,
+    "complexity": 1612,
+    "nullity_at_most": 4,
+    "matrix_and_seed_sha256": "808cdb22c4e856689e3ca2d9f368af8d441da2306219bf6abf51f432a8c03e37",
+    "sequence_sha256": "f071f78a8a546f2845222e0cd66b046ee6097fcffe504464b4e3c3bcf9da77fa"
+   }
+  },
+  {
+   "sector": "s",
+   "p": 16777141,
+   "components": 1410,
+   "largest": 40,
+   "states": 4248,
+   "restricted": 1616,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "7/2",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 1616,
+    "nnz": 213458,
+    "p": 16777141,
+    "seed": 1,
+    "length": 3296,
+    "complexity": 1612,
+    "nullity_at_most": 4,
+    "matrix_and_seed_sha256": "c0e6a2c9cb3a6ba2ef7d917c573aaf910216770c56f4dd527692d097fa47a81f",
+    "sequence_sha256": "16f88ed5ff50d72a20f4379a0bebc039c2c7782a18b9435b06c916c321e2d795"
+   }
+  },
+  {
+   "sector": "v",
+   "p": 16777141,
+   "components": 1410,
+   "largest": 40,
+   "states": 4248,
+   "restricted": 1616,
+   "ideal": [
+    3835674,
+    10639869
+   ],
+   "weight": "7/2",
+   "construction_sha256": "3e1c860f9d52c07e9ad5503466c2e020ed950515b76529c04144904109c227ab",
+   "dim": {
+    "n": 1616,
+    "nnz": 213803,
+    "p": 16777141,
+    "seed": 1,
+    "length": 3296,
+    "complexity": 1612,
+    "nullity_at_most": 4,
+    "matrix_and_seed_sha256": "2b981e3af65f7047112c6c93f68c9696cf35771851018a5fefa908e59a0bd815",
+    "sequence_sha256": "ec558e9da792f50023bbc9a1f510a3dbe628dc564e5a646b1f2945e855a5ec86"
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+# The queue of the full verification run of Part III (scripts/exotic-full-run.sh).
+# "CANDIDATE STAGE [mem=G] [procs=N] [after=STAGE,...]": one stage, one independent entry (its own process, ulimit -v of G GiB,
+# log and status); procs=N starts N processes on a stage whose work units are independent (they share the units); after=...
+# makes the entry wait for stages of the same candidate that compute the same work units.
+# "CANDIDATE all": the complete verification of the candidate (every statement), after all its other entries.
+# Entries start in this order, JOBS processes at a time.  Work units and sizes: python -m voaclass.exotic N --mode full --plan
+# Any entry can also be run by itself: scripts/exotic-run-one.sh CANDIDATE STAGE [--mem-gb G]
+# The mem= values are the measured peaks with a margin (a block of 269 weight6: 5 GB for the outer blocks, more than 11 GB for the central ones; a process of 359 weight7 in the largest
+# sector kernels: 28 GB); with --total-mem-gb the driver starts a process only while these limits fit the total.
+#
+# No. 401: the singular vectors of the five sectors (747 units, about 50 CPU hours), the certificate, bound and ranks
+401 singular
+401 certificate
+401 bound       after=certificate
+401 ranks       after=bound
+# No. 163, the identification path: the Zhu quotients modulo p0 in U (TOP 5, 124 highest weights) and in the coset (TOP 6, three
+# highest weights); zhu_coset reuses the blocks of U that zhu_u checkpoints (c163_zhu_blocks_<hash>), hence after=zhu_u
+163 zhu_u       mem=8
+163 zhu_coset   mem=8 after=zhu_u
+# No. 163, the second argument (no longer in the paper; not on the path): the coset spans W_n through weight 14 are shared by
+# coset_ring and coset_zhu (computed once: one after the other); coset_dims has its own memory-bounded units (RW<n>, QP<n>: sketched
+# ranks, about 8 GB at weight 14, see doc/exotic.md)
+163 coset_strong
+163 certificate
+163 coset_ring  mem=96 after=coset_strong
+163 coset_zhu   mem=64 after=coset_ring
+163 coset_dims  mem=48 after=coset_zhu
+# No. 269: the certificate and (E2) share their engine runs (one unit per prime); the 127 blocks of weight six are independent
+269 certificate
+269 xclose      after=certificate
+269 weight6     procs=4 mem=24
+269 ranks
+269 row_sums    after=ranks
+269 coset_lower
+269 coset_upper after=coset_lower
+269 c2ring      after=coset_upper
+399 certificate
+333 certificate
+297 certificate
+297 bound       after=certificate
+297 ranks       after=bound
+297 singular    after=ranks
+# No. 359: step (2) (sector kernels, randomized above 3000 states), the blocks of V_{Lambda_P} (generators, condition (b), then
+# the orbits of weights 6 and 7: independent units, the operators streamed over chunks of the source states; a process of
+# weight 7 holds one sector operator of up to 3 10^5 states), step (1') (5 primes), step (0) (8 embeddings), the ring
+# (weights <= 5) and the modules from above (weights <= 6, two primes, two orders; C^(4)_6 needs about 8 GB)
+359 sector_dims
+359 low_weights after=sector_dims
+359 blocks      mem=12 after=sector_dims  # record to be shipped: every block of weight <= 5 against the sector bases (about 1.2 h, 3.3 GB resident)
+359 generators  after=low_weights
+359 condb       after=generators
+359 weight6     procs=2 mem=32 after=condb
+359 weight7     procs=4 mem=32 after=condb
+359 commutant
+359 kn
+359 ring
+359 tops        after=ring
+# the complete verification of each candidate, with the full records
+401 all
+163 all         mem=48
+269 all
+399 all
+400 all
+333 all
+297 all
+359 all         mem=48
+# No. 298 (c-src/c298): the bound (one run, about 25 min), the certificate (8 primes < 2^62 x 2 ideals; one unit per prime; about
+# 1-1.5 h and up to 8 GB per ideal with 64-bit residues), the ranks at p0 (one run; the original took 3.4 h).  zhu_h0 and
+# finite_systems are shipped records only (their programs are not ported), so there is no "301 all" entry yet.
+298 bound       mem=8
+298 certificate mem=10 after=bound
+298 ranks       mem=16

@@ -1,0 +1,274 @@
+\section{Near-group categories and the ambient lattice}\label{sec:ex-cat}
+
+At the start we have a modular datum and a vector of characters, and no algebra.  What does the category of the datum tell us about the algebra?  This section answers the question for the exotic candidates.  It provides step (1) of the plan in Section~\ref{sec:ex-roadmap} and the categorical half of step (6).
+
+\paragraph{The idea.}  A condensable algebra in the category of a VOA $V$ is an extension of $V$.  If the category contains a condensable algebra whose local modules are all simple currents, the extension turns out to be a lattice algebra $V_\Lambda$, and then $V$ can be searched for inside $V_\Lambda$ (Theorem~\ref{thm:ex-ambient}).  Conversely, once an algebra $U$ has been constructed inside
+$V_\Lambda$, the way $V_\Lambda$ and its modules decompose over $U$ determines, up to one integer, the global dimension of the category of $U$, a bound on its rank and a part of its $S$-matrix (Proposition~\ref{prop:ex-ng}).
+
+\paragraph{Plan.}  Section~\ref{sec:ex-cat-condensable} collects what we need about condensable algebras.  Section~\ref{sec:ex-cat-data} describes the categories of the exotic data.  Section~\ref{sec:ex-cat-lattice} proves the theorem on the ambient lattice, and Section~\ref{sec:ex-cat-ng} the proposition on near-group categories.  Section~\ref{sec:ex-cat-unitary} discusses a
+question that the category does not answer, namely whether all modules are unitary, and states the hypothesis that we use.
+
+\subsection{Condensable algebras and their modules}\label{sec:ex-cat-condensable}
+
+\paragraph{A change of notation.}  In a general modular tensor category $\mathcal C$ we write $\otimes$ for the tensor product, as is usual.  For $\mathcal C=\mathrm{Rep}(V)$ this is the fusion product, which was written $\boxtimes$ in Section~\ref{sec:background-datum}.  In this section $\boxtimes$ denotes the product of two categories, and $X\boxtimes Y$ is the object of $\mathcal C\boxtimes\mathcal C'$ made from $X$ in $\mathcal C$ and $Y$ in $\mathcal C'$; the category of modules of $V\otimes V'$ is $\mathrm{Rep}(V)\boxtimes\mathrm{Rep}(V')$.  Only between vertex operator algebras, and between modules of two different algebras, does $\otimes$ keep its old meaning.
+
+\paragraph{The definition.}  Let $\mathcal C$ be a modular tensor category with unit object $\mathbf 1$.  Section~\ref{sec:background-extension} introduced condensable algebras through extensions.  Precisely, a \emph{condensable algebra} in $\mathcal C$ is an object $A$ with a commutative associative multiplication $A\otimes A\to A$ such that $\mathbf 1$ occurs in $A$ exactly once, the twist of $A$ is
+trivial, and $A$ is \emph{separable}: the multiplication has a right inverse that respects the action of $A$ on both sides \cite{KirillovOstrik:2002,DavydovMuegerNikshychOstrik:2013}.  Section~\ref{sec:background-extension} asked that $A$ be simple instead of separable.  For our categories, whose dimensions are positive, the two conditions are equivalent when the others hold \cite{KirillovOstrik:2002}, so this is the same notion.  In the literature $A$ is also called a connected étale algebra with trivial twist.
+
+\paragraph{Two categories of modules.}  An $A$-module is an object $M$ of $\mathcal C$ with an action $M\otimes A\to M$; since $A$ is commutative, it does not matter on which side $A$ acts.  We write $\mathcal C_A$ for the category of all $A$-modules and $\mathcal C_A^{\rm loc}$ for the subcategory of local ones, those on which carrying $A$ once around $M$ has no effect.  Forgetting the action of $A$ turns an $A$-module $M$ into an object of $\mathcal C$, which we call its
+\emph{restriction} $\mathrm{Res}\,M$.  The category $\mathcal C_A$ is a fusion category: it has a tensor product $\otimes_A$ and finitely many simple objects, but in general no braiding.  The category $\mathcal C_A^{\rm loc}$ is again modular.
+
+\paragraph{The dictionary.}  Let $V$ be a strongly rational vertex operator algebra of CFT type whose simple modules other than $V$ have positive lowest weights, and let $\mathcal C=\mathrm{Rep}(V)$.  The extensions of $V$ of CFT type with the same conformal vector correspond to the condensable algebras $A$ of $\mathcal C$.  We write $V_A$ for the extension; as a $V$-module it is $A$.  Its module category is $\mathrm{Rep}(V_A)\simeq\mathcal C_A^{\rm loc}$
+\cite{HuangKirillovLepowsky:2015,CreutzigKanadeMcRae:gluing}, and $\mathrm{Res}$ is the restriction of $V_A$-modules to $V$.  The modules in $\mathcal C_A$ that are not local are not modules of the vertex operator algebra $V_A$.  They matter because $\mathcal C$ can be recovered from $\mathcal C_A$ and $\mathcal C_A^{\rm loc}$, by fact (F3) below.
+
+\paragraph{Five facts.}  They are proved in \cite{KirillovOstrik:2002,DavydovMuegerNikshychOstrik:2013} unless another source is given.  We write $d_X$ for the dimension of an object $X$ of $\mathcal C$, $d_M$ for the dimension of an object $M$ of the fusion category $\mathcal C_A$, and $\dim$ for the global dimension of a category, the sum of the squares of the dimensions of its simple objects.
+\begin{enumerate}
+\item[(F1)] \emph{Dimensions.}  $\dim\mathcal C_A=\dim\mathcal C/d_A$ and $\dim\mathcal C_A^{\rm loc}=\dim\mathcal C/d_A^2$.  For an $A$-module, $d_{\mathrm{Res}\,M}=d_A\,d_M$.
+\item[(F2)] \emph{Free modules.}  For $X$ in $\mathcal C$ the object $A\otimes X$ is an $A$-module, on which $A$ acts by multiplication.  The assignment $X\mapsto A\otimes X$ respects tensor products and dimensions: as an object of $\mathcal C_A$, the module $A\otimes X$ has dimension $d_X$.  In particular $A=A\otimes\mathbf 1$ is the unit object of $\mathcal C_A$ and has dimension $1$ there; the symbol $d_A$ always means its dimension in $\mathcal C$.  Free modules are related to the restriction by the \emph{adjunction formula}
+\[
+  \operatorname{Hom}_A(A\otimes X,M)=\operatorname{Hom}(X,\mathrm{Res}\,M).
+\]
+Here $\operatorname{Hom}_A$ denotes the morphisms of $A$-modules.  In words: a simple $A$-module $M$ occurs in $A\otimes X$ as often as $X$ occurs in $\mathrm{Res}\,M$, when $X$ is simple too.
+\item[(F3)] \emph{The Drinfeld centre.}  $\mathcal Z(\mathcal C_A)\simeq\mathcal C\boxtimes(\mathcal C_A^{\rm loc})^{\rm rev}$, where ``rev'' means the reversed braiding.
+\item[(F4)] \emph{Counting.}  Let $[\mathrm{Res}\,M:i]$ be the multiplicity of the simple object $i$ of $\mathcal C$ in $\mathrm{Res}\,M$.  The number of simple objects of $\mathcal C_A$ is $\sum_M\sum_i[\mathrm{Res}\,M:i]^2$, where $M$ runs over the simple \emph{local} modules only \cite{BoeckenhauerEvansKawahigashi:2000}.
+\item[(F5)] \emph{The $S$-matrices.}  Let $S$ and $S^{\rm loc}$ be the $S$-matrices of $\mathcal C$ and $\mathcal C_A^{\rm loc}$, normalised as in Section~\ref{sec:background-datum}, and let $b_M$ be the vector with entries $[\mathrm{Res}\,M:i]$.  Then $S\,b_M=\sum_{M'}S^{\rm loc}_{MM'}\,b_{M'}$ for every simple local module $M$, with the sum over the simple local modules
+  \cite{BoeckenhauerEvansKawahigashi:2000,KirillovOstrik:2002}.  For VOAs this is no surprise: the characters of $V_A$ are sums of characters of $V$, and both transform under $\tau\mapsto-1/\tau$.
+\end{enumerate}
+
+\paragraph{Example: \cand{297}.}  Its datum has global dimension $\dim\mathcal C=\frac{693+77\sqrt{77}}2$, and with the simple object $N$ of trivial twist and dimension $\frac{9+\sqrt{77}}2$, $A=\mathbf 1\oplus N$ has dimension $d_A=1+d_N=\frac{11+\sqrt{77}}2$.  Then $d_A^2=\frac{99+11\sqrt{77}}2$, and (F1) gives $\dim\mathcal C_A^{\rm loc}=7$.  The local modules are in fact seven simple currents; Section~\ref{sec:ex-cat-data} explains why this category contains $A$.  This is how the category predicts an extension with
+seven simple modules.
+
+\subsection{The categories of the exotic data}\label{sec:ex-cat-data}
+
+\paragraph{Pointed categories.}  Let $G$ be a finite abelian group and $q\colon G\to\Q/\Z$ a non-degenerate quadratic form (not to be confused with the variable $q=e^{2\pi i\tau}$).  We write $\mathcal C(G,q)$ for the pointed modular category whose simple objects are the elements of $G$, with the group law as tensor product and the twist $e^{2\pi iq(g)}$ for $g\in G$.  A pointed modular category is determined by its group and its twists \cite{DrinfeldGelakiNikshychOstrik:2010}.  The module category of a lattice algebra $V_\Lambda$ is of this kind.  The group is
+$\Lambda^*/\Lambda$, and $q(\mu)=\frac12(\mu,\mu)$ modulo $1$ is the lowest weight of $V_{\Lambda+\mu}$ modulo $1$.  The pair $(\Lambda^*/\Lambda,q)$ is called the \emph{discriminant form} of $\Lambda$.
+
+\paragraph{Near-group categories.}  A fusion category is a \emph{near-group category of type $G{+}m$} if its simple objects are the elements of a finite group $G$ and one further object $\rho$, with
+\[
+  \rho\otimes\rho\cong\bigoplus_{g\in G}g\ \oplus\ m\rho .
+\]
+Here $m\rho$ is the sum of $m$ copies of $\rho$.  With $G$ trivial and $m=1$ this is the rule $\rho\otimes\rho=\mathbf 1\oplus\rho$ of the Fibonacci categories.  The unitary near-group categories with $m=|G|$ are known for many small groups \cite{Izumi:2015,EvansGannon:2014}, and the Drinfeld centres of those with $G=\Z_n$ were computed in \cite{EvansGannon:2014}.  For the groups $\Z_5$, $\Z_7$ and $\Z_9$ of our data the centre is a product of a
+pointed category with $n$ objects and one more modular category, which we call its \emph{non-pointed factor}.  Fact (F3) shows where such a product comes from: if $\mathcal C$ contains a condensable algebra $A$ with $\mathcal C_A^{\rm loc}\simeq\mathcal C(\Z_n,q)$ and $\mathcal E=\mathcal C_A$, then $\mathcal Z(\mathcal E)\simeq\mathcal C\boxtimes\mathcal C(\Z_n,q)^{\rm rev}$, and $\mathcal C$ is the
+non-pointed factor.
+
+\paragraph{Haagerup--Izumi categories and the $2D2$ subfactor.}  The \emph{Haagerup category} is a fusion category that comes from the Haagerup subfactor.  It has six simple objects, the three elements $g$ of $\Z_3$ and three objects $g\rho$, and $\rho\otimes\rho$ is the sum of $\mathbf 1$ and the three $g\rho$.  It has two relatives, the \emph{twisted Haagerup--Izumi categories}, in which the associativity of the tensor product of the three objects $g$ is not the trivial one.  They are obtained from near-group categories of type $\Z_9{+}9$ \cite{Izumi:2015}.  The Drinfeld centres of the three categories are studied in \cite{EvansGannon:Haagerup}.  The centre of the even part of the $2D2$ subfactor is treated in \cite{EdieMichellIzumiPenneys:2021}.
+
+\paragraph{The source of the data.}  The modular data themselves, of rank at most $12$, are taken from the Anyon Atlas \cite{AnyonAtlas}, which also names the categories above.  Its list completes the one of Ng, Rowell and Wen \cite{NgRowellWen:2023}; that it is complete is Hypothesis~\ref{hyp:atlas}.
+
+\begin{table}[htp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l p{3.4cm} l l l@{}}\toprule
+datum & candidates & category & $d_N$ & $G$ and the values of $q$ on $G\setminus0$ & $\Lambda$ \\\midrule
+\texttt{B08-00283} & \cand{163} & factor of $\mathcal Z(\Z_5{+}5)$ & $\frac{7+3\sqrt5}2$ & $\Z_5$: $\frac15,\frac45$ & $E_7+\Z\delta$, $\det5$\\
+\texttt{B10-00224} & \cand{297}, \cand{298} & factor of $\mathcal Z(\Z_7{+}7)$ & $\frac{9+\sqrt{77}}2$ & $\Z_7$: $\frac37,\frac57,\frac67$ & $A_6$\\
+\texttt{B10-00112} & \cand{269} & centre of the even part of $2D2$ & $9+4\sqrt5$ & $\Z_2^2$: $\frac14,\frac34,0$ & $E_7\oplus A_1$\\
+\texttt{B11-00075} & \cand{333} & (realised in Section~\ref{sec:ex333}) & $7+4\sqrt3$ & $\Z_6$: $\frac5{12},\frac23,\frac34$ & $A_5$\\
+\texttt{B12-00281} & \cand{399}, \cand{400} & centre of a twisted Haagerup--Izumi category; factor of $\mathcal Z(\Z_9{+}9)$ & $\frac{11+3\sqrt{13}}2$ & $\Z_9$: $\frac29,\frac89,0,\frac59$ & $D_7+\Z\delta$, $\det9$\\
+\texttt{B12-00282} & \cand{401} & the same with reversed braiding; this comes from the other twisted category & $\frac{11+3\sqrt{13}}2$ & $\Z_9$: $\frac19,\frac49,0,\frac79$ & $A_8$\\\midrule
+\texttt{B11-00120} & \cand{341} & completely anisotropic & & & \\
+\texttt{B12-00057} & \cand{359} & completely anisotropic & & & \\
+\texttt{B12-00061} & \cand{360} & the same with reversed braiding & & & \\\bottomrule
+\end{tabular}
+\caption{The categories of the exotic data, except that of \cand{366}.  The column ``category'' names a known category with this datum.  For our algebras $U$ we prove that $\mathrm{Rep}(U)$ has the datum; a datum need not determine its category.  ``Factor'' means non-pointed factor.  For the first six data $A=\mathbf 1\oplus N$ is a condensable algebra of the category named (for \texttt{B10-00112} and \texttt{B11-00075}: of the category of our algebra), where $N$ is the (unique) simple object with trivial twist and dimension $d_N$.  Its local modules form the pointed category $\mathcal C(G,q)$.  For cyclic $G$ the values of $q$ are listed for the
+classes $\pm1,\pm2,\dots$ in this order, for a suitable generator $1$; for $\Z_2^2$ they are the values on the three non-zero elements.  $\Lambda$ is the lattice of Theorem~\ref{thm:ex-ambient}.  In $E_7+\Z\delta$ and $D_7+\Z\delta$ the letter $\delta$ stands for a further vector with $(\delta,\delta)=4$, not orthogonal to $E_7$, resp.\ $D_7$ (Sections~\ref{sec:ex163} and~\ref{sec:ex399}).  For the last three data unitary $F$-symbols, the numbers that describe the associativity of the tensor product, are given in \cite{AnyonAtlas,BereanDutcher:2026} (preprints).}\label{tab:ex-cat}
+\end{table}
+
+\paragraph{Six data with a condensable algebra.}  For the four data that belong to near-group centres, the category known from the literature contains the condensable algebra $\mathbf 1\oplus N$, and its local modules are simple currents.  This algebra is the sum of the summands $X\boxtimes\mathbf 1$ of the condensable algebra that every Drinfeld centre $\mathcal Z(\mathcal E)\simeq\mathcal C\boxtimes\mathcal C(\Z_n,q)^{\rm rev}$ contains, the one whose modules form $\mathcal E$ \cite{DavydovMuegerNikshychOstrik:2013}.  This tells us where to look; the proofs do not depend on it.  For the centre of the even part of the $2D2$ subfactor (\cand{269}) we do not know such a statement and do not show it.  Section~\ref{sec:ex269} shows instead that the category of the algebra constructed there, which has the same datum, contains $\mathbf 1\oplus N$.  For \texttt{B11-00075} no category was known in advance, and $\mathbf 1\oplus N$ was a guess.  The numbers support it: $N$ has trivial twist, and by (F1) the local modules would have global dimension $\dim\mathcal C/(1+d_N)^2=6$.  The algebra of Section~\ref{sec:ex333} then provides a category in which $\mathbf 1\oplus N$ is condensable.
+
+\paragraph{Three data without one.}  A modular category in which $\mathbf 1$ is the only condensable algebra is called \emph{completely anisotropic}.  This is so for \cand{341}, \cand{359} and \cand{360}.  By (F5) with $M=A$, the vector $S\,b_A$ of a condensable algebra $A$ is a combination of the $b_{M'}$ with positive coefficients, so its entries are real and non-negative; for every $A\ne\mathbf 1$ made of objects of twist $1$ with $d_A^2\le\dim\mathcal C$ (one such object for the first datum, two for the others) some entry is negative.  So no lattice algebra can be an extension of $U$.  (This only tells us where not to look; no proof uses it.)  As in Section~\ref{sec:ex-roadmap}, the gluing principle (Section~\ref{sec:gluing}) takes its place.  Let $V$ be a VOA with the characters of the candidate and $W$ a VOA with $\mathrm{Rep}(W)\simeq\mathrm{Rep}(V)^{\rm rev}$.  Then $V$ and $W$ are each other's commutants
+in a holomorphic VOA of central charge $c(V)+c(W)$ \cite{CreutzigKanadeMcRae:gluing}.  We use $V_{E_8}\otimes V_{E_8}$, of central charge $16$.  For \cand{359} and \cand{360}, both with $c=8$, the two candidates are partners of each other.
+
+\subsection{The ambient lattice}\label{sec:ex-cat-lattice}
+
+\paragraph{What the theorem is for.}  It says where to look for a VOA on one of the first six data: if it exists, and its category contains the condensable algebra, then it lies inside a lattice algebra with a known discriminant form, and its currents lie inside a known Lie algebra.  The embedding fixes their levels: the level of a simple subalgebra is its \emph{Dynkin index}, the factor between the invariant form of the large Lie algebra, restricted to the subalgebra, and the normalised form of the subalgebra.  Section~\ref{sec:ex-construct-equations} gives examples.
+
+\begin{theorem}[ambient lattice]\label{thm:ex-ambient}
+Let $V$ be a VOA, or any simple strongly rational vertex operator algebra of CFT type whose simple modules other than $V$ have positive lowest weights.  Let its central charge be $c\le8$, and let $A=\bigoplus_im_iX_i$ be a condensable algebra of $\mathrm{Rep}(V)$, with simple objects $X_i$ and multiplicities $m_i$, whose category of
+local modules is pointed, $\mathcal C(G,q)$, where $G$ is generated by fewer than $16-c$ elements (true for all data of
+Table~\ref{tab:ex-cat} that have such an algebra).  Then $c$ is an integer, $V_A=\bigoplus_im_iX_i$ is a lattice vertex operator algebra $V_\Lambda$ with $\Lambda$
+positive definite, even, of rank $c$, with discriminant form $(G,q)$, and $V\subset V_\Lambda$ is conformal.  In particular $V_1$ is a
+Lie subalgebra of $(V_\Lambda)_1$ whose levels are the Dynkin indices of its simple ideals in $(V_\Lambda)_1$, and the character of
+$V_\Lambda$, and that of each $V_{\Lambda+\lambda}$ ($\lambda\in\Lambda^*$), is a combination with non-negative integral coefficients of the characters of the
+simple $V$-modules.
+\end{theorem}
+
+\paragraph{Idea of the proof.}  The extension $V_A$ has the module category of a lattice algebra, but this alone does not make it one.  So we complete it: we tensor $V_A$ with a lattice algebra $V_{\Lambda_{\rm c}}$ of the opposite discriminant form and extend the product to a holomorphic VOA of central charge $16$.  Every such VOA is a lattice algebra.  Then $V_A$ is recovered as the commutant of $V_{\Lambda_{\rm c}}$.
+
+\begin{proof}
+\emph{Step 1: the extension.}  By \cite{HuangKirillovLepowsky:2015,CreutzigKanadeMcRae:gluing}, $V_A$ is a simple, strongly rational vertex operator algebra that contains $V$ with the same conformal vector, and $\mathrm{Rep}(V_A)\simeq\mathcal C(G,q)$.  It is of CFT type, because the simple $V$-modules other than $V$ have positive lowest weights (Section~\ref{sec:background-characters}) and
+$A$ contains $\mathbf 1$ once.  The datum of $\mathcal C(G,q)$ determines $c$ modulo $8$.  Now $(G,q)$ is the discriminant form of some even lattice, possibly indefinite, and the central charge modulo $8$ is the signature of that lattice, the number of positive minus the number of negative squares \cite{Nikulin:1979}.  So $c$ is an integer.  We call this number modulo $8$ the signature of $(G,q)$.
+
+\emph{Step 2: a complementary lattice.}  Since $16-c$ exceeds the number of generators of $G$, and the signature of $(G,-q)$ is $-c\equiv16-c$ modulo $8$, there is a positive definite even lattice $\Lambda_{\rm c}$, the \emph{complementary} lattice, of rank $16-c$ with discriminant form $(G,-q)$ \cite{Nikulin:1979}.
+
+\emph{Step 3: a holomorphic extension.}  We have $\mathrm{Rep}(V_A\otimes V_{\Lambda_{\rm c}})\simeq\mathcal C(G,q)\boxtimes\mathcal C(G,-q)$.  The objects $g\boxtimes g$, $g\in G$, have trivial twist, and their sum is a condensable algebra of dimension $|G|$.  By (F1) its local modules have global dimension $|G|^2/|G|^2=1$.  So $V_A\otimes V_{\Lambda_{\rm c}}$ has a holomorphic extension $H$ of
+central charge $16$ \cite{CreutzigKanadeMcRae:gluing}.  By \cite{DongMason:holomorphic}, $H$ is $V_{E_8\oplus E_8}$ or $V_{D_{16}^+}$.  In both cases it is a lattice algebra $V_L$.
+
+\emph{Step 4: $\Lambda_{\rm c}$ lies in $L$.}  For $\beta\in\Lambda_{\rm c}$ we write $\beta$ also for the corresponding current in the Heisenberg algebra of $V_{\Lambda_{\rm c}}$.  These currents are elements of $H_1$ whose zero modes act semisimply on $H$.  For a current $a$ the exponential of its zero mode is an automorphism of $H$; products of such automorphisms are called \emph{inner}.  They act on the Lie algebra $H_1$ as its inner automorphisms, and these move commuting semisimple elements into any given Cartan subalgebra.  So we may assume that all $\beta$ lie in the Cartan subalgebra $L\otimes\C$ of $(V_L)_1$.  The zero mode of $\beta\in\Lambda_{\rm c}$ has rational eigenvalues on $H$, because $H$ is a sum of $V_{\Lambda_{\rm c}}$-modules; so $(\beta,\alpha)\in\Q$ for all $\alpha\in L$, and $\Lambda_{\rm c}\subset L\otimes\Q$.  Take $\beta\in\Lambda_{\rm c}$ and the vector $e^\beta$ of $V_{\Lambda_{\rm c}}$.  It has weight $\frac12(\beta,\beta)$.  As a vector of $V_L$ it is a sum
+of vectors with momenta $\alpha\in L$ whose projection to $\Lambda_{\rm c}\otimes\Q$ is $\beta$.  Such vectors have weight at least $\frac12(\alpha,\alpha)\ge\frac12(\beta,\beta)$, with equality only for multiples of $e^\alpha$ with $\alpha=\beta$.  So the vector is a multiple of $e^\beta\in V_L$, and $\beta\in L$.
+
+\emph{Step 5: the commutant.}  As a module of $V_A\otimes V_{\Lambda_{\rm c}}$, $H$ is a sum of products $M\otimes M'$, one for each element of $G$.  A vector commutes with $V_{\Lambda_{\rm c}}$ if all non-negative modes of $V_{\Lambda_{\rm c}}$ annihilate it.  Such vectors exist only in the summand with $M'=V_{\Lambda_{\rm c}}$, which is $V_A\otimes V_{\Lambda_{\rm c}}$, and there they form $V_A$.  So $V_A=\Com(V_{\Lambda_{\rm c}},V_L)$.  This
+commutant is $V_\Lambda$ for the lattice $\Lambda=\{\alpha\in L:(\alpha,\Lambda_{\rm c})=0\}$, of rank $c$.  The discriminant form of $\Lambda$ is that of $\mathrm{Rep}(V_\Lambda)$, which is $(G,q)$.
+
+\emph{Step 6: the last statements.}  The level of a simple ideal $\mathfrak g$ of $V_1$ is read off from the invariant form of $V_\Lambda$ restricted to $\mathfrak g$, and this is the Dynkin index, because the simple ideals of $(V_\Lambda)_1$ have level $1$.  The statement on characters holds because $V_{\Lambda+\lambda}$ restricts to a finite sum of simple $V$-modules.
+\end{proof}
+
+\paragraph{How the theorem is used.}  The even lattices of given rank and discriminant form are finite in number up to isometry.  For each of the six data we listed those of rank $c$ with the form $(G,q)$, and compared their theta series with the candidates on the datum: $V_\Lambda=V\oplus N$ requires that $\chi_0+\chi_N$ be the character of $V_\Lambda$.  For \texttt{B08-00283} and \texttt{B12-00281} the form alone leaves only one lattice: by the method of Section~\ref{sec:clclasses} (rank $8$), the $2$-neighbours of $\Lambda$ give no other class, and $1/|O(\Lambda)|$ already equals the mass of the genus, with $|O(\Lambda)|=5806080$ for $E_7+\Z\delta$ and $645120$ for $D_7+\Z\delta$.  (Section~\ref{sec:ex400} uses this.)  For the exotic candidates
+this comparison selects the lattice in Table~\ref{tab:ex-cat}.  All this guides the search and proves nothing about an algebra that we have not constructed.  We \emph{choose} the lattice of the table and construct $U$ inside $V_\Lambda$.  Then $V_\Lambda$ is an extension of $U$ by construction, whatever led us to it.
+
+\subsection{From the lattice back to the category}\label{sec:ex-cat-ng}
+
+\paragraph{The question.}  Suppose now that $U$ has been constructed inside $V_\Lambda$ and proved to be strongly rational, and that we have found $V_\Lambda=U\oplus N$ with $N$ simple.  What is the category $\mathcal C=\mathrm{Rep}(U)$?  We know the algebra $A=\mathbf 1\oplus N$ in it and its local modules, the $V_{\Lambda+\lambda}$.  We do not know the $U$-modules that occur in no module of $V_\Lambda$.
+The following proposition determines the global dimension up to one integer $k$, and it bounds the number of these modules.  Once $k$ is known, this together with the central charge, the twists of the known modules and the list of the Atlas is enough to recognise the datum (Proposition~\ref{prop:ex-identify}).
+
+\begin{proposition}[the near-group structure]\label{prop:ex-ng}
+Let $\mathcal C$ be a modular category with positive dimensions and $A=\mathbf 1\oplus N$ a condensable algebra in it.  Suppose the following.
+\begin{enumerate}\itemsep0pt
+\item[(i)] $N$ is simple and not \emph{invertible}, that is, not a simple current.
+\item[(ii)] $\mathcal C_A^{\rm loc}\simeq\mathcal C(G,q)$ is pointed, and $n=|G|$ is odd.  Write $M_\mu$ for the simple local module that corresponds to $\mu\in G$, with $M_0=A$.
+\item[(iii)] For no integer $k\ge1$ the number $n(nk^2+4)$ is a square (true for $n$ an odd prime and for $n=9$), and $q(\mu)=q(\mu')$ for $\mu,\mu'\ne0$ only if $\mu'=\pm\mu$.
+\item[(iv)] $\mathrm{Res}\,M_\mu$ is simple for every $\mu\ne0$.
+\end{enumerate}
+Then there is an integer
+$k\ge1$ such that:
+\begin{enumerate}\itemsep0pt
+\item[(a)] $\mathcal C_A$ has $n+1$ simple objects, the $M_\mu$ ($\mu\in G$) and one further object, which we call $\rho$, and is a near-group category of type
+  $G{+}nk$.  Moreover $A\otimes N\cong A\oplus k\,\rho$ and $N$ occurs exactly $k^2$ times in $N\otimes N$ (as a fusion coefficient, $N_{NN}^N=k^2$).  The dimensions are
+  \[ d_\rho=\frac{nk+\sqrt{n^2k^2+4n}}2,\qquad d_N=1+kd_\rho,\qquad D^2=\dim\mathcal C=n(1+d_N)^2 . \]
+\item[(b)] For $\mu\ne0$, $\mathrm{Res}\,M_\mu\cong\mathrm{Res}\,M_{-\mu}$.  Call this object $R_\mu$, so that $R_\mu=R_{-\mu}$.  The $\frac{n-1}2$ objects obtained in this way are pairwise non-isomorphic, of
+  dimension $1+d_N$, and $A\otimes R_\mu\cong M_\mu\oplus M_{-\mu}\oplus k\,\rho$.
+\item[(c)] $S_{NN}=\frac1D$, $S_{NR_\mu}=S_{\mathbf 1R_\mu}$, and $S_{Nj}=-S_{\mathbf 1j}$ for every simple
+  object $j$ other than $\mathbf 1$, $N$ and the $R_\mu$.  These $j$, the \emph{non-local objects}, satisfy $A\otimes j\cong m_j\rho$ with integers $m_j\ge1$ and $\sum_jm_j^2=2+\frac{n-1}2k^2$; so $\mathcal C$ has rank at most
+  $n+3+\frac{n-1}2(k^2-1)$.
+\item[(d)] The number $\sigma:=(d_N-1)/D$ satisfies $\sigma^2=k^2/(nk^2+4)$: $\sigma^2=\frac1{n+4}$ for $k=1$, and
+  $\frac1{n+1}\le\sigma^2<\frac1n$ for $k\ge2$.
+\item[(e)] If $k=1$, $\mathcal C_A$ is a near-group category of type $G{+}n$, $\mathcal C\boxtimes\mathcal C(G,q)^{\rm rev}\simeq
+  \mathcal Z(\mathcal C_A)$, and $D^2=n(1+d_N)^2$ with $d_N=\frac12(n+2+\sqrt{n^2+4n})$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{What it says for \cand{297}.}  Here $n=7$, and $k=1$ is proved later.  The simple objects of $\mathcal C$ are $\mathbf 1$ and $N$, three objects $R_\mu$, and the objects $j$, whose integers satisfy $\sum_jm_j^2=2+3=5$.  So there are at most five $j$ and at most $10$ simple objects in total.  The candidate has ten.  The objects $j$ are the simple $U$-modules that no module of $V_{A_6}$ contains.  They are modules of $U$ like the others.  The name ``non-local'' only recalls that the one simple $A$-module that contains them is $\rho$, which is not local.
+
+\paragraph{Which data it covers.}  The conditions (iii) hold for the groups $\Z_5$, $\Z_7$ and $\Z_9$ of Table~\ref{tab:ex-cat}, so they need not be checked again.  Condition (ii) fails for $\Z_2^2$ and $\Z_6$, whose order is even.  For \cand{333}, with $\Z_6$, Section~\ref{sec:ex333} proves a variant, in which $\mathcal C_A$ has two further objects instead of one.  For \cand{269}, with $\Z_2^2$, the datum is recognised in another way.  So it is for \cand{163}: the proposition covers $\Z_5$, but Zhu's algebra gives the datum without it (Section~\ref{sec:ex163}).
+
+\paragraph{How $k$ is found.}  Part (d) is the key.  By (c), $\tau\mapsto-1/\tau$ maps the function $\chi_0-\chi_N$ to $-\sigma(\chi_0-\chi_N)+2\sum_jS_{\mathbf 1j}\chi_j$, with the sum over the objects $j$ of (c); the $R_\mu$ drop out.  Here $\chi_0$ and $\chi_N$ are the characters of $U$ and $N$, and $\sigma$ appears as a coefficient.  By (d), $\sigma^2$ is $\frac1{n+4}$ for $k=1$ and at least $\frac1{n+1}$ for $k\ge2$.  Because of this gap, approximate knowledge of $\chi_0-\chi_N$ is enough to decide whether $k=1$.  Corollary~\ref{cor:ex-k1} does this.
+
+\paragraph{Idea of the proof.}  We know all local modules, and (F4) counts the simple objects of $\mathcal C_A$ from them: there is exactly one more, $\rho$.  The adjunction formula in (F2) then translates every question about $\mathcal C$ into a count of copies of $\rho$, and comparing dimensions determines the numbers.
+
+\begin{proof}
+\emph{The object $\rho$ and the near-group rule.}  The local module $M_0=A$ restricts to $\mathbf 1\oplus N$ and contributes $2$ to the count in (F4).  Each of the $n-1$ others restricts to a simple object and contributes $1$.  So $\mathcal C_A$ has $n+1$ simple objects: the $n$ modules $M_\mu$, which are invertible, and one further object $\rho$.  Tensoring with $M_\mu$ permutes the simple objects
+and maps invertible ones to invertible ones, so $M_\mu\otimes_A\rho\cong\rho$ for all $\mu$.  For the same reason $\rho$ is its own dual.  Hence every $M_\mu$ occurs in $\rho\otimes_A\rho$ exactly once, and
+$\rho\otimes_A\rho\cong\bigoplus_\mu M_\mu\oplus m\,\rho$ for some $m\ge0$.  This is a near-group category.
+
+\emph{Its dimension.}  By (F1), $\dim\mathcal C=n\,d_A^2$ and $\dim\mathcal C_A=n\,d_A=n(1+d_N)$.  The invertible objects contribute $n$, so $d_\rho^2=n\,d_N$.
+
+\emph{The integer $k$.}  By (F1), $\mathrm{Res}\,M_\mu$ has dimension $d_A=1+d_N\ne d_N$, and it is simple for $\mu\ne0$, so it does not contain $N$.  By (F2), $A\otimes N$ contains $M_\mu$ for no $\mu\ne0$, and it contains $A$ once.  So $A\otimes N\cong A\oplus k\,\rho$ for some $k\ge0$, and we compare dimensions in $\mathcal C_A$, where $A\otimes N$ has dimension $d_N$ and the unit object $A$ has dimension $1$: $d_N=1+kd_\rho$.  As $N$ is not invertible, $k\ge1$.
+Now compute the endomorphisms of $A\otimes N$ in two ways.  From the decomposition, their dimension is $1+k^2$.  From (F2) it is $\dim\operatorname{Hom}(N,A\otimes N)=\dim\operatorname{Hom}(N,N\oplus N\otimes N)$, which is $1$ plus the multiplicity of $N$ in $N\otimes N$.  So this multiplicity is $k^2$.
+
+\emph{The numbers in (a).}  From $d_\rho^2=n\,d_N=n(1+kd_\rho)$ we get the formula for $d_\rho$.  The near-group rule gives $d_\rho^2=n+md_\rho$.  Comparing the two, $m=nk$.  This proves (a).
+
+\emph{Part (b).}  Let $\mu\ne0$ and $X=\mathrm{Res}\,M_\mu$, of dimension $1+d_N=2+kd_\rho$.  It is neither $\mathbf 1$ nor $N$.  By (F2), $A\otimes X$ contains each $M_{\mu'}$ with $\mathrm{Res}\,M_{\mu'}\cong X$ once, and no other local module.  Let $t$ be the number of these $\mu'$, and write $A\otimes X\cong\bigoplus_{\mu'}M_{\mu'}\oplus k'\,\rho$.  Comparing dimensions in $\mathcal C_A$, where every $M_{\mu'}$ has dimension $1$, $2+kd_\rho=t+k'd_\rho$, that is, $t-2=(k-k')d_\rho$.  By assumption
+$n^2k^2+4n=n(nk^2+4)$ is not a square, so $d_\rho$ is irrational.  Hence $t=2$ and $k'=k$.  So exactly two local modules restrict to $X$.  Restriction preserves twists, so $q$ has the same value on both, and by the assumption on $q$ they are $M_\mu$ and $M_{-\mu}$; these are different because $n$ is odd.
+
+\emph{Part (c), the $S$-matrix.}  All entries of $S^{\rm loc}$ in the row of the unit object $A$ are $n^{-1/2}$.  So (F5) for $M=A$ reads
+\[
+  S_{j\mathbf 1}+S_{jN}=n^{-1/2}\sum_{\mu\in G}[\mathrm{Res}\,M_\mu:j].
+\]
+The right side is $n^{-1/2}$ for $j=\mathbf 1$ and $j=N$, it is $2n^{-1/2}$ for $j=R_\mu$, and it is $0$ for every other $j$.  Since $S_{\mathbf 1j}=d_j/D$ and $n^{-1/2}=(1+d_N)/D$, this gives the three formulas.
+
+\emph{Part (c), the objects $j$.}  Let $j$ be one of the other simple objects.  No local module contains it, so by (F2) $A\otimes j$ contains only copies of $\rho$: $A\otimes j\cong m_j\rho$, and $d_j=m_jd_\rho$.  Reading (F2) in the other direction gives the restriction of $\rho$: a simple object of $\mathcal C$ occurs in it as often as $\rho$ occurs in the corresponding free module.  So
+\[
+  \mathrm{Res}\,\rho\cong kN\ \oplus\ k\bigoplus_{\{\mu,-\mu\}}R_\mu\ \oplus\ \bigoplus_jm_j\,j ,
+\]
+where the middle sum has one term for each of the $\frac{n-1}2$ pairs $\{\mu,-\mu\}$ with $\mu\ne0$.  By (F1) the dimension of $\mathrm{Res}\,\rho$ is $(1+d_N)d_\rho$.  Inserting $d_N=1+kd_\rho$, $d_{R_\mu}=2+kd_\rho$, $d_j=m_jd_\rho$ and $d_\rho^2=n(1+kd_\rho)$ gives $\sum_jm_j^2=2+\frac{n-1}2k^2$.  Every $m_j$ is at least $1$, so this sum bounds the number of the $j$.  Adding $\mathbf 1$, $N$ and the $R_\mu$ gives the
+bound on the rank.
+
+\emph{Part (d).}  We have $\sigma^2=k^2d_\rho^2/(n(2+kd_\rho)^2)$.  Now $d_\rho^2=n(1+kd_\rho)$, and therefore $(2+kd_\rho)^2=4(1+kd_\rho)+k^2d_\rho^2=(4+nk^2)(1+kd_\rho)$.  The quotient is $k^2/(nk^2+4)=1/(n+4/k^2)$.
+
+\emph{Part (e)} is (a) with $k=1$, together with (F3).
+\end{proof}
+
+\paragraph{Relation to the literature.}  For $k=1$ this is the conclusion of a theorem of Yu \cite{Yu:2023}, which assumes a particular decomposition of the representation of $SL_2(\Z)$ that belongs to $\mathcal C$.  Here (iv) replaces this assumption; for the constructed algebras it is proved by computation.
+
+\paragraph{A consequence.}  It is used to show that all currents act with even charges (Lemma~\ref{lem:ex-even}).
+
+\begin{corollary}[no invertible objects]\label{cor:ex-ng-invertible}
+In the situation of Proposition~\ref{prop:ex-ng} every simple object other than $\mathbf 1$ has dimension larger than $1$.  In a modular category with positive dimensions and this property, $\mathbf 1$ is the only invertible object, and every grading is trivial.  (A \emph{grading} assigns to each simple object an element of a group such that products of objects go to products of elements.)
+\end{corollary}
+\begin{proof}
+The simple objects other than $\mathbf 1$ are $N$, the $R_\mu$ and the $j$, of dimensions $1+kd_\rho$, $1+d_N$ and $m_jd_\rho$, and $d_\rho>nk\ge1$.  For the second statement, an invertible object and its dual have the same positive dimension, and the product of the two is $1$.  In a modular category a non-trivial grading requires an invertible object besides $\mathbf 1$ \cite{DrinfeldGelakiNikshychOstrik:2010}.
+\end{proof}
+
+\paragraph{How to check that $N$ is not invertible.}  If $N$ is invertible, there is an automorphism of $V_\Lambda$ of order two whose fixed points are $U$.  Such an automorphism fixes many currents, and $U$ has too few.
+
+\begin{lemma}[involutions fix large subalgebras]\label{lem:ex-involution}
+Let $\mathfrak g$ be a complex semisimple Lie algebra and $\theta$ an automorphism of $\mathfrak g$ with $\theta^2=1$.  Then the fixed subalgebra $\mathfrak g^\theta$ has at least the dimension $|\Delta^+|=\frac12(\dim\mathfrak g-\operatorname{rank}\mathfrak g)$, the number of positive roots.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak g^-$ be the eigenspace of $\theta$ for the eigenvalue $-1$.  There are Cartan subalgebras of $\mathfrak g$ that $\theta$ maps to themselves: the centraliser in $\mathfrak g$ of a Cartan subalgebra of $\mathfrak g^\theta$ is a Cartan subalgebra of $\mathfrak g$ \cite[Lemma~8.1]{Kac:1990}, and $\theta$ maps it to itself.  Among all $\theta$-stable Cartan subalgebras choose $\mathfrak c$ with $\dim(\mathfrak c\cap\mathfrak g^-)$ maximal.  Then $\theta$ permutes the root spaces, $\theta(\mathfrak g_\alpha)=\mathfrak g_{\alpha\circ\theta}$.
+
+\emph{If $\alpha\circ\theta=\alpha$, then $\theta=1$ on $\mathfrak g_\alpha$.}  Suppose that $\theta=-1$ there.  The coroot of $\alpha$ is fixed by $\theta$ and lies in $[\mathfrak g_\alpha,\mathfrak g_{-\alpha}]$, so $\theta=-1$ on $\mathfrak g_{-\alpha}$ too.  Hence $\mathfrak g^-$ contains a semisimple element $x=e_\alpha+e_{-\alpha}$ with $e_{\pm\alpha}\in\mathfrak g_{\pm\alpha}$.  For $t\in\mathfrak c\cap\mathfrak g^-$ we have $\alpha(t)=\alpha(\theta t)=-\alpha(t)$, so $\mathfrak c\cap\mathfrak g^-\subseteq\ker\alpha$.  Then $\ker\alpha\oplus\C x$ is a $\theta$-stable Cartan subalgebra whose intersection with $\mathfrak g^-$ is larger by one dimension, against the choice of $\mathfrak c$.
+
+\emph{Counting.}  So every pair of roots $\pm\alpha$ adds at least one dimension to $\mathfrak g^\theta$.  If $\alpha\circ\theta=\alpha$, it adds two.  If $\alpha\circ\theta=-\alpha$, then $\theta$ exchanges $\mathfrak g_\alpha$ and $\mathfrak g_{-\alpha}$ and fixes one line in their sum.  Otherwise $\theta$ exchanges the root spaces of $\pm\alpha$ with those of another pair, and the two pairs together add two.
+\end{proof}
+
+\begin{lemma}[$N$ is not invertible]\label{lem:ex-notinvertible}
+Let $V$ be a simple self-contragredient vertex operator algebra of CFT type and $U\subset V$ a conformal, strongly rational subalgebra with $V=U\oplus N$, where $N$ is a simple $U$-module.  If $N$ is an invertible object of $\mathrm{Rep}(U)$, then $\dim U_1$ is at least the number of positive roots of every simple ideal of $V_1$ that every automorphism of $V_1$ maps to itself, for instance of the only simple ideal if there is just one.
+\end{lemma}
+\begin{proof}
+$V$ and $U$ are isomorphic to their duals, so $N$ is its own dual.  If it is invertible, $N\otimes N\cong U$.  The products of two elements of $N$, projected to $N$, form an intertwining operator of the type that takes $N\times N$ to $N$, and there is none except zero.  So the products of two elements of $N$ lie in $U$, and the map $\theta$ that is $1$ on $U$ and $-1$ on $N$ is an automorphism of $V$ with $\theta^2=1$.  Its fixed currents are those of $U$.  Apply Lemma~\ref{lem:ex-involution} to the restriction of $\theta$ to the ideal.
+\end{proof}
+
+\noindent In our applications $(V_\Lambda)_1$ has only one simple ideal, and $\dim U_1$ is too small:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+candidate & \cand{297} & \cand{298} & \cand{401} & \cand{399} \\\midrule
+$(V_\Lambda)_1$ & $\mathfrak{sl}_7$ & $\mathfrak{sl}_7$ & $\mathfrak{sl}_9$ & $\mathfrak{so}_{14}\oplus\mathfrak u(1)$ \\
+number of positive roots & $21$ & $21$ & $36$ & $42$ \\
+$\dim U_1$ & $3$ & $14$ & $3$ & $9$ \\\bottomrule
+\end{tabular}
+\end{center}
+So once $U$ is known to be strongly rational and $N$ simple, $N$ is not invertible.  All hypotheses of Proposition~\ref{prop:ex-ng} then hold for these four as soon as $\mathrm{Rep}(U)$ has positive dimensions (Lemma~\ref{lem:ex-posdim}) and the $V_{\Lambda+\mu}$, $\mu\ne0$, are simple over $U$.
+
+\paragraph{The numbers for $k=1$.}  Table~\ref{tab:ex-ng} evaluates the proposition for the three groups ($n=5$ for comparison only), and lists the data of the Anyon Atlas with the global dimension that it gives.  For $n=9$ the central charge does not distinguish the data, but the spins of the $R_\mu$ do; Table~\ref{tab:ex-three} describes these three data and the candidates on them.  Each has two candidates that belong together (Lemma~\ref{lem:ex-line}).
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c c c c c c >{\raggedright\arraybackslash}p{4.1cm}@{}}\toprule
+$n$ & $d_N$ & $D^2$ & rank $\le$ & $\sigma^2$ for $k=1$ & for $k\ge2$ & data with this $D^2$ ($c$ modulo $8$) \\\midrule
+$5$ & $\frac{7+3\sqrt5}2$ & $\frac{315+135\sqrt5}2$ & $8$ & $\frac19$ & $[\frac16,\frac15)$ & \texttt{B08-00105} ($4$), \texttt{B08-00106} ($4$), \texttt{B08-00283} ($0$) \\[2pt]
+$7$ & $\frac{9+\sqrt{77}}2$ & $\frac{693+77\sqrt{77}}2$ & $10$ & $\frac1{11}$ & $[\frac18,\frac17)$ & \texttt{B10-00224} ($6$), \texttt{B10-00227} ($2$) \\[2pt]
+$9$ & $\frac{11+3\sqrt{13}}2$ & $\frac{1287+351\sqrt{13}}2$ & $12$ & $\frac1{13}$ & $[\frac1{10},\frac19)$ & \texttt{B12-00071}, \texttt{B12-00281}, \texttt{B12-00282} (all $0$) \\\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:ex-ng} for $k=1$, and the interval in which $\sigma^2$ lies for $k\ge2$.  The last column lists all data with this global dimension among the $614$ data of the Atlas \cite{AnyonAtlas} of rank at most $12$ with positive quantum dimensions, whatever their central charge.}\label{tab:ex-ng}
+\end{table}
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright}p{2.9cm} c l >{\raggedright\arraybackslash}p{3.9cm}@{}}\toprule
+datum & centre of & spins at $\mu\ne0$ & first candidate & second candidate \\\midrule
+\texttt{B12-00071} & the Haagerup category & $0,0,\frac13,\frac23$ & \cand{366}, $n_1=6$ & \cand{367}, $n_1=19$; excluded (Section~\ref{sec:fourth}) \\
+\texttt{B12-00281} & a twisted category & $0,\frac29,\frac59,\frac89$ & \cand{399}, $n_1=9$ & \cand{400}, $n_1=22$ \\
+\texttt{B12-00282} & the other twisted category & $0,\frac19,\frac49,\frac79$ & \cand{401}, $n_1=3$ & \cand{402}, $n_1=16$; excluded (Section~\ref{sec:residue}) \\\bottomrule
+\end{tabular}
+\caption{The three data with $D^2=\frac{1287+351\sqrt{13}}2$.  All have rank $12$ and $c\equiv0$ modulo $8$.  The third column lists the spins of the four simple objects of dimension $1+d_N$, which are the $R_\mu$ for the second and the third datum; the first has a group other than $\Z_9$, and Proposition~\ref{prop:ex-ng} does not apply to it.  The second and the third are complex conjugates.  Besides those shown the spins are $0,0$ (for $\mathbf 1$ and $N$) and $\frac2{13},\frac5{13},\frac6{13},\frac7{13},\frac8{13},\frac{11}{13}$ (for the non-local objects).  One more pair of matrices $S$, $T$ with this global dimension satisfies the usual numerical conditions on a modular datum, but it is realised by no modular tensor category \cite{AnyonAtlas}; so it is not in the Atlas and cannot belong to a VOA.}\label{tab:ex-three}
+\end{table}
+
+\subsection{Are all modules unitary?}\label{sec:ex-cat-unitary}
+
+\paragraph{The question.}  The convention of Section~\ref{sec:background-voa} asks that all simple modules of a VOA be unitary.  For the algebras of \cand{163}, \cand{269}, \cand{297}, \cand{298}, \cand{333}, \cand{399}, \cand{400} and \cand{401} the construction proves less: $U$ is unitary, all lowest weights except that of $U$ are positive, and the $U$-modules inside the modules of the ambient lattice algebra are unitary.  No theorem we know gives the unitarity of the other simple $U$-modules.  We assume it.
+
+\begin{hypothesis}[unitary modules]\label{hyp:ex-unitary}
+Let $U$ be a simple, strongly rational, unitary vertex operator algebra of CFT type whose simple modules have, for some labelling by
+the simple objects of the datum, the characters of one of the twelve exotic candidates (all of them, not only the character of $U$).  Then every simple $U$-module is unitary.
+\end{hypothesis}
+
+\paragraph{Where it is used.}  It is used for the eight algebras just listed and for the algebras of the literature on \cand{366}, and for one statement only: that these algebras are VOAs in the sense of Section~\ref{sec:background-voa}.  All other statements of the theorems about them, on rationality, on the datum and on the characters, are proved without it; in particular the look-up in the Atlas needs positive quantum dimensions, not unitary modules.  For the algebras that we construct for \cand{341}, \cand{359} and \cand{360} the unitarity of all modules is proved (Proposition~\ref{prop:ex-dualpair}(c)), under the hypotheses with which they are shown to be $C_2$-cofinite.
+
+\paragraph{Why the known theorems do not apply.}  They start from a \emph{completely unitary} algebra, one whose modules are all unitary and for which certain invariant forms on the spaces of intertwining operators are positive.  They pass to its unitary extensions \cite{Gui:2022,CarpiGaudioGiorgettiHillier:2023} and to its strongly rational unitary commutants \cite[Introduction]{Gui:2024}.  We do not know our $U$ as such an extension or commutant.  It is a conformal subalgebra of $V_\Lambda$, so its commutant in $V_\Lambda$ is only
+$\C\mathbf 1$, and $U$ is not half of a dual pair in $V_\Lambda$.  A dual pair in a holomorphic VOA would remove the hypothesis, by Proposition~\ref{prop:ex-dualpair}(c); we know none that contains one of the eight algebras.
+
+\paragraph{Why we regard the risk as low.}  There are three reasons.
+\begin{enumerate}
+\item[(i)] \emph{No counterexample is known.}  We know of no unitary strongly rational vertex operator algebra with a simple module that is not unitarizable.  The unitarity of all modules is proved for the classes where it has been studied: affine algebras at positive integral level, lattice algebras and the unitary minimal models \cite{DongLin:2014}; unitary extensions of completely unitary algebras \cite{Gui:2022,CarpiGaudioGiorgettiHillier:2023}; the fixed points $V_L^+$ of the lift of $-1$, whose simple modules are submodules of the $V_L$-modules and of the twisted $V_L$-modules \cite{AbeDong:2004}, which are unitary \cite[Theorems~4.12, 4.14]{DongLin:2014}; and the holomorphic orbifolds of lattice algebras of central charge $24$ with non-zero weight-one space, which are unitary \cite{Lam:2023} and have no simple module besides themselves.
+\item[(ii)] \emph{The conditions that can be tested hold.}  $U$ is unitary, the lowest weights are positive, and the modules inside the lattice modules are unitary.  One also expects the module category to be unitary, with compatible inner products on its spaces of morphisms \cite{Gui:2022}.  For all of the eight algebras except the one of \cand{333} the datum is indeed that of a known unitary modular category.
+\item[(iii)] \emph{There is a route to a proof, which we have not carried out.}  It goes through conformal nets, the description of the same physics by von Neumann algebras \cite{CarpiKawahigashiLongoWeiner:2018}.  Dong, Jiao and Xu carry an argument of this kind through for subalgebras of $V_{E_8}$ \cite[Theorem~10.1]{DongJiaoXu:2026} (a preprint).  Two conditions, called strong locality of $V_\Lambda$ and finite index of $U$ in it, would have to be checked here, and neither is automatic.
+\end{enumerate}
+
+\paragraph{What has been achieved.}  For six of the nine data of Table~\ref{tab:ex-cat} we know a lattice algebra in which to search; for the other three the search takes place in $V_{E_8}\otimes V_{E_8}$.  For those with a group of odd order we also know what the decomposition of the lattice algebra determines, up to one integer.  The next section explains how the algebra is constructed.

@@ -1,0 +1,247 @@
+\section{Unitarity}\label{sec:identstatus}
+
+Our definition of a VOA requires that the algebra and all its simple modules carry positive-definite invariant inner products (Section~\ref{sec:background-voa}).  The constructions of this part give strongly rational algebras, but strong rationality does not imply that these inner products exist.  For the algebras this is part of the theorems of Section~\ref{sec:identtheorems} (for extensions, of (I2)(b)); the only exception is the orbifold \cand{374}.  In this section we prove it for the modules.  It is the last section of Part~\ref{part:identifications}, so it closes with a summary of what the identifications depend on.
+
+\paragraph{Why modules are the difficulty.}  A unitary subalgebra (Section~\ref{sec:background-voa}), its commutant, and the fixed-point algebra of a group that preserves the unitary structure inherit the inner product.  The same is true for those modules that lie inside a unitary module of the large algebra.  Problems arise for modules that are not inside anything known to be unitary, such as twisted modules, and for the modules of extensions, where the inner product has to be put together from those of the summands.
+
+\paragraph{What unitary means for twisted modules.}  Let $\phi$ be the antilinear involution of a unitary algebra $U$.  A $U$-module, twisted or not, is \emph{unitary} if it has a positive-definite inner product for which the adjoints of the modes of a vector $a$ are given by the modes of $\phi a$, by the same formula as in $U$ itself: if $a$ has weight $d$ and $L_1a=0$, then
+\[
+  \langle Y(a,z)m,n\rangle=\langle m,Y(a^\dagger,\bar z^{-1})n\rangle,\qquad a^\dagger=(-1)^d\bar z^{-2d}\phi a ,
+\]
+for all $m,n$ in the module, where the inner product is antilinear in the first variable (the vector $a^\dagger$ depends on $z$); for general $a$ one has $a^\dagger=e^{\bar zL_1}(-\bar z^{-2})^{L_0}\phi a$.  We call an automorphism of $U$ \emph{unitary} if it preserves the inner product of $U$; it then commutes with $\phi$.  (Equivalently, it preserves the unitary structure.)  So if we let $U$ act on a unitary module through a unitary automorphism, the module remains unitary, with the same inner product.
+
+\paragraph{Plan.}  Section~\ref{sec:unitaritymap} says which argument covers which construction.  Two of the arguments need a proof.  Section~\ref{sec:unitaritylattice} treats twisted modules of lattice algebras, and Section~\ref{sec:unitarityextension} the extensions of an arbitrary VOA by simple currents.  Section~\ref{sec:unitarys3} proves that \cand{374} is unitary.  Section~\ref{sec:nonunitary} is only for Part~\ref{part:classification}, which also needs extensions that may not be unitary.  The summary of Part~\ref{part:identifications} follows at the end.
+
+\subsection{Which argument covers which construction}\label{sec:unitaritymap}
+
+Table~\ref{tab:unitarity} is arranged by four reasons why modules are unitary.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{9.4cm} p{5.2cm}@{}}\toprule
+construction & why the modules are unitary \\\midrule
+\multicolumn{2}{@{}l}{\emph{1. They lie in unitary modules of a larger algebra}} \\
+commutants in lattice algebras$^*$ (Section~\ref{sec:commutants}) & Proposition~\ref{prop:commutantmodules} \\
+commutants in a VOA: \cand{376}, \cand{454}, \cand{549} & Lemma~\ref{lem:dualpairs} \\\midrule
+\multicolumn{2}{@{}l}{\emph{2. The algebra is an extension of a VOA by simple currents}} \\
+simple-current extensions (Sections~\ref{sec:sce}, \ref{sec:commutantextensions}, \ref{sec:specialext}) & Lemma~\ref{lem:extunitary} \\
+inner orbifolds by cyclic groups and by Klein four-groups (Sections~\ref{sec:delta}, \ref{sec:klein}) & Theorem~\ref{thm:innerorb}(d) \\
+inner orbifold \cand{374} by $S_3$ & Proposition~\ref{prop:unit380} \\\midrule
+\multicolumn{2}{@{}l}{\emph{3. The algebra is completely unitary}} \\
+building blocks and their tensor products (Section~\ref{sec:blocks}) & \cite{Gui:2026} \\
+gluings (Table~\ref{tab:gluings}) & inheritance (Reason 3 below) \\
+mirror extension \cand{398}$^*$ (Section~\ref{sec:mirror}) & inheritance (Reason 3 below) \\\midrule
+\multicolumn{2}{@{}l}{\emph{4. All twisted modules are unitary}} \\
+fixed points of lattice algebras (Section~\ref{sec:lattices}) & Lemma~\ref{lem:latticetwisted} \\
+fixed points inside an extension, \cand{492}, \cand{493} & Proposition~\ref{prop:unit506} \\
+fixed points of the exchange, \cand{237} & \cite[Prop.~10.13]{Gui:2024} \\\bottomrule
+\end{tabular}
+\caption{The unitarity of the modules.  The star marks lines in which some algebras need Hypothesis~\ref{hyp:commutant} (certain commutants are $C_2$-cofinite): eleven commutants of Section~\ref{sec:commutants}, and \cand{398}.  The mixed products \cand{248}, \cand{375}, \cand{583} have products of unitary modules.}\label{tab:unitarity}
+\end{table}
+
+\paragraph{Reason 1: restriction.}  Suppose that every simple module of an algebra $C$ is found inside a unitary module of an algebra that contains $C$ as a unitary subalgebra.  Then it is unitary with the restricted inner product.  For commutants this is always so once the commutant and the double commutant are known to be strongly rational (I6)(c).
+
+\paragraph{Reason 2: simple-current extensions.}  Item (I2)(b) says that the modules of a simple-current extension of $A$ are unitary when $A$ is completely unitary; only this case is published.  Lemma~\ref{lem:extunitary} proves the same for every VOA $A$, without a further condition.  An inner orbifold by an abelian group is such an extension of the fixed-point algebra $U^G$ (Section~\ref{sec:innerproof}), and the modules of $U^G$ are unitary by Reason~4.
+
+\paragraph{Reason 3: complete unitarity.}  Recall from Section~\ref{sec:toolkit-language} that a strongly rational algebra is \emph{completely unitary} if all its simple modules are unitary and the spaces of intertwining operators between them carry natural positive-definite inner products.  The property is useful because it spreads.
+\begin{itemize}
+\item \emph{Starting point.}  Every finite tensor product of the following algebras is completely unitary \cite[Theorem~I(a)]{Gui:2026}: affine algebras $L_{\mathfrak g}(k)$ of any type and positive integral level; the minimal models of the principal $W$-algebras of types $A$, $D$, $E$, that is, the cosets $\mathcal C^{\mathfrak g}_{k,1}$ of (I6)(d), which for $\mathfrak{sl}_2$ are the Virasoro minimal models; unitary parafermion algebras; lattice algebras.  For the affine algebras of types $E$ and $F$ this rests on \cite{Tener:2024}.
+\item \emph{Inheritance.}  Simple extensions of CFT type of a completely unitary algebra are completely unitary \cite{Gui:2022}, \cite[Thm.~4.7]{CarpiGaudioGiorgettiHillier:2023}.  So is a strongly rational commutant $\Com(A,B)$ of a unitary subalgebra $A\subset B$, if $A$ and $B$ are both finite tensor products of the algebras just listed \cite[Theorem~I]{Gui:2026}, \cite[Cor.~4.15]{CarpiGaudioGiorgettiHillier:2023}.
+\end{itemize}
+For the building blocks the property is known.  (Their $D$-type extensions are simple-current extensions, covered also by Reason~2.)  Otherwise we need it only where an algebra is extended by modules that are not simple currents: for the $E$-type building blocks, for the gluings, and for \cand{398}, where Section~\ref{sec:mirror} gives the details.
+
+\paragraph{Reason 4: twisted modules.}  For (I5)(a) we would like to know that the modules of a fixed-point algebra are unitary.  In that generality this is not in the literature; it is the second of the two statements announced in Section~\ref{sec:identtheorems}.  Instead we check for each construction that the twisted modules are unitary, as follows.  Let $U$ be a VOA and $G$ a finite solvable group of automorphisms of $U$ that preserve its unitary structure.  Every simple $U^G$-module is contained in an irreducible $g$-twisted $U$-module for some $g\in G$ \cite[Thm.~3.3]{DongRenXu:2017}.  So if all irreducible $g$-twisted $U$-modules, $g\in G$, are unitary, then all simple $U^G$-modules are unitary, with the restricted inner product \cite[Prop.~10.9]{Gui:2024}.
+\begin{itemize}
+\item \emph{Inner automorphisms.}  Their twisted modules are unitary by Lemma~\ref{lem:deltaunitary}.
+\item \emph{The $36$ fixed-point algebras of Section~\ref{sec:lattices}.}  Every $g\in G$ is a standard lift of an isometry times $e^{2\pi i\beta_{(0)}}$ with $\beta$ fixed by the isometry, or is conjugate in $G$ to such an automorphism.  In the first case its irreducible twisted modules are unitary by Lemma~\ref{lem:latticetwisted}.  In the second case they are those of the conjugate automorphism, with $V_L$ acting through an element of $G$ (I5)(a).  This element preserves the inner product, so they are unitary too.
+\item \emph{\cand{237}.}  This is the fixed-point algebra of the exchange of the two factors of $G_{2,1}\otimes G_{2,1}$.  Its twisted modules are the $T(M)$ of (I5)(d): each is the space of a simple $G_{2,1}$-module $M$ with a new grading.  They are unitary \cite[Prop.~10.13]{Gui:2024}.
+\end{itemize}
+
+\subsection{Twisted modules of lattice algebras}\label{sec:unitaritylattice}
+
+Lam constructed unitary twisted modules of lattice algebras \cite{Lam:2023}.  For a given automorphism his construction gives only some of the irreducible twisted modules.  We have to obtain the others.
+
+\begin{lemma}\label{lem:latticetwisted}
+Let $L$ be an even positive-definite lattice, $g_0$ an isometry of $L$, $\hat g_0$ a standard lift, $\beta_0\in L\otimes\Q$ fixed by $g_0$, and $g=\hat g_0e^{2\pi i(\beta_0)_{(0)}}$.  Then all irreducible $g$-twisted $V_L$-modules are unitary.
+\end{lemma}
+
+\paragraph{What distinguishes the twisted modules.}  Let $N=L^{g_0}$ be the sublattice of $L$ fixed by the isometry $g_0$ that belongs to $g$, and let $\pi_N$ be the orthogonal projection to $N\otimes\Q$.  The \emph{momenta} of a $g$-twisted module are the eigenvalues of the zero modes of the currents fixed by $g_0$.  Those of an irreducible module form one class of $(N^*+\beta_0)/\pi_N(L)$ (I5)(b), \cite[Thm.~4.2]{BakalovKac:2004}.  (Some authors define twisted modules with the opposite sign; then $\beta_0$ is replaced by $-\beta_0$, and nothing else changes.)
+
+The class is not yet enough.  Several irreducible $g$-twisted modules can have the same class.  They are distinguished by a second label, the \emph{central character} \cite{Lepowsky:1985,BakalovKac:2004}.  We need only one fact about it: Lam's construction realises all its values.
+
+\paragraph{The idea.}  Lam's modules exist with every central character, but only for one class of momenta.  We obtain the other classes by conjugating $g$ with inner automorphisms, which preserves unitarity.
+
+\begin{proof}
+\emph{Lam's modules.}  They are unitary and have the class of $\beta_0$, and they occur with every central character that is possible for this class, that is, every one that belongs to an irreducible twisted module with this class \cite[Lemma~3.8]{Lam:2023}.  So they are all the irreducible twisted modules with the class of $\beta_0$.
+
+\emph{Changing the class.}  Let $\beta\in N^*$.  We look for unitary $g$-twisted modules with the class of $\beta_0+\beta$.  The automorphism $ge^{2\pi i\beta_{(0)}}$ is of the form treated by Lam, with $\beta_0+\beta$ in place of $\beta_0$.  We show that it is conjugate to $g$.  The map $\alpha\mapsto e^{2\pi i(\beta,\alpha)}$ is a character of $L$, and it is trivial on $N$, which is the
+kernel of $g_0-1$.  So it factors through $g_0-1$: it gives a homomorphism from $(g_0-1)L$ to $\Q/\Z$.  Since $(g_0-1)L$ is a free abelian group, this homomorphism lifts to one with values in $\Q$, and that one is the inner product with a vector.  So there is $\gamma\in L\otimes\Q$ with
+\[
+  (\gamma,(g_0-1)\alpha)\equiv(\beta,\alpha)\pmod1\qquad\text{for all }\alpha\in L .
+\]
+Put $u=e^{2\pi i\gamma_{(0)}}$.  Then $ugu^{-1}$ maps $e^\alpha$ to $g(e^\alpha)$ times the phase $e^{2\pi i(\gamma,(g_0-1)\alpha)}=e^{2\pi i(\beta,\alpha)}$, so $ugu^{-1}=ge^{2\pi i\beta_{(0)}}$.
+
+\emph{Transport.}  If we let $V_L$ act through $u$, Lam's modules for $ge^{2\pi i\beta_{(0)}}$ become $g$-twisted modules.  They remain unitary, because $u$ is a unitary automorphism ($\gamma$ is real).  Their momenta do not change, because $u$ fixes all Heisenberg currents.  So they have the class of $\beta_0+\beta$.  This transport is a bijection between the irreducible twisted modules of the two automorphisms with this class; the inverse uses $u^{-1}$.  Lam's modules are all the irreducible $ge^{2\pi i\beta_{(0)}}$-twisted modules with the class of $\beta_0+\beta$, so we obtain all irreducible $g$-twisted modules with the class of $\beta_0+\beta$.  Here $\beta\in N^*$ was arbitrary, so every class is covered.
+\end{proof}
+
+The lemma also gives the unitarity of the fixed-point algebras for Nos.~\nr{492} and~\nr{493}.  There $U$ is not a lattice algebra, but it is a commutant in a lattice algebra $V_K$, and the involution extends to $V_K$.
+
+\begin{proposition}\label{prop:unit506}
+Let $U$ and $g$ be as in Section~\ref{sec:fixedcomm}.  All simple modules of $U^g$ are unitary.
+\end{proposition}
+\begin{proof}
+We use Lemma~\ref{lem:latticehost506}.  It gives a lattice $K$ and an affine algebra $A'$ such that $U$ and $A'$ are each other's commutants in $V_K$, and an involution $\tilde g$ of $V_K$ that is trivial on $A'$ and restricts to $g$ on $U$.
+
+\emph{Step 1: the modules of the fixed points in $V_K$ are unitary.}  $\tilde g$ preserves the inner product, and $U$ and $U^g$ have the unitary structures restricted from $V_K$ (Step~4 of Lemma~\ref{lem:latticehost506}).  By Lemma~\ref{lem:latticetwisted} all irreducible $\tilde g$-twisted $V_K$-modules are unitary, so all simple modules of $V_K^{\langle\tilde g\rangle}$ are (Reason 4 above).
+
+\emph{Step 2: conclusion.}  In $V_K^{\langle\tilde g\rangle}$ the commutant of $A'$ consists of the vectors of $U$ fixed by $\tilde g$, so it is $U^g$.  Conversely, $U^g$ has the same conformal vector as $U$, and a commutant depends only on the conformal vector.  So the commutant of $U^g$ is that of $U$, which is $A'$.  The three algebras $V_K^{\langle\tilde g\rangle}$, $A'$ and $U^g$ are strongly rational.  Hence every simple $U^g$-module is contained in a simple $V_K^{\langle\tilde g\rangle}$-module (I6)(c), \cite[Thm.~2]{KrauelMiyamoto:2015}.  It is unitary by restriction.
+\end{proof}
+
+\subsection{Simple-current extensions of an arbitrary VOA}\label{sec:unitarityextension}
+
+\paragraph{What the lemma is for.}  We extend VOAs that need not be completely unitary: the fixed-point algebras of Section~\ref{sec:orbifolds}, the commutants of Section~\ref{sec:commutants}, and, in Part~\ref{part:classification}, algebras about which we know nothing more than that they are VOAs.  The next lemma says that for extensions by simple currents the unitarity of the modules is enough.  Its proof uses only the definition of a VOA and general theorems on extensions, and nothing from Sections~\ref{sec:orbifolds}--\ref{sec:special}.
+
+(The unitarity of the extension itself is part of (I2)(b); we prove it again, because the proof for the modules needs the explicit involution.)
+
+\begin{lemma}\label{lem:extunitary}
+Let $A$ be a VOA (so all its simple modules are unitary), $G$ a finite abelian group of simple currents of $A$, and $E=\bigoplus_{J\in G}J$ a simple vertex operator algebra of CFT type that extends $A$.  Then $E$ is unitary, and so are all its simple modules.
+\end{lemma}
+
+\paragraph{The idea.}  Each summand $J$ has a positive form as an $A$-module.  We must choose the scales of these forms so that together they make $E$ unitary.  Whether two summands fit together is measured by a number $\lambda(J,J')$.  We show that it is positive, by looking at two fields that approach each other; positive factors can then be removed by rescaling.  The same
+comparison of two approaching fields treats the modules.
+
+\begin{proof}
+\emph{What invariance means.}  Let $a$ be a vector of weight $h$ with $L_1a=0$.  A bilinear form $B$ is \emph{invariant} if
+\[
+  B\bigl(Y(a,z)u,v\bigr)=(-1)^hz^{-2h}\,B\bigl(u,Y(a,z^{-1})v\bigr) .
+\]
+A Hermitian form that is antilinear in the first variable is invariant if the same holds with $\phi a$, for the antilinear involution $\phi$, in place of $a$ and $\bar z$ in place of $z$ on the right side.  For general $a$ the vector on the right side is first changed by an operator $e^{zL_1}$.  This operator is the same for both kinds of form, and Step 1 needs no more than that.  We use the formula itself only in Steps 3 and 6, for vectors of lowest weight in a simple current, for which $L_1a=0$.
+
+$E$ is strongly rational by (I2)(b).  Let $B$ be the invariant bilinear form of $E$ with $B(\mathbf1,\mathbf1)=1$, and let $\phi$ be the antilinear involution of $A$, which is related to the inner product of $A$ by $\langle u,v\rangle=B(\phi u,v)$.  For $J,J'\in G$ we write $JJ'$ for the simple current $J\boxtimes J'$, and $J^{-1}$ for the inverse of $J$, which is its dual.
+
+\emph{Step 1: extending $\phi$ to $E$.}  Let $\langle\,,\rangle_J$ be a positive invariant Hermitian form on $J$, linear in the second variable; for $J=A$ we take the given one.  The form $B$ is a map of $A$-modules from $E$ to its dual, and the dual of $J$ is $J^{-1}$.  So $B$ pairs $J$ with $J^{-1}$, and
+\[
+  B(\phi u,v)=\langle u,v\rangle_J,\qquad u,v\in J,
+\]
+defines an antilinear bijection $\phi\colon J\to J^{-1}$.  On $A$ it is the given $\phi$.  Since both forms are invariant, $\phi Y(a,z)u=Y(\phi a,\bar z)\phi u$ for $a\in A$.
+
+\emph{Step 2: the numbers $\lambda(J,J')$.}  We would like to have $\phi Y(u,z)v=Y(\phi u,\bar z)\phi v$ for all $u\in J$ and $v\in J'$, so that $\phi$ is an automorphism.  Put $u=\phi^{-1}u'$ and $v=\phi^{-1}v'$.  As functions of $u'\in J^{-1}$, $v'\in {J'}^{-1}$ and $\bar z$, both sides are intertwining operators of the same type, from $J^{-1}$ and ${J'}^{-1}$ to $(JJ')^{-1}$, neither is zero because $E$ is simple, and the space of these operators is one-dimensional, because $J^{-1}$ and ${J'}^{-1}$ are simple currents.  So
+\[
+  \phi Y(u,z)v=\lambda(J,J')\,Y(\phi u,\bar z)\phi v\qquad\text{with }\lambda(J,J')\in\C^\times .
+\]
+
+\emph{Step 3: $\lambda(J,J')>0$.}  Let $a\in J$ and $b\in J'$ be vectors of lowest weight and of norm $1$, and let $h$ be the weight of $a$.  The product $B(\phi b,Y(\phi a,x)Y(a,z)b)$, a series in $x$ and $z$, is the expansion for $|x|>|z|$ of a rational function of $x$ and $z$, as for any two fields in a vertex operator algebra.  For $0<z<1$ put $w=Y(a,z)b$.  This is an infinite sum of vectors, one in each weight space of $J\boxtimes J'$.  It is not zero, because $E$ is simple.  We want the sum of their squared norms, in the form $\langle\,,\rangle_{JJ'}$; we call it $\langle w,w\rangle$.  The map $\phi$ commutes with the Virasoro modes, because it fixes the conformal vector.  So $\phi a$ also has weight $h$ and satisfies $L_1\phi a=0$.  Weight space by weight space, Step~2 and the invariance of $B$ give
+\begin{align*}
+\langle w,w\rangle&=\lambda(J,J')\,B\bigl(Y(\phi a,z)\phi b,\,Y(a,z)b\bigr)\\
+&=\lambda(J,J')\,(-1)^hz^{-2h}\,B\bigl(\phi b,\,Y(\phi a,z^{-1})Y(a,z)b\bigr).
+\end{align*}
+The last expression is the product above at $x=z^{-1}$.  Since $z^{-1}>z$, it converges, and so $\langle w,w\rangle$ is finite.  It is also positive.
+Now let $z\to1$, so that the two fields approach each other.  In the rational function above, the most singular term at $x=z$ is
+\[
+  (x-z)^{-2h}\,B\bigl(\phi b,\,((\phi a)_{(2h-1)}a)_{(-1)}b\bigr) .
+\]
+The vector $(\phi a)_{(2h-1)}a$ has weight $0$, so it is a multiple of the vacuum.  To find the multiple, pair $Y(\phi a,z)a$ with $\mathbf1$.  Invariance moves $\phi a$ to the other side with the factor $(-1)^hz^{-2h}$, and what remains is $B(\phi a,a)=\langle a,a\rangle=1$.  So the vector is $(-1)^h\mathbf1$.  Also $B(\phi b,b)=\langle b,b\rangle=1$.  The two signs cancel, and
+\[
+  z^{2h}(z^{-1}-z)^{2h}\,\langle w,w\rangle\ \longrightarrow\ \lambda(J,J')\qquad\text{for }z\to1 .
+\]
+The left side is positive.  So $\lambda(J,J')\ge0$, and since it is not $0$, it is positive.
+
+\emph{Step 4: rescaling makes $\lambda=1$.}  Let $J,J',J''\in G$, and apply $\phi$ to a product of three vectors, one from each of $J$, $J'$ and $J''$.  Because $E$ is associative, the product can be formed in two orders, and comparing the factors gives
+\[
+  \lambda(J,J')\,\lambda(JJ',J'')=\lambda(J,J'J'')\,\lambda(J',J'') .
+\]
+Put $s_J=\bigl(\prod_{J''\in G}\lambda(J,J'')\bigr)^{1/|G|}$, a positive number.  Here $s_A=1$, because $\lambda(A,J'')=1$ by Step~1.  Multiplying the identity over all $J''\in G$ and taking the $|G|$-th root gives $\lambda(J,J')=s_Js_{J'}/s_{JJ'}$.  Now replace the form $\langle\,,\rangle_J$ by $s_J\langle\,,\rangle_J$ for every $J$.  This multiplies $\phi$ on $J$ by $s_J$, and the new numbers $\lambda(J,J')$ are all $1$.  Then $\phi$
+is an antilinear automorphism of $E$.
+
+\emph{Step 5: $E$ is unitary.}  The map $\phi$ is an antilinear automorphism that fixes $\mathbf1$ and the conformal vector.  So $\overline{B(\phi x,\phi y)}$ is again an invariant bilinear form with value $1$ on the vacuum.  There is only one such form \cite{Li:1994}, so $B(\phi x,\phi y)=\overline{B(x,y)}$.  So for $u,v\in J$
+\[
+B(\phi^2u,\phi v)=\overline{B(\phi u,v)}=\overline{\langle u,v\rangle}=\langle v,u\rangle=B(\phi v,u)=B(u,\phi v),
+\]
+and hence $\phi^2=1$.  The form $\langle u,v\rangle=B(\phi u,v)$ on $E$ is positive and invariant.
+
+\emph{Step 6: the modules.}  We build the largest $E$-module generated by a given $A$-module, and put a positive form on it; every simple $E$-module is a quotient of such a module.  Let $X$ be a simple $E$-module and $M\subset X$ a simple $A$-submodule, with a positive invariant form.  Consider the \emph{induced module} $I=E\boxtimes M=\bigoplus_JJ\boxtimes M$, with $\boxtimes$ the fusion product of $A$-modules.  The algebra $E$ acts on it through its product $E\boxtimes E\to E$.  Since $M$ occurs in the $E$-module $X$, on which the fields of every $J$ have only integer powers of $z$, its monodromy charges with respect to all $J$ vanish.  So $I$ is local (Section~\ref{sec:background-extension}), that is, an ordinary
+$E$-module.  It has the following property: every map of $A$-modules from $M$ to an $E$-module extends in a unique way to a map of $E$-modules from $I$ \cite{KirillovOstrik:2002}.  For the inclusion $M\subset X$ this gives a non-zero map $I\to X$, so $X$ is a quotient of $I$.  We construct a positive form on $I$.
+\begin{itemize}
+\item \emph{An invariant form.}  Let $I^\dagger$ be the sum of the spaces of antilinear functionals on the weight spaces of $I$.  Let $E$ act on it, with the help of $\phi$, in such a way that the pairing of $I^\dagger$ with $I$ is invariant in the sense defined above.  Then a map $I\to I^\dagger$ of $E$-modules is the same as an invariant sesquilinear form on $I$.  Define $M^\dagger$ in the same way for $M$; it lies in $I^\dagger$ if we extend the functionals by $0$.  The form of $M$ is a map $M\to M^\dagger\subset I^\dagger$ of $A$-modules.  By the property just stated it extends to a map $I\to I^\dagger$ of $E$-modules, that is, to an invariant sesquilinear form on $I$.  Both $I$ and $I^\dagger$ are graded by $G$: the fields of $J'$ move the component of $J$ to that of $J'J$.  The map respects the grading, because it does so on $M$, which generates $I$.  So the components $J\boxtimes M$ are orthogonal for this form, even if some of
+them are isomorphic.
+\item \emph{It is positive.}  Each $J\boxtimes M$ is a simple, hence unitary $A$-module.  So the form on it is a multiple of a positive form by a number $r_J$, which we show to be positive.  Take lowest-weight vectors $a\in J$ and $m\in M$ of norm $1$ (for $a$, in the rescaled form of Step 4), with $h$ the weight of $a$.  The computation of Step 3 shows that $z^{2h}(z^{-1}-z)^{2h}$ times the value of the form on $(Y(a,z)m,Y(a,z)m)$ tends to $1$ for $z\to1$.  This value is $r_J$ times a positive number.  So $r_J>0$.
+\end{itemize}
+So $I$ is unitary.  Its quotient $X$ is isomorphic to the orthogonal complement of a submodule of $I$, and is therefore unitary.
+\end{proof}
+
+\subsection{The orbifold by \texorpdfstring{$S_3$}{S3}: \texorpdfstring{\cand{374}}{No. 374}}\label{sec:unitarys3}
+
+The group $S_3$ is not abelian, so Theorem~\ref{thm:innerorb}(d) does not cover the orbifold $V=U/\!/S_3$ of Section~\ref{sec:s3inner}, where $U=A_{1,1}\otimes G_{2,3}$ and $S_3=\langle g,\tau\rangle$.  This subsection can be skipped at a first reading.
+
+\paragraph{Notation (Section~\ref{sec:s3inner}).}  The element $g$ has order $3$ and acts on $G_{2,3}$ only.  The involution $\nu$ of $G_{2,3}$ is inner, lies in the compact form of $G_2$ and satisfies $\nu g\nu^{-1}=g^{-1}$.  On $U$ the involution $\tau$ acts as $1\times\nu$.  For $a\in S_3$, $D_a$ is the chosen invertible $a$-twisted module; its first factor is $L(0)$ for $a\in\langle g\rangle$ and $L(1)$ otherwise.  $V$ is the part of $\bigoplus_aD_a$ fixed by $S_3$.
+
+\begin{proposition}\label{prop:unit380}
+$V=U/\!/S_3$ and all its modules are unitary.
+\end{proposition}
+
+\paragraph{The two pieces.}  Let $\widetilde U=G_{2,3}/\!/\langle g\rangle$ be \voa{78}.  The part of $\bigoplus_{a\in S_3}D_a$ with $a\in\langle g\rangle$ that is fixed by $g$ is $A_{1,1}\otimes\widetilde U$.  The involution $\tau$ acts on it, and it acts trivially on $A_{1,1}$.  So it gives an involution $\sigma$ of $\widetilde U$.  On the summand $j=0$ of $\widetilde U$ (Section~\ref{sec:innerfirst}), which is $G_{2,3}^{\langle g\rangle}$, $\sigma$ is equal to $\nu$, and it exchanges the summands $j=1$ and $j=2$.  So $V$ contains
+\[
+  V^+=A_{1,1}\otimes\widetilde U^\sigma ,
+\]
+the contribution of the elements of order $1$ and $3$.  The elements of order $2$ contribute a further summand $J$, so $V=V^+\oplus J$.  The sum $\bigoplus_aD_a$ is graded by $S_3$, so the sign character of $S_3$ gives an automorphism of order $2$ of $V$: it is $1$ on $V^+$ and $-1$ on $J$.  Hence $J$ is a simple current of $V^+$ of order $2$ \cite{CarnahanMiyamoto:2016}.  It is not isomorphic to $V^+$, because $V$ is of CFT type: all its vectors of weight $0$ are multiples of the vacuum, which lies in $V^+$.
+
+\paragraph{The idea.}  If $V^+$ is a VOA, then $V$ is an extension of a VOA by a simple current, and Lemma~\ref{lem:extunitary} applies.  So the main task is to show that the modules of $\widetilde U^\sigma$ are unitary.  They lie in modules of $\widetilde U$ and in $\sigma$-twisted modules, and the latter are the difficulty, because we do not know that $\sigma$ is inner.  We compare them with $\nu$-twisted modules of $G_{2,3}$.  There $\nu$ is inner, and unitarity is known.
+
+\begin{proof}
+Let $F=G_{2,3}^{\langle g\rangle}$.  This algebra lies in both $G_{2,3}$ and $\widetilde U$.
+
+\emph{Step 0: the unitary structures are compatible.}  The elements $g$ and $\nu$ lie in the compact form of $G_2$.  So $\langle g,\nu\rangle$ preserves the unitary structure of $G_{2,3}$, and $F$ has the structure restricted from $G_{2,3}$.  All simple $F$-modules are unitary (Step 1 of the proof of Theorem~\ref{thm:innerorb}), and
+$\widetilde U$ is an extension of $F$ by simple currents.  So the inner product of $F$ extends in a unique way to a unitary structure of $\widetilde U$ \cite[Thm.~11.5]{Gui:2024}, which we use.  Its image under $\sigma$ is another such extension, because $\sigma$ is $\nu$ on $F$.  By the uniqueness $\sigma$ preserves the unitary structure.
+
+\emph{Step 1: the $\nu$-twisted $F$-modules are unitary.}  We show that they are all restrictions of $\nu$-twisted $G_{2,3}$-modules.
+\begin{itemize}
+\item \emph{The twisted modules of $G_{2,3}$.}  Every $a\in\langle g,\nu\rangle\cong S_3$ is inner on $G_{2,3}$, so its twisted modules are the $\Delta(y')M$ of (I5)(c), for a suitable current $y'$, and they are unitary (Lemma~\ref{lem:deltaunitary}).  All six simple $G_{2,3}$-modules are $\nu$-stable, because $\nu$ is inner (I3).  So there are six irreducible $\nu$-twisted $G_{2,3}$-modules (I5)(a).
+\item \emph{They stay irreducible over $F$.}  Let $T'$ be one of them.  The stabiliser of $T'$ in $S_3$ is $\langle \nu\rangle$, the centraliser of $\nu$.  So $T'$ is the sum of two simple modules of $G_{2,3}^{S_3}$, the eigenspaces of $\nu$, and the twelve modules that arise in this way are pairwise non-isomorphic \cite[Thms.~3.1, 3.2]{DongRenXu:2017}.  The elements of $F$ on which $\nu$ is $-1$ exchange the two
+  eigenspaces, and they do not annihilate either, because $G_{2,3}$ is simple.  So $T'$ is irreducible over $F$.  Different $T'$ stay non-isomorphic over $F$, since their eigenspaces are already non-isomorphic over $G_{2,3}^{S_3}$.
+\item \emph{There are no others.}  The number of irreducible $\nu$-twisted $F$-modules is the number of $\nu$-stable simple $F$-modules, so we count these.  By Step 3 of the proof of Theorem~\ref{thm:innerorb}, the category of $F$-modules is the product of that of $G_{2,3}$ with $\mathcal Z(\mathrm{Vec}_{\Z_3})$.  The second factor comes from the sectors of $\langle g\rangle$.  Since $G_{2,3}$ has no invertible module other than itself, each element has only one sector (Lemma~\ref{lem:sectors}), so $\nu$ maps the sector of $g^a$ to that of $g^{-a}$.  So $\nu$ preserves the second factor, and also its centraliser, the first factor.  Induction,
+  $X\mapsto G_{2,3}\boxtimes_FX$ with $\boxtimes_F$ the fusion of $F$-modules, is an equivalence from the first factor to the category of $G_{2,3}$-modules (Step~4 of that proof), and it commutes with $\nu$.  Since the simple $G_{2,3}$-modules are $\nu$-stable, so is every simple object of the first factor.  The second factor has nine simple objects $(a,\lambda)$, of twist $\lambda(a)$, with $a\in\langle g\rangle$ and $\lambda$ a character of $\langle g\rangle$.  On these $\nu$ acts by a braided autoequivalence, hence by an automorphism of the group $\langle g\rangle\times\widehat{\langle g\rangle}$ that preserves the twist.  The objects $(1,\lambda)$ are the $F$-modules that occur in $G_{2,3}$, and $\nu$ exchanges those with $\lambda$ and $\lambda^{-1}$.  It also sends degree $a$ to $a^{-1}$, because $\nu g\nu^{-1}=g^{-1}$.  Since it preserves twists, it therefore maps $(a,\lambda)$ to $(a^{-1},\lambda^{-1})$, and it fixes only the unit object.  Hence exactly six simple $F$-modules are $\nu$-stable, and the six modules $T'$ are all the irreducible $\nu$-twisted $F$-modules: there are no others.
+\end{itemize}
+
+\emph{Step 2: the $\sigma$-twisted $\widetilde U$-modules are unitary.}  $\widetilde U$ has an automorphism $\hat g$ of order $3$ whose fixed-point algebra is $F$: it multiplies the summand $j$ by $e^{2\pi ij/3}$.  Moreover $\langle\hat g,\sigma\rangle\cong S_3$.  The six simple modules of $\widetilde U$ are $\sigma$-stable, since their lowest weights are different.  So the second
+item of Step 1 applies to $\widetilde U$, $\hat g$ and $\sigma$ as well.  It shows that the six irreducible $\sigma$-twisted $\widetilde U$-modules $T$ are irreducible over $F$, with pairwise non-isomorphic restrictions.  These restrictions are $\nu$-twisted $F$-modules, because $\sigma=\nu$ on $F$, so they are unitary by Step 1.
+
+For the positive form of $T$ as an $F$-module let $\widehat T$ be the space $T$ with the fields defined by
+\[
+  \langle Y_T(v,z)m,n\rangle=\langle m,Y_{\widehat T}(v^\dagger,\bar z^{-1})n\rangle\qquad(v\in\widetilde U,\ m,n\in T) ,
+\]
+with $v^\dagger$ as at the beginning of this section.  In other words, $\widehat T$ is the contragredient (dual) module of $T$, carried back to the space $T$ with the help of the form and of $\phi$.  So it is again a module, twisted by the same automorphism, because $\sigma$ preserves the unitary structure.  It is equal to $T$ exactly when $T$ is unitary for the given form.  As an $F$-module it coincides with $T$, since $F$ acts unitarily.  So $\widehat T$ is a $\sigma$-twisted $\widetilde U$-module with the same restriction to $F$ as $T$.  The six modules $T$ have different restrictions to $F$, so there is an isomorphism $T\to \widehat T$.  It commutes with $F$, and $T$ is irreducible over $F$, so it is a scalar.  Hence $\widehat T=T$, and $T$ is unitary.
+
+\emph{Step 3: conclusion.}  $\widetilde U^\sigma$ is strongly rational by (I5)(a), and it is unitary, because $\sigma$ preserves the unitary structure (Step~0).  Its simple modules lie in modules of $\widetilde U$, which are unitary by Theorem~\ref{thm:innerorb}(d), or in $\sigma$-twisted modules, which are unitary by Step 2.  So they are unitary \cite[Prop.~10.9]{Gui:2024}, and $V^+=A_{1,1}\otimes\widetilde U^\sigma$ is a VOA.  As shown above, $J$ is a simple current of $V^+$ of order $2$, different from $V^+$.  Hence $V=V^+\oplus J$, which is simple and of CFT type, is an extension of a VOA by a group of two simple currents, and Lemma~\ref{lem:extunitary} says that $V$ and all its modules are unitary.
+\end{proof}
+
+\subsection{Extensions that need not be unitary}\label{sec:nonunitary}
+
+With \cand{374} all algebras constructed in this part, and all their simple modules, are unitary.  So they are VOAs in our sense.  The present subsection is not needed for this; it prepares Part~\ref{part:classification}.
+
+There we also extend a VOA $A$ by modules that are not simple currents: for Nos.~\nr{306} and~\nr{309} in Section~\ref{sec:clgluing24}, and for Nos.~\nr{78}, \nr{221}, \nr{375}, \nr{454} and~\nr{549} in Section~\ref{sec:clexplicit}.  Lemma~\ref{lem:extunitary} does not cover such an extension $E$, and we do not show that $E$ is unitary.  What do we know without unitarity?
+
+\paragraph{What holds for $E$.}  Let $E$ be a simple vertex operator algebra that extends the VOA $A$ with the same conformal vector and in which only the multiples of the vacuum have weight $0$.  (When the added modules are different from $A$, their weights are positive, because a unitary simple $A$-module of lowest weight $0$ is $A$ itself.)  Then $E$ is strongly rational and of CFT type \cite{HuangKirillovLepowsky:2015}, and its simple modules other than $E$ have positive lowest weight.  To see the last point, let $M$ be a simple $E$-module.  It is a sum of simple $A$-modules, so its lowest weight is not negative.  If it is $0$, then $M$ contains a copy of $A$, and so a vector that $L_{-1}$ annihilates, like the vacuum.  Such a vector gives a non-zero map $E\to M$ of modules, so $M\cong E$.
+
+This is enough for three purposes.
+\begin{itemize}
+\item \emph{The characters of $E$ are on our list.}  The enumeration of Section~\ref{sec:candidates}, before the tests on $V_1$, uses only these properties and the modular datum.  The only point to check is that the Virasoro multiplicities of Section~\ref{sec:cand-integral} are non-negative.  They are, because an $E$-module is a sum of simple $A$-modules, which are unitary, and $E$ has the conformal vector of $A$.  So every $E$-module is a unitary representation of the Virasoro algebra, and the argument of that section applies.  Hence the characters of $E$ form one of the vectors that the enumeration selects on its datum.
+\item \emph{Theorem~\ref{thm:clA} holds for $E$.}  This theorem of Part~\ref{part:classification} says: if the currents generate an affine algebra of the full central charge, then, under a condition on the characters, the algebra is a simple-current extension of it.  The proof uses only these properties and the fact that the affine algebra of $E_1$ acts on $E$ by integrable modules, that is, by modules $L(\lambda)$ of positive integral level \cite{DongMason:levels}.
+\item \emph{$E$ can be glued with a partner.}  The gluing (I4)(a) needs strongly rational algebras of CFT type whose modules have positive lowest weights, and not their unitarity.
+\end{itemize}
+
+\subsection*{Summary: what has been identified}
+
+This part has shown, for some of them under hypotheses, that $574$ candidates are the characters of a VOA.  Beyond theorems of the literature and the results proved in this part, the identifications depend only on the hypotheses marked in Appendix~\ref{app:identifications}.
+\begin{center}\small
+\begin{tabular}{@{}l r l@{}}\toprule
+route (Section~\ref{sec:identroutes}) & candidates & hypotheses \\\midrule
+first & $413$ & none \\
+second, datum computed & $54$ & none \\
+second, datum computed & $11$ & Hypothesis~\ref{hyp:commutant} \\
+second & $95$ & Hypothesis~\ref{hyp:atlas} \\
+second & $1$ & Hypotheses~\ref{hyp:atlas} and~\ref{hyp:commutant} \\\midrule
+total & $574$ & \\\bottomrule
+\end{tabular}
+\end{center}
+So $96$ of the $161$ identifications of the second route use Hypothesis~\ref{hyp:atlas}, that the list of modular data is complete; the other $65$ compute the datum from the category of the construction (Section~\ref{sec:identroutes}).  Twelve use Hypothesis~\ref{hyp:commutant}, that certain commutants are $C_2$-cofinite (Sections~\ref{sec:commutants} and~\ref{sec:mirror}), and of these only \cand{570} also Hypothesis~\ref{hyp:atlas}.  The second route also uses the statement~\eqref{eq:completeness} that our list of candidates on each datum is complete, but this is proved in Section~\ref{sec:candidates}.
+
+\paragraph{What is left.}  Of the $596$ candidates, $10$ are excluded and $574$ are now identified.  The other twelve are the exotic ones, for which Part~\ref{part:exotic} constructs or quotes an algebra.  But an identification only says that there is at least one VOA with the given characters.  The next part asks whether there are others.

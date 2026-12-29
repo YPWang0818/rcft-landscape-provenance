@@ -1,0 +1,70 @@
+{
+ "source": "computed",
+ "p": 2097091,
+ "nmax": 8,
+ "weights": {
+  "1": {
+   "dim_VK": 6,
+   "rank_QP": 6,
+   "cumulative": 6,
+   "bound_dim_C": 0
+  },
+  "2": {
+   "dim_VK": 28,
+   "expected": 21,
+   "rank_QP": 21,
+   "cumulative": 27,
+   "bound_dim_C": 1,
+   "seconds": 0
+  },
+  "3": {
+   "dim_VK": 112,
+   "expected": 79,
+   "rank_QP": 79,
+   "cumulative": 106,
+   "bound_dim_C": 6,
+   "seconds": 0
+  },
+  "4": {
+   "dim_VK": 367,
+   "expected": 240,
+   "rank_QP": 240,
+   "cumulative": 346,
+   "bound_dim_C": 21,
+   "seconds": 0
+  },
+  "5": {
+   "dim_VK": 1060,
+   "expected": 658,
+   "rank_QP": 658,
+   "cumulative": 1004,
+   "bound_dim_C": 56,
+   "seconds": 0
+  },
+  "6": {
+   "dim_VK": 2808,
+   "expected": 1653,
+   "rank_QP": 1653,
+   "cumulative": 2657,
+   "bound_dim_C": 151,
+   "seconds": 4
+  },
+  "7": {
+   "dim_VK": 6928,
+   "expected": 3907,
+   "rank_QP": 3907,
+   "cumulative": 6564,
+   "bound_dim_C": 364,
+   "seconds": 40
+  },
+  "8": {
+   "dim_VK": 16164,
+   "expected": 8743,
+   "rank_QP": 8743,
+   "cumulative": 15307,
+   "bound_dim_C": 857,
+   "seconds": 492
+  }
+ },
+ "code_commit": "pre-release"
+}

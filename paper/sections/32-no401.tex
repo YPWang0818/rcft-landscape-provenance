@@ -1,0 +1,298 @@
+\section{\texorpdfstring{\voaname{401} (\cand{401})}{No. 401}: a principal \texorpdfstring{$\mathfrak{sl}_2$ in $V_{A_8}$}{sl2 in the lattice algebra of A8}}\label{sec:ex401}
+
+Section~\ref{sec:ex297} constructed an exotic algebra from the principal $\mathfrak{sl}_2$ of $\mathfrak{sl}_7$.  Does the same work for $\mathfrak{sl}_9$?  It does, and the result is an algebra $U$ with the characters of candidate \cand{401}, inside $V_{A_8}=U\oplus N$.  The argument follows the same seven steps, so we are brief where nothing changes.  Four points are new.
+\begin{enumerate}
+\item Some representations of $\mathfrak{sl}_2$ occur twice in the space $Y$ of generators.  So the unknowns are planes as well as lines (Section~\ref{sec:ex401-y}).
+\item $U$ has a third $\mathfrak{sl}_2$-invariant state of weight two, besides the conformal vectors of the currents and of their commutant.  One Ising vector is then in general not enough for the positive formula, and we use a second Virasoro vector, of central charge $\frac45$ (Section~\ref{sec:ex401-c2}).
+\item With this vector the formula bounds the lowest weights of summands of $V_{A_8}$ too weakly for a practical search.  The bound is improved by showing that $U$ contains the algebra of the three-state Potts model (Section~\ref{sec:ex401-pottsalgebra}).
+\item The central charge does not single out the datum in the Atlas.  We also use the twists of the modules $R_\mu$ (Section~\ref{sec:ex401-ng}).
+\end{enumerate}
+
+\subsection{Step (1), and the result}\label{sec:ex401-result}
+
+\paragraph{The candidate.}  Candidate \cand{401} lies on the datum \texttt{B12-00282}, with twelve simple objects, $c=8$ and global dimension $\frac{1287+351\sqrt{13}}2$.  Its vacuum character is
+\[
+  \chi_0=q^{-1/3}\bigl(1+3q+123q^2+959q^3+5998q^4+29524q^5+126988q^6+\cdots\bigr).
+\]
+Table~\ref{tab:ex401-rows} lists the simple objects.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c c r l@{}}\toprule
+spin & lowest weight & dimension of the lowest space & module of $U$ \\\midrule
+$0$ & $0$ & $1$ & $U$ \\
+$0$ & $1$ & $77$ & $N$ \\
+$\frac49$ & $\frac49$ & $9$ & $R_1$ \\
+$\frac79$ & $\frac79$ & $36$ & $R_2$ \\
+$0$ & $1$ & $84$ & $R_3$ \\
+$\frac19$ & $\frac{10}9$ & $126$ & $R_4$ \\\midrule
+$\frac2{13}$ & $\frac{15}{13}$ & $119$ & non-local \\
+$\frac5{13},\frac6{13},\frac7{13},\frac8{13},\frac{11}{13}$ & $\frac5{13},\frac6{13},\frac7{13},\frac8{13},\frac{11}{13}$ & $5$, $7$, $13$, $14$, $42$ & non-local \\\bottomrule
+\end{tabular}
+\caption{The twelve simple objects of the datum \texttt{B12-00282} and the characters of candidate \cand{401}.  $R_\mu$ is the restriction to $U$ of the module $V_{A_8+\varpi_\mu}$.  The last line stands for five objects.  ``Non-local'' marks the simple $U$-modules that occur in no module of $V_{A_8}$.}\label{tab:ex401-rows}
+\end{table}
+
+\paragraph{The ambient algebra.}  The datum is that of the non-pointed factor of the Drinfeld centre of a near-group category of type $\Z_9{+}9$ \cite{Izumi:2015} (Section~\ref{sec:ex-cat-data}).  So, as for \cand{297}, we expect an extension by a simple module $N$ that is the algebra of a lattice of rank $8$ and determinant $9$.  The characters point to $A_8$, the root lattice of $\mathfrak{sl}_9$.  First, $\dim\mathfrak{sl}_9=80=3+77$.  Second, let $\varpi_\mu$ be the $\mu$-th fundamental weight of $\mathfrak{sl}_9$, with $\varpi_0=0$.  The modules of $V_{A_8}$ are the $V_{A_8+\varpi_\mu}$ with $\mu\in\Z_9=\{0,\dots,8\}$, and for $\mu\ne0$ the lowest space is $\Lambda^\mu\C^9$, of weight $\frac{\mu(9-\mu)}{18}$.  For $\mu=1,2,3,4$ the weights are $\frac49,\frac79,1,\frac{10}9$ and the dimensions $9,36,84,126$, as in the table.  They form the pointed category $\mathcal C(\Z_9,q)$ with $q(\mu)=\frac{\mu(9-\mu)}{18}$ modulo $1$.  So we choose $V_{A_8}$; as before, the construction justifies the choice.
+
+\paragraph{The currents.}  We take the principal $\mathfrak{sl}_2$ of $\mathfrak{sl}_9$, called $\mathfrak s$ again, which acts irreducibly on $\C^9$ and has Dynkin index $120$.  The algebra $A_{1,120}$ is one of several current algebras that the tests of Section~\ref{sec:candidates} leave for this candidate.  The analogy with \cand{297} suggests it; we do not claim that the others are impossible.
+
+\paragraph{Notation.}  All symbols of Section~\ref{sec:ex297} keep their meaning, with $\mathfrak{sl}_9$ and $V_{A_8}$ in place of $\mathfrak{sl}_7$ and $V_{A_6}$: $\pi_J$ is the representation of $\mathfrak{sl}_2$ of dimension $J+1$, the charge is the eigenvalue of $x^0_{(0)}$, and $\omega=\omega_{\mathfrak s}+\omega_C$ splits the conformal vector into that of the currents and that of their commutant.  Now $x^0=\operatorname{diag}(8,6,\dots,-6,-8)$ and, up to one overall sign, $x^+=\sum_ie^{\alpha_i}$ and $x^-=\sum_ii(9-i)\,e^{-\alpha_i}$, with $\alpha_1,\dots,\alpha_8$ the simple roots.  All charges in $V_{A_8}$ are even.  Here $\mathfrak{sl}_9=\pi_2\oplus\pi_4\oplus\dots\oplus\pi_{16}$, so $\mathfrak s^\perp=\pi_4\oplus\dots\oplus\pi_{16}$ has dimension $77$.  Table~\ref{tab:ex401-changes} compares the numbers.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c c@{}}\toprule
+ & \cand{297} & \cand{401} \\\midrule
+ambient algebra & $V_{A_6}$ & $V_{A_8}$ \\
+group of the near-group category & $\Z_7$ & $\Z_9$ \\
+algebra of the currents & $A_{1,56}$ & $A_{1,120}$ \\
+lowest weight $h_{\mathfrak s}(J)$ of its module of highest weight $J$ & $\frac{J(J+2)}{232}$ & $\frac{J(J+2)}{488}$ \\
+central charges of $\omega_{\mathfrak s}$ and $\omega_C$ & $\frac{84}{29}$, $\frac{90}{29}$ & $\frac{180}{61}$, $\frac{308}{61}$ \\
+field $K$ of the coordinates of $Y$ & $\Q(\sqrt{-11})$ & $\Q(\sqrt{-3})$ \\
+dimension of $Y$ & $45$ & $114$ \\
+dimension of the space of $\mathfrak s$-invariant states in $U_2$ & $2$ & $3$ \\
+Virasoro vectors in the formula for $\omega$, besides $\omega_{\mathfrak s}$ & $c=\frac12$ & $c=\frac12$ and $c=\frac45$ \\
+gap: all lowest weights except that of $U$ are at least & $\frac1{29}$ & $\frac1{61}$ \\\bottomrule
+\end{tabular}
+\caption{The two algebras made from a principal $\mathfrak{sl}_2$.}\label{tab:ex401-changes}
+\end{table}
+
+\begin{theorem}[uses Theorem~\ref{thm:ex-djx} (preprint) and Hypothesis~\ref{hyp:atlas}]\label{thm:ex401}
+Let $\mathfrak s\subset(V_{A_8})_1=\mathfrak{sl}_9$ be the principal $\mathfrak{sl}_2$, and let $U\subset V_{A_8}$ be the vertex subalgebra generated by $\mathfrak s$ and the $114$-dimensional space $Y\subset(V_{A_8})_2$ given by either of the two solutions of Proposition~\ref{prop:ex401-y}.  Then:
+\begin{enumerate}
+\item[(a)] $U$ is a simple unitary vertex operator algebra of CFT type and central charge $8$ with $U_1=\mathfrak s$, so its current algebra is $A_{1,120}$.  For $n=0,\dots,5$ the dimensions $\dim U_n$ are $1,3,123,959,5998,29524$.  $U$ is strongly generated by $\mathfrak s$, $Y$, at most $481$ vectors of weight $3$ and three vectors of weight $4$ that span one irreducible representation of $\mathfrak s$.
+\item[(b)] $U$ is $C_2$-cofinite and rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\item[(c)] $V_{A_8}=U\oplus N$ with $N$ a simple $U$-module of lowest weight $1$ and $N_1=\mathfrak s^\perp$.  For $\mu\ne0$ each $V_{A_8+\varpi_\mu}$ is a simple $U$-module, and $V_{A_8+\varpi_\mu}$ and $V_{A_8+\varpi_{9-\mu}}$ restrict to isomorphic $U$-modules.
+\item[(d)] $\mathrm{Rep}(U)$ has the modular datum \texttt{B12-00282}.  The category $\mathcal C_A$ of all modules of $A=V_{A_8}$ in $\mathrm{Rep}(U)$ is a near-group category of type $\Z_9{+}9$, and $\mathrm{Rep}(U)\boxtimes\mathcal C(\Z_9,q)^{\rm rev}\simeq\mathcal Z(\mathcal C_A)$.
+\item[(e)] The characters of the twelve simple $U$-modules are those of candidate \cand{401}.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Status.}  Candidate \cand{401} is identified, not classified.  As for \cand{297}, the theorem rests on the preprint \cite{DongJiaoXu:2026} and on Hypothesis~\ref{hyp:atlas}, and Hypothesis~\ref{hyp:ex-unitary} is needed only to call $U$ a VOA.
+
+\subsection{Step (2): the states of weight two}\label{sec:ex401-y}
+
+\paragraph{The shape of $Y$.}  The candidate has $123$ states of weight two, and the space $L(\mathfrak s)_2$ made from the currents has dimension $9$.  So $\dim Y=114$.  The candidate also fixes the sums of the second and fourth powers of the charges (Section~\ref{sec:fourth}):
+\[
+  \operatorname{Tr}_{U_2}\bigl(x^0_{(0)}\bigr)^2=11936,\qquad\operatorname{Tr}_{U_2}\bigl(x^0_{(0)}\bigr)^4=3203456 .
+\]
+As before, $Y$ consists of quasi-primary affine primaries.  In $(V_{A_8})_2$ these form a representation of $\mathfrak{sl}_2$ with the following multiplicities.
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l r r r r r r r r r r r r r r r@{}}\toprule
+$J$ & $0$ & $2$ & $4$ & $6$ & $8$ & $10$ & $12$ & $14$ & $16$ & $18$ & $20$ & $22$ & $24$ & $26$ & $28$ \\\midrule
+multiplicity of $\pi_J$ & $3$ & $3$ & $7$ & $6$ & $10$ & $8$ & $10$ & $7$ & $8$ & $5$ & $6$ & $3$ & $3$ & $1$ & $1$ \\\bottomrule
+\end{tabular}
+\end{center}
+Among the subrepresentations of dimension $114$, $41$ isomorphism types have the right second moment.  Exactly one of them also has the right fourth moment:
+\[
+  Y\cong2\pi_0\oplus\pi_4\oplus2\pi_8\oplus2\pi_{12}\oplus\pi_{16}\oplus\pi_{20}\oplus\pi_{24} .
+\]
+
+\paragraph{Unknowns.}  For each $J$ we must choose, in the space of highest-weight vectors of highest weight $J$, a subspace whose dimension $r$ is the multiplicity of $\pi_J$ in $Y$.  If the space has dimension $d$, the choices form a Grassmannian of dimension $r(d-r)$; for $J=8$, for example, $d=10$ and $r=2$, which gives $16$.  For $J=0,4,8,12,16,20,24$ together this makes
+\[
+  2+6+16+16+7+5+2=54
+\]
+free parameters, if we do not yet require $\omega_C\in Y$.  The equations are the closure equations \eqref{eq:ex297-closure}, now in $V_{A_8}$.
+
+\begin{proposition}\label{prop:ex401-y}
+\begin{enumerate}
+\item[(a)] The closure equations have a pair of complex-conjugate solutions in which $Y$ has this shape, with coordinates in $K=\Q(\sqrt{-3})$.  The summand $2\pi_0$ of $Y$ is spanned by $\omega_C$ and a second vector with rational coordinates.  So $\omega\in L(\mathfrak s)_2\oplus Y$, and the algebra $U$ generated by $\mathfrak s$ and $Y$ is a conformal subalgebra of $V_{A_8}$.
+\item[(b)] $U$ is unitary, simple and isomorphic to its dual, and the two solutions give isomorphic algebras.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The proof is an exact verification in $K$.  It is enough to take for $y$ the $10$ highest-weight vectors of $Y$ and for $y'$ a basis of $Y$, which has $114$ elements; the conditions for the other $y$ follow by applying $x^-_{(0)}$, which lowers the charge.  For each pair $(y,y')$ there are the three conditions of \eqref{eq:ex297-closure}.  These are $3\cdot10\cdot114=3420$ conditions, and all of them hold exactly.  That $\omega_C$ lies in $Y$ is checked exactly as well.  As for \cand{297}, $Y$ is spanned by the images, under $\mathfrak s$, of highest-weight vectors among the quasi-primary affine primaries.
+
+(b) Let $\phi'$ be the involution that maps $e^{\alpha_i}$, up to signs, to $i(9-i)\,e^{-\alpha_i}$.  It comes from the standard one by conjugation with an element of the positive part of the torus, and it maps $\mathfrak s$ to itself.  An exact computation shows that it also maps $L(\mathfrak s)_2\oplus Y$ to itself.  With (a), these are the hypotheses of Lemma~\ref{lem:ex-unitary}, and $K$ is not real, as its part (c) requires.
+\end{proof}
+
+\noindent We fix one of the two solutions.
+
+\subsection{Step (3): the size of the algebra}\label{sec:ex401-strong}
+
+As for \cand{297}, we must show that $U$ is not all of $V_{A_8}$, and we need its exact first dimensions.  The spaces $\mathcal W_w\subseteq U_w$, made from $\mathbf 1$ with raising letters, $\mathcal R_w$, made from $\mathfrak s^\perp$ with raising letters, and $\mathcal D'_w\subseteq\mathcal W_w$, the part that needs no new strong generators, are those of Section~\ref{sec:ex297-strong}, now in $V_{A_8}$.
+
+\begin{proposition}\label{prop:ex401-strong}
+$U_1=\mathfrak s$, and for $n=2,\dots,5$ we have $U_n=\mathcal W_n=\mathcal R_n^\perp$, with $\dim U_n=123,959,5998,29524$, exactly.  $U$ is strongly generated by $\mathfrak s$, $Y$, at most $481$ vectors of weight $3$ and three vectors of weight $4$ that span a copy of $\pi_2$.
+\end{proposition}
+
+\begin{proof}
+We apply Corollary~\ref{cor:ex-strong-next} with $w=4$, as for \cand{297}: orthogonality is proved modulo enough primes, and ranks at one prime then give the exact dimensions.  Its setting is given by Proposition~\ref{prop:ex401-y}(a).  The basis of $Y$ is reduced by the LLL algorithm.
+
+\emph{Condition (1), stability.}  This time we check the shorter list of maps that the corollary allows, for highest-weight vectors only; the other letters follow by commutators.  We use six primes just below $2^{62}$ that split in $K$, and both prime ideals over each of them.  Modulo each of these ideals the following holds.
+\begin{itemize}
+\item $\operatorname{rank}\mathcal W_w=123,959,5998$ for $w=2,3,4$.
+\item $Y$ and the span of the products $y'_{(0)}y$ with $y,y'\in Y$ are spanned by the images of their highest-weight vectors under $x^-_{(0)}$.  There are $10$ and $73$ of these.
+\item The letters $x_{(0)},x_{(1)}$ for $x\in\mathfrak s$, the letters $y_{(1)},y_{(2)},y_{(3)}$ for the highest-weight vectors $y$ of $Y$, and $L_1=\omega_{(2)}$ map $\mathcal W_2,\mathcal W_3,\mathcal W_4$ into the spaces $\mathcal W_w$ of the right weight.  (On $\mathcal W_1=\mathfrak s$ this is clear, because $Y$ consists of affine primaries.)
+\item $u_{(2)}\mathcal W_4\subseteq\mathcal W_4$ for the $73$ highest-weight vectors $u$ of the span of the products $y'_{(0)}y$.
+\end{itemize}
+
+\emph{Condition (2), enough primes.}  We use an integral basis of $\mathfrak s^\perp$ in which the absolute values of the coordinates of each vector add up to at most $13$.  For the inner products named in the corollary, up to weight $5$, the bound is $B<10^{56.81}$, while $\prod p>10^{111.98}$.
+
+\emph{Condition (3), enough vectors.}  Let $\mathfrak p_0$ be a prime ideal of $K$ over $p=2097133$, which splits in $K$.  The ranks modulo $\mathfrak p_0$ are these; entries that are not needed are left blank.
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}\toprule
+weight $w$ & $1$ & $2$ & $3$ & $4$ & $5$ \\\midrule
+$\operatorname{rank}\mathcal W_w$ & $3$ & $123$ & $959$ & $5998$ & \\
+$\operatorname{rank}\mathcal R_w$ & $77$ & $1253$ & $10633$ & $65030$ & \\
+$\dim(V_{A_8})_w$ & $80$ & $1376$ & $11592$ & $71028$ & \\\midrule
+$\operatorname{rank}\mathcal D'_w$ & & & $478$ & $5995$ & $29524$ \\\bottomrule
+\end{tabular}
+\end{center}
+The first two rows add up to the third.  The entry $29524$ was obtained after random projections of the coordinates in each block, so it is a lower bound for the rank, and a lower bound is all we need.  In weight five the upper bounds $m_J$ for the multiplicities of $\pi_J$ in $\mathcal R_5^\perp$ satisfy $\sum_J(J+1)m_J=29524$.
+
+\emph{Conclusion.}  The corollary gives the spaces and dimensions for $n\le5$, and strong generation by $\mathfrak s$, $Y$ and complements of $\mathcal D'_3$ and $\mathcal D'_4$.  The first has at most $959-478=481$ elements.  In weight four, $\mathcal D'_4$ modulo $\mathfrak p_0$ has three dimensions less than $\mathcal W_4$, one each at the charges $0$, $2$ and $-2$.  So modulo $\mathfrak p_0$ the quotient $\mathcal W_4/\mathcal D'_4$ is a copy of $\pi_2$.  Take a highest-weight vector of charge $2$ in $\mathcal W_4$ whose reduction is not zero in this quotient.  The copy of $\pi_2$ that it generates and $\mathcal D'_4$ together have rank $5998$ modulo $\mathfrak p_0$, hence they span $\mathcal W_4$ over $K$ (Lemma~\ref{lem:ex-modp}(a)).
+\end{proof}
+
+\subsection{Step (4): a positive formula with two Virasoro vectors}\label{sec:ex401-c2}
+
+\paragraph{Why one Virasoro vector is not enough.}  We want to write $\omega$ as a positive combination of $\omega_{\mathfrak s}$ and averages of other Virasoro vectors over the group $SU(2)$ generated by the currents.  By Proposition~\ref{prop:ex401-strong}, $U_2=L(\mathfrak s)_2\oplus Y$.  Its $\mathfrak s$-invariant vectors form a space of dimension three, spanned by $\omega_{\mathfrak s}$ and the summand $2\pi_0$ of $Y$, that is, by $\omega_{\mathfrak s}$, $\omega_C$ and one more vector.  So the average of one vector $e$ will in general have a component along the third vector, while $\omega=\omega_{\mathfrak s}+\omega_C$ has none.  A second Virasoro vector is needed to cancel it.
+
+\paragraph{Two Virasoro vectors.}  The states of charge zero in $U_2$ form a space of dimension $13$: three from $L(\mathfrak s)_2$ and one from each of the ten irreducible summands of $Y$.  In it we find numerically two Virasoro vectors, $e_{1/2}$ of central charge $\frac12$ and $e_{4/5}$ of central charge $\frac45$.  Both are defined over $K$, and the following is verified exactly for each $e$ of the two, with $c_e$ its central charge:
+\[
+  L_1e=0,\qquad e_{(1)}e=2e,\qquad e_{(2)}e=0,\qquad c_e=2(e,e),\qquad\phi'(e)=e .
+\]
+It is also verified exactly that they commute: $(e_{1/2})_{(n)}e_{4/5}=0$ for all $n\ge0$.
+
+\paragraph{The formula.}  By Lemma~\ref{lem:ex-hermitian}(a) the averages are the orthogonal projections to the space of invariant vectors.  In the orthogonal basis $\omega_{\mathfrak s},\omega_C,t$, with a vector $t\in2\pi_0$ orthogonal to $\omega_C$, they are
+\[
+  \bar e_{1/2}=\tfrac1{24}\,\omega_{\mathfrak s}+\tfrac{23}{308}\,\omega_C+t,\qquad
+  \bar e_{4/5}=\tfrac2{45}\,\omega_{\mathfrak s}+\tfrac{51}{385}\,\omega_C-\tfrac{16}5\,t .
+\]
+The first equation fixes the scale of $t$; the factor $-\frac{16}5$ is then computed exactly.  The components along $t$ have opposite signs, so they cancel in a combination with positive coefficients, which can be scaled so that the coefficient of $\omega_C$ is $1$.  What is missing in the coefficient of $\omega_{\mathfrak s}$ is again positive:
+\begin{equation}\label{eq:ex401-dec}
+  \omega=\tfrac{61}{117}\,\omega_{\mathfrak s}+\tfrac{112}{13}\,\bar e_{1/2}+\tfrac{35}{13}\,\bar e_{4/5}.
+\end{equation}
+
+\begin{proposition}\label{prop:ex401-c2}
+$U$ is $C_2$-cofinite and rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\end{proposition}
+\begin{proof}
+This is Corollary~\ref{cor:ex-positive} for the formula \eqref{eq:ex401-dec}.  $U$ is simple and unitary by Proposition~\ref{prop:ex401-y}, and of CFT type as a conformal subalgebra of $V_{A_8}$.  The coefficients are positive.  The vector $\omega_{\mathfrak s}$ is quasi-primary and the conformal vector of $A_{1,120}$, which $\phi'$ preserves, and $e_{1/2}$ and $e_{4/5}$ are Hermitian Virasoro vectors of central charge less than $1$, so they generate minimal models $\mathcal M(4,3)$ and $\mathcal M(6,5)$ in $U$.  As before, rationality and the positive lowest weights use the preprint, Theorem~\ref{thm:ex-djx}.
+\end{proof}
+
+\subsection{Preparing step (5): the Potts algebra}\label{sec:ex401-pottsalgebra}
+
+\paragraph{A better bound is needed.}  Let $v$ be a vector in the lowest space of a summand of a $V_{A_8}$-module, of weight $h$, and a highest-weight vector of highest weight $J$ for $\mathfrak s$.  Lemma~\ref{lem:ex-split}(c), applied to \eqref{eq:ex401-dec}, bounds $h$ by $\frac{61}{117}\,h_{\mathfrak s}(J)$ plus a constant, which contains the largest lowest weights of the two minimal models.  For the Ising model this is $\frac12$.  But $\mathcal M(6,5)$ has a module of lowest weight $3$, and the constant would be $\frac{112}{13}\cdot\frac12+\frac{35}{13}\cdot3=\frac{161}{13}$.  This gives only $h\le25.9$, and the weight spaces of $V_{A_8}$ of such weights are very large.
+
+The $\mathcal M(6,5)$-module of lowest weight $3$ is, however, a simple current of integral weight, so $\mathcal M(6,5)$ has an extension by it:
+\[
+  \mathcal M(6,5)_D=L(\tfrac45,0)\oplus L(\tfrac45,3).
+\]
+Here $L(c,h)$ is the simple Virasoro module of central charge $c$ and lowest weight $h$.  This is the symmetry algebra of the critical three-state Potts model, and we call it the \emph{Potts algebra}.  Its simple modules have lowest weights at most $\frac23$.  We show that $e_{4/5}$ is the conformal vector of such an algebra inside $U$.  Then the bound becomes $h\le12.75$.  To find the algebra it is enough to find its generator of weight $3$.
+
+\begin{proposition}\label{prop:ex401-potts}
+\begin{enumerate}
+\item[(a)] $U_3$ contains a vector $z\ne0$ of charge $0$ with $(e_{4/5})_{(1)}z=3z$ and $(e_{4/5})_{(n)}z=0$ for $n\ge2$.
+\item[(b)] The commutant $\mathcal P=\Com(\mathrm{Vir}(\omega-e_{4/5}),U)$ is the Potts algebra $\mathcal M(6,5)_D$.  Here $\mathrm{Vir}(\omega-e_{4/5})$ is the subalgebra generated by the Virasoro vector $\omega-e_{4/5}$.
+\item[(c)] On the lowest space of every $U$-module the eigenvalues of the zero mode $(e_{4/5})_{(1)}$ lie in $\{0,\frac1{15},\frac25,\frac23\}$.
+\item[(d)] Let $v$ be a vector in the lowest space of a summand of a $V_{A_8}$-module, of weight $h$, and suppose that $v$ is a highest-weight vector of highest weight $J$ for $\mathfrak s$.  Then
+\begin{equation}\label{eq:ex401-bound}
+  h_{\mathfrak s}(J)\ \le\ h\ \le\ \tfrac{238}{39}+\tfrac{61}{117}\,h_{\mathfrak s}(J).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Modulo each of twelve prime ideals the space of the solutions $z$ in $\mathcal W_3$ has dimension one.  From these solutions a vector with coordinates in $K$ is reconstructed; it has $92$ non-zero coordinates in the monomial basis of $(V_{A_8})_3$.  We verify exactly that it satisfies the equations.  It remains to prove over $K$ that $z$ lies in $U$, and not only in $V_{A_8}$.  Every lowering letter maps $z$ into $U_0$, $U_1=\mathfrak s$ or $U_2$, which is also verified exactly.  The adjoints of lowering letters are raising letters, and $\mathcal R_3$ is spanned by images of $\mathcal R_2=U_2^\perp$ and $\mathcal R_1=\mathfrak s^\perp$ under raising letters.  So $z$ is orthogonal to $\mathcal R_3$, and $z\in\mathcal R_3^\perp=U_3$ by Proposition~\ref{prop:ex401-strong}.
+
+(b) \emph{$z$ lies in $\mathcal P$.}  The vector $\omega'=\omega-e_{4/5}$ is a Hermitian Virasoro vector that commutes with $e_{4/5}$.  By (a), $z$ has weight $3$ with respect to both $\omega$ and $e_{4/5}$, so the operator $L_0$ of $\omega'$ annihilates it.  By Lemma~\ref{lem:ex-L0}(b), applied to the unitary algebra $U$, the kernel of this operator is $\mathcal P$.
+
+\emph{The structure of $\mathcal P$.}  Since $\omega'$ is Hermitian, $\phi'$ maps $\mathcal P$ to itself, so $\mathcal P$ is a unitary vertex operator algebra of central charge $\frac45$ with conformal vector $e_{4/5}$.  As a module of $\mathcal M(6,5)=L(\frac45,0)$ it is the sum of $L(\frac45,0)$ and copies of $L(\frac45,3)$, because this is the only other simple module of integral lowest weight.  There is at least one copy, generated by $z$.  By the classification of unitary vertex operator algebras with $c<1$ \cite{DongLin:2015}, $\mathcal P=L(\frac45,0)\oplus L(\frac45,3)$.
+
+(c) $\mathcal P$ is an extension of CFT type of $\mathcal M(6,5)$, a strongly rational algebra whose other simple modules have positive lowest weights.  So $\mathcal P$ is strongly rational (Section~\ref{sec:ex-rat-what}; for this algebra also \cite{KitazumeMiyamotoYamada:2000}), and in particular regular, so every $U$-module restricts to a direct sum of simple $\mathcal P$-modules.  It has six simple modules, of lowest weights $0,\frac25,\frac23,\frac23,\frac1{15},\frac1{15}$ \cite{KitazumeMiyamotoYamada:2000,Miyamoto:2001}.  A vector in the lowest space of a $U$-module is annihilated by the lowering modes of $\mathcal P$.  So it is a sum of vectors in the lowest spaces of simple $\mathcal P$-modules, on which $(e_{4/5})_{(1)}$ acts by these lowest weights.
+
+(d) We apply Lemma~\ref{lem:ex-split}(c) to \eqref{eq:ex401-dec}, with $\mathcal P$, instead of $\mathcal M(6,5)$, as the regular subalgebra with conformal vector $e_{4/5}$.  By (c) the constant is now $\frac{112}{13}\cdot\frac12+\frac{35}{13}\cdot\frac23=\frac{238}{39}$.
+\end{proof}
+
+\subsection{Step (5): how \texorpdfstring{$V_{A_8}$}{V(A8)} and its modules decompose}\label{sec:ex401-split}
+
+\begin{proposition}\label{prop:ex401-split}
+\begin{enumerate}
+\item[(a)] $V_{A_8}=U\oplus N$ as $U$-modules, with $N$ simple of lowest weight $1$ and $N_1=\mathfrak s^\perp$.
+\item[(b)] For $\mu\ne0$ the module $V_{A_8+\varpi_\mu}$ restricts to a simple $U$-module.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{The search.}  As for \cand{297} we look for vectors that are annihilated by all lowering modes of $U$, now with the bound \eqref{eq:ex401-bound}.  It suffices to treat $\mu=0,\dots,4$, because $V_{A_8+\varpi_{9-\mu}}$ is the dual of $V_{A_8+\varpi_\mu}$.  We write the weight of a vector of $V_{A_8+\varpi_\mu}$ as $\frac{\mu(9-\mu)}{18}+l$, so $l$ is the distance from the lowest weight of this module.  For $l\ge1$ the bound leaves finitely many pairs $(l,J)$ at which highest-weight vectors exist, all with $l\le12$.
+
+\begin{proof}
+We apply Corollary~\ref{cor:ex-split}.  $U$ is conformal and unitary with $U_1=\mathfrak s$, so $U\ne V_{A_8}$.  Kernels and commutants are computed modulo the prime ideal $\mathfrak p_0$ of Section~\ref{sec:ex401-strong}.
+
+\emph{No unexpected summand.}  For each pair $(l,J)$ with $l\ge1$ we work in three stages.
+\begin{enumerate}
+\item The highest-weight vectors of highest weight $J$ at distance $l$ are computed as images of random vectors under the extremal projector of $\mathfrak{sl}_2$ (Section~\ref{sec:ex-strong-next}).  Their number is known exactly: it is the dimension of the space of charge $J$ minus that of the space of charge $J+2$.  So this many linearly independent images span all of them.
+\item Among them we take those that are annihilated by $x^-_{(1)}$, and then those that are also annihilated by the lowering modes $y_{(n)}$, $n\ge2$, of the elements of $Y$.  (On highest-weight vectors the condition for $x^-_{(1)}$ implies those for all $x_{(n)}$ with $x\in\mathfrak s$ and $n\ge1$, by commutators.)
+\item If some are left, we also apply the lowering modes of the elements of $U_3$.
+\end{enumerate}
+Table~\ref{tab:ex401-split} shows the outcome.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}c c c c c@{}}\toprule
+$\mu$ & lowest weight of $V_{A_8+\varpi_\mu}$ & pairs $(l,J)$, $l\ge1$ & pairs left after stage 2 & pairs left after stage 3 \\\midrule
+$0$ & $0$ & $154$ & $0$ & $0$\\
+$1$ & $\frac49$ & $147$ & $0$ & $0$\\
+$2$ & $\frac79$ & $146$ & $1$ & $0$\\
+$3$ & $1$ & $146$ & $0$ & $0$\\
+$4$ & $\frac{10}9$ & $144$ & $0$ & $0$\\\bottomrule
+\end{tabular}
+\caption{The search for further summands of $V_{A_8+\varpi_\mu}$.  A pair is ``left'' if some non-zero vector is annihilated by all modes used so far.  The seven pairs at $\mu=0$, $l=1$ that belong to $\mathfrak s^\perp$ are expected and not counted as left.}\label{tab:ex401-split}
+\end{table}
+
+For $l\ge1$ the only exception is $\mu=0$ and $l=1$.  There exactly one vector is left for each $J=4,6,\dots,16$, and these are the highest-weight vectors of $\mathfrak s^\perp$.  So no summand of $V_{A_8}$ has a lowest weight $h\ge2$, and for $\mu\ne0$ no summand of $V_{A_8+\varpi_\mu}$ begins above the lowest weight of this module.
+
+\emph{The lowest spaces.}  The linear maps on $(V_{A_8})_1$ that commute with the zero modes of $\mathfrak s$ and $Y$ form a space of dimension $2$ modulo $\mathfrak p_0$, so on $\mathfrak s^\perp$ only the scalars commute.  For $\mu=1,\dots,4$ only the scalars commute with the zero modes of $U_1$, $U_2$ and $U_3$ on $\Lambda^\mu\C^9$.  So the corollary gives (a) and (b).
+\end{proof}
+
+\noindent The decomposition fits the candidate, in which the character of $N$ is that of $V_{A_8}$ minus $\chi_0$, with the coefficients $77,1253,10633,65030,322980$ in the weights $1$ to $5$.
+
+\subsection{Steps (6) and (7): the category, the datum and the characters}\label{sec:ex401-ng}
+
+\paragraph{The near-group structure.}  Proposition~\ref{prop:ex-ng} applies with $G=\Z_9$ and the condensable algebra $A=V_{A_8}=\mathbf 1\oplus N$.
+\begin{itemize}
+\item $\mathrm{Rep}(U)$ is modular with positive dimensions, by Proposition~\ref{prop:ex401-c2} and Lemma~\ref{lem:ex-posdim}.
+\item The local modules of $A$ form $\mathcal C(\Z_9,q)$, and those with $\mu\ne0$ restrict to simple $U$-modules (Proposition~\ref{prop:ex401-split}(b)).
+\item $N$ is simple (Proposition~\ref{prop:ex401-split}(a)), and it is not invertible: otherwise Lemma~\ref{lem:ex-notinvertible} would give $\dim\mathfrak s\ge36$, the number of positive roots of $\mathfrak{sl}_9$.
+\item The conditions on $9(9k^2+4)$ and on the values $\frac49,\frac79,0,\frac19$ of $q$ hold, as noted after the proposition.
+\end{itemize}
+So $\mathcal C_A$ is a near-group category of type $\Z_9{+}9k$ for an integer $k\ge1$, and $V_{A_8+\varpi_\mu}$ and $V_{A_8+\varpi_{9-\mu}}$ restrict to the same module $R_\mu$.  The number $\sigma$ of the proposition satisfies $\sigma^2=\frac1{13}$ for $k=1$ and $\frac1{10}\le\sigma^2<\frac19$ for $k\ge2$.
+
+\begin{proposition}\label{prop:ex401-k1}
+$k=1$.  So $N$ occurs once in $N\otimes N$, $d_N=\frac{11+3\sqrt{13}}2$, the global dimension of $\mathrm{Rep}(U)$ is $\frac{1287+351\sqrt{13}}2$, and $\mathcal C_A$ is a near-group category of type $\Z_9{+}9$.
+\end{proposition}
+\begin{proof}
+\emph{The gap.}  All lowest weights except that of $U$ are at least $\frac1{61}$.  To see this we first apply Lemma~\ref{lem:ex-even}: the charges in $V_{A_8}$ are even and Proposition~\ref{prop:ex-ng} applies, so all charges on all $U$-modules are even.  Then we apply Corollary~\ref{cor:ex-gap}, with $V=V_{A_8}$, whose modules are unitary, and with the involution $\phi'$.  $U$ is a conformal subalgebra, mapped to itself by $\phi'$, and Proposition~\ref{prop:ex401-c2} gives the rest of what is asked of it.  The formula is \eqref{eq:ex401-dec}.  Its vectors $e_{1/2}$ and $e_{4/5}$ are Hermitian and commute, and they are the conformal vectors of an Ising model and of the Potts algebra $\mathcal P$, a regular extension of $\mathcal M(6,5)$.  Let $T$ be the lowest space of a simple $U$-module $M\not\cong U$, and $h$ its lowest weight.
+\begin{itemize}
+\item If $\mathfrak s$ acts non-trivially on $T$, then $h\ge h_{\mathfrak s}(2)=\frac1{61}$.
+\item If $\mathfrak s$ acts trivially on $T$, then $h=\frac{112a+35b}{13}$ with lowest weights $a\in\{0,\frac1{16},\frac12\}$ and $b\in\{0,\frac1{15},\frac25,\frac23\}$ of the two algebras, not both zero.  The smallest value is that for $a=0$, $b=\frac1{15}$, so $h\ge\frac7{39}$.
+\end{itemize}
+
+\emph{The moment certificate.}  We apply Corollary~\ref{cor:ex-k1} with $|G|=9$, $h_{\min}=\frac1{61}$ and $\frac c{24}=\frac13$.  $U$ is simple, unitary and strongly rational.  Let $f_n=2\dim U_n-\dim(V_{A_8})_n$.  We use the exact values for $n\le5$ from Proposition~\ref{prop:ex401-strong}, and $|f_n|\le\dim(V_{A_8})_n$ for larger $n$.  For a polynomial $\psi$ of degree $6$, ball arithmetic shows that the largest value of $\sum_nf_nw_n(\sigma)$ (Proposition~\ref{prop:ex-moment}) that these bounds allow is less than $-4.94\cdot10^{-6}$ at $\sigma^2=\frac1{10}$ and less than $-1.81\cdot10^{-5}$ at $\sigma^2=\frac19$.  Both are negative, so $k=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:ex401-id}
+$\mathrm{Rep}(U)$ has the modular datum \texttt{B12-00282}, and the characters of the simple $U$-modules are those of candidate \cand{401}.
+\end{proposition}
+\begin{proof}
+\emph{The datum.}  By Proposition~\ref{prop:ex-ng}(c), $\mathrm{Rep}(U)$ has at most twelve simple objects, and its global dimension is $\frac{1287+351\sqrt{13}}2$.  Exactly three data of the Anyon Atlas \cite{AnyonAtlas} with positive quantum dimensions have this global dimension (Table~\ref{tab:ex-three}).  All three have $c\equiv0$ modulo $8$, so the central charge does not distinguish them.  But $R_1$, $R_2$ and $R_4$ have the spins $\frac49,\frac79,\frac19$, and only \texttt{B12-00282} contains these.  So it is the datum, by Proposition~\ref{prop:ex-identify}(a), which uses Hypothesis~\ref{hyp:atlas}.
+
+\emph{What is still free.}  By Proposition~\ref{prop:ex-identify}(b) we need the states of weight at most $\frac c{24}=\frac13$.  The modules $N,R_1,R_2,R_3,R_4$ begin at $1,\frac49,\frac79,1,\frac{10}9$ and contribute nothing, although the spin $\frac19$ of $R_4$ is less than $\frac13$.  The other six of the twelve simple objects are non-local, with the spins $\frac2{13},\frac5{13},\frac6{13},\frac7{13},\frac8{13},\frac{11}{13}$ and positive lowest weights.  Only $\frac2{13}$ is less than $\frac13$.  So, besides the vacuum term $q^{-1/3}$, there is only the term $\ell\,q^{\frac2{13}-\frac13}$ in the character of the object of spin $\frac2{13}$, where $\ell\ge0$ is the dimension of its space of weight $\frac2{13}$.
+
+\emph{The integer $\ell$.}  This is the situation of Lemma~\ref{lem:ex-line}, with the second datum of the table there.  The two candidates are \cand{401}, with the chosen coefficients $(1,0)$, because its object of spin $\frac2{13}$ begins at $\frac{15}{13}$, and \cand{402}, with $(1,1)$.  They have $3$ and $16$ currents.  Since $\dim U_1=3$, part (a) of the lemma gives $\ell=0$, and the characters of $U$ are those of \cand{401}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ex401}]
+Part (a) is Propositions~\ref{prop:ex401-y} (which gives $\omega\in U$, hence the central charge $8$, and unitarity) and~\ref{prop:ex401-strong}.  Part (b) is Proposition~\ref{prop:ex401-c2}.  Part (c) is Proposition~\ref{prop:ex401-split} together with Proposition~\ref{prop:ex-ng}(b).  Part (d) is Propositions~\ref{prop:ex401-k1} and~\ref{prop:ex401-id}, with Proposition~\ref{prop:ex-ng}(e) for the Drinfeld centre.  Part (e) is Proposition~\ref{prop:ex401-id}.
+\end{proof}
+
+\paragraph{What has been achieved.}  \voa{401} exists, under the assumptions of Theorem~\ref{thm:ex401}: it is generated inside $V_{A_8}$ by the principal $\mathfrak{sl}_2$ and $114$ states of weight two.  The next section turns to an algebra with many more currents, in a lattice algebra whose lattice is not a root lattice.
+
+\subsection{Observations}\label{sec:ex401-obs}
+
+The following remarks are not used in any proof.
+
+\paragraph{$U$ inside $V_{E_8}$.}  Here $U$ is related to $V_{E_8}$ more closely than the algebra of \cand{297}.  The lattice $E_8$ contains $A_8$ with index $3$: $E_8=A_8\cup(A_8+\varpi_3)\cup(A_8+\varpi_6)$.  Since $V_{A_8+\varpi_3}$ and $V_{A_8+\varpi_6}$ both restrict to $R_3$,
+\[
+  V_{E_8}=U\oplus N\oplus R_3\oplus R_3
+\]
+as $U$-modules.  So $U$ is a conformal subalgebra of the holomorphic algebra $V_{E_8}$.  Hence $\mathrm{Rep}(U)$ is the Drinfeld centre of the fusion category of all modules of the condensable algebra $\mathbf 1\oplus N\oplus2R_3$ \cite{DavydovMuegerNikshychOstrik:2013,HuangKirillovLepowsky:2015}.  This agrees with the literature, where \texttt{B12-00282} is the datum of the centre of a twisted Haagerup--Izumi category \cite{EvansGannon:Haagerup}.
+
+\paragraph{Coincidences with other candidates.}  The candidates \cand{401}, \cand{399} and \cand{366}, on the three data of Table~\ref{tab:ex-three}, share a part of their characters.  In the sixteen coefficients that we have computed, the six characters whose spins are non-zero multiples of $\frac1{13}$ are the same for all three, and so is the difference $f=\chi_0-\chi_N$ between the vacuum character and that of the object of quantum dimension $d_N$, which begins with the coefficients $1,-74,-1130,-9674,-59032$.  There is a likely reason.  For \cand{401}, Proposition~\ref{prop:ex-ng}(c) and fact (F5) of Section~\ref{sec:ex-cat-condensable} show that $\tau\mapsto-1/\tau$ transforms $f$ and the six characters among themselves.  So they form a vector-valued modular function of their own, whose principal part is the term $q^{-1/3}$ of $f$.  If the other two data have the same $S$-matrix entries for these seven functions, Lemma~\ref{lem:principal} forces the three candidates to agree in them.  We have not checked this.
+
+\paragraph{The other candidates on the datum.}  The datum \texttt{B12-00282} carries one more candidate, \cand{402}, and the vector \vect{B12-00282}{0,1}, with sixteen and thirty currents.  Both are excluded (Section~\ref{sec:residue}).  So \cand{401} is the only candidate on this datum that a VOA can have.

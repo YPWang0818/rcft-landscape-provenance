@@ -1,0 +1,227 @@
+\section{The candidates that belong to no VOA}\label{sec:exclusions}
+
+Why can a vector of $q$-series pass all the tests of Section~\ref{sec:candidates} and still not come from a VOA?  Those tests use only the size of the affine subalgebra and the squares of the charges of single currents.  A real VOA satisfies more conditions, most of them on how it decomposes under its currents.  For $10$
+candidates they cannot all hold.  The same arguments also refute the twelve vectors that the tests of Section~\ref{sec:stageb} remove before the list is made; we treat them alongside, as an independent check of those tests.
+
+\paragraph{The form of the argument.}  If a VOA $V$ has the characters of a candidate, $V_1$ is one of the current algebras left for it (Section~\ref{sec:cand-currents}).  To exclude the candidate we refute each of them.  We use theorems from the
+literature and exact or certified computations, but no hypothesis.
+
+\paragraph{Overview.}  Table~\ref{tab:excluded} lists the excluded candidates and the twelve vectors by argument, from the simplest to the most elaborate.  Section~\ref{sec:fourmore} then removes the four more vectors of Section~\ref{sec:cand-result}.
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.7cm} p{8cm} l@{}}\toprule
+candidates & what refutes the current algebras left & section \\\midrule
+\cand{196} & the rank of $V_1$ is $c$, so $V$ would be a lattice VOA & \ref{sec:branching} \\
+\cand{489} & a lattice would have a non-integral determinant & \ref{sec:globaldim} \\
+\cand{393}, \cand{395} & second and fourth moments of the currents & \ref{sec:fourth} \\
+\cand{199}, \cand{220}, \cand{373}, \cand{397} & the commutant of an affine subalgebra would have characters that do not exist & \ref{sec:residue} \\
+\cand{367}, \cand{402} & fourth moments for some current algebras, commutants for the others & \ref{sec:fourth}, \ref{sec:residue} \\\midrule
+\multicolumn{3}{@{}l}{\emph{the twelve vectors removed in Section~\ref{sec:stageb}, refuted here again}} \\
+\vect{B09-00082}{3,4}, \vect{B12-01183}{1,2,0,0} & the first weight spaces of a module do not fit any sum of modules of the affine algebra & \ref{sec:branching} \\
+\vect{B12-00200}{3,0,0}, \vect{B12-00200}{4,0,0} & second and fourth moments of the currents & \ref{sec:fourth} \\
+\vect{B08-00290}{0,1,2}, \vect{B12-00200}{3,0,1}, \vect{B12-00200}{0,1,0}, \vect{B12-00200}{1,1,0}, \vect{B12-00282}{0,1}, \vect{B12-00547}{1,2,0}, \vect{B12-01183}{1,1,0,1}, \vect{B12-01183}{2,0,0,1} & the commutant of an affine subalgebra would have characters that do not exist & \ref{sec:residue} \\\bottomrule
+\end{tabular}
+\caption{The $10$ excluded candidates, and the twelve vectors that the tests of Section~\ref{sec:stageb} remove, refuted here independently.}\label{tab:excluded}
+\end{table}
+
+\paragraph{Notation.}  Throughout the section $V$ is the hypothetical VOA, with simple modules $M_0=V,M_1,\dots,M_{r-1}$.  As before, $a_{i,n}$ is the dimension of the space of weight $h_i+n$ in $M_i$, and $L(\lambda)$ is the simple module of an affine algebra with highest weight $\lambda$ and lowest weight $h_\lambda$ \eqref{eq:background-hlambda}.
+
+\paragraph{How $V$-modules decompose under the currents.}  One fact is used throughout.  Let some simple summands $\mathfrak g_j$ of $V_1$ generate an affine algebra.  As a module of it, each $M_i$ is a direct sum of modules $L(\lambda)$, because $M_i$ is unitary.  A copy of $L(\lambda)$ in $M_i$ starts at a
+weight that is at least $h_\lambda$: the energy of a state is at least the energy carried by its currents.  If the affine algebra has the full central charge $c$, the currents carry all the energy, and the copy starts exactly at $h_\lambda$ \cite[Ch.~11]{Kac:1990}, \cite{GoddardKentOlive:1986}.
+
+\subsection{Comparing $V$ with the algebra of its currents}\label{sec:branching}
+
+Three arguments need no modular forms: \cand{196} is excluded by the rank of $V_1$, and two of the twelve vectors by the dimensions of the first weight spaces of a module.
+
+\paragraph{Full rank: \cand{196}.}  Here $c=7$, and the only current algebra left is $\mathfrak u(1)^7$, of rank $7=c$.  A VOA $V$ for which the rank of the Lie algebra $V_1$ equals the central charge is a lattice VOA \cite[Theorem~3]{DongMason:reductive}.  (The theorem also requires that $c$ equals the so-called effective central charge $c-24\min_ih_i$.  This holds here,
+because $h_i\ge0$.)  All simple modules of a lattice VOA are simple currents.  But the datum \datum{B09-00082}{\mathrm G_{2,4}} has simple objects that are not invertible.  So \cand{196} is excluded.
+
+\paragraph{A lowest space of the wrong dimension: \vect{B09-00082}{3,4}.}  This vector was excluded in Section~\ref{sec:glance-exclusion}: a lowest space of dimension $3$ would be a sum of $7$-dimensional representations of $\mathfrak g_2$.
+
+\paragraph{Too little growth: \vect{B12-01183}{1,2,0,0}.}  Here $c=\frac{118}{15}$, and the only current algebra left is $B_{5,1}$, whose central charge $\frac{11}2$ is smaller than $c$.  So copies of $L(\lambda)$ may start above $h_\lambda$, and we compare two weights at once.  $B_{5,1}$ has three simple modules, and the dimensions of their first two weight spaces are
+\[
+  (1,55)\ \text{for }h_\lambda=0,\qquad(11,176)\ \text{for }h_\lambda=\tfrac12,\qquad(32,352)\ \text{for }h_\lambda=\tfrac{11}{16}.
+\]
+The module $M_1$ has $h_1=\frac35$ and begins with the dimensions $(26,377)$.  A copy of $L(\lambda)$ that starts in the lowest space needs $h_\lambda\le\frac35$, so it contributes $(1,55)$ or $(11,176)$.  A copy that starts one weight higher contributes $(0,n)$ with $n>0$.  In each of these pairs $(x,y)$ we have $y\ge16x$, so the sum
+satisfies this as well.  But $377<16\cdot26=416$.  So \vect{B12-01183}{1,2,0,0} is excluded.
+
+\subsection{A lattice with a non-integral determinant}\label{sec:globaldim}
+
+\paragraph{The idea.}  If all currents are abelian, the part of $V$ that is seen by them is a lattice VOA.  The number of its modules is the determinant of the lattice, an integer.  For \cand{489} we compute this number from the modular datum, and the result is not an integer.
+
+\paragraph{The decomposition.}  \cand{489} lies on \texttt{B12-00772}, with $c=\frac{20}7$, and the only current algebra left is $\mathfrak u(1)^2$.  Let $B$ be the commutant in $V$ of the Heisenberg algebra of $V_1$.  The commutant of $B$ is then a lattice VOA $V_L$, with $L$ a positive-definite even lattice of rank $2$ \cite{Mason:lattice}.  So
+$V_L$ and $B$ are each other's commutants, and $B$ is unitary of central charge $\frac{20}7-2=\frac67$.
+
+\paragraph{The two possibilities for $B$.}  Unitary vertex operator algebras with $c<1$ are classified \cite{DongLin:2015}.  At $c=\frac67$ there are two: the minimal model $\mathcal M(7,6)$ and its extension $\mathcal M(7,6)_D=L(\frac67,0)\oplus L(\frac67,5)$, where $L(c,h)$ is the simple Virasoro module of central charge $c$ and lowest weight $h$.  Both are strongly rational.
+
+\paragraph{How $V$ is assembled.}  Because $V_L$ and $B$ are each other's commutants, $V$ is a sum of products of simple modules of $V_L$ and of $B$, in which different modules of $V_L$ are paired with different modules of $B$, compatibly with fusion \cite{CreutzigKanadeMcRae:gluing}.  All modules of $V_L$ are simple currents, hence so are their partners.  So $V$ is an extension of $V_L\otimes B$ by a group $G$ of simple currents, and $G$ is isomorphic to a subgroup of the group of simple currents of $B$.  The simple currents of $\mathcal M(7,6)$ form a group of order $2$, and those of
+its extension a group of order $3$.  So $|G|\in\{1,2\}$ in the first case and $|G|\in\{1,3\}$ in the second.
+
+\paragraph{The determinant.}  The global dimension $D^2$, the sum of the squares of the quantum dimensions, is multiplicative under tensor products, equals $\det L$ for $V_L$, and is divided by $|G|^2$ under an extension by a group $G$ of simple currents \cite{KirillovOstrik:2002}.  Hence
+\[
+  \det L=\frac{D^2(V)\,|G|^2}{D^2(B)}.
+\]
+The datum gives $D^2(V)=940.0874\ldots$.  For the two algebras $B$ we have $D^2(B)=111.5507\ldots$ and $27.8876\ldots$.  So $\det L$ is $8.4274\ldots\cdot|G|^2$ with $|G|\in\{1,2\}$, or $33.7097\ldots\cdot|G|^2$ with $|G|\in\{1,3\}$.  None of these numbers is an integer; this is proved in ball arithmetic, with an error below $10^{-90}$.  But
+$\det L$ is an integer.  So \cand{489} is excluded.
+
+\subsection{Fourth moments of a current}\label{sec:fourth}
+
+\paragraph{The idea.}  Section~\ref{sec:cand-currents} used the sums of the squares of the charges of a current $J$.  The sums of the fourth powers are also governed by a modular form.  Together, the two sums say much more about which $\mathfrak{sl}_2$-representations occur in the modules.  For some candidates no choice of representations is consistent.
+
+\paragraph{Characters refined by a charge.}  Let $J$ be an element of a Cartan subalgebra of $V_1$ with real charges, let $J_0$ be its zero mode, and let $\kappa$ be defined by $J_{(1)}J=\kappa\mathbf1$, as in Section~\ref{sec:cand-currents}.  The traces
+\[
+  \phi_i(\tau,x)=\operatorname{Tr}_{M_i}e^{xJ_0}q^{L_0-c/24}
+\]
+refine the characters: the coefficients of $x^m$ contain the sums of the $m$-th powers of the charges.  They again have a transformation law \cite{KrauelMason:2015}.  For $\gamma=\bigl(\begin{smallmatrix}a&b\\u&v\end{smallmatrix}\bigr)\in SL_2(\Z)$,
+\[
+  \phi\Bigl(\gamma\tau,\frac x{u\tau+v}\Bigr)=\exp\Bigl(\frac{\kappa u\,x^2}{4\pi i(u\tau+v)}\Bigr)\,\rho_V(\gamma)\,\phi(\tau,x).
+\]
+The exponential factor prevents the Taylor coefficients in $x$ from being modular forms.  It can be removed with the Eisenstein series $E_2$, which has a similar defect:
+\[
+  E_2(\gamma\tau)=(u\tau+v)^2E_2(\tau)+\frac{6u(u\tau+v)}{\pi i}.
+\]
+By this formula, $\exp(-\kappa E_2(\tau)x^2/24)$ acquires exactly the inverse of the exponential factor above.  So the Taylor coefficients in $x$ of the product $\exp(-\kappa E_2(\tau)x^2/24)\,\phi(\tau,x)$ are vector-valued modular forms for $\rho_V$.
+
+\paragraph{The two forms.}  Let $P_m=(\operatorname{Tr}_{M_i}J_0^m\,q^{L_0-c/24})_i$ be the series of the $m$-th moments.  The coefficients of $x^2$ and $x^4$ in the product, multiplied by $2!$ and $4!$, are
+\begin{equation}\label{eq:F4}
+  F_2=P_2-\frac{\kappa}{12}E_2\chi,\qquad F_4=P_4-\frac\kappa2E_2P_2+\frac{\kappa^2}{48}E_2^2\chi .
+\end{equation}
+They have weights $2$ and $4$, because replacing $x$ by $x/(u\tau+v)$ multiplies the coefficient of $x^m$ by $(u\tau+v)^{-m}$.  The first is the form \eqref{eq:F2} of Section~\ref{sec:cand-currents}.
+
+\paragraph{What the moments must satisfy.}  Let $J$ be the coroot of a long root of a simple summand $\mathfrak g$ of level $k$.  Then $\kappa=2k$.  The root defines an $\mathfrak{sl}_2$ in $\mathfrak g$, whose diagonal element is $J$, and this $\mathfrak{sl}_2$ acts on every space of given weight.
+\begin{itemize}
+\item \emph{Representations.}  The coefficients of $P_2$ and $P_4$ at weight $\Delta=h_i+n$ in $M_i$ are the sums of the second and fourth powers of the weights of an $\mathfrak{sl}_2$-representation of dimension $a_{i,n}$.
+\item \emph{Unitarity.}  The highest weights $w$ that occur in it satisfy $w^2\le4k\Delta$ and $w(w+2)\le4(k+2)\Delta$.  The first bound comes from the Heisenberg algebra of $J$, the second from the affine $\mathfrak{sl}_2$.
+\item \emph{Known values on $V_1$.}  There the two moments are $4h^\vee$ and $4h^\vee+24$.  This follows from the decomposition of $\mathfrak g$ under this $\mathfrak{sl}_2$ in Section~\ref{sec:cand-currents}.
+\item \emph{Affine modules.}  $M_i$ is a sum of modules $L(\lambda)$ of the affine $\mathfrak{sl}_2$ at level $k$, tensored with multiplicity spaces.  We go up weight by weight.  At each weight we subtract what the modules $L(\lambda)$ found at lower weights contribute.  The remaining triple (dimension, second moment, fourth moment) must be a sum of the triples
+  of the lowest spaces of modules $L(\lambda)$ with $h_\lambda\le\Delta$.  If several sums give the same triple, each of them is followed.
+\end{itemize}
+
+\paragraph{Making the computation exact.}  The spaces of forms of weights $2$ and $4$, whose $i$-th component has no exponent below $h_i^\circ-\frac c{24}$ (with $h_i^\circ$ the smallest value that the datum allows for $h_i$, as in Section~\ref{sec:cand-space}), are first computed numerically.  In each space, a form is determined by its coefficients at $d$ suitable positions, where $d$ is the dimension of the space and a position is a component together with a power of $q$.  Let $b_1,\dots,b_d$ be the basis for which $b_t$ has the coefficient $1$ at the $t$-th position and $0$ at
+the others.  The other coefficients of the $b_t$ look rational, and we replace them by the rational numbers that we recognise.  What is proved about these numbers is only a bound $\varepsilon_t$ for the error made in the coefficient of $b_t$ under consideration.  This suffices, because the moments are integers.
+
+\begin{lemma}\label{lem:integral}
+Let $P=F+K$, where $F$ is a form of the given weight and $K$ is a known series with rational coefficients.  Let $f_1,\dots,f_d$ be the coefficients of $F$ at the $d$ positions.  Consider one coefficient of $P$, and suppose that it is an integer $s$.  Let $s'$ be the same coefficient of $\sum_tf_tb_t+K$, computed with the recognised
+rational numbers.  If $s'$ has denominator dividing $N$ and $\sum_t|f_t|\varepsilon_t<\frac1N$, then $s=s'$.
+\end{lemma}
+\begin{proof}
+The number $s-s'$ is a multiple of $\frac1N$, and its absolute value is at most $\sum_t|f_t|\varepsilon_t<\frac1N$.
+\end{proof}
+
+\noindent We apply the lemma twice, to the two equations of \eqref{eq:F4}: first with $P=P_2$, $F=F_2$ and $K=\frac\kappa{12}E_2\chi$, and then, when $P_2$ is known, with $P=P_4$, $F=F_4$ and $K=\frac\kappa2E_2P_2-\frac{\kappa^2}{48}E_2^2\chi$.  The traces of $J_0^2$ and $J_0^4$ are integers, because a coroot has integral eigenvalues; so the numbers $f_t$ are rational and $s'$ has a known denominator.  The unitarity bounds on $w$ bound the traces, and hence the numbers $f_t$.  The errors $\varepsilon_t$ come from a computation with proved error bounds in ball arithmetic, of the kind described in
+Section~\ref{sec:cand-complete}.  It is carried out in the weights $2$ and $4$, and it also shows that the $d$ positions determine a form.  For the three data concerned (\texttt{B12-00200} for Nos.~\nr{393} and~\nr{395} and the vectors \vect{B12-00200}{3,0,0} and \vect{B12-00200}{4,0,0}, \texttt{B12-00071} for \cand{367}, \texttt{B12-00282} for \cand{402}), $N\sum_t|f_t|\varepsilon_t<0.05$ for all coefficients used, which are the first ten of every component.  So the lemma applies.
+
+\paragraph{The search.}  By the lemma, the first ten coefficients of $P_2$ and $P_4$ in every component are known affine functions of finitely many rational parameters, the coordinates of $F_2$ and $F_4$ in the recognised bases.  The parameters are searched for in exact arithmetic.  We take the coefficient with the fewest possible values among those not yet fixed, and try each value in turn; this imposes a linear equation on the parameters.  Every coefficient that becomes fixed is checked against the four conditions.  When the remaining coefficients have too many possible values to be listed, the linear inequalities that the unitarity bounds imply for them are decided by a linear program, whose infeasibility is proved by an exact rational dual vector.  If no pair $(P_2,P_4)$ satisfies all conditions, $\mathfrak g$ cannot be a summand of $V_1$ at level $k$.
+
+When already $P_2$ alone fails, we say that the summand fails the \emph{refined second moment}.  This is stronger than the third condition of Section~\ref{sec:cand-currents}, because now the modules are decomposed weight by weight into modules of the affine $\mathfrak{sl}_2$.
+
+\paragraph{Results.}  Table~\ref{tab:fourth} treats the candidates Nos.~\nr{393} and~\nr{395} and the vectors \vect{B12-00200}{3,0,0} and \vect{B12-00200}{4,0,0}.  They lie on the datum \datum{B12-00200}{\mathrm G_{2,5}} with $c=\frac{70}9$.  Each current algebra left contains a summand that fails, so all four are excluded.  \cand{367} has fifteen
+current algebras left and \cand{402} has eight.  The test refutes eight and four of them, listed in the lower half of the table.  The remaining seven and four are treated next.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm} l l l@{}}\toprule
+candidate & $n_1$ & current algebra left & summand that fails, and condition \\\midrule
+\cand{393} & $7$ & $A_{1,8}\oplus\mathfrak u(1)^4$ & $A_{1,8}$: fourth moment \\
+ & & $A_{1,8}\oplus A_{1,8}\oplus\mathfrak u(1)$ & $A_{1,8}$: fourth moment \\
+\cand{395} & $9$ & $A_{1,6}\oplus A_{1,6}\oplus A_{1,6}$ & $A_{1,6}$: fourth moment \\
+ & & $A_{2,5}\oplus\mathfrak u(1)$ & $A_{2,5}$: fourth moment \\
+\vect{B12-00200}{3,0,0} & $10$ & $A_{2,3}\oplus\mathfrak u(1)^2$ & $A_{2,3}$: refined second moment \\
+ & & $B_{2,3}$ & $B_{2,3}$: refined second moment \\
+ & & $B_{2,5}$ & $B_{2,5}$: fourth moment \\
+\vect{B12-00200}{4,0,0} & $11$ & $B_{2,3}\oplus\mathfrak u(1)$ & $B_{2,3}$: refined second moment \\\midrule
+\cand{367} & $19$ & $A_{2,2}\oplus B_{2,1}\oplus\mathfrak u(1)$, $A_{1,2}\oplus A_{2,1}\oplus A_{2,2}$ & $A_{2,2}$: fourth moment \\
+ & & $A_{2,1}\oplus B_{2,2}\oplus\mathfrak u(1)$ & $B_{2,2}$: fourth moment \\
+ & & $A_{1,6}\oplus A_{3,1}\oplus\mathfrak u(1)$, $A_{1,6}\oplus A_{2,1}^{\oplus2}$ & $A_{1,6}$: fourth moment \\
+ & & $A_{1,5}\oplus A_{3,1}\oplus\mathfrak u(1)$, $A_{1,5}\oplus G_{2,1}\oplus\mathfrak u(1)^2$, & \\
+ & & $A_{1,5}\oplus A_{2,1}^{\oplus2}$ & $A_{1,5}$: fourth moment \\
+\cand{402} & $16$ & $A_{2,2}^{\oplus2}$, $A_{1,1}^{\oplus2}\oplus A_{2,2}\oplus\mathfrak u(1)^2$ & $A_{2,2}$: fourth moment \\
+ & & $A_{1,1}\oplus B_{2,2}\oplus\mathfrak u(1)^3$, $A_{1,1}^{\oplus2}\oplus B_{2,2}$ & $B_{2,2}$: fourth moment \\\bottomrule
+\end{tabular}
+\caption{The current algebras that the moments refute.  Above the line: all current algebras left for the four candidates on \datum{B12-00200}{\mathrm G_{2,5}}.  Below the line: those of Nos.~\nr{367} and~\nr{402} that are refuted here; the others are in Table~\ref{tab:residue}.}\label{tab:fourth}
+\end{table}
+
+\subsection{A commutant whose characters do not exist}\label{sec:residue}
+
+\paragraph{The idea.}  Let $U\subset V$ be the affine algebra generated by some simple summands of $V_1$.  Its simple modules are again written $L(\lambda)$; if $U$ has several factors, $\lambda$ is a list of highest weights, and $L(\lambda)$ a tensor product.  Decompose the modules of $V$ under $U$ and count how often each module of $U$ occurs.  The counting functions are essentially the characters of the commutant of $U$ in $V$.  So they form a vector-valued modular function themselves, and by
+Lemma~\ref{lem:principal} they are determined by their principal part, that is, by a few integers.  These integers are bounded by the characters of the candidate, which leaves finitely many cases.  If none of the cases gives a function with non-negative integral coefficients that fits the candidate, then $V$ does not contain $U$.  We call this the \emph{commutant residue test}.
+
+\paragraph{The multiplicity function.}  Let $\rho_U$ be the representation of $SL_2(\Z)$ on the characters $\chi^U_\lambda$ of $U$, and $c_U$ the central charge of $U$.  Write
+\[
+  M_i=\bigoplus_\lambda L(\lambda)\otimes C_{(i,\lambda)},\qquad \chi_i(\tau)=\sum_\lambda\chi^U_\lambda(\tau)\,X_{(i,\lambda)}(\tau).
+\]
+Here $C_{(i,\lambda)}$ is the multiplicity space of $L(\lambda)$ in $M_i$, a module of the commutant of $U$, and $X_{(i,\lambda)}$ is its character.  The commutant has central charge $c_X=c-c_U$.
+
+The vector $X=(X_{(i,\lambda)})$ is a vector-valued modular function for the representation $\rho_V\otimes\overline{\rho_U}$ \cite{KacWakimoto:1988}.  To see this, refine both sides by the charges of a Cartan subalgebra.  The refined characters of the $L(\lambda)$ are linearly independent and transform with the known matrices of Kac and Peterson
+\cite{KacPeterson:1984}, and those of the $M_i$ transform with $\rho_V$ \cite{KrauelMason:2015}; comparing coefficients gives the law for $X$.
+
+\paragraph{Its principal part.}  The component $X_{(i,\lambda)}$ is a series $\sum_mx_{(i,\lambda),m}q^{m-c_X/24}$ with $m\in h_i-h_\lambda+\Z$, $m\ge0$, and non-negative integral coefficients.  The coefficients with $m\le c_X/24$ form the principal part, which we call $p$.  The coefficient of $X_{(0,0)}$ with $m=0$ is $1$.
+
+\paragraph{Four conditions.}
+\begin{itemize}
+\item \emph{Residues.}  Let $g$ be a modular form of weight $2$ for the dual representation that is holomorphic also at $\tau\to i\infty$, that is, whose expansions have only exponents $\ge0$.  Then $\sum_jg_jX_j\,d\tau$ is unchanged by $SL_2(\Z)$: $g$ and $X$ transform by dual representations, and the weight $2$ of $g$ cancels the factor $(u\tau+v)^{-2}$ in the transformation of $d\tau$.  So it is a differential on the quotient of the upper half-plane by $SL_2(\Z)$.  This quotient becomes a sphere when one point is added for $\tau\to i\infty$, and the only pole of the differential is there.  The residues of a differential on a compact surface add up to $0$, so this residue vanishes.  Up to a factor, it is the coefficient of $q^0$ in $\sum_jg_jX_j$.  Since $g$ has only exponents $\ge0$, only the terms of $X$ with exponent $\le0$ contribute, and these form $p$.  So each $g$ gives one linear
+  equation for $p$.
+\item \emph{Bounds.}  The states that come from $p$ must fit into the modules of $V$: a coefficient $x_{(i,\lambda),m}$ of $p$ contributes as many copies of $L(\lambda)$ to $M_i$, starting at weight $h_\lambda+m$, and at each weight $h_i+n$ all these copies together have at most $a_{i,n}$ states (we use this for $n\le2$).  This leaves finitely many $p$.
+\item \emph{Positivity.}  The function with principal part $p$ has non-negative integral coefficients.
+\item \emph{Total.}  $\sum_\lambda\chi^U_\lambda X_{(i,\lambda)}=\chi_i$ for every $i$.
+\end{itemize}
+We make no assumption on which modules of $U$ occur in $V$.  In particular $V$ may contain an extension of $U$; then a component $X_{(0,\lambda)}$ with $\lambda\ne0$ has a state of weight $0$, and its coefficient is an unknown like the others.
+
+\paragraph{The computation.}  The method of Section~\ref{sec:cand-complete} is used twice, for the forms $g$ and for the functions $X$.  In both cases the transformation law gives a linear system in ball arithmetic, with a proved bound on the neglected terms, and its solution encloses all coefficients in terms of a few chosen ones.
+\begin{enumerate}
+\item \emph{The forms $g$.}  An equation for $p$ needs a form $g$ that exists, but the linear system bounds the dimension of the space of forms only from above.  The exact dimension is known from a formula in terms of the eigenvalues of the matrices of $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and their product \cite{Bantay:2013}.  In every case below the number of chosen coefficients is equal to it.  So every choice of values belongs to a form $g$, whose other coefficients are enclosed.
+\item \emph{The possible $p$.}  The residue equations are solved for as many unknown coefficients of $p$ as there are equations, namely those with the widest ranges allowed by the bounds.  The remaining unknowns run through all values that the bounds allow.  Each choice of values gives one $p$; we keep it if the solved unknowns can be integers and the bounds hold.
+\item \emph{The functions $X$.}  Here the chosen coefficients are taken from $p$.  For each $p$ that is kept they are known integers, and from them one computes a ball for every other coefficient of $X$, including the remaining ones of $p$.  This $p$ is discarded in three cases: one of the integers in $p$ lies outside the ball computed for it, so that no modular function has this principal part; or a ball contains no non-negative integer, against positivity; or a coefficient of some $\chi_i$ is not in the ball computed for the total.
+\end{enumerate}
+
+\paragraph{Results.}  Table~\ref{tab:residue} lists the six candidates and the eight vectors treated in this way, their current algebras left (for Nos.~\nr{367} and~\nr{402}: those not refuted in Section~\ref{sec:fourth}) and the subalgebras $U$ that are refuted.  Every current algebra listed contains one of these $U$.  So all fourteen are excluded.
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm} p{5.0cm} l r r r r@{}}\toprule
+candidate & current algebras left & $U$ & components & equations & unknowns & cases \\\midrule
+\vect{B08-00290}{0,1,2} & $B_{5,1}$ & $B_{5,1}$ & $24$ & $0$ & $0$ & $1$ \\
+\cand{199} & $B_{2,1}\oplus \mathfrak u(1)$, $A_{2,1}\oplus \mathfrak u(1)^3$ & $A_{2,1}$ & $27$ & $1$ & $4$ & $2$ \\
+ &  & $B_{2,1}$ & $27$ & $3$ & $7$ & $1$ \\
+\cand{220} & $A_{1,1}^{\oplus3}\oplus \mathfrak u(1)$ & $A_{1,1}\otimes A_{1,1}$ & $36$ & $5$ & $6$ & $1$ \\
+\cand{373} & $A_{4,1}$, $B_{3,1}\oplus \mathfrak u(1)^3$ & $A_{4,1}$ & $60$ & $2$ & $2$ & $0$ \\
+ &  & $B_{3,1}$ & $36$ & $4$ & $6$ & $0$ \\
+\cand{397} & $C_{3,1}$ & $C_{3,1}$ & $48$ & $3$ & $6$ & $4$ \\
+\vect{B12-00200}{3,0,1} & $C_{3,1}\oplus \mathfrak u(1)$ & $C_{3,1}$ & $48$ & $3$ & $6$ & $2$ \\
+\vect{B12-00200}{0,1,0} & $C_{3,1}\oplus \mathfrak u(1)$ & $C_{3,1}$ & $48$ & $3$ & $6$ & $3$ \\
+\vect{B12-00200}{1,1,0} & $C_{3,1}\oplus \mathfrak u(1)^2$ & $C_{3,1}$ & $48$ & $3$ & $6$ & $3$ \\
+\vect{B12-00282}{0,1} & $A_{3,1}^{\oplus2}$, $G_{2,1}\oplus A_{3,1}\oplus \mathfrak u(1)$, $A_{2,1}\oplus B_{3,1}\oplus \mathfrak u(1)$ & $B_{3,1}$ & $36$ & $5$ & $10$ & $0$ \\
+ &  & $A_{3,1}$ & $48$ & $4$ & $10$ & $0$ \\
+\vect{B12-00547}{1,2,0} & $A_{1,1}^{\oplus2}$ & $A_{1,1}\otimes A_{1,1}$ & $48$ & $1$ & $2$ & $2$ \\
+\vect{B12-01183}{1,1,0,1} & $D_{5,1}\oplus \mathfrak u(1)$ & $D_{5,1}$ & $48$ & $5$ & $8$ & $0$ \\
+\vect{B12-01183}{2,0,0,1} & $D_{5,1}\oplus \mathfrak u(1)$ & $D_{5,1}$ & $48$ & $5$ & $8$ & $0$ \\
+\cand{367} & $A_{3,1}\oplus \mathfrak u(1)^4$, $A_{2,1}\oplus B_{2,1}\oplus \mathfrak u(1)$, $A_{2,1}^{\oplus2}\oplus \mathfrak u(1)^3$, $A_{1,2}\oplus A_{3,1}\oplus \mathfrak u(1)$, $A_{1,2}\oplus G_{2,1}\oplus \mathfrak u(1)^2$, $A_{1,2}\oplus A_{2,1}^{\oplus2}$, $A_{1,2}^{\oplus3}\oplus B_{2,1}$ & $A_{3,1}$ & $48$ & $4$ & $10$ & $0$ \\
+ &  & $A_{1,2}\otimes G_{2,1}$ & $72$ & $9$ & $15$ & $0$ \\
+ &  & $A_{2,1}\otimes B_{2,1}$ & $108$ & $4$ & $12$ & $0$ \\
+ &  & $A_{2,1}\otimes A_{2,1}$ & $108$ & $3$ & $12$ & $0$ \\
+ &  & $A_{1,2}\otimes B_{2,1}$ & $108$ & $12$ & $24$ & $1$ \\
+\cand{402} & $A_{3,2}\oplus \mathfrak u(1)$, $G_{2,2}\oplus \mathfrak u(1)^2$, $A_{1,1}^{\oplus4}\oplus \mathfrak u(1)^4$, $A_{1,1}^{\oplus5}\oplus \mathfrak u(1)$ & $A_{1,1}\otimes A_{1,1}$ & $48$ & $4$ & $12$ & $11$ \\
+ &  & $A_{3,2}$ & $120$ & $7$ & $15$ & $2$ \\
+ &  & $G_{2,2}$ & $48$ & $4$ & $9$ & $0$ \\\bottomrule
+\end{tabular}
+\caption{The commutant residue test.  Columns: the candidate; the current algebras left; the subalgebra $U$ that is refuted; the number of components of the multiplicity function $X$; the number of residue equations; the number of unknown coefficients of the principal part (a component does not change when both modules are replaced by their duals, so such components share one unknown); the number of principal parts $p$ that satisfy the residue equations and the bounds.  The entry $0$ means that they have no common solution; every other $p$ is discarded in step~3 of the computation.  For \vect{B08-00290}{0,1,2} the principal part is only the vacuum term.  The two candidates for which the moments did part of the work come last.  The data are listed in Appendix~\ref{app:candidates}.}
+\label{tab:residue}
+\end{table}
+
+\subsection{Four vectors without a number}\label{sec:fourmore}
+
+Section~\ref{sec:cand-result} left $612$ vectors.  Four of them are excluded here.  None of the four arguments uses the list of candidates or its completeness \eqref{eq:completeness}, so there is no circle.
+
+\paragraph{Too little growth: \texttt{B12-00519}.}  Here $c=\frac{73}{10}$, and we consider the vector with $n_1=48$.  The argument is that for \vect{B12-01183}{1,2,0,0}.  The only current algebra left is $A_{6,1}$.  One module has lowest weight $\frac12$ and begins with the dimensions $(9,185)$.  It is a sum of modules of $A_{6,1}$.  Those of lowest weight at most $\frac12$ begin with $(1,48)$ and $(7,147)$, and a summand that starts one weight
+higher contributes $(0,n)$.  All these pairs $(x,y)$ satisfy $y\ge21x$, but $185<21\cdot9$.
+
+\paragraph{A lowest space of the wrong dimension: \texttt{B12-00583}.}  Here $c=\frac{236}{35}$, and we consider the vector with $n_1=20$ that passes the tests.  The only current algebra left is $A_{1,3}\oplus A_{1,5}\oplus G_{2,1}$, whose central charge is $c$.  So the lowest weights must match exactly, as in Section~\ref{sec:glance-exclusion}.  A module of weight $\frac25$ has a lowest space of dimension $5$, but
+the modules of weight $\frac25$ of the current algebra have lowest spaces of dimensions $3$ and $7$, and $5$ is not a sum of these.
+
+\paragraph{A commutant that does not exist: \texttt{B12-00579}.}  Here $c=\frac{156}{35}$, and we consider the vector with $n_1=14$.  The only current algebra left is $G_{2,1}$.  It is refuted by the commutant residue test of Section~\ref{sec:residue}: the commutant of $G_{2,1}$ would have a vector of characters with $24$ components and two unknown coefficients in its principal part, and no
+choice of these two numbers is possible.
+
+\paragraph{No holomorphic algebra to glue into: \texttt{B10-00303}.}  Here $c=\frac{48}{17}$, and we consider the vector with $n_1=0$ for which the two modules of weight $\frac2{17}$ have lowest spaces of dimensions $1$ and $2$.  An extension of $D_{8,3}$, of central charge $\frac{360}{17}$, is a partner in the sense of Section~\ref{sec:glance-gluing}.  So a VOA $V$ with these characters would be contained in a holomorphic
+VOA $H$ of central charge $24$.  The characters of $V$ and of the partner give $\dim H_1=488$ or $616$, and no Lie algebra of such a dimension can occur in a holomorphic VOA of central charge $24$.  This is Proposition~\ref{prop:b10}, whose proof does not use the list of candidates.
+
+\subsection*{Where we stand}
+
+This proves parts (a) and (b) of Theorem~\ref{thm:main}.  Of the $596$ candidates, $596-10=586$ remain, and each of them does belong to a VOA (for some of them under the hypotheses of Table~\ref{tab:intro-hyp}).  The next two parts construct $574$ of these VOAs and ask whether they are unique; the other twelve candidates are the subject of Part~\ref{part:exotic}.

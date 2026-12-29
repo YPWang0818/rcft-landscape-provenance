@@ -1,0 +1,49 @@
+{
+ "source": "computed",
+ "p": 2097091,
+ "ideal": [
+  375455,
+  178091
+ ],
+ "wmax": 5,
+ "rank_W": [
+  1,
+  10,
+  123,
+  938,
+  5732,
+  27984
+ ],
+ "dim_V": [
+  1,
+  136,
+  2076,
+  17472,
+  106630,
+  529184
+ ],
+ "blocks": {
+  "1": {
+   "blocks": 97,
+   "nonzero": 7
+  },
+  "2": {
+   "blocks": 403,
+   "nonzero": 91
+  },
+  "3": {
+   "blocks": 895,
+   "nonzero": 337
+  },
+  "4": {
+   "blocks": 1585,
+   "nonzero": 853
+  },
+  "5": {
+   "blocks": 2503,
+   "nonzero": 1357
+  }
+ },
+ "letters": "h, Y and X (all letters), raising words on the vacuum",
+ "code_commit": "pre-release"
+}

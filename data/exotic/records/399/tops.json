@@ -1,0 +1,3037 @@
+{
+ "leaves": [
+  {
+   "order": "021",
+   "nu": [
+    0,
+    0,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 2,
+   "one_in_ideal": false,
+   "polynomial": "h**2 - 2*h/9",
+   "roots": [
+    "0",
+    "2/9"
+   ],
+   "modp": {
+    "dim": 2,
+    "one_in_ideal": false,
+    "h": [
+     "0",
+     "2/9"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    0,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    1,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    1,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    2,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    2,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    3,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    0,
+    3,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    0,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.69
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    0,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 1,
+   "one_in_ideal": false,
+   "polynomial": "h - 7/13",
+   "roots": [
+    "7/13"
+   ],
+   "modp": {
+    "dim": 1,
+    "one_in_ideal": false,
+    "h": [
+     "7/13"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.69
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    1,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 1,
+   "one_in_ideal": false,
+   "polynomial": "h - 5/13",
+   "roots": [
+    "5/13"
+   ],
+   "modp": {
+    "dim": 1,
+    "one_in_ideal": false,
+    "h": [
+     "5/13"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.1
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    1,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    2,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.1
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    2,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    3,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.1
+  },
+  {
+   "order": "021",
+   "nu": [
+    1,
+    3,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    0,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 3,
+   "one_in_ideal": false,
+   "polynomial": "h**3*(3 + 2*sqrt(39)*I) + h**2*(-191/39 - 382*sqrt(39)*I/117) + h*(1342/507 + 2684*sqrt(39)*I/1521) - 80/169 - 160*sqrt(39)*I/507",
+   "roots": [
+    "5/9",
+    "6/13",
+    "8/13"
+   ],
+   "modp": {
+    "dim": 3,
+    "one_in_ideal": false,
+    "h": [
+     "5/9",
+     "8/13",
+     "6/13"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.61
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    0,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.31
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    1,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    1,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "120",
+     "nu": [
+      0,
+      2,
+      0
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.84
+  },
+  {
+   "order": "120",
+   "nu": [
+    0,
+    2,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "120",
+   "nu": [
+    0,
+    3,
+    0
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "120",
+   "nu": [
+    0,
+    3,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 29.7
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    1,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "120",
+     "nu": [
+      1,
+      2,
+      0
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.84
+  },
+  {
+   "order": "120",
+   "nu": [
+    1,
+    2,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "120",
+   "nu": [
+    1,
+    3,
+    0
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "120",
+   "nu": [
+    1,
+    3,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.84
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    1,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "120",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    1,
+    1
+   ],
+   "imposed": [
+    {
+     "order": "120",
+     "nu": [
+      2,
+      2,
+      0
+     ]
+    }
+   ],
+   "dim_E_mod_I": 1,
+   "one_in_ideal": false,
+   "polynomial": "h - 11/13",
+   "roots": [
+    "11/13"
+   ],
+   "modp": {
+    "dim": 1,
+    "one_in_ideal": false,
+    "h": [
+     "11/13"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.84
+  },
+  {
+   "order": "120",
+   "nu": [
+    2,
+    3,
+    0
+   ],
+   "imposed": [
+    {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ]
+    }
+   ],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.07
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    2,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    2,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    3,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    2,
+    3,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    0,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.61
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    0,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 3,
+   "one_in_ideal": false,
+   "polynomial": "h**3*(3 + 2*sqrt(39)*I) + h**2*(-4994771/491400 - 4994771*sqrt(39)*I/737100) + h*(2529581/221130 + 2529581*sqrt(39)*I/331695) - 18906481/4422600 - 18906481*sqrt(39)*I/6633900",
+   "roots": [
+    "1",
+    "11/9",
+    "1718771/1474200"
+   ],
+   "modp": {
+    "dim": 3,
+    "one_in_ideal": false,
+    "h": [
+     "11/9",
+     "-394/349",
+     "1"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.31
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    1,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 2,
+   "one_in_ideal": false,
+   "polynomial": "h**2 - 17*h/9 + 8/9",
+   "roots": [
+    "1",
+    "8/9"
+   ],
+   "modp": {
+    "dim": 2,
+    "one_in_ideal": false,
+    "h": [
+     "8/9",
+     "1"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    1,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    2,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    2,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    3,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    3,
+    3,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    0,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 1,
+   "one_in_ideal": false,
+   "polynomial": "h - 15/13",
+   "roots": [
+    "15/13"
+   ],
+   "modp": {
+    "dim": 1,
+    "one_in_ideal": false,
+    "h": [
+     "15/13"
+    ]
+   },
+   "primes": 4,
+   "log10_needed": 28.61
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    0,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.31
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    1,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    1,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    2,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    2,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    3,
+    0
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 0,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 0,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.53
+  },
+  {
+   "order": "021",
+   "nu": [
+    4,
+    3,
+    1
+   ],
+   "imposed": [],
+   "dim_E_mod_I": 4,
+   "one_in_ideal": true,
+   "polynomial": null,
+   "roots": null,
+   "modp": {
+    "dim": 4,
+    "one_in_ideal": true,
+    "h": []
+   },
+   "primes": 4,
+   "log10_needed": 28.45
+  }
+ ],
+ "refinements": {
+  "301": [
+   {
+    "order": "120",
+    "nu": [
+     0,
+     1,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     0,
+     1,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 1,
+    "one_in_ideal": false,
+    "polynomial": "h - 7/13",
+    "roots": [
+     "7/13"
+    ],
+    "modp": {
+     "dim": 1,
+     "one_in_ideal": false,
+     "h": [
+      "7/13"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     0,
+     2,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 2,
+    "one_in_ideal": false,
+    "polynomial": "h**2 - 137*h/117 + 40/117",
+    "roots": [
+     "5/9",
+     "8/13"
+    ],
+    "modp": {
+     "dim": 2,
+     "one_in_ideal": false,
+     "h": [
+      "5/9",
+      "8/13"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     0,
+     2,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     0,
+     3,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     0,
+     3,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 29.7
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     1,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 2,
+    "one_in_ideal": false,
+    "polynomial": "h**2 - 11*h/13 + 30/169",
+    "roots": [
+     "5/13",
+     "6/13"
+    ],
+    "modp": {
+     "dim": 2,
+     "one_in_ideal": false,
+     "h": [
+      "6/13",
+      "5/13"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     1,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     2,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 27.59
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     2,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 3,
+    "one_in_ideal": false,
+    "polynomial": "h**3*(-136867/770 - 136867*sqrt(39)*I/1155) + h**2*(695067312679/1347025680 + 695067312679*sqrt(39)*I/2020538520) + h*(-6043150097279/12123231120 - 6043150097279*sqrt(39)*I/18184846680) + 48561018563/303080778 + 48561018563*sqrt(39)*I/454621167",
+    "roots": [
+     "1",
+     "242805092815/239432939928",
+     "8/9"
+    ],
+    "modp": {
+     "dim": 3,
+     "one_in_ideal": false,
+     "h": [
+      "8/9",
+      "1"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 27.39
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     3,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 2,
+    "one_in_ideal": false,
+    "polynomial": "h**2 - 20*h/9 + 11/9",
+    "roots": [
+     "1",
+     "11/9"
+    ],
+    "modp": {
+     "dim": 2,
+     "one_in_ideal": false,
+     "h": [
+      "11/9",
+      "1"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 27.59
+   },
+   {
+    "order": "120",
+    "nu": [
+     1,
+     3,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.36
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     1,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     1,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     2,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 1,
+    "one_in_ideal": false,
+    "polynomial": "h - 11/13",
+    "roots": [
+     "11/13"
+    ],
+    "modp": {
+     "dim": 1,
+     "one_in_ideal": false,
+     "h": [
+      "11/13"
+     ]
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     2,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.84
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     3,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     2,
+     3,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.84
+   },
+   {
+    "order": "120",
+    "nu": [
+     3,
+     0,
+     1
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.69
+   },
+   {
+    "order": "120",
+    "nu": [
+     3,
+     1,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     3,
+     2,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   },
+   {
+    "order": "120",
+    "nu": [
+     3,
+     3,
+     0
+    ],
+    "imposed": [
+     {
+      "order": "021",
+      "nu": [
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dim_E_mod_I": 0,
+    "one_in_ideal": true,
+    "polynomial": null,
+    "roots": null,
+    "modp": {
+     "dim": 0,
+     "one_in_ideal": true,
+     "h": []
+    },
+    "primes": 4,
+    "log10_needed": 28.07
+   }
+  ]
+ },
+ "pairs": {
+  "211": [
+   {
+    "nu2": [
+     0,
+     2,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        0,
+        2,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.84
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      0,
+      2,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 2,
+     "one_in_ideal": false,
+     "polynomial": "h**2 - 137*h/117 + 40/117",
+     "roots": [
+      "5/9",
+      "8/13"
+     ],
+     "modp": {
+      "dim": 2,
+      "one_in_ideal": false,
+      "h": [
+       "5/9",
+       "8/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 29.7
+    }
+   },
+   {
+    "nu2": [
+     0,
+     2,
+     1
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        0,
+        2,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 1,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 1,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.84
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      0,
+      2,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 29.7
+    }
+   },
+   {
+    "nu2": [
+     0,
+     3,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        0,
+        3,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 2,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 2,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.36
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      0,
+      3,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 29.7
+    }
+   },
+   {
+    "nu2": [
+     0,
+     3,
+     1
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        0,
+        3,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 4,
+     "one_in_ideal": false,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 4,
+      "one_in_ideal": false,
+      "h": null
+     },
+     "primes": 4,
+     "log10_needed": 28.45
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      0,
+      3,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 29.7
+    }
+   },
+   {
+    "nu2": [
+     1,
+     2,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        1,
+        2,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.84
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      1,
+      2,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   },
+   {
+    "nu2": [
+     1,
+     2,
+     1
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        1,
+        2,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 2,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 2,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.36
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      1,
+      2,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   },
+   {
+    "nu2": [
+     1,
+     3,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        1,
+        3,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 2,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 2,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.36
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      1,
+      3,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   },
+   {
+    "nu2": [
+     1,
+     3,
+     1
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        1,
+        3,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 4,
+     "one_in_ideal": false,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 4,
+      "one_in_ideal": false,
+      "h": null
+     },
+     "primes": 4,
+     "log10_needed": 28.45
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      1,
+      3,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.84
+    }
+   },
+   {
+    "nu2": [
+     2,
+     1,
+     1
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   },
+   {
+    "nu2": [
+     2,
+     2,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        2,
+        2,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 1,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 1,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.84
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      2,
+      2,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 1,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 1,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   },
+   {
+    "nu2": [
+     2,
+     3,
+     0
+    ],
+    "on_T_nu": {
+     "order": "021",
+     "nu": [
+      2,
+      1,
+      1
+     ],
+     "imposed": [
+      {
+       "order": "120",
+       "nu": [
+        2,
+        3,
+        0
+       ]
+      }
+     ],
+     "dim_E_mod_I": 2,
+     "one_in_ideal": false,
+     "polynomial": "h - 11/13",
+     "roots": [
+      "11/13"
+     ],
+     "modp": {
+      "dim": 2,
+      "one_in_ideal": false,
+      "h": [
+       "11/13"
+      ]
+     },
+     "primes": 4,
+     "log10_needed": 28.36
+    },
+    "on_T_nu2": {
+     "order": "120",
+     "nu": [
+      2,
+      3,
+      0
+     ],
+     "imposed": [
+      {
+       "order": "021",
+       "nu": [
+        2,
+        1,
+        1
+       ]
+      }
+     ],
+     "dim_E_mod_I": 0,
+     "one_in_ideal": true,
+     "polynomial": null,
+     "roots": null,
+     "modp": {
+      "dim": 0,
+      "one_in_ideal": true,
+      "h": []
+     },
+     "primes": 4,
+     "log10_needed": 28.07
+    }
+   }
+  ]
+ },
+ "pair_nodes": {
+  "211": {
+   "dim": 7,
+   "one_in_ideal": false,
+   "h": null
+  }
+ },
+ "primes": [
+  2097133,
+  2147483579,
+  2147483563,
+  2147483497
+ ],
+ "seconds": 579.9,
+ "source": "computed",
+ "params": {
+  "refine": [
+   [
+    3,
+    0,
+    1
+   ]
+  ],
+  "pairs": [
+   [
+    2,
+    1,
+    1
+   ]
+  ]
+ },
+ "outcomes": {
+  "211": {
+   "pairs": 11,
+   "excluded": 10,
+   "excluded_on_T_nu": 3,
+   "excluded_only_on_T_nu2": 7,
+   "not_excluded": {
+    "220": {
+     "on_T_nu": [
+      "11/13"
+     ],
+     "on_T_nu2": [
+      "11/13"
+     ]
+    }
+   },
+   "per_nu2": [
+    {
+     "nu2": [
+      0,
+      2,
+      0
+     ],
+     "excluded_by": [
+      "on_T_nu"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      0,
+      2,
+      1
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      0,
+      3,
+      0
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      0,
+      3,
+      1
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      1,
+      2,
+      0
+     ],
+     "excluded_by": [
+      "on_T_nu",
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      1,
+      2,
+      1
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      1,
+      3,
+      0
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      1,
+      3,
+      1
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      2,
+      1,
+      1
+     ],
+     "excluded_by": [
+      "on_T_nu",
+      "on_T_nu2"
+     ],
+     "values": null
+    },
+    {
+     "nu2": [
+      2,
+      2,
+      0
+     ],
+     "excluded_by": [],
+     "values": {
+      "on_T_nu": [
+       "11/13"
+      ],
+      "on_T_nu2": [
+       "11/13"
+      ],
+      "pair": [
+       "11/13"
+      ]
+     }
+    },
+    {
+     "nu2": [
+      2,
+      3,
+      0
+     ],
+     "excluded_by": [
+      "on_T_nu2"
+     ],
+     "values": null
+    }
+   ]
+  },
+  "301": {
+   "compatible": 22,
+   "excluded": 16,
+   "polynomials": 6,
+   "leaf_roots": [
+    "1",
+    "11/9",
+    "1718771/1474200"
+   ],
+   "vanish_at_third_root": 0,
+   "refined_values": [
+    "1",
+    "11/9"
+   ],
+   "systems_on_T_nu": 0,
+   "per_nu2": [
+    {
+     "nu2": [
+      0,
+      1,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      0,
+      1,
+      1
+     ],
+     "excluded": false,
+     "roots": [
+      "7/13"
+     ],
+     "vanishes_at": {
+      "1": false,
+      "11/9": false,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      0,
+      2,
+      0
+     ],
+     "excluded": false,
+     "roots": [
+      "5/9",
+      "8/13"
+     ],
+     "vanishes_at": {
+      "1": false,
+      "11/9": false,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      0,
+      2,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      0,
+      3,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      0,
+      3,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      1,
+      1,
+      0
+     ],
+     "excluded": false,
+     "roots": [
+      "5/13",
+      "6/13"
+     ],
+     "vanishes_at": {
+      "1": false,
+      "11/9": false,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      1,
+      1,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      1,
+      2,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      1,
+      2,
+      1
+     ],
+     "excluded": false,
+     "roots": [
+      "1",
+      "242805092815/239432939928",
+      "8/9"
+     ],
+     "vanishes_at": {
+      "1": true,
+      "11/9": false,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      1,
+      3,
+      0
+     ],
+     "excluded": false,
+     "roots": [
+      "1",
+      "11/9"
+     ],
+     "vanishes_at": {
+      "1": true,
+      "11/9": true,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      1,
+      3,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      2,
+      1,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      2,
+      1,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      2,
+      2,
+      0
+     ],
+     "excluded": false,
+     "roots": [
+      "11/13"
+     ],
+     "vanishes_at": {
+      "1": false,
+      "11/9": false,
+      "1718771/1474200": false
+     }
+    },
+    {
+     "nu2": [
+      2,
+      2,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      2,
+      3,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      2,
+      3,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      3,
+      0,
+      1
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      3,
+      1,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      3,
+      2,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    },
+    {
+     "nu2": [
+      3,
+      3,
+      0
+     ],
+     "excluded": true,
+     "roots": null,
+     "vanishes_at": {}
+    }
+   ]
+  }
+ },
+ "code_commit": "pre-release"
+}

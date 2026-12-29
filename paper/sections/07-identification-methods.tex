@@ -1,0 +1,151 @@
+\section{How an identification is proved}\label{sec:identmethods}
+
+Suppose we have constructed an algebra $V$ and believe that it realises a certain candidate.  What must be proved?  First, that $V$ is a VOA in the sense of Section~\ref{sec:background-voa}: this follows from the theorems collected in Section~\ref{sec:identtheorems}, and in some cases from a hypothesis; Section~\ref{sec:identstatus} treats unitarity.  Second, that its vector of characters is the candidate.  The second statement is the subject of the present section.
+
+\paragraph{The idea.}  The candidate consists of infinite series, and we can compute only finitely many coefficients of the characters of $V$.  But by Lemma~\ref{lem:principal} a vector of characters is determined by the way it transforms under $SL_2(\Z)$ and by its principal part, the few terms $q^e$ with $e\le0$.
+Comparing principal parts is a small finite task.  So the real question is whether $V$ is on the modular datum of the candidate.  How we answer it depends on how much the construction tells us about the modules of $V$.  In the \emph{first route} it gives the whole matrix $S$ of $V$, and we compare this with the matrix of the datum.  In the \emph{second route} it gives less.  We recognise the datum in a complete list of modular data, and then the candidate in the finite list of candidates on this datum.  Table~\ref{tab:routes} compares the two.  Section~\ref{sec:identroutes} describes them, and Section~\ref{sec:identhyp} states the two hypotheses.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}\toprule
+ & first route & second route \\\midrule
+candidates & $413$ & $161$ \\
+constructions & tensor products of building blocks; simple-current extensions of such products in which no module is fixed, or in which one factor is an extension by a group of order $2$ with exactly one fixed module and the others have none & all others \\
+what is known of $V$ & the matrix $S$, all characters & $c$, the number of modules, lowest weights modulo $1$, finitely many dimensions \\
+how the datum is found & by comparing the fusion rules and weights & by the completeness of the list of data \\
+hypothesis needed to find the datum & none & Hypothesis~\ref{hyp:atlas}, except for $65$ candidates (Section~\ref{sec:identroutes}) \\\bottomrule
+\end{tabular}
+\caption{The two routes from a constructed VOA $V$ to its characters.}\label{tab:routes}
+\end{table}
+
+\subsection{The two routes}\label{sec:identroutes}
+
+\paragraph{Notation.}  Throughout, $V$ is the constructed VOA and $\mathcal D$ is the modular datum of the candidate, with its central charge $c$.  We write $\rho_{\mathcal D}$ for the representation of $SL_2(\Z)$ that belongs to $\mathcal D$: it sends $\tau\mapsto-1/\tau$ to the matrix $S$ of $\mathcal D$ and $\tau\mapsto\tau+1$ to
+$e^{-2\pi ic/24}T$.  The corresponding representation of $V$ is $\rho_V$, with the matrices $\rho_V(S)$ and $\rho_V(T)$ of Section~\ref{sec:background-characters}.  The theorems (I1)--(I7) cited below
+are stated in Section~\ref{sec:identtheorems}.
+
+\subsubsection*{The first route: the matrix $S$ is computed}
+
+This route applies when $V$ is made from the best-known algebras.  Building blocks (Section~\ref{sec:blocks}) are the affine, lattice and Virasoro algebras, the parafermion algebras, and a few extensions of these.  (The extension $\Ex_{\Z_2}(A_{1,k})$ is one of them, but here we count it among the extensions, because its matrix $S$ is found in Step 2.)  For $218$ candidates $V$ is a tensor product of
+building blocks.  For $195$ others it is the extension of such a product by a group $G$ of simple currents.  The proof has three steps: find $\rho_V(S)$ for the blocks, pass to the extension, and compare with $\mathcal D$.  \voa{14}, treated in Section~\ref{sec:glance-identification}, is an example.
+
+\paragraph{Step 1: the matrices of the blocks.}  For $L_{\mathfrak g}(k)$, $V_L$ and the minimal models $\mathcal M(m+1,m)$ there are classical formulas; (I1) quotes them.  For the parafermion algebras $\mathrm{PF}_k$ and for the extensions $\mathcal M(6,5)_D$ and $\mathcal M(7,6)_D$ of two minimal models by a simple current of order $2$ the matrices are computed in Section~\ref{sec:fixedpointmatrix}.
+
+\paragraph{Step 2: the matrix of the extension.}  Let $V=\Ex_G(A)$, with $A$ a product of blocks.  (If $V$ is itself a product, take $G$ trivial.)  If $G$ is a product of groups that act on disjoint sets of blocks, $V$ is the tensor product of the corresponding extensions, and each factor can be treated alone.  The modules of an
+extension are orbits of modules of $A$ with trivial monodromy charge (Section~\ref{sec:background-extension}).  The only difficulty is a module $M$ that is \emph{fixed} by some simple current $J\ne A$ in $G$, that is, $J\boxtimes M\cong M$.  Its orbit gives several modules of $V$, and $A$ does not tell them apart.
+\begin{itemize}
+\item In $374$ of the $413$ cases no module of trivial monodromy charge is fixed by a non-trivial element of $G$.  Then each simple module of $V$ is the sum of an orbit with $|G|$ different members.  The entry of $\rho_V(S)$ for the orbits of $M$ and $N$ is $|G|$ times the entry of $\rho_A(S)$ for $M$ and $N$, whichever members of the orbits we take (I2)(b).
+\item In the other $39$ cases one of the factors is an extension by a group of order $2$ with exactly one fixed module.  The matrix of this factor is computed in Section~\ref{sec:fixedpointmatrix}.  The other factors have no fixed module and are treated as before, and $\rho_V(S)$ is the tensor product.
+\end{itemize}
+
+\paragraph{Step 3: the comparison with the datum.}  We know the entries of $\rho_V(S)$ only up to a small error, so comparing them with those of $\mathcal D$ would not prove equality.  Fusion coefficients are integers, so they can be compared exactly, and with the twists they determine $S$.  The computation has two halves.
+\begin{enumerate}
+\item It evaluates $\rho_V(S)$ in ball arithmetic (Section~\ref{sec:intro-rests}) with $256$ bits, and, as a control, checks that the matrix is unitary and that $(\rho_V(S)\rho_V(T))^3=\rho_V(S)^2$.  It then computes the fusion coefficients of $V$ by the Verlinde formula.  Each of the resulting balls contains exactly one integer, and this
+  integer is $\ge0$.  So the fusion coefficients are known exactly.
+\item It finds a bijection $f$ between the simple modules of $V$ and the simple objects of $\mathcal D$ with three properties.  It preserves the fusion coefficients.  The lowest weights of $V$ go to those of the candidate.  And under it the first $16$ coefficients of all characters of $V$ are those of the candidate.  The central charges agree as well.
+\end{enumerate}
+
+\paragraph{Conclusion of the first route.}  The fusion coefficients determine the quantum dimensions, because the equations $d_id_j=\sum_kN_{ij}^kd_k$ have only one solution with all $d_i>0$, and the quantum dimensions of $V$ and of $\mathcal D$ are positive.  Fusion coefficients, twists and quantum dimensions together determine the matrix $S$, by the balancing equation~\eqref{eq:background-balancing} (I7).  So $\rho_V(S)$ is the matrix $S$ of $\mathcal D$, when modules and objects
+are matched by $f$.  The weights and the central charges agree, so $\rho_V(T)=\rho_{\mathcal D}(T)$ too.  So $V$ is on the datum $\mathcal D$, and it remains to pass from $16$ coefficients to all.  A candidate is known to us only through finitely many coefficients, so we use the list.  By \eqref{eq:completeness}, the proved completeness of the list of candidates, the vector of characters of $V$ is one of the candidates on $\mathcal D$, up to an automorphism of $\mathcal D$.  The vectors of the enumeration of Section~\ref{sec:cand-complete} are determined by their principal parts, and an automorphism of $\mathcal D$ maps them to vectors of the enumeration.  The first $16$ coefficients contain the principal part.  So the vector of $V$, which has the first $16$ coefficients of the candidate with which we compared, is this candidate.  This argument does not use Hypothesis~\ref{hyp:atlas}.
+
+\subsubsection*{The second route: the datum is recognised by its twists}
+
+For orbifolds, fixed-point subalgebras, commutants, gluings (Section~\ref{sec:background-commutant}), extensions of these, and extensions with more fixed modules or with fixed modules and a larger group, we do not compute the matrix $S$; often the theorems do not determine it.  For these $161$ candidates we use only the following information about the VOA $V$: its central charge $c$, the number $r$ of its simple modules, their lowest weights modulo $1$, and the dimensions of finitely many spaces of given weight.
+
+\paragraph{The argument.}  It has four steps.
+\begin{enumerate}
+\item \emph{$V$ is on one of our data.}  The modules of $V$ form a modular tensor category (I7) with $r\le12$ simple objects and positive quantum dimensions.  By Hypothesis~\ref{hyp:atlas}, stated below, its modular datum is one of the $542$ data that we treat.
+\item \emph{This datum is $\mathcal D$.}  No two of the $542$ data have the same number of simple objects, the same central charge and the same multiset of twists.  This is a finite check.  These three pieces of information are known for $V$ and agree with those of $\mathcal D$, so $V$ is on $\mathcal D$.
+\item \emph{The characters of $V$ are one of our candidates.}  By the completeness statement~\eqref{eq:completeness}, the vector of characters of $V$ is one of the candidates on $\mathcal D$, up to an automorphism of $\mathcal D$.
+\item \emph{A few dimensions single out the right candidate.}  This step is explained below.
+\end{enumerate}
+
+\paragraph{Sixty-five candidates whose datum is computed.}  Suppose that $V$ is an orbifold of an algebra $U$ by a finite group of inner automorphisms, those that come from currents.  Theorem~\ref{thm:innerorb} shows that the module category of $V$ is that of $U$, with the same twists, and that a module of $V$ is attached to each module of $U$.  If the first route applies to $U$, its fusion rules and twists are computed exactly, so the datum of $U$, hence that of $V$, is known and the modules of $V$ are labelled by its objects.  This replaces steps 1 and 2, and Hypothesis~\ref{hyp:atlas} is not used.  It applies to Nos.~\nr{78}, \nr{147}, \nr{160}, \nr{197}, \nr{198}, \nr{268}, \nr{310}, \nr{368}, \nr{372}, \nr{374}, \nr{394}, \nr{487}, \nr{503}, \nr{571} (Section~\ref{sec:orbifolds}) and to \cand{375}, the product of $A_{1,1}$ with \voa{78}.  It does not apply to Nos.~\nr{217} and~\nr{336}, whose $U$ has more fixed modules than the first route can treat.  In the same way the construction gives the category of $V$, and the first route the fusion rules and twists that determine it, for $50$ further candidates.  A commutant in a holomorphic lattice algebra has the category of its partner $W$ with the braiding reversed (Proposition~\ref{prop:commutantmodules}(b)), and the first route covers $W$ for all commutants of Section~\ref{sec:commutants} but Nos.~\nr{261} and~\nr{570}, that is, for $45$ of them.  Lemma~\ref{lem:dualpairs}(a) gives the category of Nos.~\nr{376}, \nr{549} and~\nr{454}, the mirror extension of \cand{398} has that of $G_{2,5}$ (Section~\ref{sec:special}), and the glued algebra of \cand{584} has the product of two centralisers (I4)(a).  In each case the fusion rules and twists match those of $\mathcal D$ under a bijection, which also labels the modules.
+
+\paragraph{Step 4: a few dimensions suffice.}  We could now compare principal parts, but they contain dimensions of lowest spaces in modules other than $V$, which are often harder to find.  The candidates on $\mathcal D$ form a short list, and it is enough to know some dimensions that distinguish them.  For $148$ of the $161$ candidates $\dim V_1$ is enough or nothing is needed.
+
+If dimensions in other modules are needed, there is a small difficulty.  We do not know which module of $V$ corresponds to which simple object of $\mathcal D$, and in step 3 there is the further freedom of an automorphism.  But the correspondence and the automorphism respect the unit object and the twists.  So we sort the objects into classes: the unit forms one class, and for each twist
+the other objects with that twist form a class.  Recall that $h_i^\circ$ is the smallest weight that the twist of the object $i$ allows (Section~\ref{sec:cand-space}).  For some of the classes we compare the multiset of the dimensions that its members have at weight $h_i^\circ$.  If only one candidate on $\mathcal D$ agrees with $V$ in these multisets, it is the vector of characters of $V$, up to a relabelling of the modules.
+
+\paragraph{Example: \voa{40}.}  Here $A=A_{1,1}\otimes\mathrm{PF}_{16}$, and $\Z_8$ is generated by the simple current $L(1)\otimes M^{0,4}$.  (Recall that $\mathrm{PF}_k$ is the commutant of the Heisenberg algebra in $A_{1,k}$.  Its simple modules are written $M^{\lambda,\mu}$: the states of charge $\mu$ in the module $L(\lambda)$ of $A_{1,k}$ are generated by the Heisenberg algebra from a smaller space, essentially $M^{\lambda,\mu}$; see Section~\ref{sec:blocks}.)  Section~\ref{sec:standard} works out the orbits; we quote what we need.  They give six simple modules, with lowest weights $0,\frac19,\frac19,\frac19,\frac13,\frac23$, and $c=\frac83$.  The members of one orbit are fixed by a non-trivial element of the group.  The group has order $8$, not $2$, so
+the example is outside the first route.
+
+Exactly one datum has these numbers, \texttt{B06-00001}.  It carries two candidates, \cand{40} and \cand{41}, and they have the same vacuum character $1+3q+9q^2+\cdots$ (up to the factor $q^{-c/24}$).  But the class of the twist $e^{2\pi i/9}$ has three objects.  The dimensions of their spaces of weight $\frac19$ are $1,1,1$ in \cand{40} and
+$3,0,0$ in \cand{41}.  In the constructed algebra each of the three modules has a one-dimensional space of weight $\frac19$ (Section~\ref{sec:standard}).  So the dimensions are $1,1,1$, and the vector of characters is \cand{40}.
+
+\paragraph{How little is needed.}  Table~\ref{tab:separation} lists what is used in step 4.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r p{7.4cm} p{5.2cm}@{}}\toprule
+candidates & what singles out the candidate on its datum & which \\\midrule
+$75$ & nothing: it is the only candidate on the datum & \\
+$73$ & $n_1=\dim V_1$ & \\
+$4$ & $\dim V_1$ and $\dim V_2$ & \cand{328}, \cand{372}, \cand{374}, \cand{543} \\
+$9$ & for one or more twists, the multiset of the dimensions of the spaces of weight $h_i^\circ$ & \cand{40}, \cand{167}, \cand{198}, \cand{217}, \cand{218}, \cand{280}, \cand{446}, \cand{568}, \cand{572} \\\bottomrule
+\end{tabular}
+\caption{The $161$ candidates of the second route: the dimensions used in step 4.}\label{tab:separation}
+\end{table}
+
+\paragraph{Why the modules and their weights are known.}  The number of modules and their lowest weights modulo $1$ follow from the theorems of the next sections.
+\begin{itemize}
+\item For a simple-current extension one lists orbits (I2)(b), and for a gluing one combines modules of the two factors (I4)(a).
+\item For fixed points one lists the parts of the untwisted and of the twisted modules (I5).
+\item An orbifold by inner automorphisms, that is, products of exponentials $e^{a_{(0)}}$ of zero modes of currents $a$ (I3), has the same category as the algebra we started from (Theorem~\ref{thm:innerorb}).
+\item A commutant in a holomorphic algebra forms a dual pair with its own commutant.  So its modules correspond to those of a known algebra, with opposite weights modulo $1$ (I6)(c).  If the larger algebra is not holomorphic, more has to be said (Lemma~\ref{lem:dualpairs}).
+\end{itemize}
+
+\paragraph{Why these dimensions are known.}  The dimensions of $V_1$ and $V_2$ come from the description of $V$ itself.  In an extension one adds up the dimensions of the summands; in a fixed-point algebra one counts fixed vectors; in an orbifold one also counts the vectors contributed by the twisted modules; and for the commutant of an affine algebra $A$ in a larger algebra $H$, the space $V_1$ consists of the currents of $H$ that commute with those of $A$.
+Sections~\ref{sec:standard}--\ref{sec:special} do this for each construction.
+
+For the nine candidates in the last line of the table we must know dimensions in modules other than $V$.
+\begin{itemize}
+\item \cand{40}, \cand{218}, \cand{280}, \cand{446}, \cand{568} and \cand{572} are simple-current extensions, and (I2)(b) gives their characters.
+\item \cand{198} and \cand{217} are orbifolds by a cyclic group generated by an inner automorphism.  Theorem~\ref{thm:innerorb} gives their characters.
+\item \cand{167} is the commutant $V=\Com(A,H)$ of $A=G_{2,1}^{\otimes3}$ in the holomorphic algebra $H=V_{D_{16}^+}$.  Here $A$ and $V$ form a dual pair, so $H=\bigoplus_iM_i\otimes M'_i$ as in \eqref{eq:background-dualpair}, with each simple module $M'_i$ of $V$ next to a different simple module $M_i$ of $A$.  So decomposing $H$ into $A$-modules gives the
+  dimensions in each $M'_i$.
+\end{itemize}
+
+\paragraph{What this achieves.}  Given Hypothesis~\ref{hyp:atlas} (which the $65$ candidates above do not need), the conclusion is as strong as in the first route: the vector of characters of $V$ is the candidate itself, not only a vector with the same first coefficients.
+
+\subsection{The hypotheses}\label{sec:identhyp}
+
+Two general statements are used by identifications and are not proved.  We state each of them here, with what is known about it.  Appendix~\ref{app:identifications} marks every identification with the ones it uses.
+
+\subsubsection*{The list of modular data is complete}
+
+Step 1 of the second route needs to know that no modular datum is missing from our list.
+
+\begin{hypothesis}[completeness of the Anyon Atlas]\label{hyp:atlas}
+The $614$ data of the Anyon Atlas of Section~\ref{sec:candidates} are the modular data of all modular tensor categories of
+rank at most $12$ with positive quantum dimensions.
+\end{hypothesis}
+
+\paragraph{What it means for a VOA.}  Let $V$ be a VOA of central charge $1<c\le8$ with $2$ to $12$ simple modules.  By (I7) and the hypothesis, $V$ is on one of the $542$ data that we treat.
+
+\paragraph{What is known.}  Ng, Rowell and Wen \cite{NgRowellWen:2023} give a classification of the modular data up to rank $12$ (a preprint), but their list lacks eight unitary data of rank $12$ that the Atlas contains.  The Atlas \cite{AnyonAtlas} is the result of a search and does not claim to be exhaustive.  We know of no VOA with at most twelve simple modules whose modular datum is missing from it.
+
+\paragraph{Where it is used.}  In this part it is used by $96$ of the $161$ identifications of the second route, among them \cand{570}, which also uses Hypothesis~\ref{hyp:commutant} below.  In Part~\ref{part:exotic} it is used for all exotic candidates except \cand{366}.  No exclusion and no proof of uniqueness uses it.  It speaks only of categories, so it applies also to the exotic algebras whose modules are not known to be unitary; their quantum dimensions are positive by Lemma~\ref{lem:ex-posdim}.
+
+\subsubsection*{Certain commutants are \texorpdfstring{$C_2$-cofinite}{C2-cofinite}}
+
+\paragraph{The problem.}  Let $W$ be a strongly rational subalgebra of a VOA $H$.  One expects the commutant $\Com(W,H)$ to be strongly rational too, but this is not known in general.  When $H$ is a lattice algebra, we prove it in many cases (Theorems~\ref{thm:centralizer} and~\ref{thm:cosetchain}).  The proof needs a subalgebra of the commutant that has the same
+conformal vector and is known to be strongly rational.  For twelve identified candidates of this part we know no such subalgebra, and we use a hypothesis.
+
+\begin{hypothesis}\label{hyp:commutant}
+Let $H$ be a simple, strongly rational vertex operator algebra of CFT type with a unitary structure, and $W\subset H$ a unitary subalgebra (Section~\ref{sec:background-voa}) such that $W$ is strongly rational and
+$W=\Com(\Com(W,H),H)$.  Then $\Com(W,H)$ is $C_2$-cofinite.
+\end{hypothesis}
+
+\paragraph{What it gives.}  The condition $W=\Com(\Com(W,H),H)$ says that $W$ is as large as it can be: nothing more commutes with its commutant.  That $W$ is a unitary subalgebra ensures that $\omega_H-\omega_W$ is a conformal vector of the commutant.  The conclusion is only that $\Com(W,H)$ is $C_2$-cofinite.  Its strong rationality then follows from a theorem of McRae \cite[Main Theorem~5]{McRae:2021rat}.  The remaining facts about its modules, such as their number and their weights modulo $1$,
+follow from (I6), in the same way as in Theorems~\ref{thm:centralizer} and~\ref{thm:cosetchain}.
+
+\paragraph{How it is applied.}  In most uses we start from an affine subalgebra $A\subset H$, and $W$ is its double commutant (Section~\ref{sec:background-commutant}), which is a simple-current extension of $A$.  Then $\Com(W,H)=\Com(A,H)$, because $W$ and $A$ have the same conformal vector.
+
+\paragraph{Where it is used.}
+\begin{itemize}
+\item For $11$ commutants of Section~\ref{sec:commutants} that contain no known strongly rational subalgebra with the same conformal vector: \cand{89}, \cand{133}, \cand{159}, \cand{250}, \cand{327}, \cand{332}, \cand{491}, \cand{550}, \cand{551}, \cand{570}, \cand{582}.  Here $H$ is a holomorphic lattice VOA.
+\item For \cand{398}, with $H=G_{2,5}$ (Section~\ref{sec:mirror}).
+\item For the exotic candidate \cand{360}, where $W$ is not affine but the algebra of \cand{359} (Section~\ref{sec:ex360}).
+\item In Part~\ref{part:classification}, for the uniqueness of nine candidates and the second VOA of Nos.~\nr{364} and~\nr{550} (Theorem~\ref{thm:main}(d)).
+\end{itemize}
+
+\paragraph{What is known.}  Mukhi and Rayhaun, in their classification of vertex operator algebras with two simple modules \cite{MukhiRayhaun:2023}, use commutants of the same kind in holomorphic algebras and take them to be strongly rational.  If $H$ is holomorphic and the category of $W$ is pointed, the conclusion holds by the argument of (I6)(e), but none of the commutants listed above is of this kind.

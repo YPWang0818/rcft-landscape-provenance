@@ -1,0 +1,351 @@
+{
+ "source": "converted from the original computation (21-bit primes; see doc/exotic.md, No. 341)",
+ "field": "Q(sqrt5, i)",
+ "kernels": [
+  {
+   "sector": "c",
+   "weight": "3/2",
+   "dim": 1,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 21.41929258711939,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "c",
+   "weight": "5/2",
+   "dim": 2,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 22.81005329627568,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "c",
+   "weight": "7/2",
+   "dim": 4,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 27.723030341080605,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "s",
+   "weight": "3/2",
+   "dim": 1,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 14.417276447653483,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "s",
+   "weight": "5/2",
+   "dim": 2,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 22.489444516625216,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "s",
+   "weight": "7/2",
+   "dim": 4,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 28.450997930991313,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "v",
+   "weight": "3/2",
+   "dim": 1,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 19.574194547105133,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "v",
+   "weight": "5/2",
+   "dim": 2,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 23.76329651272573,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "v",
+   "weight": "7/2",
+   "dim": 4,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 28.095634745050756,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "0",
+   "weight": "2",
+   "dim": 2,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096629
+   ],
+   "log10_product": 50.57246268525272,
+   "log10_bound": 23.917006991904053,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "0",
+   "weight": "3",
+   "dim": 2,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096629
+   ],
+   "log10_product": 50.57246268525272,
+   "log10_bound": 23.841058958158648,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "0",
+   "weight": "4",
+   "dim": 7,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621,
+    2096569
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096569
+   ],
+   "log10_product": 63.21549177668183,
+   "log10_bound": 34.07500303783083,
+   "exact": true,
+   "mismatches_held_out": 0
+  },
+  {
+   "sector": "0",
+   "weight": "5",
+   "dim": 9,
+   "primes": [
+    2097041,
+    2096909,
+    2096881,
+    2096789,
+    2096761,
+    2096741,
+    2096681,
+    2096629,
+    2096621
+   ],
+   "ideals_per_prime": 4,
+   "held_out": [
+    2096621
+   ],
+   "log10_product": 56.893982616679125,
+   "log10_bound": 34.893335808439744,
+   "exact": true,
+   "mismatches_held_out": 0
+  }
+ ],
+ "mod_p_tables": {
+  "2097041": [
+   1,
+   0,
+   2,
+   2,
+   7,
+   9,
+   25,
+   38,
+   79
+  ],
+  "2096909": [
+   1,
+   0,
+   2,
+   2,
+   7,
+   9,
+   25,
+   38,
+   79
+  ]
+ },
+ "note": "ker(T_(1) - n) on the weight-n spaces of Com(H_xi, L_{D4'}(lambda_a) (x) L_G2(1)); every reconstructed vector reduces to the kernel vector at each of the 4 ideals of every prime used, so its residual vanishes there; the residual times a common denominator is an integer of K with conjugates < 10^log10_bound < product of the primes: zero.  mod_p_tables: dim C_n, n <= 8, modulo two prime ideals (upper bounds)"
+}

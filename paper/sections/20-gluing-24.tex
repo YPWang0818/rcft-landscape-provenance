@@ -1,0 +1,496 @@
+\section{Gluing with hosts of central charge \texorpdfstring{$24$}{24}}\label{sec:clgluing24}
+
+For some candidates the only partners that we know have central charge $24-c$.  The hosts are then holomorphic VOAs of central charge $24$.  They are more numerous than those of Section~\ref{sec:clgluing}, and the ideals of $H_1$ can have levels larger than $1$, so we do not enumerate Cartan data.  Instead we use Schellekens' list of the $71$ possible Lie algebras $H_1$ with their levels.  This section classifies ten candidates in this way.  It treats four more with the same tools: Nos.~\nr{246}, \nr{306} and~\nr{309} are reduced to \cand{38}, and for \cand{217} we glue only a part of $V$.
+
+\subsection{The method and the candidates}\label{sec:clhosts24}
+
+\paragraph{Three steps.}  Let $V$ be a VOA on the candidate and $W$ the partner.  By the gluing principle (Section~\ref{sec:gluingstatement}) $V=\Com(W,H)$ and $W=\Com(V,H)$ for a holomorphic $H$ of central charge $24$.  The principle needs a datum that determines its category.  By Theorem~\ref{thm:category} every datum of this section does, except that of \cand{217}, where we assume it (Hypothesis~\ref{hyp:mtc}).
+\begin{enumerate}
+\item Go through Schellekens' list \cite{Schellekens:1993,vanEkerenMoellerScheithauer:2020} and keep the algebras $H_1$ that contain $W_1$ with the right levels.
+\item Among these, keep those for which the centraliser of $W_1$, which is $V_1$, fits the candidate.
+\item Show that only one subalgebra is left, up to automorphisms of $H$.  If there are several of the right type, use that the double commutant must be $W$, so that $H$ contains the simple currents of $W$.
+\end{enumerate}
+
+\paragraph{What is used about $H$.}  We use only the list, and not the theorem that $H_1$ determines $H$ \cite{vanEkerenLamMoellerShimakura:2021}.  Every $H_1$ that remains has rank $24$, so $H$ is the lattice algebra of a Niemeier lattice \cite[Thm.~3]{DongMason:holomorphic}, which is determined by its root system (Section~\ref{sec:extremal}).  As in Section~\ref{sec:building}, we write $V(\mathfrak g)$ for the lattice algebra $H$ with $H_1=\mathfrak g$.
+
+\paragraph{How indices are computed.}  The index of a subalgebra in $\mathfrak{sl}_n$ or $\mathfrak{sp}_{2n}$ is the Dynkin index of the vector representation restricted to it.  In $\mathfrak{so}(n)$ it is half of this number (Section~\ref{sec:gluingstep1}), and in $\mathfrak e_7$ it is $\frac1{12}$ of the Dynkin index of the restricted $\mathbf{56}$.
+
+\begin{theorem}\label{thm:clgluing24}
+Each of the $14$ candidates of Table~\ref{tab:cl24} has exactly one VOA.
+\end{theorem}
+
+\noindent That there is \emph{at most} one is proved without a hypothesis, with three exceptions: \cand{217} uses Hypothesis~\ref{hyp:mtc}, and \cand{306} and \cand{309} use Hypothesis~\ref{hyp:commutant}.  That there is one is the identification, whose hypotheses are listed in Appendix~\ref{app:identifications}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l l l l@{}}\toprule
+candidates & partner $W$ & host & section \\\midrule
+\cand{38} & $E_{8,3}$ & $V(E_{8,1}^3)$ & \ref{sec:cl38} \\\midrule
+\cand{160} & extension of $D_{6,3}\otimes D_{6,1}$ & $V(D_{6,1}^4)$ & \ref{sec:clso3} \\
+\cand{161} & the same & $V(D_{12,1}^2)$ & \ref{sec:clso3} \\
+\cand{365} & $\Ex_{\Z_7}(A_{6,3}\otimes A_{6,1})$ & $V(A_{6,1}^4)$ & \ref{sec:clso3} \\
+\cand{310} & $\Ex_{\Z_2}(D_{8,3})$ & $V(D_{8,1}^3)$, also $V(E_{8,1}^3)$ & \ref{sec:clb10} \\
+\cand{311} & $\Ex_{\Z_2}(D_{8,3})$ & $V(D_{16,1}E_{8,1})$ & \ref{sec:clb10} \\\midrule
+\cand{249} & $\Ex_{\Z_2}(C_{3,3}\otimes E_{7,1})$ & $V(A_{17,1}E_{7,1})$ & \ref{sec:clnine} \\
+\cand{250} & the same & $V(D_{10,1}E_{7,1}^2)$ & \ref{sec:clnine} \\
+\cand{288} & $G_{2,1}\otimes{}$extension of $A_{3,3}\otimes D_{7,1}$ & $V(D_{10,1}E_{7,1}^2)$ & \ref{sec:cltwoninefive} \\
+\cand{292} & $F_{4,1}\otimes{}$the same extension & $V(D_{10,1}E_{7,1}^2)$ & \ref{sec:cltwoninefive} \\\midrule
+\cand{246}, \cand{306}, \cand{309} & \multicolumn{2}{l}{(reduced to \cand{38})} & \ref{sec:cl249} \\\midrule
+\cand{217} & $\Ex_{\Z_3}(A_{8,3})$, for a commutant in $V$ & $V(A_{8,1}^3)$ or $V(E_{8,1}^3)$ & \ref{sec:cl219} \\\bottomrule
+\end{tabular}
+\caption{The candidates classified by gluing with hosts of central charge $24$.}\label{tab:cl24}
+\end{table}
+
+\subsection{Three copies of \texorpdfstring{$E_8$}{E8}: No.~38}\label{sec:cl38}
+
+\paragraph{The partner of \voa{38}.}  The candidate has $c=\frac{16}{11}$ and $n_1=0$, and its datum is \texttt{B05-00018}.  The partner is $E_{8,3}$.
+\begin{itemize}
+\item The central charges add up to $24$.
+\item $E_{8,3}$ has five modules, of weights $0,\frac{10}{11},\frac{16}{11},\frac{20}{11},\frac{24}{11}$.  Their negatives modulo $1$ are the weights of \texttt{B05-00018}.
+\item The fusion rules, computed exactly by a sum over the affine Weyl group of $\mathfrak e_8$, are those of the datum.
+\end{itemize}
+
+\paragraph{The embedding.}  In Schellekens' list $\mathfrak e_8$ embeds only into the ideals $E_{8,1}$ and $E_{8,2}$, with index $1$, and $E_{8,2}$ occurs only in the algebra $E_{8,2}B_{8,1}$.  (The smallest non-trivial representation of $\mathfrak e_8$ has dimension $248$, which is too large for the classical ideals.)  To reach level $3$ we therefore need three ideals $E_{8,1}$.  So $H_1=E_{8,1}^3$, $H=V_{E_8}^{\otimes3}$, and $\mathfrak e_8$ is the diagonal of the three copies.  All automorphisms of $\mathfrak e_8$ are inner, so the diagonal is unique up to automorphisms.  Hence \cand{38} has exactly one VOA, $\Com(E_{8,3},V_{E_8}^{\otimes3})$.
+
+The identification constructs a VOA on \cand{38} as $\Ex_{\Z_3}(\mathrm{PF}_9)$, the parafermion algebra $\mathrm{PF}_9$ extended by a simple current of order $3$.  By uniqueness it is this commutant, which is therefore strongly rational without Hypothesis~\ref{hyp:commutant}.
+
+\subsection{Four equal blocks: Nos.~160, 161 and 365}\label{sec:clso3}
+
+\paragraph{The common pattern.}  For these candidates the host contains the affine algebra of four equal \emph{blocks}: $D_{6,1}^{\otimes4}$ for Nos.~\nr{160} and~\nr{161}, and $A_{6,1}^{\otimes4}$ for \cand{365}.  The currents of the partner are two copies of the Lie algebra of a block, one of level $3$ and one of level $1$.  The second copy fills one block and the first is the diagonal of the other three.  The host is a sum of products of four modules of the blocks, so it is described by a \emph{glue code}, the group of the words of length $4$ that occur.  The partner contains certain simple currents, and this restricts the diagonal.
+
+\paragraph{The partner of Nos.~\nr{160} and~\nr{161}.}  The datum of $\Ex_{\Z_2}(A_{1,24})$ is that of these two candidates.  So their partner $W$ is the algebra $P$ of Corollary~\ref{cor:so3} with $(n,m,r)=(24,12,12)$, the commutant of $\Ex_{\Z_2}(A_{1,24})$ in $V(D_{24,1})$ ($V_{D_{24}^+}$ there).  It is the extension of $D_{6,3}\otimes D_{6,1}$ by the simple currents
+\[
+  (3\omega_1,\omega_1)\ \text{of weight }2\qquad\text{and}\qquad(3\omega_6,\omega_6)\ \text{of weight }3 .
+\]
+Here $(\lambda,\mu)$ stands for $L(\lambda)\otimes L(\mu)$, $\omega_1$ is the highest weight of the vector representation of $\mathfrak{so}(12)$ and $\omega_6$ that of a half-spin representation.
+\begin{itemize}
+\item \emph{They occur in $W$.}  The currents $\mathfrak{so}(12)\oplus\mathfrak{so}(12)$ of $W$ act on $\C^{48}=(\C^3\otimes\C^{12})\oplus\C^{12}$.  Write this space as four orthogonal copies of $\C^{12}$, three from $\C^3\otimes\C^{12}$ and the last summand.  Let $\pm\varepsilon_1,\dots,\pm\varepsilon_6$ be the weights of $\C^{12}$, with $\varepsilon_i$ orthonormal, so that $\omega_1=\varepsilon_1$ and $\omega_6=\frac12(\varepsilon_1+\dots+\varepsilon_6)$.  For the first simple current let $x$ be the sum of the weights $\varepsilon_1$ of the four copies, of norm $4$; for the second, half the sum of the weights $\varepsilon_1,\dots,\varepsilon_6$ of all four copies, of norm $\frac{24}4=6$.  Then $e^x$ has the highest weight of the simple current, and its conformal weight $2$ or $3$ is the lowest weight of the simple current.  By Lemma~\ref{lem:extremal} the simple current lies in the double commutant $W$.
+\item \emph{There is nothing more in $W$.}  The extension by these simple currents has the global dimension $223.68\dots$, which is that of $\Ex_{\Z_2}(A_{1,24})$, hence of $W$.  Any further extension would divide it by at least $4$.  (An extension of quantum dimension $\delta$ divides the global dimension by $\delta^2$, and a proper one has $\delta\ge2$, since each added module has dimension at least $1$.)
+\end{itemize}
+
+\subsubsection*{Nos.~160 and 161}
+
+\paragraph{Step 1: the host.}  We need an $\mathfrak{so}(12)$ of level $3$ and a commuting $\mathfrak{so}(12)$ of level $1$ in $H_1$.  Going through Schellekens' list and comparing levels and dimensions, one finds three algebras that contain such a pair:
+\begin{center}\small
+\begin{tabular}{@{}l c c c@{}}\toprule
+$H_1$ & $D_{24,1}$ & $D_{12,1}^2$ & $D_{6,1}^4$ \\\midrule
+dimension of the centraliser & $3$ & $1$ & $0$ \\\bottomrule
+\end{tabular}
+\end{center}
+This dimension is $n_1$.  The first host belongs to \cand{162}, which has the same datum and is classified by its currents (Section~\ref{sec:clcurrent}).  So $H=V(D_{6,1}^4)$ for \voa{160}, with $n_1=0$, and $H=V(D_{12,1}^2)$ for \voa{161}, with $n_1=1$.
+
+\paragraph{Step 2: the subalgebras lie in four blocks.}  Both hosts contain $D_{6,1}^{\otimes4}$.  We show that, up to conjugation, both $\mathfrak{so}(12)$ lie in these blocks.
+\begin{itemize}
+\item In $V(D_{6,1}^4)$ the blocks are the ideals of $H_1$.  An $\mathfrak{so}(12)$ projects to each of them by zero or by an isomorphism, so it has index at most $1$ in each.
+\item In $V(D_{12,1}^2)$ the ideals are two $\mathfrak{so}(24)$.  The only non-trivial irreducible representation of $\mathfrak{so}(12)$ of dimension at most $24$ is $\C^{12}$.  So each $\C^{24}$ contains at most two copies of $\C^{12}$, and the indices $3$ and $1$ require four copies altogether.  Hence each $\C^{24}$ is the sum of two copies of $\C^{12}$, both from the $\mathfrak{so}(12)$ of level $3$ or one from each.  Two copies from the same $\mathfrak{so}(12)$ can be chosen orthogonal: the space that counts them carries a non-degenerate symmetric form, and an orthonormal basis of it splits $\C^{24}$.  So in both cases the image lies in $\mathfrak{so}(12)\oplus\mathfrak{so}(12)\subset\mathfrak{so}(24)$.
+\end{itemize}
+So an embedding is given by the block that contains the $\mathfrak{so}(12)$ of level $1$, and, for each block, by whether the identification of $\mathfrak{so}(12)$ with the block is composed with the outer automorphism.  The subalgebra does not change if the outer automorphism is applied in the single block (the one with level $1$), or in the three others at once.  So there are $4\cdot2^2=16$ subalgebras.
+
+\paragraph{Step 3: the simple currents of the partner.}  Denote the four modules of $D_{6,1}$ by $\mathsf O$ (the algebra), $\mathsf V$ (the vector module), $\mathsf S$ and $\mathsf C$ (the half-spin modules).  The outer automorphism exchanges $\mathsf S$ and $\mathsf C$.  Each of the two hosts has its own glue code of $16$ words:
+\begin{itemize}
+\item for $V(D_{6,1}^4)$, the four words with equal letters and the $12$ even permutations of $\mathsf O\mathsf S\mathsf V\mathsf C$;
+\item for $V(D_{12,1}^2)$, with two blocks in each $\mathfrak{so}(24)$, the words whose halves are both in $\{\mathsf{OO},\mathsf{VV}\}$ or both in $\{\mathsf{SC},\mathsf{CS}\}$, or one in $\{\mathsf{SS},\mathsf{CC}\}$ and the other in $\{\mathsf{OV},\mathsf{VO}\}$.
+\end{itemize}
+Which words does the partner need?
+
+A vector of weight $\nu$ in a module of $D_{6,1}$ has conformal weight at least $|\nu|^2/2$.  In the first simple current, the vector of weight $(3\omega_1,\omega_1)$ has weights $\nu_1,\nu_2,\nu_3$ in the three blocks of the diagonal, with sum $3\omega_1$ (up to the outer automorphisms), and the weight $\omega_1$ in the fourth.  So its conformal weight is at least $\frac12(|\nu_1|^2+|\nu_2|^2+|\nu_3|^2+1)$.  For a given sum the first three norms together are smallest when the $\nu_i$ are equal, and $|\omega_1|^2=1$.  So the conformal weight is at least $2$, and it is $2$ only if $\nu_1=\nu_2=\nu_3=\omega_1$.  So the glue code must contain the word $(\mathsf V,\mathsf V,\mathsf V,\mathsf V)$.  In the same way, the second simple current requires the word that has $\mathsf S$ in every block, with $\mathsf C$ instead in the blocks where the outer automorphism is used.  In the single block we are free to use it.
+
+\paragraph{Step 4: one orbit.}  Both codes contain $\mathsf{VVVV}$.  The words in $\mathsf S$ and $\mathsf C$ alone are $\mathsf{SSSS}$ and $\mathsf{CCCC}$ in the first code, and four words in the second.  Up to the outer automorphisms that do not matter, the first code allows one subalgebra for each position of the single block, and the second two.  So $4$ of the $16$ subalgebras pass in $V(D_{6,1}^4)$ and $8$ in $V(D_{12,1}^2)$.  The automorphisms of the glue code are permutations of the blocks combined with outer automorphisms, and they lift to automorphisms of $H$.  The subalgebras that pass form one orbit under them:
+\begin{itemize}
+\item In $V(D_{6,1}^4)$ the four subalgebras differ only in the position of the single block, and the even permutations of the blocks preserve the code.
+\item In $V(D_{12,1}^2)$ the exchange of the two blocks of one $\mathfrak{so}(24)$ and the exchange of the two $\mathfrak{so}(24)$ preserve the code.  They move the single block to every position.  The first one, applied to the $\mathfrak{so}(24)$ without the single block, exchanges $\mathsf{SC}$ and $\mathsf{CS}$ there, and so the two subalgebras with the same single block.
+\end{itemize}
+So \cand{160} and \cand{161} have exactly one VOA each.
+
+\subsubsection*{\texorpdfstring{\voa{365}}{No. 365}}
+
+The partner is $\Ex_{\Z_7}(A_{6,3}\otimes A_{6,1})$, the extension by the simple current $(3\omega_1,\omega_2)$, of conformal weight $\frac97+\frac57=2$; here $\omega_j$ is the highest weight of $\textstyle\bigwedge^j\C^7$.  Its central charge is $\frac{72}5+6=24-\frac{18}5$, and its datum, compared as in Section~\ref{sec:gluingstatement}, is the complex conjugate of \texttt{B12-00069}, the datum of the candidate.
+
+\paragraph{The host.}  It needs an $\mathfrak{sl}_7$ of level $3$ and a commuting $\mathfrak{sl}_7$ of level $1$.  Going through Schellekens' list, one finds that only $H_1=A_{6,1}^4$ contains them.  So $H=V(A_{6,1}^4)$.
+
+\paragraph{The subalgebra.}  One block contains the $\mathfrak{sl}_7$ of level $1$, and the $\mathfrak{sl}_7$ of level $3$ is the diagonal of the other three, up to outer automorphisms.  As before there are $4\cdot2^2=16$ subalgebras.
+
+The modules of $A_{6,1}$ are labelled by $\Z_7$, where $L(\omega_j)$ has the label $j$, so the glue code consists of words in $\Z_7$.  It is generated by $(1,2,1,6)$ and the cyclic permutations of its last three entries.  By the bound on conformal weights of Step 3, a vector of the highest weight of the simple current must have the weight $\omega_1$ in each block of the diagonal and $\omega_2$ in the single block, up to duality.  So the code must contain a word that is $\pm1$ at the three blocks and $\pm2$ at the single block.  The signs at the three blocks are given by the outer automorphisms.  The sign at the single block is free, because the outer automorphism there does not change the subalgebra.  For each position of the single block there is one such word up to sign, for example $(5,1,1,1)$ for the first position and $(1,2,1,6)$ for the second.  So four subalgebras pass, and the $24$ automorphisms of the glue code permute them transitively.  So there is exactly one VOA.
+
+\subsection{The datum \texttt{B10-00303}: Nos.~310 and 311}\label{sec:clb10}
+
+\paragraph{The datum \texttt{B10-00303} and its partner.}  Section~\ref{sec:gluing24} treated this datum, with $c=\frac{48}{17}$, and excluded one vector of characters on it.  Its partner is $W=L(0)\oplus L(3\omega_8)$, the extension of $A=D_{8,3}$ by a simple current of weight $3$, with $\omega_7$ and $\omega_8$ the highest weights of the half-spin representations.  The vectors of characters are described by $(n_1;a,b)$, where $a$ and $b$ are the dimensions of the spaces of weight $\frac2{17}$ in the two modules of $V$ of this weight modulo $1$ (Table~\ref{tab:b10vectors}).
+
+\paragraph{Which module is which.}  We now distinguish these two modules.  One is paired in \eqref{eq:gluing} with the $W$-module of lowest weight $\frac{15}{17}$, and $a$ belongs to it.  The other is paired with the $W$-module of lowest weight $\frac{32}{17}$, and $b$ belongs to it.  So $(0;3,0)$ and $(0;0,3)$ describe the same candidate, glued in different ways.
+
+\begin{proposition}\label{prop:b10hosts}
+Let $V$ be a VOA on the datum \texttt{B10-00303} with $c=\frac{48}{17}$.  Then $V=\Com(D_{8,3},H)$, where $H$ is the lattice vertex operator algebra of the Niemeier lattice with root system $D_{24}$, $D_{16}E_8$, $D_8^3$ or $E_8^3$.  The subalgebra $\mathfrak{so}(16)\subset H_1$ of level $3$ is the diagonal of the three summands of
+$\mathfrak{so}(16)^{\oplus3}\subset H_1$, up to outer automorphisms of the summands: it consists of the elements $(\phi_1(x),\phi_2(x),\phi_3(x))$, where each $\phi_i$ is the identity or an outer automorphism of $\mathfrak{so}(16)$.  In each of the four hosts exactly one class of such subalgebras, up to automorphisms of $H$, has a double commutant that contains $L(3\omega_8)$.  The commutants of these four classes have the values $(n_1;a,b)$ of Table~\ref{tab:gluing24}.
+\end{proposition}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{l c l}\toprule
+currents $H_1$ of the host & $(n_1;a,b)$ & candidate with these values \\\midrule
+$D_{24,1}$ & $(3;0,0)$ & \cand{312} \\
+$D_{16,1}E_{8,1}$ & $(1;1,1)$ & \cand{311} \\
+$D_{8,1}^3$ & $(0;0,3)$ & \cand{310} \\
+$E_{8,1}^3$ & $(0;3,0)$ & \cand{310} \\\bottomrule
+\end{tabular}
+\caption{The subalgebras $\mathfrak{so}(16)$ of level $3$ whose double commutant contains $L(3\omega_8)$.}\label{tab:gluing24}
+\end{table}
+
+\begin{proof}
+By \eqref{eq:doublecom}, $V=\Com(A,H)$ for a holomorphic $H$ of central charge $24$ and a subalgebra $\mathfrak{so}(16)\subset H_1$ of level $3$ whose double commutant is $W$.  In particular $H$ contains a highest-weight vector of $\mathfrak{so}(16)$ of weight $3\omega_8$ and conformal weight $3$.  (Or of weight $3\omega_7$; the two are exchanged by the outer automorphism of
+$\mathfrak{so}(16)$.)  We use this vector to reduce the list of hosts.
+
+\emph{Step 1: the possible hosts.}  The non-trivial irreducible representations of $\mathfrak{so}(16)$ have dimension $16$ (the vector representation) or at least $120$.  The classical ideals on the list have vector representations of dimension at most $48$, so the vector representation of such an ideal restricts to copies of the $16$-dimensional representation and trivial ones.  Since the total is $3$, a non-trivial projection to a simple ideal is one of these:
+\begin{itemize}
+\item $p$ copies of the vector representation and trivial ones, into an ideal of type $D_n$ or $B_n$, of index $p$;
+\item the same into an ideal of type $A_n$, of index $2p$;
+\item the subalgebra $D_8\subset E_8$ with the same Cartan subalgebra, of index $1$.
+\end{itemize}
+Ideals of type $C_n$ do not occur, since there the number of copies is even and the index would be at least $4$; and no exceptional algebra other than $E_8$ contains $\mathfrak{so}(16)$.
+Going through Schellekens' list, the total $3$ is possible only for
+$D_{24,1}$, $D_{16,1}E_{8,1}$, $D_{8,1}^3$, $E_{8,1}^3$, $A_{15,1}D_{9,1}$ and $E_{8,2}B_{8,1}$.
+
+\emph{Step 2: two of them do not contain the simple current $L(3\omega_8)$.}  In the module $L(\lambda)$ of an affine algebra at level $k$, a vector of weight $\mu$ has conformal weight at least $h_\lambda+\bigl((\mu,\mu)-(\lambda,\lambda)\bigr)/2k$ \cite{Kac:1990}.  Apply this to the affine algebras of $H_1$ and to all weights $\mu$ of $H_1$ that restrict to the weight $3\omega_7$ or $3\omega_8$ of $\mathfrak{so}(16)$ (these two have norm $18$), and take the
+smallest value of the bound.  The host is a sum of modules of the affine algebra of $H_1$ whose lowest weights are integers, so we let the module run over all of these.  The bound is at least $\frac{13}4$ for $A_{15,1}D_{9,1}$, and at least $\frac72$ for $E_{8,2}B_{8,1}$.  Both are larger than $3$.  So $L(3\omega_8)\not\subset H$ for these two.
+
+\emph{Step 3: the four lattice hosts.}  The other four are the vertex operator algebras of the Niemeier lattices with root systems $D_{24}$, $D_{16}E_8$, $D_8^3$ and $E_8^3$.  In each of them Step 1 leaves one way to reach the total $3$: three copies of the vector representation in $D_{24}$; two copies in $D_{16}$ and $D_8\subset E_8$; one copy in each $D_8$; and $D_8\subset E_8$ in each $E_8$.  If the vector representation $\C^{2n}$ of an ideal of type $D_n$ restricts to $p$ copies of $\C^{16}$ and trivial ones, these copies can be chosen orthogonal, as in Section~\ref{sec:clso3}.  So the projection lies diagonally in the sum $\mathfrak{so}(16)^{\oplus p}$ of the orthogonal algebras of these copies, whose roots form a subsystem $D_8^p$ of $D_n$.  In $E_8$ the image has full rank, so it is the algebra of a root subsystem $D_8$.  These subsystems are unique up to the Weyl group, which acts by inner automorphisms.  Together they form a sublattice $D_8^3$ of the root lattice of $H$, and $\mathfrak{so}(16)$ maps isomorphically to each of its three summands $\mathfrak{so}(16)$.  Each of these maps is an inner automorphism of $\mathfrak{so}(16)$, possibly composed with the outer one, and inner automorphisms of the summands are automorphisms of $H$.  So the subalgebra $\mathfrak{so}(16)$ is the diagonal of the three $\mathfrak{so}(16)$ of $D_8^3$, up to the outer automorphism in each.  The outer automorphism in all three at once does not change the subalgebra, so the $2^3$ choices give four
+subalgebras for each $H$, sixteen in all.
+
+\emph{Step 4: the numbers.}  For each of the sixteen we compute, from the character of $H$ refined by the Cartan subalgebra as in \eqref{eq:refined}, the numbers of highest-weight vectors for the affine algebra $D_{8,3}$ (that is, of lowest states of modules $L(\lambda)$) with given weight $\lambda$ in $H_1$, $H_2$ and $H_3$.  By \eqref{eq:gluing}, a state of weight $h$ in $M_i$ times the highest-weight vector of $L(\lambda)\subset M_i'$ is such a vector, of conformal weight $h+h_\lambda$.  So these numbers count states of the $V$-modules.  Those that we need are:
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}\toprule
+number & weight $\lambda$ and its $h_\lambda$ & space \\\midrule
+$n_1$ & $0$, \ $h=0$ & $H_1$ \\
+$a$ & $\omega_8$, \ $h=\frac{15}{17}$ & $H_1$, since $\frac2{17}+\frac{15}{17}=1$ \\
+$b$ & $2\omega_7$, \ $h=\frac{32}{17}$ & $H_2$, since $\frac2{17}+\frac{32}{17}=2$ \\
+occurrence of $L(3\omega_8)$ & $3\omega_8$, \ $h=3$ & $H_3$ \\\bottomrule
+\end{tabular}
+\end{center}
+By Lemma~\ref{lem:extremal}, $L(3\omega_8)$ lies in the double commutant exactly when the last number is not $0$.  For $a$ and $b$ we used that $L(\omega_8)$ and $L(2\omega_7)$ belong to the two $W$-modules of lowest weights $\frac{15}{17}$ and $\frac{32}{17}$.
+
+\emph{Step 5: the classes.}  Among the four subalgebras of a host, the number of those for which the simple current $L(3\omega_8)$ (or $L(3\omega_7)$, which is the same after renaming) occurs is four for $D_{24}$, two for $D_{16}E_8$, and one for each of $D_8^3$ and $E_8^3$.  So for $D_8^3$ and $E_8^3$ nothing is left to identify.  An element of $SO(32)$ or $SO(48)$ can act as an outer automorphism on two of the $\mathfrak{so}(16)$ at once, since its determinant is $(-1)(-1)=1$, and it gives an automorphism of $H$.  In $D_{16}E_8$ this exchanges the two subalgebras.  In $D_{24}$ it can be done for any two of the three summands, and the change in all three does nothing, so all four subalgebras are exchanged.  So in each host these subalgebras form one class under automorphisms of $H$, and they give the values of Table~\ref{tab:gluing24}.
+\end{proof}
+
+\paragraph{The count.}  By Proposition~\ref{prop:b10hosts} each host gives at most one VOA.  The host $V(D_{24,1})$ belongs to \cand{312}, which is classified by its currents (Section~\ref{sec:clcurrent}).  Only the host $V(D_{16,1}E_{8,1})$ gives \voa{311}, so there is exactly one VOA on this candidate.
+
+\paragraph{\voa{310}.}  It occurs for two hosts: $V(D_{8,1}^3)$ with $(a,b)=(0,3)$, and $V(E_{8,1}^3)$ with $(a,b)=(3,0)$.  They give the same VOA, because one VOA can be glued with the partner in two ways:
+\begin{enumerate}
+\item The algebra $\Ex_{\Z_2}(A_{1,32})$ has an automorphism that is $1$ on $L(0)$ and $-1$ on $L(32)$.  It exchanges the two modules that come from $L(16)$ (both are $L(16)$ as modules of $A_{1,32}$, and they differ by the sign with which the fields of $L(32)$ act), and these are the two whose weight is $\frac2{17}$ modulo $1$.  So it induces a braided equivalence of the category with itself that exchanges the two objects.
+\item By Theorem~\ref{thm:category} every VOA $V$ on the datum has this category, so the category of $V$ has such an autoequivalence as well.
+\item Gluing pairs the modules of $V$ with those of the partner.  Compose this pairing with the autoequivalence.  The result is a second gluing of the same $V$, in which $a$ and $b$ are exchanged.
+\end{enumerate}
+So every VOA $V$ on \cand{310} is also the commutant of the partner in $V(E_{8,1}^3)$.  There the subalgebra is unique.  Hence there is exactly one VOA.
+
+\subsection{An ideal \texorpdfstring{$E_7$}{E7} in the host: Nos.~249 and 250}\label{sec:clnine}
+
+\paragraph{The candidates and their partner.}  Both \voa{249} and
+\voa{250} have $c=8$.  They lie on the datum of type $Sp(6)_3/\Z_2$ in Table~\ref{tab:category} (the modules of $C_{3,3}$ whose highest weights lie in the root lattice).  The partner is $\Ex_{\Z_2}(C_{3,3}\otimes E_{7,1})$, the extension by the simple current $(3\omega_3,\mathbf{56})$, where $\omega_3$ is the highest weight of the $14$-dimensional representation $\mathbf{14}'$ of $\mathfrak{sp}_6$ in $\textstyle\bigwedge^3\C^6$.  Its conformal weight is $\frac94+\frac34=3$.  This extension has the same datum (compared as in Section~\ref{sec:gluingstatement}), which is equal to its complex conjugate, so the extension is indeed a partner.
+
+\paragraph{Step 1: the $\mathfrak e_7$ of the partner is an ideal $E_{7,1}$ of $H_1$.}  The smallest non-trivial representation of $\mathfrak e_7$ is the $\mathbf{56}$, and the vector representations of the classical ideals in the list have dimension at most $48$.  So an $\mathfrak e_7$ of level $1$ lies only in an ideal $E_{7,1}$ or $E_{8,1}$.
+
+Suppose that it lies in an $E_{8,1}$.  This ideal generates a copy of $V_{E_8}$, which is holomorphic, so $H=V_{E_8}\otimes\Com(V_{E_8},H)$.  The centraliser of $\mathfrak e_7$ in this $E_{8,1}$ is an $\mathfrak{sl}_2$ of level $1$, and the $\mathbf{56}$ of $\mathfrak e_7$ is paired with the module of weight $\frac14$ of this $A_{1,1}$.  The projection of $\mathfrak{sp}_6$, of dimension $21$, to $\mathfrak{sl}_2$ is zero.  Now the simple current $(3\omega_3,\mathbf{56})$ of $W$ occurs in $H$ in weight $3$.  So the module $L(3\omega_3)$ would have to occur in the other tensor factor $\Com(V_{E_8},H)$, in weight at most $3-\frac34-\frac14=2$.  This is impossible, since its lowest weight is $\frac94$.
+
+So $H_1$ has an ideal $E_{7,1}$.  The only algebras of the list with such an ideal are $A_{17,1}E_{7,1}$ and $D_{10,1}E_{7,1}^2$.
+
+\paragraph{Step 2: the $\mathfrak{sp}_6$ of level $3$.}  It commutes with this $\mathfrak e_7$, so it lies in the other ideals of $H_1$.
+
+\emph{The host $V(A_{17,1}E_{7,1})$.}  The only representation of $\mathfrak{sp}_6$ of dimension $18$ and index $3$ is $\C^6\otimes\C^3$.  The centraliser is $\mathfrak{sl}_3$, at level $6$, of dimension $8$.
+
+\emph{The host $V(D_{10,1}E_{7,1}^2)$.}  Now $\mathfrak{sp}_6$ lies in $\mathfrak e_7\oplus\mathfrak{so}(20)$, where $\mathfrak e_7$ is the second ideal $E_{7,1}$, and its two indices, in this order, add up to $3$.  The irreducible representations of $\mathfrak{sp}_6$ of dimension at most $20$ are $\C^6$ (symplectic, Dynkin index $1$), $\mathbf{14}\subset\textstyle\bigwedge^2\C^6$ (orthogonal, Dynkin index $4$) and $\mathbf{14}'$ (symplectic, Dynkin index $5$).  In an orthogonal representation the symplectic ones occur an even number of times.
+\begin{itemize}
+\item \emph{The indices are $(1,2)$ or $(3,0)$.}  Index $3$ in $\mathfrak{so}(20)$ is impossible, because the smallest orthogonal representation with this index is $\mathbf{14}\oplus2\cdot\C^6$, of dimension $26$.  So the projection to $\mathfrak e_7$ is not zero.  Restrict the $\mathbf{56}$ of $\mathfrak e_7$ to $\mathfrak{sp}_6$.  Its Dynkin index is $12$ times the index of $\mathfrak{sp}_6$ in $\mathfrak e_7$, and the $56$-dimensional representations of $\mathfrak{sp}_6$ that can occur (symplectic, with Dynkin index a multiple of $12$; now $\mathbf{21}$ and $S^3\C^6$ are available as well) have Dynkin index $12$ or $36$.  So the index in $\mathfrak e_7$ is $1$ or $3$.
+\item \emph{The indices $(3,0)$.}  The centraliser contains $\mathfrak{so}(20)$, of dimension $190$.
+\item \emph{The indices $(1,2)$.}  On $\C^{20}$ the subalgebra needs an orthogonal representation of Dynkin index $4$.  Four copies of $\C^6$ have dimension $24>20$, so the only possibility is $\mathbf{14}\oplus6\cdot\mathbf1$, with the centraliser $\mathfrak{so}(6)$, of dimension $15$.  In $\mathfrak e_7$ there are two classes of $\mathfrak{sp}_6$ of index $1$ \cite{Dynkin:1952,Minchenko:2006}.  One is the first factor of $\mathfrak{sp}_6\oplus\mathfrak g_2\subset\mathfrak e_7$, with centraliser $\mathfrak g_2$, of dimension $14$.  The other has the centraliser $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, of dimension $6$.  So the whole centraliser has dimension $29$ or $21$; in the first case it is $G_{2,1}\oplus A_{3,1}$.
+\end{itemize}
+
+\paragraph{Step 3: the dimension $n_1$ decides.}  For \cand{249} it is $8$, which selects $V(A_{17,1}E_{7,1})$.  For \cand{250} it is $29=14+15$, which selects $V(D_{10,1}E_{7,1}^2)$ with the indices $(1,2)$ and the class with centraliser $\mathfrak g_2$.
+
+\paragraph{Step 4: uniqueness.}  In each ideal of $H_1$ the image of $\mathfrak{sp}_6$ is unique up to conjugation: in $\mathfrak{sl}_{18}$ and $\mathfrak{so}(20)$ because the representation is given (conjugation in $SO(20)$ suffices, since $\C^{20}$ has trivial summands and so an element of determinant $-1$ commutes with the subalgebra), and in $\mathfrak e_7$ because the subalgebras with centraliser $\mathfrak g_2$ form one class \cite{Minchenko:2006}.  For \cand{250} the $\mathfrak{sp}_6$ is a diagonal, but all its automorphisms are inner, so the diagonal is unique, as for $\mathfrak f_4$ in the example of \cand{39} (Section~\ref{sec:clgluingexamples}).  An automorphism of $H$ exchanges the two ideals $E_{7,1}$.  So each candidate has exactly one VOA.
+
+\subsection{Three factors to place: Nos.~288 and 292}\label{sec:cltwoninefive}
+
+\paragraph{The partners of \voa{288} and \voa{292}.}  The datum of \cand{288} is that of $\Ex_{\Z_2}(A_{1,12})$ times the datum of $F_{4,1}$, and that of \cand{292} is the same with $G_{2,1}$.  The data of $F_{4,1}$ and $G_{2,1}$ are complex conjugates of each other.  Let $P$ be the algebra of Corollary~\ref{cor:so3} with $(n,m,r)=(16,6,14)$, the commutant of $\Ex_{\Z_2}(A_{1,12})$ in $V_{D_{16}^+}$.  Its currents are $\mathfrak{so}(6)\oplus\mathfrak{so}(14)$ with $\mathfrak{so}(6)\cong\mathfrak{sl}_4$, and it is an extension of $A_{3,3}\otimes D_{7,1}$.  Then $G_{2,1}\otimes P$ is a partner for \cand{288}, and $F_{4,1}\otimes P$ for \cand{292}.  So we have to place
+\[
+  W_1=\mathfrak{sl}_4\oplus\mathfrak{so}(14)\oplus\mathfrak m,\qquad\text{at levels }3,1,1,
+\]
+in $H_1$, with $\mathfrak m=\mathfrak g_2$ for \cand{288} and $\mathfrak m=\mathfrak f_4$ for \cand{292}.  Its centraliser is $V_1$.  For \cand{288} this is $A_{2,1}\oplus C_{3,1}$, the only admissible current algebra; for \cand{292} we use only its dimension $n_1=11$.
+
+\paragraph{Step 1: room for $\mathfrak{so}(14)$.}  An $\mathfrak{so}(14)$ of level $1$ lies in one ideal of level $1$, with index $1$.  In type $A$ its index would be at least $2$, and $\mathfrak e_6$ and $\mathfrak e_7$ contain no $\mathfrak{so}(14)$.  An ideal of type $C$ in the list has rank at most $10$, and $\mathfrak{so}(14)$ has no non-trivial symplectic representation of dimension at most $20$; $F_4$ and $G_2$ are too small.  So the ideal is of type $B$ or $D$ of rank at least $7$, or $E_{8,1}$.  The algebras of the list with such an ideal are
+\begin{equation}\label{eq:roomso14}
+\begin{gathered}
+  A_{11,1}D_{7,1}E_{6,1},\quad D_{8,1}^3,\quad E_{8,2}B_{8,1},\quad A_{15,1}D_{9,1},\quad D_{10,1}E_{7,1}^2,\\
+  D_{12,1}^2,\quad E_{8,1}^3,\quad D_{16,1}E_{8,1},\quad D_{24,1}.
+\end{gathered}
+\end{equation}
+
+\paragraph{Step 2 for \cand{288}: an ideal $E_{7,1}$ that contains $\mathfrak g_2\oplus\mathfrak{sp}_6$.}  The centraliser of $W_1$ is the sum, over the ideals $I$ of $H_1$, of the centralisers in $I$ of the projection $Z$ of $W_1$ to $I$.  So the $C_{3,1}$ of $V_1$ is an ideal $\mathfrak{sp}_6$ of the centraliser of $Z$ in one ideal $I$, of level $1$, where it has index $1$.  The simple factors of $Z$ are images of $\mathfrak{sl}_4$, $\mathfrak{so}(14)$ and $\mathfrak g_2$.  In particular $Z$ has no ideal $\mathfrak{sl}_2$.  By \eqref{eq:roomso14} the ideal $I$ is of type $A$, $B$, $D$ or $E$.
+\begin{itemize}
+\item \emph{Type $A$ is impossible.}  The centraliser of a reductive subalgebra of $\mathfrak{sl}(n)$ is made of algebras $\mathfrak{gl}(m)$, whose simple ideals are of type $A$.
+\item \emph{Types $B$ and $D$ are impossible.}  Write $\C^n=\bigoplus_jM_j\otimes\C^{m_j}$ with irreducible, pairwise inequivalent $Z$-modules $M_j$.  The centraliser is a sum of algebras $\mathfrak{so}(m_j)$, $\mathfrak{sp}(m_j)$ and $\mathfrak{gl}(m_j)$, and $\mathfrak{sp}(m_j)$ occurs when $M_j$ is symplectic.  Then $\C^n$ contains $\dim M_j$ copies of $\C^{m_j}$, so the index of $\mathfrak{sp}(m_j)$ in $\mathfrak{so}(n)$ is $\dim M_j/2$.  Index $1$ requires $\dim M_j=2$, and an irreducible module of dimension $2$ of a semisimple Lie algebra is the $2$-dimensional representation of an ideal $\mathfrak{sl}_2$, which $Z$ does not have.
+\item \emph{$\mathfrak e_6$ and $\mathfrak e_8$ are impossible.}  The centraliser of an $\mathfrak{sp}_6$ of index $1$ is $\mathfrak{sl}_2$, respectively $\mathfrak g_2\oplus\mathfrak{sl}_2$ \cite{Dynkin:1952}, and $Z$ lies in it.  An image of $\mathfrak{sl}_4$ (of dimension $15$) does not fit, so $Z$ is $0$ or $\mathfrak g_2\subset\mathfrak e_8$.  But then the centraliser of $Z$ is $\mathfrak e_6$, $\mathfrak e_8$ or $\mathfrak f_4$, a simple algebra, of which $\mathfrak{sp}_6$ is not an ideal.
+\item \emph{In $\mathfrak e_7$, $Z=\mathfrak g_2$.}  The two classes of $\mathfrak{sp}_6$ of index $1$ have the centralisers $\mathfrak g_2$ and $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ (Section~\ref{sec:clnine}), and $Z$ lies in this centraliser.  Now $Z\ne0$, because otherwise the centraliser of $Z$ is $\mathfrak e_7$, of which $\mathfrak{sp}_6$ is not an ideal.  No non-zero image of $\mathfrak{sl}_4$, $\mathfrak{so}(14)$ or $\mathfrak g_2$ fits into $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$.  So the class is the first one, and $Z=\mathfrak g_2$.
+\end{itemize}
+The only algebra in \eqref{eq:roomso14} with an ideal $E_{7,1}$ is $D_{10,1}E_{7,1}^2$, so $H=V(D_{10,1}E_{7,1}^2)$.
+
+\paragraph{Step 2 for \cand{292}: $\mathfrak f_4$ lies in an ideal $E_{7,1}$.}  The $\mathfrak f_4$ of level $1$ is an ideal $F_{4,1}$ of $H_1$ or lies in an ideal $E_{6,1}$, $E_{7,1}$ or $E_{8,1}$.  It cannot lie in another ideal: in type $A$ its index would be at least $6$ and in types $B$ and $D$ at least $3$, because of its representation of dimension $26$; the ideals of type $C$ in the list have vector representations of dimension at most $20$; and $G_2$ is too small.  The four cases are:
+\begin{center}\small
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{9.3cm}@{}}\toprule
+ideal & centraliser of $\mathfrak f_4$ & verdict \\\midrule
+$F_{4,1}$ & $0$ & does not occur in \eqref{eq:roomso14} \\
+$E_{6,1}$ & $0$ & only in $A_{11,1}D_{7,1}E_{6,1}$; excluded below \\
+$E_{7,1}$ & $\mathfrak{sl}_2$ & only in $D_{10,1}E_{7,1}^2$; the case that remains \\
+$E_{8,1}$ & $\mathfrak g_2$ & neither $\mathfrak{sl}_4$, of dimension $15$, nor $\mathfrak{so}(14)$ fits into $\mathfrak g_2$, so $\mathfrak g_2\subset V_1$, but $\dim\mathfrak g_2=14>11$ \\\bottomrule
+\end{tabular}
+\end{center}
+In $A_{11,1}D_{7,1}E_{6,1}$ the $\mathfrak{so}(14)$ is the ideal $D_{7,1}$, and $\mathfrak{sl}_4$, of level $3$, lies in $\mathfrak{sl}_{12}$.  So $\C^{12}$ is either three copies of $\C^4$ or its dual (centraliser of dimension $8$ if all three agree, $4$ if two agree), or the $6$-dimensional $\textstyle\bigwedge^2\C^4$, one $\C^4$ or its dual and two trivial summands (dimension $5$).  The other ideals contribute nothing to the centraliser, so its dimension is never $11$.  Hence $H=V(D_{10,1}E_{7,1}^2)$.
+
+\paragraph{Step 3: the positions in $D_{10,1}E_{7,1}^2$.}  In both cases $\mathfrak m$ lies in one ideal $E_{7,1}$, which we call the first.
+\begin{itemize}
+\item \emph{$\mathfrak{so}(14)$} lies in $\mathfrak{so}(20)$ and acts on $\C^{20}$ as $\C^{14}\oplus6\cdot\mathbf1$, where $\C^{14}$ is its vector representation.  Its centraliser there is $\mathfrak{so}(6)$.
+\item \emph{$\mathfrak{sl}_4$ is zero in the first $\mathfrak e_7$.}  For \cand{288} it commutes there with $\mathfrak g_2\oplus\mathfrak{sp}_6$, whose centraliser is $0$; for \cand{292} it would lie in the $\mathfrak{sl}_2$ that centralises $\mathfrak f_4$.  So it lies in $\mathfrak{so}(6)$ and the second $\mathfrak e_7$.
+\item \emph{$\mathfrak{sl}_4$ is not zero in $\mathfrak{so}(6)$.}  Otherwise $V_1$ would have an ideal $\mathfrak{so}(6)$.  For \cand{288} it does not, and for \cand{292} $V_1$ would have dimension at least $15+3>11$.  So $\mathfrak{sl}_4$ has index $1$ in $\mathfrak{so}(6)\cong\mathfrak{sl}_4$ and, because its level is $3=1+2$, index $2$ in the second $\mathfrak e_7$.
+\item \emph{Its centraliser in the second $\mathfrak e_7$ is $\mathfrak{sl}_3$.}  By Minchenko's classification \cite{Minchenko:2006}, $\mathfrak e_7$ has exactly two classes of $\mathfrak{sl}_4$ of index $2$; their centralisers are $\mathfrak{sl}_3$ and $\mathfrak{sl}_2\oplus\mathfrak u(1)$.  (A regular $A_5\subset\mathfrak e_7$ contains an $\mathfrak{sl}_4$ of index $2$ that acts on $\C^6$ as $\mathbf6$, and there are two classes of such $A_5$, one for each centraliser.)  For \cand{288} it must be the $\mathfrak{sl}_3$ of $V_1$.  For \cand{292} the dimension of $V_1$ is $3+8=11$ in the first case and $3+4=7$ in the second, so it is the first.
+\end{itemize}
+
+\paragraph{Step 4: uniqueness.}  Each piece is unique up to conjugation: $\mathfrak g_2$ and $\mathfrak f_4$ of index $1$ in $\mathfrak e_7$ \cite{Dynkin:1952}, $\mathfrak{so}(14)$ in $\mathfrak{so}(20)$ because its representation is given and has trivial summands, and the $\mathfrak{sl}_4$ in $\mathfrak e_7$ with centraliser $\mathfrak{sl}_3$ by the classification just quoted.  An automorphism of $H$ exchanges the two ideals $E_{7,1}$.
+
+Only $\mathfrak{sl}_4$ lies in two ideals of $H_1$, so its outer automorphism could cause an ambiguity (Section~\ref{sec:cldiagonal}).  It does not: the representation $\mathbf6$ by which $\mathfrak{sl}_4$ acts in the regular $A_5\subset\mathfrak e_7$ is self-dual, so the outer automorphism extends to an inner automorphism of $\mathfrak e_7$.  Hence the diagonal embedding is determined up to conjugation by its two components.  Each of the two candidates has exactly one VOA.
+
+\subsection{No.~38 is generated by its states of weight two}\label{sec:cl38gen}
+
+The next subsection reduces three candidates to \voa{38}.  There we meet a subalgebra of the VOA $U$ on \cand{38} that contains all of $U_2$, and we want to conclude that it is $U$.  So we show that $U$ is generated by its vectors of weight two.
+
+\paragraph{The states of weight two.}  The candidate has $U_1=0$ and $\dim U_2=3$.  For $x,y\in U_2$ the product $xy=x_{(1)}y$ is again in $U_2$.  Let $(x,y)$ be the invariant form with $x_{(3)}y=(x,y)\mathbf1$.  The Virasoro vectors, here all vectors whose modes satisfy the Virasoro relations, are the solutions of $xx=2x$, and such a vector has central charge $2(x,x)$.
+
+A basis comes from the three copies of $V_{E_8}$.  Let $\omega^{(i)}$ be the conformal vector of the $i$-th copy, and $\omega^{(ij)}$ that of the diagonal $E_{8,2}$ in the copies $i$ and $j$.  Then
+\[
+  e_{ij}=\omega^{(i)}+\omega^{(j)}-\omega^{(ij)}
+\]
+is a Virasoro vector of central charge $16-\frac{31}2=\frac12$, and it commutes with the diagonal of all three copies, so it lies in $U$.  To compute with it, let $a$ run through an orthonormal basis of $\mathfrak e_8$, and let $a^i$ be the current $a$ in the $i$-th copy.  By the Sugawara formula, the conformal vector of an affine algebra of level $k$ is $\frac1{2(k+h^\vee)}\sum_aa_{(-1)}a$, with the dual Coxeter number $h^\vee=30$ for $\mathfrak e_8$.  So
+\[
+  \omega^{(i)}=\tfrac1{62}\sum_aa^i_{(-1)}a^i,\qquad \omega^{(ij)}=\tfrac1{64}\sum_a(a^i+a^j)_{(-1)}(a^i+a^j),
+\]
+and therefore
+\[
+  e_{ij}=\tfrac1{32}\Bigl(\omega^{(i)}+\omega^{(j)}-\sum_aa^i_{(-1)}a^j\Bigr).
+\]
+From this one finds:
+\begin{itemize}
+\item The three sums $\sum_aa^i_{(-1)}a^j$ are linearly independent, so $e_{12},e_{13},e_{23}$ form a basis of $U_2$.
+\item $(e_{ij},e_{ij})=\frac14$, half the central charge.  In $(e_{12},e_{13})$ only $\omega^{(1)}$ is common to both, and $(\omega^{(1)},\omega^{(1)})=4$, so $(e_{12},e_{13})=\frac4{32^2}=\frac1{256}$.
+\item The permutations of the copies fix the conformal vector $\omega$ of $U$, so $\omega$ is a multiple of the sum.  Since $(\omega,\omega)=\frac12\cdot\frac{16}{11}$, one gets $\omega=\frac{32}{33}(e_{12}+e_{13}+e_{23})$.
+\item By symmetry $e_{12}e_{13}$ is a combination of $e_{12}+e_{13}$ and $e_{23}$.  From $\omega e_{12}=2e_{12}$ and the invariance of the form one obtains $e_{12}e_{13}=\frac1{32}(e_{12}+e_{13}-e_{23})$.
+\item The solutions of $xx=2x$ in $U_2$ are computed exactly.  The three $e_{ij}$ are the only ones of central charge $\frac12$.
+\end{itemize}
+
+\begin{lemma}\label{lem:gen38}
+The VOA $U$ on \cand{38} is generated by $U_2$.
+\end{lemma}
+\begin{proof}
+Let $B\subset U$ be the subalgebra generated by $U_2$.
+\begin{enumerate}
+\item \emph{$B$ contains two minimal models.}  The vectors $e_{12}$ and $\omega-e_{12}$ generate $\mathcal M(4,3)\otimes\mathcal M(12,11)$, of central charges $\frac12$ and $\frac{21}{22}$, with the conformal vector of $B$.  Moreover $B$ is a unitary subalgebra of $U$, because $U_2$ is stable under the antilinear involution, so $B$ is simple and of CFT type; and the other modules of the two minimal models have positive lowest weights.  So $B$ is strongly rational (item (I6)(b) in Section~\ref{sec:toolkit-commutants}).
+\item \emph{The module of weight $\frac1{16}$ of $\mathcal M(4,3)$ occurs in $B$.}  The two vectors span a plane in $U_2$.  A vector of $U_2$ orthogonal to it is a lowest-weight vector for the two minimal models: since $U_1=0$, both $L_1$ send it to zero; orthogonality to the two conformal vectors makes both $L_2$ send it to zero; and both $L_0$ preserve this one-dimensional orthogonal complement, their eigenvalues adding to $2$.  It has weights $(h,2-h)$ with $h\in\{0,\frac12,\frac1{16}\}$.  Of the numbers $2,\frac32,\frac{31}{16}$ only the last is a lowest weight of $\mathcal M(12,11)$.  So $h=\frac1{16}$.
+\item \emph{All three modules of $\mathcal M(4,3)$ occur in $B$.}  Put $B'=\Com(\mathcal M(4,3),B)$, which contains $\mathcal M(12,11)$ with the same conformal vector and is strongly rational for the same reason as $B$.  Then $\mathcal M(4,3)$ and $B'$ are each other's commutants in $B$, because the module of weight $\frac12$ cannot be paired with the vacuum of $B'$: the weights of $B$ are integers.  For such a pair, the modules of either factor that occur in $B$ are closed under fusion \cite{CreutzigKanadeMcRae:gluing}.  The fusion of the module of weight $\frac1{16}$ with itself contains the module of weight $\frac12$, so this one occurs too.
+\item \emph{$B'$ is larger than $\mathcal M(12,11)$.}  Paired modules have the same quantum dimension.  If $B'=\mathcal M(12,11)$, the module of weight $\frac1{16}$, of dimension $\sqrt2$, would be paired with the module of weight $\frac{31}{16}$, whose dimension is $\sin\frac{2\pi}3/\sin\frac\pi{12}=3.34\dots$, a contradiction.
+\item \emph{There is only one larger algebra.}  The only proper extension of $\mathcal M(12,11)$ is $\mathcal M(12,11)_{E_6}$, by one module of weight $8$ (Section~\ref{sec:explicit}) \cite{DongLin:2015}.  (There is no extension by the simple current, because it has weight $\frac{45}2$.)  So $B'=\mathcal M(12,11)_{E_6}$.  The commutant of $\mathcal M(4,3)$ in $U$ contains $B'$, so it is the same algebra.
+\item \emph{Conclusion.}  Both $B$ and $U$ are sums over the three modules of $\mathcal M(4,3)$, each paired with a simple $B'$-module.  The modules paired in $B$ are contained in those paired in $U$, and they are simple, hence equal.  So $B=U$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Products with No.~38: Nos.~246, 306 and 309}\label{sec:cl249}
+
+\paragraph{The question.}  Three candidates have the data and the characters of a product: \voa{246}, \voa{306} and \voa{309}.  Their data are the products of the datum of \cand{38} with those of $A_{1,1}$, $F_{4,1}$ and $G_{2,1}$.  But a VOA $V$ with a product datum need not be a tensor product.  We show that it is one here.
+
+\paragraph{The set-up.}  Let $\mathfrak a$ be $\mathfrak{sl}_2$, $\mathfrak f_4$ or $\mathfrak g_2$.  The affine algebra $L_{\mathfrak a}(1)$ is the only admissible current algebra of the candidate, so $V$ contains it.  It has one module $N$ besides itself.  Let $U'=\Com(L_{\mathfrak a}(1),V)$.  It is strongly rational: for \cand{246} because $L_{\mathfrak{sl}_2}(1)$ is a lattice algebra (item (I6)(e) of Section~\ref{sec:toolkit-commutants}), and for \cand{306} and \cand{309} by Hypothesis~\ref{hyp:commutant}.
+
+The datum of $V$ determines the category (Theorem~\ref{thm:category}).  So the category of $V$ is $\mathcal D\boxtimes\mathcal F$, where $\mathcal D$ has the datum of \cand{38} and $\mathcal F$ is the category of $L_{\mathfrak a}(1)$, with the objects $\mathbf1$ and $N$.  For $\mathfrak{sl}_2$, $N$ is invertible.  For $\mathfrak f_4$ and $\mathfrak g_2$, $\mathcal F$ is a Fibonacci category: $N\boxtimes N=\mathbf1\oplus N$.
+
+\paragraph{If $N$ does not occur in $V$, we are done.}  Then $V=L_{\mathfrak a}(1)\otimes U'$, and the category of $U'$ is the centraliser of a copy of $\mathcal F$ in $\mathcal D\boxtimes\mathcal F$.  The only such copy is the second factor.  Indeed, a modular subcategory splits off as a factor (Section~\ref{sec:category}), and the number of simple objects of $\mathcal D$, five, is prime.  So $\mathcal D$ has no proper modular subcategory, and it has no invertible object besides the unit.  Let $X=(X_1,X_2)$ be the non-trivial object of a copy of $\mathcal F$.
+\begin{itemize}
+\item For $\mathfrak{sl}_2$ it is invertible, so $X_1$ is the unit.
+\item For $\mathfrak f_4$ and $\mathfrak g_2$ we have $X\boxtimes X=\mathbf1\oplus X$.  If $X_1$ and $X_2$ were both non-trivial, $X\boxtimes X$ would have more than two simple summands.  If $X_2$ were the unit, $\{\mathbf1,X_1\}$ would be a modular subcategory of $\mathcal D$.  So $X_1$ is the unit.
+\end{itemize}
+Hence $U'$ has the datum of \cand{38} and $c=\frac{16}{11}$.  Only one candidate lies on it, so $U'$ is the VOA on \cand{38}, and $V$ is the tensor product.
+
+\emph{From now on we assume that $N$ occurs}, so $V=\bigl(L_{\mathfrak a}(1)\otimes U'\bigr)\oplus(N\otimes U'_N)$ with a module $U'_N$ of $U'$.  We derive a contradiction in three steps.
+
+\paragraph{Step 1: counting states of weight two.}  Let $h_N$ be the lowest weight of $N$ and $r$ the dimension of its lowest space.  All currents of $V$ lie in $L_{\mathfrak a}(1)$, because $n_1=\dim\mathfrak a$.  So $U'_1=0$, and $U'_N$ has no states of weight $1-h_N$.  Let $m$ be the number of its states of weight $2-h_N$.  Then
+\[
+  \dim V_2=\dim L_{\mathfrak a}(1)_2+\dim U'_2+r\,m .
+\]
+The candidates give the following numbers.
+\begin{center}\small
+\begin{tabular}{@{}l l c c l l@{}}\toprule
+candidate & $L_{\mathfrak a}(1)$ & $h_N$ & $r$ & equation & $\dim U'_2$ \\\midrule
+\cand{246} & $A_{1,1}$ & $\frac14$ & $2$ & $7=4+\dim U'_2+2m$ & $1$ or $3$ \\
+\cand{306} & $F_{4,1}$ & $\frac35$ & $26$ & $380=377+\dim U'_2+26m$ & $3$ \\
+\cand{309} & $G_{2,1}$ & $\frac25$ & $7$ & $45=42+\dim U'_2+7m$ & $3$ \\\bottomrule
+\end{tabular}
+\end{center}
+($\dim U'_2$ is not $0$, because $U'_2$ contains the conformal vector.)
+
+\paragraph{Step 2: $U'$ has an extension $\hat U$ that is the VOA on \cand{38}.}
+\begin{enumerate}
+\item \emph{The category of $U'$.}  The algebras $L_{\mathfrak a}(1)$ and $U'$ are each other's commutants in $V$: the module $N\otimes U'$ does not occur in $V$, because the lowest weight of $N$ is not an integer.  Moreover both simple modules of $L_{\mathfrak a}(1)$ occur in $V$.  With the strong rationality of $U'$ from the set-up, these are the hypotheses of Lemma~\ref{lem:dualpairs}, and part (a) gives the category of $U'$: the product of the category of $V$ and the reverse of the category of $L_{\mathfrak a}(1)$, that is, $\mathcal D\boxtimes\mathcal F\boxtimes\overline{\mathcal F}$.
+\item \emph{The extension.}  Let $N'$ and $\bar N'$ be the non-trivial objects of the last two factors; they are modules of $U'$, not of $L_{\mathfrak a}(1)$.  In the product of a category with its reverse, the sum of the pairs $(X,X)$, one for each simple object $X$, is always a condensable algebra (Section~\ref{sec:background-extension}), and only the trivial category is left after the extension \cite{DavydovMuegerNikshychOstrik:2013}.  So $\mathbf1\oplus(N',\bar N')$ defines an extension $\hat U$ of $U'$.  Its category is $\mathcal D$, so $\hat U$ has the datum of \cand{38}, with $c=\frac{16}{11}$.
+\item \emph{It is the VOA $U$ on \cand{38}.}  By Lemma~\ref{lem:dualpairs}(b) and~(d) every simple module of $U'$ occurs in a module of $V$, so it is unitary.  For $\mathfrak{sl}_2$ the added module is a simple current, and $\hat U$ is unitary with unitary modules by Lemma~\ref{lem:extunitary}.  For $\mathfrak f_4$ and $\mathfrak g_2$ we do not know that $\hat U$ is unitary.  But by Section~\ref{sec:nonunitary} its characters are on the list of vectors obtained before the tests on $V_1$, and it can be glued with a partner.  On this datum the list has only one vector, that of \cand{38}, and the uniqueness argument of Section~\ref{sec:cl38} uses only the gluing with $E_{8,3}$.  So $\hat U=U$.
+\end{enumerate}
+
+\paragraph{Step 3: the contradiction.}  The extension is proper, so $U'\ne U$.
+\begin{itemize}
+\item \emph{$\mathfrak f_4$ and $\mathfrak g_2$.}  Here $\dim U'_2=3=\dim U_2$, so $U'$ contains $U_2$, which generates $U$ (Lemma~\ref{lem:gen38}).  Hence $U'=U$, a contradiction.
+\item \emph{$\mathfrak{sl}_2$.}  Let $\sigma$ be $1$ on $U'$ and $-1$ on the added module.  This is an involution of $U$ with $U'=U^\sigma$.  It maps Virasoro vectors to Virasoro vectors of the same central charge, so it permutes $e_{12},e_{13},e_{23}$: it fixes all three or exchanges two of them.  So $\dim U'_2$ is $3$ or $2$.  By Step 1 it is $1$ or $3$, so it is $3$, and we have the same contradiction.
+\end{itemize}
+
+\paragraph{The result.}  $V$ is the tensor product of $A_{1,1}$, $F_{4,1}$ or $G_{2,1}$ with $\Ex_{\Z_3}(\mathrm{PF}_9)$, and each of the three candidates has exactly one VOA.
+
+\subsection{\texorpdfstring{\voa{217}}{No. 217}: gluing a commutant}\label{sec:cl219}
+
+\paragraph{Why this candidate is different.}  It has $c=6$ and the datum \texttt{B09-00143}.  The only admissible current algebra is $A_{2,1}$, of central charge $2$.  The commutant of these currents has the remaining central charge $6-2=4$, and no theorem of Section~\ref{sec:clcurrent} covers this.  There is no extension of an affine algebra on the conjugate datum at central charge $8-c$ or $16-c$, and we do not know a partner at $24-c$ either.  So we cannot glue $V$ itself.
+
+\paragraph{The idea.}  We glue a part of $V$.  Let $C$ be the commutant of the currents $A_{2,1}$ in $V$, of central charge $4$.  It determines $V$, and it has a partner $E$ of central charge $20$.  So $C$ and $E$ fit into a host $H$ of central charge $24$.  The dimension of $H_1$ depends on one unknown number $t\in\{0,1,2,3\}$, which counts states in a module of $C$, and Schellekens' list decides which values are possible.  The five steps are:
+\begin{enumerate}
+\item[1.] describe $C$ and its possible characters;
+\item[2.] construct the partner $E$, together with a VOA $\hat C$ that is glued with it, and find a criterion for an algebra to be $\hat C$;
+\item[3.] show that $\hat C$ is the commutant $C$ in the case of the VOA that we know;
+\item[4.] glue an arbitrary $C$ with $E$ and compute $\dim H_1$;
+\item[5.] go through the possible values of $t$.
+\end{enumerate}
+Write $V^\circ$ for the VOA that we know, \voaname{217}, and $V$ for an arbitrary VOA on the candidate.  The aim is $C\cong\hat C$.  Let $Q$ be the root lattice $A_2$, so that $V_Q=A_{2,1}$.
+
+\subsubsection*{Step 1: the commutant of the currents}
+
+\paragraph{The decomposition.}  By item (I6)(e) in Section~\ref{sec:toolkit-commutants}, $C=\Com(V_Q,V)$ is strongly rational, and
+\[
+  V=\bigoplus_{a\in Q^*/Q}V_{Q+a}\otimes C_a,\qquad C_0=C .
+\]
+Its central charge is $4$, and it has no states of weight one, because all of $V_1$ is the $A_{2,1}$.  All three $C_a$ are non-zero.  Otherwise $V=V_Q\otimes C$, because the $a$ with $C_a\ne0$ form a subgroup of $Q^*/Q\cong\Z_3$.  Then $V_{Q+a}\otimes C$ with $a\ne0$ would be an invertible $V$-module of lowest weight $\frac13$ modulo $1$, but the datum has no invertible object besides the unit.
+
+\paragraph{$C$ determines $V$.}  $V_Q$ and $C$ are each other's commutants in $V$, and every simple module of $V_Q$ occurs in $V$.  So the category of $C$ is the product of the category of $V$ and the reverse of the category of $V_Q$ \cite{DavydovMuegerNikshychOstrik:2013,CreutzigKanadeMcRae:gluing}.  The three simple objects of the second factor are invertible, and they correspond to the $C_a$; there are no other invertible $C$-modules, because the datum of $V$ has none.  So $V$ is obtained from $V_Q$ and $C$ by matching the three modules of $V_Q$ with the three invertible modules of $C$.  The only choice is which of the two non-trivial ones goes with which, and the automorphism $-1$ of the lattice $Q$ exchanges the two choices.  So the gluing is unique up to isomorphism.
+
+\paragraph{The possible characters.}  Together the characters of the $C$-modules form a vector-valued modular function, whose transformation law is known because those of $V$ and $V_Q$ are.  So it is determined by its terms with exponent $\le0$ in $q$ (Section~\ref{sec:background-characters}).  Since $C$ has central charge $4$, the exponent is $\le0$ for weights up to $\frac4{24}=\frac16$.  The simple modules of $V$ have the lowest weights
+\[
+  0,\ \tfrac14,\ \tfrac14,\ \tfrac14,\ \tfrac14,\ \tfrac12,\ \tfrac12,\ \tfrac23,\ 1 .
+\]
+Modulo $1$, the weights of the $C$-modules are these numbers minus $0$ (trivial coset of $Q$) or minus $\frac13$ (the other two).  So a weight at most $\frac16$ occurs only for the vacuum and, as $\frac16=\frac12-\frac13$, in the two modules of weight $\frac12$.  (In the module of weight $1$, the $C$-module paired with the trivial coset has weight at least $1$.)
+
+Let $M$ be one of the two modules of $V$ of weight $\frac12$ (the other is its dual).  Under $V_Q\otimes C$ it contains two $C$-modules that are paired with the non-trivial cosets of $Q$.  Let $p$ and $p'$ be the numbers of their states of weight $\frac16$.  By the residue test (Section~\ref{sec:residue}) the terms with exponent $\le0$ satisfy one linear equation for each holomorphic form of weight $2$ for the dual representation.  Here there is one such form, and the equation is
+\[
+  1-\tfrac13(p+p')=0 .
+\]
+So $p+p'=3$.
+
+All four solutions $(p,p')$ give vectors of characters with non-negative integral coefficients that reproduce the candidate.  The vacuum character of $C$ is the same for all four and begins with
+\begin{equation}\label{eq:vacC}
+  1+9q^2+22q^3+\cdots ,
+\end{equation}
+up to the factor $q^{-4/24}$.  The automorphism $-1$ of $Q$ exchanges $p$ and $p'$.  This leaves two cases: $\{p,p'\}=\{0,3\}$, the case of the known VOA, and $\{p,p'\}=\{1,2\}$.
+
+We shall also need the four modules of $V$ of weight $\frac14$ modulo $1$.  In both cases the $C$-modules paired in them with the trivial coset have two states of weight $\frac14$.
+
+\subsubsection*{Step 2: a partner for the commutant}
+
+\paragraph{The algebra $E$.}  Let $J$ be the simple current of $A_{8,3}$ that generates its group of simple currents, a cyclic group of order $9$.  Its powers $J^3$ and $J^6$ have weight $3$.  Put
+\[
+  E=\Ex_{\Z_3}(A_{8,3})=L(0)\oplus L(J^3)\oplus L(J^6),
+\]
+a VOA of central charge $20$.
+
+\paragraph{The algebra $\hat C$.}  Take $V_{E_8}^{\otimes3}$, a regular subalgebra $\mathfrak{sl}_9\subset\mathfrak e_8$ in each copy, and the diagonal $\mathfrak{sl}_9$, of level $3$.  Let $\hat C=\Com(A_{8,3},V_{E_8}^{\otimes3})$.  We show that $\hat C$ is the extension of the parafermion algebra $\mathrm{PF}(A_{2,9})$, the commutant of a Cartan subalgebra in $A_{2,9}$, by a group $\Z_3\times\Z_3$ of simple currents.
+\begin{enumerate}
+\item \emph{The grading.}  Each $V_{E_8}$ is a sum of three simple currents of $A_{8,1}$, with the labels $0$, $1$, $2$ in $\Z_3$ for the vacuum, $\textstyle\bigwedge^3\C^9$ and its dual $\textstyle\bigwedge^6\C^9$.  So $V_{E_8}^{\otimes3}$ is a sum over $(i_1,i_2,i_3)\in\Z_3^3$.
+\item \emph{Degree zero.}  \emph{Level--rank duality} says that in $A_{8,1}^{\otimes3}$ the commutant of the diagonal $A_{8,3}$ is isomorphic to $\mathrm{PF}(A_{2,9})$ \cite{OstrikSun:2014}.
+\item \emph{Nine pieces.}  The vacuum module of the diagonal $\mathfrak{sl}_9$ occurs only in the nine summands with $i_1+i_2+i_3=0$.  It occurs in each of them: the lowest spaces of the summands $(1,2,0)$ and $(1,1,1)$ contain an $\mathfrak{sl}_9$-invariant vector, which the positive modes of the diagonal currents kill, so that it generates a copy of the vacuum module of $A_{8,3}$; the others follow by permutation and duality.  So $\hat C$ is graded by the group $\Z_3\times\Z_3$ of these triples, with non-zero pieces.
+\item \emph{Different simple currents.}  The eigenspaces of a finite abelian group are simple currents of the fixed-point algebra \cite{DongRenXu:2017}.  They are pairwise non-isomorphic: otherwise the products of one of them with the dual of another, which are not all zero because $\hat C$ is simple, would give a second copy of the vacuum module, and so a second state of weight $0$.
+\end{enumerate}
+$\hat C$ is strongly rational, because $\mathrm{PF}(A_{2,9})$ is \cite{ArakawaLamYamada:2014,DongRen:2017,Yamauchi:2004}.
+
+\paragraph{$\hat C$ and $E$ are a dual pair in $V_{E_8}^{\otimes3}$.}
+\begin{itemize}
+\item \emph{$E$ commutes with $\hat C$.}  Let $x$ be the highest weight of $\textstyle\bigwedge^3\C^9$, a vector of norm $2$ in the lattice $E_8$.  The vector $e^{(x,x,x)}$ has conformal weight $3$, the lowest weight of $L(J^3)$ or $L(J^6)$, and it has the highest weight of this module for the diagonal $\mathfrak{sl}_9$.  So this simple current commutes with $\hat C$ (Lemma~\ref{lem:extremal}); the other one is its dual.
+\item \emph{Nothing more commutes with $\hat C$.}  The commutant of $\hat C$ has the global dimension of $\hat C$, and a proper extension of $E$ has a smaller global dimension than $E$.  But $E$ and $\hat C$ have the same global dimension.  Let $D^2=432(2+\sqrt3)^2$ be that of $A_{2,9}$; that of $A_{8,3}$ is $1296(2+\sqrt3)^2$:
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}\toprule
+algebra & global dimension & reason \\\midrule
+$A_{8,3}$ & $3D^2$ & formula of Kac and Peterson for $S$, exactly \\
+$E$ & $\frac13D^2$ & extension by $\Z_3$, divides by $9$ \\
+$\mathrm{PF}(A_{2,9})$ & $27D^2$ & $A_{2,9}$ extends $V_{3Q}\otimes\mathrm{PF}(A_{2,9})$ by $Q/9Q$, of order $81$; $V_{3Q}$ has $3\cdot81$ \\
+$\hat C$ & $\frac13D^2$ & extension by $\Z_3\times\Z_3$, divides by $81$ \\\bottomrule
+\end{tabular}
+\end{center}
+\end{itemize}
+So the categories of $E$ and $\hat C$ are braid-reversed equivalent \cite{CreutzigKanadeMcRae:gluing}.
+
+\paragraph{How to recognise $\hat C$.}  In Steps 3 and 5 we meet algebras built from $\mathrm{PF}(A_{2,9})$ and have to show that they are $\hat C$.  The parafermion modules $M^{\lambda,\mu}$ of Section~\ref{sec:blocks} are given by
+\[
+  L(\lambda)=\bigoplus_\mu F_\mu\otimes M^{\lambda,\mu},
+\]
+which is \eqref{eq:pfdecomposition} with the lattice modules split into Heisenberg modules.  Here $L(\lambda)$ is a module of $A_{2,9}$, $\mu$ runs over $\lambda+Q$, $F_\mu$ is the Heisenberg module of charge $\mu$, and $M^{\lambda,\mu}$ is a simple module of $\mathrm{PF}(A_{2,9})$.  Different labels can give the same module (\emph{field identification}): $M^{\lambda,\mu}\cong M^{\lambda',\mu+9\omega_i}$, where $\omega_1,\omega_2$ are the highest weights of $\C^3$ and of its dual, and $L(\lambda')$ is the fusion product of $L(\lambda)$ with the simple current $L(9\omega_i)$.  The module $M^{0,\gamma}$ depends only on $\gamma$ modulo $9Q$.
+
+\begin{lemma}\label{lem:hatC}
+Let $\tilde C$ be a simple-current extension of $\mathrm{PF}(A_{2,9})$ in which every simple current has integral weight and occurs at most once.  If the vacuum character of $\tilde C$ is that of $C$ in Step 1, with the expansion \eqref{eq:vacC}, then $\tilde C\cong\hat C$.
+\end{lemma}
+\begin{proof}
+\emph{The simple currents of integral weight are the nine $M^{0,\gamma}$ with $\gamma\in3Q/9Q$.}  By \eqref{eq:pfdecomposition} with $\lambda=0$, $A_{2,9}$ is a simple-current extension of the product of a lattice algebra and $\mathrm{PF}(A_{2,9})$.  In such an extension a module and each of its simple constituents have the same quantum dimension (I2)(b), and lattice modules have dimension $1$.  So $M^{\lambda,\mu}$ has the quantum dimension of $L(\lambda)$.  Hence it is a simple current only if $L(\lambda)$ is one, and then field identification allows us to take $\lambda=0$, with $\gamma\in Q$.  By the weight formula of Section~\ref{sec:blocks}, at level $9$, the lowest weight of $M^{0,\gamma}$ is $-|\gamma|^2/18$ modulo $1$, so it is an integer only for $\gamma\in3Q$.
+
+\emph{All nine occur.}  $\hat C$ is a sum of nine different simple currents of integral weight, so it is the sum of all of them.  $\tilde C$ is the sum of some of them.  We compute the characters of the nine modules exactly, through weight $3$; the largest of their lowest weights is at most $3$.  The sum of all nine agrees, through weight $3$, with the vacuum character of $C$, which is that of $\tilde C$.  Characters have non-negative coefficients, so leaving out one of the nine would make some coefficient smaller, at the latest at its lowest weight.  Hence $\tilde C$ and $\hat C$ are sums of the same modules, and a simple-current extension is unique up to isomorphism \cite{DongLiMason:1996}.
+\end{proof}
+
+\subsubsection*{Step 3: the commutant in the known VOA}
+
+We show that $C^\circ=\Com(V_Q,V^\circ)$ is isomorphic to $\hat C$.  Its character is that of $C$, so by Lemma~\ref{lem:hatC} it is enough to show that $C^\circ$ is a sum of different modules $M^{0,\gamma}$ with $\gamma\in3Q/9Q$.
+
+\paragraph{How $V^\circ$ is built.}  Let $Y=\Ex_{\Z_3}(A_{2,9})$ be the extension of $A_{2,9}$ by its simple currents $L(9\omega_1)$ and $L(9\omega_2)$, of weight $3$.  Let $u$ be the element of the Cartan subalgebra $\mathfrak h$ of $\mathfrak{sl}_3$ with $(u,\alpha_j)=\frac13$ for both simple roots.  By Table~\ref{tab:cyclicinner} (Section~\ref{sec:delta}), $V^\circ$ is the orbifold of $Y$ by $g=e^{2\pi iu_{(0)}}$, of order $3$.  It consists of parts of the twisted modules $\Delta(ju)Y$, $j=0,1,2$ (Section~\ref{sec:orbifolds}).  Here $\Delta(ju)$ is Li's operation \cite{Li:1997}: it keeps the space of a module and changes the action, so that the charges under $\mathfrak h$ are shifted by a multiple of $ju$.
+
+\paragraph{$C^\circ$ is the part of charge zero.}  The Cartan subalgebra $\mathfrak h$ is fixed by $g$, so it lies in $V^\circ_1=A_{2,1}$, and it is a Cartan subalgebra of it.  In the decomposition of Step 1 only the trivial coset contains vectors of charge $0$ under $\mathfrak h$.  So $C^\circ$ is also the commutant in $V^\circ$ of the Heisenberg algebra generated by $\mathfrak h$.  We decompose it with the parafermion modules.
+\begin{enumerate}
+\item Identify $\mathfrak h$ with its dual by the invariant form.  Then $u=\rho/3$, where $\rho=\omega_1+\omega_2$, and $\Delta(ju)$ shifts the charge by $ju$ times the level, that is, by $9ju=3j\rho$.
+\item So the part of charge $0$ in $\Delta(ju)Y$ is a sum of modules $M^{\lambda,-3j\rho}$ with $\lambda\in\{0,9\omega_1,9\omega_2\}$.
+\item By field identification $M^{\lambda,-3j\rho}\cong M^{0,-3j\rho-\lambda}$.
+\item The nine pairs $(j,\lambda)$ give the nine classes of $3Q/9Q$, each once.
+\end{enumerate}
+Hence $C^\circ$ is the sum of the simple currents $M^{0,\gamma}$ over a subset of $3Q/9Q$ that contains $0$, and $C^\circ\cong\hat C$.
+
+\subsubsection*{Step 4: the gluing}
+
+\paragraph{The category of $C$.}  Now let $V$ be arbitrary again.  By Step 1 a simple module of $C$ is labelled by a simple module $M$ of $V$ and a coset $Q+a$: it is the module paired with $V_{Q+a}$ inside $M$, and modulo $1$ its weight is that of $M$ minus that of $V_{Q+a}$.
+
+Here we need Hypothesis~\ref{hyp:mtc}: the category of $V$ is that of $V^\circ$.  (For other candidates Theorem~\ref{thm:category} gives this.)  It follows that the category of $C$ is that of $C^\circ\cong\hat C$, which is the reverse of that of $E$.  So $C\otimes E$ extends to a holomorphic VOA $H$ of central charge $24$ \cite{CreutzigKanadeMcRae:gluing}.
+
+\paragraph{The states of weight one in $H$.}  A module of $E$ contributes only if its lowest weight is at most $1$.  If the weight is exactly $1$, the paired $C$-module would have lowest weight $0$, but the only such module is $C$ itself, which is paired with $E$.  The lowest weights of all $27$ simple $E$-modules are computed exactly.  Those below $1$ are listed here with the $C$-modules paired with them, the weight that completes that of the $E$-module to $1$, and the number of states of the $C$-module with this weight.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}l l l l@{}}\toprule
+$E$-module: weight & lowest space & paired $C$-module: weight & states \\\midrule
+$0$ & vacuum; $E_1=\mathfrak{sl}_9$ & $1$ & none ($C_1=0$) \\
+$\frac34$ & adjoint, dimension $80$ & $\frac14$ & $2$ \\
+$\frac56$ & $\textstyle\bigwedge^3\C^9$, dimension $84$ & $\frac16$ & $t$ \\
+$\frac56$ & $\textstyle\bigwedge^6\C^9$, dimension $84$ & $\frac16$ & $t$ \\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item The $C$-module of weight $\frac14$ is one of the four of Step 1.  We need not know which, because each of them has two such states.
+\item The number $t$ is the same in the last two rows: the two $E$-modules are dual to each other, the equivalence of categories respects duality, and dual modules have the same character.  It is $p$ or $p'$, according to which of the two $C$-modules of Step 1 (or of their duals) is paired with $\textstyle\bigwedge^3\C^9$.
+\end{itemize}
+As $\mathfrak{sl}_9$-modules,
+\[
+  H_1\cong\mathfrak{sl}_9\oplus2\cdot\mathfrak{sl}_9\oplus t\,(\textstyle\bigwedge^3\C^9\oplus\textstyle\bigwedge^6\C^9),\qquad\dim H_1=240+168\,t .
+\]
+
+\subsubsection*{Step 5: the four values of \texorpdfstring{$t$}{t}}
+
+\paragraph{The case $\{p,p'\}=\{1,2\}$ is impossible.}  Here $t=1$ or $t=2$.
+\begin{itemize}
+\item $t=1$: $\dim H_1=408$.  The only algebra of Schellekens' list of this dimension is $A_{15,1}\oplus D_{9,1}$.  An $\mathfrak{sl}_9$ in $\mathfrak{sl}_{16}\oplus\mathfrak{so}(18)$ acts on $\C^{16}$ trivially, or as $\mathbf9\oplus7\cdot\mathbf1$ or its dual.  So the adjoint representation of $\mathfrak{sl}_{16}$, restricted to $\mathfrak{sl}_9$, contains trivial summands or summands $\mathbf9$.  But $H_1$ has neither.
+\item $t=2$: $\dim H_1=576$.  No algebra of the list has this dimension.
+\end{itemize}
+
+\paragraph{The case $\{p,p'\}=\{0,3\}$ gives one algebra.}  Here $t=0$ or $t=3$, and $\dim H_1=240$ or $744$.
+\begin{enumerate}
+\item \emph{The host.}  $H_1$ is $A_{8,1}^{\oplus3}$ for $t=0$ and $E_{8,1}^{\oplus3}$ for $t=3$.  The other algebras of these dimensions are $C_{8,1}F_{4,1}^2$, $E_{7,2}B_{5,1}F_{4,1}$ and $D_{16,1}E_{8,1}$.
+  \begin{itemize}
+  \item The algebra $F_4$ has rank $4$ and contains no $\mathfrak{sl}_9$.  So in the first two an ideal $F_{4,1}$ would be a trivial summand of $H_1$, which $H_1$ does not have.
+  \item In $D_{16,1}E_{8,1}$ the level $3$ of $\mathfrak{sl}_9$ would be the sum of its indices in the two ideals.  The only non-trivial representations of $\mathfrak{sl}_9$ of dimension at most $32$ are $\C^9$ and its dual.  They occur equally often in $\C^{32}$, because an orthogonal representation is self-dual, and there is room for one pair only.  So the index in $\mathfrak{so}(32)$ is at most $1$; in $\mathfrak e_8$ it is $0$ or $1$.  The sum is at most $2$.
+  \end{itemize}
+  So $H$ is the lattice algebra $V(A_{8,1}^3)$ or $V(E_{8,1}^3)$ \cite[Thm.~3]{DongMason:holomorphic}.
+\item \emph{The subalgebra.}  $H_1$ has no trivial summand under $\mathfrak{sl}_9$, so $\mathfrak{sl}_9$ projects non-trivially to each of the three ideals.  Hence in both hosts the currents of $E$ form a diagonal $\mathfrak{sl}_9$, of level $3$, in three commuting subalgebras $\mathfrak{sl}_9$ of level $1$.  It may be composed with outer automorphisms of these three, but they preserve $A_{8,1}^{\otimes3}$ and do not change the commutant up to isomorphism.  So the commutant of $A_{8,3}$ in $A_{8,1}^{\otimes3}$ is $\mathrm{PF}(A_{2,9})$, as in Step 2.
+\item \emph{$C$ is a simple-current extension of $\mathrm{PF}(A_{2,9})$.}  Since $A_{8,3}$ and $E$ have the same conformal vector, $C=\Com(E,H)=\Com(A_{8,3},H)$.  Now $H$ is an extension of $A_{8,1}^{\otimes3}$ by a finite abelian group of simple currents.  The dual group acts on $H$, and on $C$, where its fixed-point algebra is $\mathrm{PF}(A_{2,9})$.  As for $\hat C$ in Step 2, the eigenspaces are pairwise non-isomorphic simple currents, and their weights are integers.
+\end{enumerate}
+The character of $C$ is \eqref{eq:vacC}, so $C\cong\hat C$ by Lemma~\ref{lem:hatC}.  By Step 1, $C$ determines $V$.  So \cand{217} has exactly one VOA.

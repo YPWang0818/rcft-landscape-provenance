@@ -1,0 +1,1481 @@
+\section{\texorpdfstring{\voa{341}}{No. 341}: the commutant of one Virasoro vector}\label{sec:ex341}
+
+The exotic algebras of the preceding sections were found inside lattice algebras that extend them.  For \cand{341} there is no such lattice algebra, because its category contains no condensable algebra except the unit object.  Where do we look then, and how do we prove rationality without an extension?
+The answer to both questions is a dual pair.  We construct one Virasoro vector $T'$ in the lattice algebra $V_{E_8}\otimes V_{E_8}$, and $U$ is the commutant of the Virasoro algebra that it generates.  Then $U$ is one half of a dual pair, and Proposition~\ref{prop:ex-dualpair} gives rationality and all simple modules at one stroke, as soon as $U$ is $C_2$-cofinite.
+
+So the work of this section is the proof that $U$ is $C_2$-cofinite.  Compared with \voa{297} this is what is special: there a positive formula for the conformal vector settled the question in a few lines, and here we know no such formula.  Three more things differ.  The ambient algebra is not an extension of $U$, but it contains all modules of $U$.  A direct count of the simple modules replaces the near-group category.  And no preprint is used.  The section has two parts.  The main text, Sections~\ref{sec:ex341-proved}--\ref{sec:ex341-chars}, states three lemmas and five propositions and proves the theorem from them.  The technical part, from Section~\ref{sec:ex341-tech} on, proves the lemmas and the propositions.  It can be skipped: its methods are not used again in this paper.
+
+\paragraph{The candidate.}  \cand{341} lies on the datum \texttt{B11-00120}, which has eleven simple objects, and has $c=\frac{32}5$ and $n_1=28$.  Its vacuum character begins with
+\[
+  q^{-4/15}\,(1+28q+160q^2+866q^3+3484q^4+\cdots).
+\]
+The only current algebra left for it is $D_{4,1}$, that is, $\mathfrak{so}(8)$ at level $1$, of central charge $4$.  So the currents leave the central charge $\frac{32}5-4=\frac{12}5$ for their commutant.
+
+\paragraph{The category.}  The quantum dimensions of the datum lie in a number field of degree four over $\Q$ whose Galois group is cyclic.  In the near-group and Haagerup--Izumi families of Section~\ref{sec:ex-cat} they lie in quadratic fields.  So the datum belongs to none of these families.  (A preprint claims exact associativity data for a unitary category with the complex conjugate datum \cite{AnyonAtlas,BereanDutcher:2026}; we do not use them.)  The category is completely anisotropic: the unit object is its only condensable algebra (Section~\ref{sec:ex-cat-data}).  So Theorem~\ref{thm:ex-ambient} gives no ambient lattice.
+
+\subsection{The result and the plan}\label{sec:ex341-proved}
+
+\paragraph{The ambient algebra and its pieces.}  We work in $H=V_{E_8}\otimes V_{E_8}$, of central charge $16$.  Each of the two factors contains a pair of commuting affine algebras.
+The algebra $D_{4,1}$ has four simple modules $L_{D_4}(\lambda_a)$, with $a\in\{0,v,s,c\}$.  Here $\lambda_0=0$, and $\lambda_v,\lambda_s,\lambda_c$ are the highest weights of the three representations $\mathbf 8_v,\mathbf 8_s,\mathbf 8_c$ of dimension $8$.  So $L_{D_4}(\lambda_0)$ is the algebra $D_{4,1}$ itself.  The three modules with $a\ne0$ have lowest weight $\frac12$.  As a lattice algebra $D_{4,1}$ is $V_{D_4}$, and its modules are $V_{D_4+\lambda_a}$, with $\lambda_a$ now a
+representative of a coset of $D_4$ in its dual lattice.  We use both descriptions.  An index $a$ on a symbol always means one of these four \emph{sectors}.  An automorphism of $\mathfrak{so}(8)$ can permute the three sectors with $a\ne0$ in any way.  So we are free to choose which of them is called $v$.  We make this choice in Section~\ref{sec:ex341-dims}, where one of the three turns out to be different from the others.
+
+\begin{itemize}
+\item The lattice $E_8$ contains $D_4\oplus D_4$.  We write $D_4\oplus D_4'$ for the two summands in the first factor, $\mathfrak{so}(8)'$ for the Lie algebra of the second summand, and $D_{4,1}'$ for its affine algebra.  So the first $V_{E_8}$ contains $D_{4,1}\otimes D_{4,1}'$, and it decomposes as $V_{E_8}=\bigoplus_aL_{D_4}(\lambda_a)\otimes L_{D_4'}(\lambda_a)$.  The currents of $U$ will be those of the first $D_4$.
+\item The second $V_{E_8}$ contains $F_{4,1}\otimes G_{2,1}$, as in the example at the end of Section~\ref{sec:background-commutant}.  Each of the two is the commutant of the other.
+\end{itemize}
+\paragraph{The definition of $U$.}  The input is a Virasoro vector $T$ of central charge $\frac{12}5$ in $D_{4,1}'\otimes G_{2,1}$, with coordinates in the number field $K=\Q(\sqrt5,i)$.  It is one specific solution, found by computation, and Section~\ref{sec:ex341-construction} describes it.  Let $\omega_H$ be the conformal vector of $H$, and let $\omega_{D_4}$ be the Sugawara vector of the first $D_4$, that is, the conformal vector of its affine algebra.  Put
+\[
+  \omega_U=\omega_{D_4}+T,\qquad T'=\omega_H-\omega_U,\qquad U=\Com(\mathrm{Vir}(T'),H) .
+\]
+Here $\mathrm{Vir}(T')$ is the subalgebra generated by $T'$.  The central charge of $\omega_U$ is $4+\frac{12}5=\frac{32}5$, as it should be, and that of $T'$ is $\frac{48}5$.  Since $U$ contains $D_{4,1}$, it decomposes as
+\begin{equation}\label{eq:ex341-U}
+  U=\bigoplus_{a\in\{0,v,s,c\}}L_{D_4}(\lambda_a)\otimes C_a ,\qquad C=C_0=\Com(D_{4,1},U).
+\end{equation}
+The algebra $C$ has the conformal vector $T$ and central charge $\frac{12}5$, and $C_v,C_s,C_c$ are $C$-modules.  We write $C_{[n]}$ for the space of weight $n$ in $C$, and $(C_a)_{[n]}$ for that of weight $n$ in $C_a$.
+
+\paragraph{What we prove.}  In words: $U$ is a VOA, without any hypothesis; all its modules are found inside $H$; and, if the Atlas is complete, its characters are those of \cand{341}.
+
+\begin{theorem}[uses Hypothesis~\ref{hyp:atlas} in (3)]\label{thm:ex341}
+Let $T$ be the vector of Section~\ref{sec:ex341-construction}, and $U$ as above.
+\begin{enumerate}
+\item $U$ is a unitary vertex operator algebra of central charge $\frac{32}5$ with $U_1=\mathfrak{so}(8)$ of level $1$; $\dim C_{[n]}=1,0,2,2,7,9$ for
+  $n\le5$ and $\dim(C_a)_{[3/2+j]}=1,2,4$ for $j\le2$, $a=v,s,c$; $C_{[2]}$ is spanned by two commuting Virasoro vectors $\omega_A,\omega_B$ of central charges
+  $\frac7{10}$, $\frac{17}{10}$, with $T=\omega_A+\omega_B$.  (Hence $\dim U_n=1,28,160,866,3484$ for $n\le4$, the vacuum row of \cand{341}.  Only $\dim U_1=28$ is used, in part (3); the others are a check.)
+\item $U$ is $C_2$-cofinite and strongly rational, and every simple $U$-module is a unitary $U$-submodule of $H$, of positive lowest weight
+  unless it is $U$.
+\item $\mathrm{Rep}(U)$ has the modular datum \texttt{B11-00120}, of rank $11$, and the characters of the eleven simple $U$-modules are the rows of
+  \cand{341}: $\operatorname{ch}U=q^{-4/15}(1+28q+160q^2+866q^3+3484q^4+\cdots)$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Status.}  \cand{341} is identified and not classified: we do not know whether \voaname{341} is the only algebra with these characters.  Parts (1) and (2) are proved without hypotheses, and no preprint is used.  Part (3) uses Hypothesis~\ref{hyp:atlas}.  The characters of the candidate only guided the search for $T$; the proof meets them in its last step, where they are compared with the result.
+
+\paragraph{Plan.}  The steps are those of Section~\ref{sec:ex-roadmap}, in a different proportion.
+\begin{center}\small
+\begin{tabular}{@{}l p{7.4cm} l l@{}}\toprule
+step & what is done here & where & proofs \\\midrule
+(1), (2) & $T$ is computed exactly; $U$ is unitary & \ref{sec:ex341-construction} & \ref{sec:ex341-involution} \\
+(3) & the first dimensions of the spaces $C_a$; part (1) & \ref{sec:ex341-dims} & \ref{sec:ex341-ranks} \\
+(4) & rationality from the dual pair, given $C_2$-cofiniteness & \ref{sec:ex341-dual} & there \\
+ & $C_2$-cofiniteness: Propositions~\ref{prop:ex341-model}--\ref{prop:ex341-nilpotent} & \ref{sec:ex341-c2} & \ref{sec:ex341-model}--\ref{sec:ex341-nilpotent} \\
+(5), (6) & at most twelve simple modules, Proposition~\ref{prop:ex341-twelve}; the datum & \ref{sec:ex341-modules} & \ref{sec:ex341-count} \\
+(7) & the characters & \ref{sec:ex341-chars} & there \\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How the computations are used.}  Every computation in this section is exact or one-sided.  A computation modulo a prime gives a bound in the sense of Lemma~\ref{lem:ex-modp}, or it gives a guess whose defining equations are then proved: in exact arithmetic, or by the principle of Section~\ref{sec:ex-strong-certificate} that an algebraic integer which vanishes modulo primes whose product exceeds a bound for its size is zero.  Only the characters at the end are computed in ball arithmetic.
+
+\subsection{The construction}\label{sec:ex341-construction}
+
+This subsection carries out steps (1) and (2).  First we say why we look for $T$ where we do.  Then we give the exact properties of $T$, and finally we show that $U$ is unitary.
+
+\paragraph{Where to look (motivation; not used in the proofs).}  The gluing principle (Section~\ref{sec:gluing}) says that a VOA $U$ on our datum, together with a partner on the complex conjugate datum \texttt{B11-00119}, fills a holomorphic algebra.  With a partner of central charge $16-\frac{32}5=\frac{48}5$ this algebra can be $H$.  The commutant residue test (Section~\ref{sec:residue}) then determines the characters of the spaces $C_a$ in \eqref{eq:ex341-U}.  They begin with
+\[
+  \operatorname{ch}C=1+2q^2+2q^3+7q^4+9q^5+25q^6+\cdots,\quad \operatorname{ch}C_a=q^{3/2}(1+2q+4q^2+8q^3+\cdots)\ (a\ne0),
+\]
+up to the factor $q^{-1/10}$.  Through weight $5$ these are the characters of the two parts, of integral and of half-integral weight, of a known vertex superalgebra (a vertex algebra with an even and an odd part, see Section~\ref{sec:ex341-c2}).  It is called $\mathcal{SW}(\frac32,2)$, it has central charge $\frac{12}5$, and besides its conformal vector it contains a vector of weight $\frac32$ and two commuting Virasoro vectors, of central charges $\frac7{10}$ and $\frac{17}{10}$ \cite{GepnerNoyvert:2001,Naka:2002}.
+
+For the partner, one vector of characters and the current algebra $F_{4,1}\oplus\mathfrak u(1)$ pass the tests.  Its $F_{4,1}$ is placed in the second factor of $H$, and $C$ must commute with the $\mathfrak u(1)$.  The predicted charges lead us to the vector $\xi$ defined in the next paragraph as its generator.  Gluing also predicts the eigenvalues of $T_{(1)}$ on some small spaces.  With these eigenvalues, and with the relations that the vector of weight $\frac32$ would satisfy with $T$, a solution $T$ was found numerically.  It was refined in ball arithmetic and then recognised over $K$.
+
+\paragraph{A lattice algebra to compute in.}  The algebra $G_{2,1}$ is not a lattice algebra, but it lies in one.  The Lie algebra $\mathfrak{so}(8)$ has an automorphism of order three, called triality, which permutes $\mathbf 8_v,\mathbf 8_s,\mathbf 8_c$.  Its fixed subalgebra is a $\mathfrak g_2$.  So we choose in the second $E_8$ a sublattice $D_4''$ of type $D_4$, whose Lie algebra we call $\mathfrak{so}(8)''$, and we take for $G_{2,1}$ the subalgebra of $V_{D_4''}$ generated by the $14$ fixed currents.  (The commutant of these currents in the second $V_{E_8}$ is $F_{4,1}$: all subalgebras $\mathfrak g_2$ of level $1$ in the Lie algebra $E_8$ are conjugate.)  Put
+\[
+  \Lambda=D_4'\oplus D_4'' .
+\]
+This is a sublattice of $E_8\oplus E_8$.  We compute in $V_\Lambda\subset H$, a lattice algebra of rank $8$, which contains $D_{4,1}'\otimes G_{2,1}$.  Let $\xi\in\Lambda$ be the sum of the vector $(2,1,1,0)$, in standard coordinates of $D_4'$, and a long root of $\mathfrak g_2$, that is, a root of $D_4''$ fixed by triality.  It has norm $8$, and $\mathcal H_\xi$ is the Heisenberg algebra that it generates.  The \emph{charge} of a state of momentum $\gamma\in\Lambda$ is its eigenvalue $(\xi,\gamma)$ under $\xi_{(0)}$.  A state of charge $0$ is called \emph{$\xi$-neutral}.
+
+\paragraph{How to recognise $G_{2,1}$.}  A vector of $V_{D_4''}$ need not lie in $G_{2,1}$, and we need a test.  Let $\omega_{D_4''}$ be the conformal vector of $V_{D_4''}$, of central charge $4$, and $\omega_{G_2}$ the Sugawara vector of $\mathfrak g_2$, of central charge $\frac{14}5$.  Then
+\[
+  \omega_{6/5}=\omega_{D_4''}-\omega_{G_2}
+\]
+is the conformal vector of the commutant of $G_{2,1}$ in $V_{D_4''}$, of central charge $\frac65$.  It is fixed by the standard involution $\phi$ (which maps $e^\gamma$ to $e^{-\gamma}$, changes the sign of each oscillator and conjugates coefficients), because $\phi$ commutes with triality (Section~\ref{sec:ex341-involution}) and so preserves $\mathfrak g_2$.  By Lemma~\ref{lem:ex-L0}(b) the vectors of $V_{D_4''}$ on which its operator $L_0$ vanishes are those that commute with it.  They form an algebra with the conformal vector $\omega_{G_2}$ that contains $G_{2,1}$.  It is not larger.  On it the weights for $\omega_{G_2}$ are those of $V_{D_4''}$, which are integers, and the only other simple module of $G_{2,1}$ has the lowest weight $\frac25$; so it is a sum of copies of $G_{2,1}$, and there is only one copy, because $(V_{D_4''})_0=\C\mathbf 1$:
+\begin{equation}\label{eq:ex341-g2test}
+  \ker(\omega_{6/5})_{(1)}=G_{2,1}\quad\text{in }V_{D_4''}.
+\end{equation}
+So a vector of $V_\Lambda$ lies in $D_{4,1}'\otimes G_{2,1}$ if and only if $(\omega_{6/5})_{(1)}$ annihilates it.  (That the $14$ currents are closed under the products $x_{(0)}x'$, and that $\omega_{G_2}$ is a Virasoro vector of central charge $\frac{14}5$ for which they are primary of weight $1$, is checked exactly.)
+
+\paragraph{The vector $T$, exactly.}  $T$ is a combination of $\xi$-neutral states of weight $2$ in $V_\Lambda$, with $132$ non-zero coordinates in $K$.  $T$ is one particular solution of the search; we do not print its coordinates, and we do not claim that the identities below determine it.  All later computations are made with these coordinates.  The following identities are verified exactly over $K$.
+\begin{itemize}
+\item \emph{$T$ is a Virasoro vector of central charge $\frac{12}5$:} $T_{(1)}T=2T$, $T_{(2)}T=0$, $T_{(3)}T=\frac65\mathbf 1$.
+\item \emph{$T$ commutes with $\xi$ and lies in $D_{4,1}'\otimes G_{2,1}$:} $\xi_{(m)}T=0$ for $m\ge0$, and $(\omega_{6/5})_{(m)}T=0$ for $m=0,\dots,3$.
+\item \emph{$\omega_U$ and $T'$ are commuting Virasoro vectors with $L_1\omega_U=0$.}  On vectors of $V_\Lambda$ the non-negative modes of $\omega_H-\omega_{D_4}$ act as those of the conformal vector $\omega_\Lambda$ of $V_\Lambda$.  So it is enough that $T$ and $\omega_\Lambda-T$ commute, that is, $(\omega_\Lambda)_{(m)}T=T_{(m)}T$ for $m\ge0$: $(\omega_\Lambda)_{(1)}T=2T$, $(\omega_\Lambda)_{(2)}T=0$, $(\omega_\Lambda)_{(3)}T=\frac65\mathbf 1$ and $(\omega_\Lambda)_{(0)}T=T_{(0)}T$.
+\item \emph{$T$ splits.}  There is a vector $\omega_A$, with $34$ non-zero coordinates in $K$, that satisfies $(\omega_A)_{(1)}\omega_A=2\omega_A$, $(\omega_A)_{(3)}\omega_A=\frac7{20}\mathbf 1$, $T_{(1)}\omega_A=2\omega_A$ and the same conditions with respect to $\xi$ and $\omega_{6/5}$ as $T$.  The vector $\omega_B=T-\omega_A$ satisfies $(\omega_A)_{(m)}\omega_B=0$ for $m=0,\dots,3$ and $(\omega_B)_{(1)}\omega_B=2\omega_B$.  So $\omega_A$ and $\omega_B$ are commuting Virasoro vectors, of central charges $\frac7{10}$ and $\frac{17}{10}$.
+\end{itemize}
+
+\paragraph{The eigenvalues of $T$ on small spaces.}  On a $U$-module inside $H$ the operator $T_{(1)}$ is the part of $L_0^U$ that does not come from the currents.  So its eigenvalues on small spaces show lowest weights of $U$-modules, and two of them, $\frac2{35}$ and $\frac37$, will identify the datum in Section~\ref{sec:ex341-modules}.  Table~\ref{tab:ex341-spectra} lists them.  They are obtained from the
+characteristic polynomials on the $56$ currents of $V_\Lambda$ and on the $8$ states of weight $\frac12$ of each sector $V_{D_4'+\lambda_a}\otimes\mathbf 1$, $a\ne0$, for each charge.  These polynomials are computed exactly over $K$.  They are rational and split over $\Q$, and $T_{(1)}$ is semisimple on each block.  (A \emph{block} is the space of states with a given weight, charge and, where relevant, sector.)
+
+\begin{table}[htp]\centering\small
+\begin{tabular}{@{}l c l@{}}\toprule
+space & charge & eigenvalues of $T_{(1)}$ \\\midrule
+the $42$ currents of $\mathfrak{so}(8)'\oplus\mathfrak g_2$ & $\pm3$ & $\frac2{35},\ \frac15$ \\
+(the kernel of $(\omega_{6/5})_{(1)}$) & $\pm2$ & $\frac15^{\,3},\ \frac35$ \\
+ & $\pm1$ & $\frac2{35},\ \frac15^{\,4},\ \frac37,\ \frac35,\ \frac57^{\,3}$ \\
+ & $0$ & $0,\ \frac2{35},\ \frac15^{\,4},\ \frac37,\ \frac35,\ \frac67^{\,2}$ \\\midrule
+the $14$ currents of $\mathfrak{so}(8)''$ outside $\mathfrak g_2$ & all & $\frac2{35}^{\,4},\ \frac15^{\,10}$ \\\midrule
+the $8$ states of weight $\frac12$, & $\pm2$ & $\frac1{10}$ \\
+the same for each of the three sectors & $\pm1$ & $\frac1{10},\ \frac3{14}$ \\
+ & $0$ & $\frac1{10},\ \frac5{14}$ \\\bottomrule
+\end{tabular}
+\caption{The eigenvalues of $T_{(1)}$ on the currents of $V_\Lambda$ and on the states of weight $\frac12$.  A raised number is a multiplicity.  A line with a sign $\pm$ stands for two charges with the same eigenvalues.}\label{tab:ex341-spectra}
+\end{table}
+
+\paragraph{Unitarity: an involution that fixes $T$.}  Unitarity of $U$ follows from an antilinear involution $\phi'$ of $H$ that defines a unitary structure and fixes $\omega_U$.  We look for it as in Section~\ref{sec:ex-construct-unitary}: it is the standard involution $\phi$, transported by an element of the positive part of the torus.
+
+\begin{lemma}\label{lem:ex341-involution}
+There is an involution $\phi'$ of $H$ of this form that fixes $T$.  It also fixes $\omega_H$, $\omega_{D_4}$, $\omega_U$, $T'$, $\omega_{G_2}$ and the conformal vector $\omega_{F_4}$ of the commutant of $\mathfrak g_2$ in the second $V_{E_8}$, it preserves $\mathfrak g_2$, and it maps $\xi$ to $-\xi$.
+\end{lemma}
+
+\noindent The torus element is read off from the coordinates of $T$, in Section~\ref{sec:ex341-involution}.
+
+\paragraph{$U$ is unitary, and where the $C_a$ lie.}  The vector $T'$ is a Virasoro vector fixed by $\phi'$.  By Lemma~\ref{lem:ex-L0}, with respect to $\phi'$ the operator $L_0^{T'}=T'_{(1)}$ is self-adjoint and non-negative on $H$, and
+\[
+  U=\ker T'_{(0)}=\ker T'_{(1)} ,
+\]
+and $U$ is mapped to itself by $\phi'$.  Together with $L_1\omega_U=0$ this shows that $U$ is unitary (Section~\ref{sec:ex-conventions}).
+
+Where do the $C_a$ lie?  The conformal vector of $H$ is $\omega_{D_4}+\omega_{D_4'}+\omega_{F_4}+\omega_{G_2}$, the sum of the Sugawara vectors of the four affine algebras.  The vector $T$ lies in $D_{4,1}'\otimes G_{2,1}$ and commutes with $\xi$.  So $T'=\omega_H-\omega_{D_4}-T$ is a sum of three mutually commuting Virasoro vectors: $\omega_{F_4}$, the conformal vector of $\mathcal H_\xi$, and a remainder.  All three are fixed by $\phi'$.  Their operators $L_0$ are self-adjoint and non-negative.  Where the sum of non-negative commuting operators vanishes, each of them vanishes.  So $U$ commutes with $F_{4,1}$ and with $\mathcal H_\xi$.  The commutant of $F_{4,1}$ in the second $V_{E_8}$ is $G_{2,1}$, and in the first $V_{E_8}$ the module $L_{D_4}(\lambda_a)$ is paired with $L_{D_4'}(\lambda_a)$.  This gives
+\begin{equation}\label{eq:ex341-where}
+  C_a\subseteq L_{D_4'}(\lambda_a)\otimes G_{2,1},\qquad C_a\text{ commutes with }\mathcal H_\xi .
+\end{equation}
+Within these spaces $C_a$ is cut out by one more equation, since $U=\ker T'_{(1)}$ and $T'_{(1)}=n-T_{(1)}$ on vectors of weight $n$ there.  Its part of weight $n$ is the kernel of $T_{(1)}-n$ on the $\xi$-neutral vectors of weight $n$ of $L_{D_4'}(\lambda_a)\otimes G_{2,1}$.  Equivalently, by \eqref{eq:ex341-g2test}, it is the common kernel of $T_{(1)}-n$ and $(\omega_{6/5})_{(1)}$ on the $\xi$-neutral vectors of weight $n$ of $V_{D_4'+\lambda_a}\otimes V_{D_4''}$.  So each space $(C_a)_{[n]}$ is found by finite linear algebra.  The lattice algebra $V_{\sqrt8\Z}$ on the multiples of $\xi$ has the same conformal vector as $\mathcal H_\xi$, so a vector that commutes with this conformal vector commutes with all of $V_{\sqrt8\Z}$.  Hence the commutant of $U$ in $H$ contains $F_{4,1}\otimes V_{\sqrt8\Z}$, as the search predicted.
+
+\subsection{The first dimensions}\label{sec:ex341-dims}
+
+This is step (3) for our algebra.  How large are the spaces $C_{[n]}$ and $(C_a)_{[n]}$ in small weights?  The answer proves part (1) of the theorem.  The upper bounds up to weight $6$ are also the main input for $C_2$-cofiniteness.  As always, vectors that we exhibit give lower bounds, and kernels modulo a prime give upper bounds.
+
+\paragraph{The three sectors are not alike.}  Write $L_n^A$ and $L_n^B$ for the Virasoro modes $(\omega_A)_{(n+1)}$ and $(\omega_B)_{(n+1)}$.  One of the three sectors $a\ne0$ is singled out.  In each of them the space $(C_a)_{[3/2]}$ is a line (this block is small: an exhibited vector gives the lower bound $1$, and ordinary elimination modulo a prime ideal gives the upper bound $1$), and $L_0^A$ acts on it by a number.  Exactly over $K$, this number is $\frac32$ in one sector and $\frac7{16}$ in the two others.  From now on we call the first of these sectors $v$.  Adding $C_v$ to $C$ will give a superalgebra.  We write $G_A$ for a vector that spans the line $(C_v)_{[3/2]}$.  Since $L_0^AG_A=\frac32G_A$, its $L_0^B$-weight is $0$.
+
+\begin{lemma}\label{lem:ex341-ranks}
+$\dim C_{[4]}\le7$, $\dim C_{[5]}\le9$, $\dim C_{[6]}\le25$, $\dim(C_a)_{[7/2]}\le4$ for each of the three sectors $a\ne0$, and $\dim(\ker L_0^A\cap C_{[n]})\le3,3,7$ for $n=4,5,6$.
+\end{lemma}
+
+\begin{lemma}\label{lem:ex341-exact}
+In each of the $13$ blocks
+\[
+  C_{[2]},\ C_{[3]},\ C_{[4]},\ C_{[5]}\qquad\text{and}\qquad(C_a)_{[3/2]},\ (C_a)_{[5/2]},\ (C_a)_{[7/2]}\quad(a=v,s,c)
+\]
+there are explicit linearly independent vectors with coordinates in $K$, in the numbers $2,2,7,9$ and $1,2,4$ for each~$a$.
+\end{lemma}
+
+\noindent The first lemma is a statement about ranks.  The spaces $C_{[4]},C_{[5]},C_{[6]}$ are kernels in spaces of $9924$, $46368$ and $190208$ states, and an upper bound for a kernel is a lower bound for a rank, which can be proved cheaply.  In the second lemma the vectors are guessed from residues and then proved to satisfy their equations.  Both proofs are in Section~\ref{sec:ex341-ranks}.
+
+\paragraph{Two facts about $C_v$.}  $C_v$ has no vector with $L_0^A=0$ of weight below $\frac52$, and $(C_v)_{[5/2]}$ contains exactly one line with $L_0^A=0$.  This line will give a generator in Section~\ref{sec:ex341-c2}.  The proof is in Section~\ref{sec:ex341-ranks} too.
+
+\paragraph{Proof of part (1) of Theorem~\ref{thm:ex341}.}  \emph{The dimensions.}  Unitarity and the central charge were treated in Section~\ref{sec:ex341-construction}.  The vectors of Lemma~\ref{lem:ex341-exact} give the dimensions in the theorem as lower bounds.  The kernels modulo a prime ideal give the same numbers as upper bounds (Lemma~\ref{lem:ex-modp}(b)): by elimination for the blocks of at most $1728$ states and for $(C_v)_{[7/2]}$ ($4248$ states, two primes), and by Lemma~\ref{lem:ex341-ranks} for $C_{[4]}$, $C_{[5]}$ and $(C_a)_{[7/2]}$, $a\ne v$.
+
+\emph{The currents.}  By Table~\ref{tab:ex341-spectra}, $T_{(1)}$ does not have the eigenvalue $1$ on the currents of $\mathfrak{so}(8)'\oplus\mathfrak g_2$, nor the eigenvalue $\frac12$ on the states of weight $\frac12$.  So $C_{[1]}=0$ and $(C_a)_{[1/2]}=0$.  For $a\ne0$ the lowest weights $\frac12$ of $L_{D_4}(\lambda_a)$ and $\frac32$ of $C_a$ add up to $2$.  So $U_1=\mathfrak{so}(8)$, of level $1$.
+
+\emph{Weight two of $C$.}  Since $C_{[0]}=\C\mathbf 1$ and $C_{[1]}=0$, and $T$ is the conformal vector of $C$, a vector $e\in C_{[2]}$ with $e_{(1)}e=2e$ is a Virasoro vector of central charge $2(e,e)$, and $T-e$ is a Virasoro vector that commutes with it.  For $e=\omega_A$ this gives $\omega_A$ and $\omega_B$, and they span the two-dimensional space $C_{[2]}$.
+
+\emph{The dimensions of $U_n$} follow from the decomposition \eqref{eq:ex341-U} and the characters of the $L_{D_4}(\lambda_a)$.  For example $\dim U_2=134+2+3\cdot8=160$, where $134=\dim L_{D_4}(\lambda_0)_2$, $2=\dim C_{[2]}$, and each of the three other sectors contributes $8\cdot1$.\hfill$\square$
+
+\paragraph{The involution fixes $\omega_A$ and $\omega_B$.}  This is needed later.  The solutions $e$ of $e_{(1)}e=2e$ in $C_{[2]}$ are the four vectors $0,\omega_A,\omega_B,T$, and their central charges are distinct.  The involution $\phi'$ preserves $U$ and the lattice algebra of the first $D_4$, hence $C$.  So it permutes the four vectors and preserves their central charges.  Therefore $\phi'(\omega_A)=\omega_A$ and $\phi'(\omega_B)=\omega_B$.
+
+\subsection{Rationality from the dual pair}\label{sec:ex341-dual}
+
+This is the second half of step (4).  It shows that $C_2$-cofiniteness is the only thing left to prove for part (2).
+
+\paragraph{Proof of part (2), given $C_2$-cofiniteness.}  $U$ is the commutant of $\mathrm{Vir}(T')$ in $H$.  So $U$ and $\Com(U,H)$ form a dual pair, by Lemma~\ref{lem:ex-double}.  The lattice algebra $H$ is strongly rational, and all its modules are unitary.  $U$ is mapped to itself by $\phi'$, and $\omega_U$ is fixed by $\phi'$ with $L_1\omega_U=0$.  These are the assumptions of Proposition~\ref{prop:ex-dualpair}.  Hence, if $U$ is $C_2$-cofinite, it is strongly rational, and every simple $U$-module is a unitary submodule of $H$, of positive lowest weight unless it is $U$.\hfill$\square$
+
+\subsection{\texorpdfstring{$C_2$}{C2}-cofiniteness in four propositions}\label{sec:ex341-c2}
+
+It remains to prove that $U$ is $C_2$-cofinite.  Section~\ref{sec:ex-c2} describes three ways to do this.  We have no $C_2$-cofinite algebra from which $U$ inherits the property, and we know no positive formula for the conformal vector, which Theorem~\ref{thm:ex-huang} would need.  The remaining way, Lemma~\ref{lem:ex-charged}, disposes of the states that are charged under $\mathfrak{so}(8)$, and leaves the states of $C$.  For them we go back to the definition: we find strong generators of a subalgebra of $U$ with the same conformal vector, and show that each of them is nilpotent in the $C_2$-algebra (Section~\ref{sec:ex-c2-algebra}).  Nothing about the characters of \cand{341} is used.
+
+\subsubsection*{A superalgebra with simpler generators}
+
+\paragraph{From $U$ to a superalgebra.}  A \emph{vertex superalgebra} is like a vertex algebra but has an even and an odd part; two odd vectors obey the same identities with an additional minus sign whenever they are exchanged.  In our superalgebras the even part has integral weights and the odd part has weights in $\frac12+\Z$.  The simplest example is the algebra $F^8$ of eight free fermions $f_1,\dots,f_8$, odd vectors of weight $\frac12$ with $(f_i)_{(0)}f_j=\delta_{ij}\mathbf 1$.  Its even part is $L_{D_4}(\lambda_0)$ and its odd part is
+$L_{D_4}(\lambda_v)$, for the $\mathfrak{so}(8)$ spanned by the products $(f_i)_{(-1)}f_j$ with $i\ne j$.
+
+Recall that $v$ is the sector in which $(C_v)_{[3/2]}$ is spanned by a vector $G_A$ with $L_0^AG_A=\frac32G_A$.  Put
+\[
+  \mathcal A=C\oplus C_v .
+\]
+This is a unitary vertex operator superalgebra of central charge $\frac{12}5$ with even part $C$ and odd part $C_v$.  To see this, consider the lattice $\Lambda_+=\Lambda\cup(\Lambda+(\lambda_v,0))$.  It is integral, and the vectors in the second part have odd norm.  So $V_{\Lambda_+}$ is a vertex superalgebra, and $C\oplus C_v$ is the subalgebra that commutes with the Virasoro vector $\omega_\Lambda-T$.  This defines the products of $\mathcal A$.  Unitary means here, as for vertex operator algebras, that there are an antilinear involution and a positive definite Hermitian form.  Both come from $V_{\Lambda_+}$.  (Section~\ref{sec:ex341-count} comes back to this construction.)  In the same way $F^8$ is the superalgebra of the lattice $\Z^4\supset D_4$, and the even part of $F^8\otimes V_{\Lambda_+}$ is a lattice subalgebra of $H$.
+
+So tensoring with fermions leads back to $U$: the even part of $F^8\otimes\mathcal A$ is
+\begin{equation}\label{eq:ex341-F8}
+  (F^8\otimes\mathcal A)^{\rm even}=L_{D_4}(\lambda_0)\otimes C\ \oplus\ L_{D_4}(\lambda_v)\otimes C_v\ \subseteq\ U .
+\end{equation}
+It has the same conformal vector as $U$ and half of the sectors.  If a subalgebra of $U$ with the same conformal vector is $C_2$-cofinite, then so is $U$, as we show at the end of this subsection.  So it is enough to study $\mathcal A$.  (In what follows $W$ and $\tau$ are vectors of $\mathcal A$, not a partner and the modular variable.)
+
+\paragraph{Why this is a simplification.}  In $C$ alone the smallest states are Virasoro vectors, with complicated products.  In $\mathcal A$ they become products of simpler odd states.  Consider the products of $G_A$ with itself.  $(G_A)_{(0)}G_A$ lies in $C_{[2]}$ and has $L_0^B=0$, so it is a multiple of $\omega_A$; $(G_A)_{(1)}G_A$ lies in $C_{[1]}=0$; and $(G_A)_{(2)}G_A$ is a multiple of $\mathbf 1$.  So $G_A$ and $\omega_A$ generate a well-known superalgebra, the $N=1$ \emph{tricritical Ising algebra}, which we denote by $SM(3,5)$.  As a module of the minimal model with $c=\frac7{10}$ it is
+\[
+  SM(3,5)=L(\tfrac7{10},0)\oplus L(\tfrac7{10},\tfrac32) .
+\]
+Here $L(c,h)$ is the simple Virasoro module of central charge $c$ and lowest weight $h$.  $N=1$ refers to one supersymmetry: the odd vector $G_A$ is a square root of $\omega_A$ in the sense that $(G_A)_{(0)}G_A$ is a multiple of $\omega_A$.
+
+\paragraph{Modules of superalgebras.}  A module on which odd fields act with integral modes $a_{(n)}$, as they do on the algebra itself, is called a \emph{Neveu--Schwarz module}.  (The other kind, twisted by the parity, is called Ramond.)  Of the six lowest weights of the minimal model $\mathcal M(5,4)$, with $c=\frac7{10}$, four occur in Neveu--Schwarz modules of $SM(3,5)$: $0,\frac32,\frac1{10},\frac35$.  The other two, $\frac7{16}$ and $\frac3{80}$, belong to Ramond modules; an example is the eigenvalue $\frac7{16}$ of $L_0^A$ on $(C_s)_{[3/2]}$ and $(C_c)_{[3/2]}$.  For an odd vector $g$ of weight $w_g$ and $r\in\frac12+\Z$ we write $g_{-r}=g_{(w_g-1-r)}$ for the mode that raises the weight by $r$.  The algebra
+$SM(3,5)$ is rational in the Neveu--Schwarz sector \cite{Adamovic:1997}: every such module is a sum of the two simple ones
+\[
+  SM_0=SM(3,5),\qquad SM_{1/10}=L(\tfrac7{10},\tfrac1{10})\oplus L(\tfrac7{10},\tfrac35) .
+\]
+The number $\iota\in\{0,\frac1{10}\}$ is called the \emph{label}.  It is the lowest weight.  In $SM_{1/10}$ we write $\sigma$ for the lowest vector, of weight $\frac1{10}$, and $\sigma'=G_{A,-1/2}\,\sigma$ for its partner, of weight $\frac35$.
+
+\paragraph{The part with central charge $\frac{17}{10}$.}  The rest of $\mathcal A$ comes from $\omega_B$.  The space $(C_v)_{[5/2]}$ contains exactly one line with $L_0^A=0$, hence $L_0^B=\frac52$ (Section~\ref{sec:ex341-dims}).  Let $G'$ span it, and let
+\[
+  \mathfrak B=\langle\omega_B,G'\rangle
+\]
+be the subalgebra generated by $\omega_B$ and $G'$.  Its generators satisfy $L_0^A=0$.  So they commute with $\omega_A$, by Lemma~\ref{lem:ex-L0}(a) and~(b) for $C$ and its module $C_v$.  (This module is unitary: it lies in the unitary $V_\Lambda$-module $V_{\Lambda+(\lambda_v,0)}$, and on $C$ and $C_v$ the operators $L_n$, $n\ge-1$, of $T$ and of $V_\Lambda$ agree.)  And since $\omega_A$ is the conformal vector of $SM(3,5)$, they commute with all of $SM(3,5)$ (Section~\ref{sec:ex-conventions}).  So $\mathcal A$ contains
+\[
+  \mathcal A'=SM(3,5)\otimes\mathfrak B .
+\]
+The algebra $\mathfrak B$ is the source of the difficulty, and also of the solution.  Its central charge is larger than $1$.  We shall see that it is a quotient of an algebra, the \emph{model} $\mathfrak B_{\rm mod}$, that has a continuous family of simple modules and therefore is not $C_2$-cofinite.  So we cannot expect finiteness from $\mathfrak B$ alone.  But the model can be built from one free boson and one free fermion, so everything about it can be computed.  And $\mathcal A$ contains more than $\mathcal A'$.
+
+\subsubsection*{The first result: $\mathfrak B$ is a quotient of a free-field algebra}
+
+\paragraph{The model.}  Take one free boson and one free fermion.  The boson is a current $\tilde J$ whose modes $\tilde a_m$ satisfy $[\tilde a_m,\tilde a_n]=-\frac m{15}\,\delta_{m+n,0}$; this normalisation makes all structure constants rational.  The fermion $\psi$ is odd of weight $\frac12$.  We write ${:}ab{:}$ for $a_{(-1)}b$ and $\partial$ for $L_{-1}$.  The vector
+\[
+  \omega=-\tfrac{15}2\,{:}\tilde J\tilde J{:}-\tfrac12\,\partial\tilde J+\tfrac12\,{:}\partial\psi\,\psi{:}
+\]
+is a Virasoro vector of central charge $\frac{17}{10}$.  The derivative term $\partial\tilde J$ is what moves the central charge away from $\frac32$, the value for a boson and a fermion.
+
+\paragraph{Its generators.}  A vector is \emph{primary} for a Virasoro vector if all the modes $L_n$, $n\ge1$, of the latter annihilate it.  We use the letters $G'$, $W$, $Q$, $\Psi$ for vectors of the model and also for the vectors of $\mathcal A$ that will correspond to them.  In the model there is a primary vector $G'$ of weight $\frac52$ for $\omega$, unique up to a factor.  We normalise it so that $\psi_{-5/2}\mathbf 1$ has the coefficient $1$.  From $\omega$ and $G'$ we form three more vectors.
+\begin{center}\small
+\begin{tabular}{@{}l c l@{}}\toprule
+vector & weight & definition \\\midrule
+$W$, primary & $4$ & $G'_{(0)}G'-\frac{2835}{488}\,\partial^2\omega-\frac{18225}{122}\,{:}\omega\omega{:}$ \\
+$Q$, quasi-primary & $6$ & $W_{(1)}W-\frac5{36}\,\partial^2(W_{(3)}W)+\frac5{336}\,\partial^4(W_{(5)}W)$ \\
+$\Psi$, odd & $\frac92$ & $W_{(1)}G'$ \\\bottomrule
+\end{tabular}
+\end{center}
+The norm of $W$ is $(W,W)=\frac{21377925}{244}$.  Let
+\[
+  B_{\rm mod}=\langle\omega,W\rangle,\qquad\mathfrak B_{\rm mod}=\langle\omega,G'\rangle .
+\]
+
+The vectors $Q$ and $\Psi$ are needed only as strong generators: $\mathfrak B_{\rm mod}$ is strongly generated by $\omega,G',W,Q,\Psi$, and $B_{\rm mod}$ by $\omega,W,Q$.  For every number $y$ the free fields give a module of the model with a lowest vector $v_y$ of weight $y$.  On it the zero modes $o(W)$ and $o(Q)$ act by numbers $w_W$ and $w_Q$ that are polynomials in $y$.  So the triples $(y,w_W,w_Q)$ form a curve $\mathcal E$.  The vector $G'_{-1/2}v_y$, of weight $y+\frac12$, is called the \emph{odd partner} of $v_y$.  For $y=-\frac25$ and $y=0$ its norm is zero, and it is the lowest vector of a module of its own.  This gives two more points, $P_1$ with $y=\frac1{10}$ and $P_2$ with $y=\frac12$.  The curve and the two points form the \emph{Zhu variety} of the model.  Section~\ref{sec:ex341-model} gives the formulas.
+
+\begin{proposition}\label{prop:ex341-model}
+There is a vector $W\in C_{[4]}$, fixed by $\phi'$, that is $\omega_B$-primary and commutes with $\omega_A$; it is unique up to a real factor.  Let $B=\langle\omega_B,W\rangle$.  After $W$ and $G'$ have been multiplied by suitable non-zero numbers, the following holds.
+\begin{enumerate}\itemsep0pt
+\item[(a)] There is a surjective homomorphism of vertex superalgebras $\mathfrak B_{\rm mod}\to\mathfrak B$ with $\omega\mapsto\omega_B$, $G'\mapsto G'$ and $W\mapsto W$.  Its kernel is the radical of the invariant form, that is, the vectors that the form pairs to zero with every vector.
+\item[(b)] It restricts to a surjective homomorphism $\pi\colon B_{\rm mod}\to B$, whose kernel is the radical of the form of $B_{\rm mod}$.  So $B\subseteq\mathfrak B$, and $\dim B_n=1,0,1,1,3,3,7$ for $n=0,\dots,6$.
+\item[(c)] Every relation of the model holds in $\mathfrak B$ and in $B$.  In particular the lowest space of an irreducible Neveu--Schwarz $\mathfrak B$-module is a line, on which $o(\omega_B),o(W),o(Q)$ act by the coordinates of a point of the Zhu variety of the model.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{The idea of the proof of Proposition~\ref{prop:ex341-model}.}  How can one prove that a subalgebra of $H$ satisfies all relations of the model, of which there are infinitely many?  The key is unitarity.  On the even vectors fixed by the involution the form is positive definite, so a vector of norm zero vanishes.  Hence relations can be proved by computing norms, and by a recursion all norms are determined by few data.  For $B$ these are four numbers and the dimensions of $B$ up to weight $6$ (Lemma~\ref{lem:ex341-B0}).  The four numbers are computed exactly in $H$ and are those of the model.  The odd vector $G'$ is then added in the same way.  The proof is in Section~\ref{sec:ex341-recognise}.
+
+\subsubsection*{The second result: the summands of $\mathcal A$ and their products}
+
+\paragraph{The possible summands.}  By unitarity $\mathcal A$ is a direct sum of simple $\mathcal A'$-modules $SM_\iota\otimes L$, with $\iota\in\{0,\frac1{10}\}$ and $L$ an irreducible $\mathfrak B$-module.  We write $L(y)$ for the simple $\mathfrak B$-module on whose lowest vector, again called $v_y$, the operators $o(\omega_B),o(W),o(Q)$ act by the coordinates of the point of $\mathcal E$ with first coordinate $y$.  We name the modules by the weight of their first vector that can occur in $C$:
+\[
+  \mathcal P_w=SM_0\otimes L(w)\ni\varpi_w=\mathbf 1\otimes v_w,\qquad \mathcal T_w=SM_{1/10}\otimes L(w-\tfrac35)\ni\tau_w=\sigma'\otimes v_{w-3/5} .
+\]
+Here $\varpi_w$ is a vector, not a weight.  Two of them are needed to generate the algebra.
+\begin{itemize}
+\item $\mathcal T=\mathcal T_6=SM_{1/10}\otimes L(\frac{27}5)$.  Its lowest vector $\chi=\sigma\otimes v_{27/5}$ has weight $\frac1{10}+\frac{27}5=\frac{11}2$ and is odd.  Its first even vector is $\tau=G_{A,-1/2}\chi$, of weight $6$.  This is the first state of $C$ that does not come from $\mathcal A'$.
+\item $\mathcal P_{10}=SM_0\otimes L(10)$, with lowest vector $\varpi_{10}$, even of weight $10$.  It appears in the product of $\mathcal T$ with itself.
+\end{itemize}
+For two summands $\mathcal M,\mathcal M'$ we say that $\mathcal M\times\mathcal M'$ has a component in a third one \emph{through weight} $n$ if some product $a_{(k)}b$ of weight at most $n$, with $a\in\mathcal M$ and $b\in\mathcal M'$, has a non-zero component there.
+
+\begin{proposition}\label{prop:ex341-content}
+\begin{enumerate}\itemsep0pt
+\item[(a)] Every summand of $\mathcal A$ other than $\mathcal A'$ is isomorphic to some $SM_\iota\otimes L(y)$.  Those that have a non-zero vector of weight at most $6$ are $\mathcal A'$ and $\mathcal T$, and each occurs once.
+\item[(b)] The component of $\chi_{(0)}\chi$ in the summands of the type $SM_0\otimes L(10)$ is not zero.  From now on $\mathcal P_{10}$ is the summand that it generates, and $\varpi_{10}$ is its multiple of norm $1$.
+\item[(c)] The products have components at most in the following summands, and in all summands listed they do have one:
+\begin{equation}\label{eq:ex341-content}
+\begin{aligned}
+  \mathcal T\times\mathcal T&:\quad\mathcal A',\ \mathcal T,\ \mathcal P_{10},\ \mathcal T_{14},\ \mathcal P_{16}&&\text{through weight }\tfrac{33}2,\\
+  \mathcal P_{10}\times\mathcal T&:\quad\mathcal T,\ \mathcal T_{14},\ \mathcal T_{18},\ \mathcal T_{20}&&\text{through weight }20 .
+\end{aligned}
+\end{equation}
+Through weight $20$, the products of $\varpi_{10}$ with itself have components at most in $\mathcal A'$, $\mathcal P_{10}$, $\mathcal P_{16}$ and $\mathcal P_{20}$, and those of $\tau$ with itself at most in $\mathcal A'$, $\mathcal T$, $\mathcal P_{10}$, $\mathcal T_{14}$, $\mathcal P_{16}$, $\mathcal T_{18}$, $\mathcal T_{20}$ and $\mathcal P_{20}$; the last one does occur for $\tau$.
+\item[(d)] A symbol $\mathcal P_w$ or $\mathcal T_w$ in \textup{(c)} denotes the same summand of $\mathcal A$ in all these products.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{The idea of the proof of Proposition~\ref{prop:ex341-content}.}  Part (a) is a count: the dimensions of Lemma~\ref{lem:ex341-ranks} leave room for one more summand in weight $6$, and an explicit vector $\tau$ shows that it is there.  For (b)--(d) we use \emph{four-point functions} such as $\langle\tau\tau\tau\tau\rangle=(\tau,Y(\tau,z_1)Y(\tau,z_2)\tau)$.  This is a rational function of $z_1,z_2$ with bounded poles, so it depends on finitely many parameters.  Split $Y(\tau,z_2)\tau$ into its components in the summands of $\mathcal A$.  Then each summand contributes a known series times the square of a real number, its \emph{coupling}: the inner product of $\varpi_w$ or $\tau_w$, scaled to norm $1$, with the product of $\tau$ and $\tau$.  The function does not change when the four vectors are exchanged, so the expansion must be the same for every way to form two pairs.  This gives linear equations for squares, and few non-negative numbers solve them: the couplings that vanish are found, and so are those that do not.  In (d) the point is that a type could occur twice in $\mathcal A$, and one product could see one copy and another product the other.  This would make a Cauchy--Schwarz inequality between the couplings strict.  It is an equality.  The proof is in Section~\ref{sec:ex341-crossing}.
+
+\subsubsection*{The third result: strong generators}
+
+\paragraph{New generators in a module.}  Let $M$ be one of the modules $\mathcal T$, $\mathcal P_w$, $\mathcal T_w$.  Vectors of the form $a_{(-n)}m$ with $a\in\mathcal A'$ of positive weight, $n\ge1$ and $m\in M$, and derivatives $L_{-1}m$, can be made from smaller vectors.  We call their span the $C_1$-\emph{part} of $M$, as in Section~\ref{sec:ex-strong-notion}.  Only the quotient of $M$ by its $C_1$-part needs new generators, and we call the elements of a basis of it \emph{basic vectors}.
+
+The $C_1$-part and the basic vectors of a module $L(y)$ of $\mathfrak B$ are defined in the same way, with $a\in\mathfrak B$.  The \emph{depth} of a vector is its weight minus the lowest weight of the module.  For the finitely many $y\ne0$ that we use, and up to weight $20$ of the whole summand, which is all that we need, $L(y)$ has exactly four basic vectors, of the depths $0,\frac12,\frac32$ and $2$.  This is computed in the model (Table~\ref{tab:ex341-certificates}).  We write the basic vectors as $\beta_0,\beta_{1/2},\beta_{3/2},\beta_2$, with the depth as index:
+\begin{itemize}\itemsep0pt
+\item $\beta_0=v_y$ is the lowest vector and $\beta_{1/2}=G'_{-1/2}v_y$ its odd partner;
+\item $\beta_{3/2}$ and $\beta_2$ are the $\omega_B$-primary vectors of depths $\frac32$ and $2$.  Each is unique up to a factor: in the model the kernel of $L^B_1$ at depth $\frac32$, and that of $L^B_1$ and $L^B_2$ at depth $2$, is a line.
+\end{itemize}
+Which $y$ is meant is always said or clear from the module.  In $\mathcal T$ there are twelve basic vectors:
+\[
+  \{\sigma,\ \sigma',\ L^A_{-1}\sigma\}\otimes\{\beta_0,\beta_{1/2},\beta_{3/2},\beta_2\},\qquad\beta_j\in L(\tfrac{27}5) .
+\]
+Those with $L^A_{-1}\sigma$ are called the \emph{derivative basic vectors}.  (Only the sum $L^A_{-1}\sigma\otimes\beta+\sigma\otimes L^B_{-1}\beta$ is a derivative in $\mathcal T$, so $L^A_{-1}\sigma\otimes\beta$ alone is a new basic vector.  There is no new basic vector with $L^A_{-1}\sigma'$, because $L^A_{-1}\sigma'$ is a multiple of $(G_A)_{(-1)}\sigma$.)
+
+\paragraph{The generators.}  Let $\mathsf S$ consist of
+\begin{itemize}\itemsep0pt
+\item the seven generators $\omega_A,G_A,\omega_B,G',W,Q,\Psi$ of $\mathcal A'$;
+\item the twelve basic vectors of $\mathcal T$;
+\item $\varpi_{10}$ and its odd partner $\varpi^\circ=G'_{-1/2}\varpi_{10}$.
+\end{itemize}
+These are $21$ vectors, of weight at most $\frac{21}2$.  The other basic vectors of $\mathcal P_{10}$, and those of the further summands, are not needed: products of these $21$ vectors reach them, as far as they matter (Section~\ref{sec:ex341-strong}).  Let $\mathcal A_{\mathsf S}=\langle \mathsf S\rangle\subseteq\mathcal A$ be the subalgebra that they generate, and
+\[
+  U_{\mathsf S}=(F^8\otimes \mathcal A_{\mathsf S})^{\rm even}\subseteq(F^8\otimes\mathcal A)^{\rm even}\subseteq U .
+\]
+Since $\omega_A,\omega_B\in \mathsf S$, the algebra $U_{\mathsf S}$ has the same conformal vector as $U$.  Table~\ref{tab:ex341-algebras} collects the algebras of this subsection.
+
+\begin{table}[htp]\centering\small
+\begin{tabular}{@{}l l p{9.6cm}@{}}\toprule
+symbol & $c$ & meaning \\\midrule
+$C=C_0$;\ $C_v$ & $\frac{12}5$ & the commutant of the currents in $U$, conformal vector $T=\omega_A+\omega_B$; its odd partner \\
+$\mathcal A=C\oplus C_v$ & $\frac{12}5$ & the superalgebra whose $C_2$-algebra is studied \\
+$SM(3,5)$ & $\frac7{10}$ & generated by $\omega_A$ (weight $2$) and $G_A$ (weight $\frac32$); modules $SM_0$, $SM_{1/10}$ \\
+$\mathfrak B$;\ $B$ & $\frac{17}{10}$ & in $\mathcal A$: generated by $\omega_B$ and $G'$ (weight $\frac52$); in $C$: generated by $\omega_B$ and a vector $W$ of weight $4$ \\
+$\mathfrak B_{\rm mod}$;\ $B_{\rm mod}$ & $\frac{17}{10}$ & the same algebras in the free-field model \\
+$\mathcal A'$ & $\frac{12}5$ & $SM(3,5)\otimes\mathfrak B\subseteq\mathcal A$ \\
+$\mathcal A_{\mathsf S}=\langle \mathsf S\rangle$ & $\frac{12}5$ & the subalgebra of $\mathcal A$ generated by $\mathcal A'$, $\mathcal T$ and $\mathcal P_{10}$ \\
+$U_{\mathsf S}$ & $\frac{32}5$ & $(F^8\otimes \mathcal A_{\mathsf S})^{\rm even}\subseteq U$ \\\bottomrule
+\end{tabular}
+\caption{The algebras in the proof of $C_2$-cofiniteness.  The column $c$ gives the central charge.}\label{tab:ex341-algebras}
+\end{table}
+
+\begin{proposition}\label{prop:ex341-strong}
+$\mathcal A_{\mathsf S}$ is strongly generated by $\mathsf S$, and $U_{\mathsf S}$ is strongly generated by
+\begin{equation}\label{eq:ex341-gens}
+\begin{gathered}
+  \text{the currents }(f_i)_{(-1)}f_j,\qquad 1\otimes g\ (g\in \mathsf S\text{ even}),\\
+  f_i\otimes s\ (s\in \mathsf S\text{ odd}),\qquad 1\otimes s_{(-1)}s'\ (s,s'\in \mathsf S\text{ odd}).
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\paragraph{The idea of the proof of Proposition~\ref{prop:ex341-strong}.}  By Lemma~\ref{lem:ex-recursive-letters} it is enough that the products of the elements of $\mathsf S$ are combinations of monomials in $\mathsf S$.  These products have bounded weight, and by Proposition~\ref{prop:ex341-content}(c) we know the few summands in which they lie.  In each summand only the basic vectors can cause trouble, and there are at most a few of them.  So everything reduces to a question about ranks of small matrices: are these basic vectors reached by monomials?  They are, and Section~\ref{sec:ex341-strong} shows it.
+
+\subsubsection*{The fourth result: every generator is nilpotent}
+
+\begin{proposition}\label{prop:ex341-nilpotent}
+The class of every vector in \eqref{eq:ex341-gens} is nilpotent in the $C_2$-algebra $R=U_{\mathsf S}/C_2(U_{\mathsf S})$.  So $U_{\mathsf S}$ is $C_2$-cofinite.
+\end{proposition}
+
+\paragraph{The idea of the proof of Proposition~\ref{prop:ex341-nilpotent}.}  By Hilbert's Nullstellensatz a class is nilpotent if every homomorphism $\eta\colon R\to\C$ sends it to $0$.  We take an arbitrary $\eta$ and go through the generators.
+\begin{itemize}\itemsep0pt
+\item The currents, the charged vectors $f_i\otimes s$ and the products $1\otimes s_{(-1)}s'$ of odd vectors are nilpotent by Lemma~\ref{lem:ex-charged}.
+\item The vector $\omega_A$ generates a $C_2$-cofinite algebra, so $\eta(\omega_A)=0$.  The decisive point is $\eta(\omega_B)=0$.  If it is not zero, relations of the model determine $\eta(W)$ and $\eta(Q)$, and $\eta$ depends on two unknown numbers more, its values at $\tau$ and $\varpi_{10}$.  For $\mathfrak B$ alone nothing speaks against such an $\eta$.  But three products of vectors of $\mathcal T$, of weight $12$, give three equations for the two numbers, and they contradict each other.
+\item Once $\eta$ vanishes on $\mathcal A'$, it also vanishes at the derivative basic vectors.  The squares of the other generators have the weights $12$ to $20$, and they are combinations of vectors at which $\eta$ is already known to be zero.
+\end{itemize}
+The proof is in Section~\ref{sec:ex341-nilpotent}.
+
+\paragraph{From $U_{\mathsf S}$ to $U$: the proof of part (2).}  By Proposition~\ref{prop:ex341-nilpotent} the algebra $U_{\mathsf S}$ is $C_2$-cofinite.  A $C_2$-cofinite algebra has finitely many irreducible modules.  Let $h_i$ be their lowest weights.  $L_0$ is semisimple
+on $U$, and $U_{\mathsf S}$ has the same conformal vector as $U$.  So a finitely generated $U_{\mathsf S}$-submodule of $U$ has length at most $\sum_i\dim U_{h_i}$, because each of its composition factors uses up one dimension in some $U_{h_i}$.  Hence $U$ is a finitely generated $U_{\mathsf S}$-module, of
+finite length \cite{Huang:cofiniteness}, and it is $C_2$-cofinite \cite{AbeBuhlDong:2004}.  With Section~\ref{sec:ex341-dual}, $U$ is strongly rational, and part (2) of Theorem~\ref{thm:ex341} is proved.
+
+\subsection{The modules and the datum}\label{sec:ex341-modules}
+
+We know now that $U$ is strongly rational and that all its simple modules lie in $H$.  Which modular datum does it have?  The Atlas answers this if we know two things: that there are at most twelve simple modules, so that the datum is on the list, and enough lowest weights to single out one entry.  Lowest weights are easy to find, since $H$ contains many $U$-modules.  The bound on the number of modules is the work of this subsection.  These are steps (5) and (6) of the plan in Section~\ref{sec:ex-roadmap}.
+
+\paragraph{$C$ is strongly rational.}  The group $\Z_2\times\Z_2$ acts on $U$ by signs on the four summands of \eqref{eq:ex341-U}, and its fixed points are $L_{D_4}(\lambda_0)\otimes C$.  So this algebra is $C_2$-cofinite \cite[Theorem~1]{Miyamoto:2015} and strongly rational
+\cite[Theorem~5.18 and Remark~5.20]{McRae:2021rat} (the cyclic case, applied twice along $\Z_2\subset\Z_2\times\Z_2$; Theorem~\ref{thm:ex-miyamoto}(i)).
+$C$ is a tensor factor of it, and so it is strongly rational too.  The category of $C$ is that of $U$ times that of $D_{4,1}$ with the braiding reversed,
+\[
+  \mathrm{Rep}(C)\simeq\mathrm{Rep}(U)\boxtimes\mathrm{Rep}(D_{4,1})^{\rm rev}
+\]
+\cite{CreutzigKanadeMcRae:gluing,Mueger:2003}.  Hence the simple $C$-modules are $C_{j,a}$, where $j$ runs over the simple $U$-modules and $a\in\{0,v,s,c\}$; the $C_a$ are those of $j=U$.  As for $U$ itself in \eqref{eq:ex341-U}, the simple $U$-module $j$ is then $\bigoplus_aL_{D_4}(\lambda_a)\otimes C_{j,a}$; this puts the even part of $F^8\otimes(C_{j,0}\oplus C_{j,v})$ inside $j$, and so inside $H$.  Here $C_{j,a}$ is the module that corresponds to $j\boxtimes a$, where $a$ stands for the $D_{4,1}$-module $L_{D_4}(\lambda_a)$.  In particular $C_v=C_{U,v}$ is a simple current, of twist $-1$.  Fusion with it sends $C_{j,0}$ to $C_{j,v}$ and multiplies the twist by $-1$.
+
+\paragraph{The count.}  A Neveu--Schwarz module of $\mathcal A=C\oplus C_v$ is built from $C$-modules that are local with respect to $C_v$.  These are the $C_{j,0}$ and $C_{j,v}$, because the double braiding of $v$ is trivial with $0$ and $v$ and $-1$ with $s$ and $c$; the $C_{j,s}$ and $C_{j,c}$ belong to Ramond modules.  Fusion with $C_v$ exchanges $C_{j,0}$ and $C_{j,v}$.  These two are different, since their twists differ by a factor $-1$.  So every $j$ gives one simple Neveu--Schwarz module, $C_{j,0}\oplus C_{j,v}$, if we do not distinguish modules that differ only by exchanging the names ``even'' and ``odd'' (we say: \emph{up to parity}).  Therefore
+\begin{quote}
+\emph{the rank of $\mathrm{Rep}(U)$ is the number of simple Neveu--Schwarz $\mathcal A$-modules up to parity.}
+\end{quote}
+We say that a module $M$ of $\mathcal A$ or of $\mathcal A_{\mathsf S}$ is \emph{realised in $H$} if the even part of $F^8\otimes M$, or of the same product with the parity of $M$ exchanged, is a module inside $H$ of the even part of $F^8\otimes\mathcal A$, resp.\ of $F^8\otimes \mathcal A_{\mathsf S}$.  Then a lowest vector of $M$, tensored with a suitable vector of the fermions, is a vector of $H$ with the same eigenvalue of $(\omega_B)_{(1)}$.  Every module counted here is realised in $H$, by part (2) of the theorem, and so it is unitary.
+
+\paragraph{Lines and their types.}  The lowest space of such a module $M$, of weight $h$, is spanned by lowest vectors of summands $SM_\iota\otimes L$ with $\iota+y=h$, where $L$ is an irreducible $\mathfrak B$-module and $y$ its lowest weight.  Such a vector spans a \emph{line}.  Its \emph{type} is the pair of its label $\iota\in\{0,\frac1{10}\}$ and the point of the Zhu variety that belongs to $L$ by Proposition~\ref{prop:ex341-model}(c).  We write $(\iota,y)$ if this is the point of the curve $\mathcal E$ with coordinate $y$ (a \emph{curve type}), and $(\iota,P_1)$, $(\iota,P_2)$ for the \emph{point types}, where $y=\frac1{10}$ and $y=\frac12$.
+
+\paragraph{The idea of the proof of Proposition~\ref{prop:ex341-twelve}.}  This proposition, stated below, says that there are at most twelve modules.  A simple module is determined by its lowest space, as a module of Zhu's algebra.  By Proposition~\ref{prop:ex341-strong} this algebra is generated, for $\mathcal A_{\mathsf S}$, by the zero modes of the even elements of $\mathsf S$.  On a line of a given type $\omega_A,\omega_B,W,Q$ act by known numbers.  The other generators lie in $\mathcal T$ and $\mathcal P_{10}$, and their matrix elements between two lines are fixed, up to one factor each, by linear relations.  So on a line only the numbers $o(\tau)$ and $o(\varpi_{10})$ remain unknown.  A third unknown is the zero mode of the vector $\tau_{14}\in\mathcal T_{14}$, because the products $\tau*e'$ used below have components in $\mathcal T_{14}$.
+
+\paragraph{The equations.}  In Zhu's algebra $o(e*e')=o(e)o(e')$.  We apply this to the products $\tau*e'$ with five explicit vectors $e'\in\mathcal T$, listed in Section~\ref{sec:ex341-count}.  By Proposition~\ref{prop:ex341-content} the left side lies in $\mathcal A'$, $\mathcal T$, $\mathcal P_{10}$ and $\mathcal T_{14}$, and the right side is a known multiple of $o(\tau)^2$.  So there are five equations that are \emph{linear} in the vector
+\[
+  X=(1,x_\varpi,x_\tau,x_{14},x_\tau^2),
+\]
+where $x_\varpi,x_\tau,x_{14}$ are the numbers of $o(\varpi_{10})$, $o(\tau)$ and $o(\tau_{14})$, each multiplied by the coupling of $\tau\times\tau$ to the vector.  A sixth equation comes from the square of $\sigma\otimes\beta_{1/2}$.  This element exchanges the two labels, so on a lowest space that is a single line its zero mode is zero.  The coefficients depend only on the type.  Modulo the prime $p=2096221$ they are polynomials in $y$, and only few types have a non-zero solution.  Table~\ref{tab:ex341-types} lists them.  The fractions in it stand for residues modulo $p$.
+
+\begin{table}[htp]\centering\small
+\begin{tabular}{@{}l l c c@{}}\toprule
+label & point & with the sixth equation, $o(\sigma\otimes \beta_{1/2})^2=0$ & five equations only \\\midrule
+$0$ & $y=0,\ \frac2{35},\ \frac37,\ \frac{32}{35}$; $P_1$ & $1$ & $1$ \\
+$0$ & $y=\frac15$; $P_2$ & $0$ & $1$ \\
+$\frac1{10}$ & $y=\frac1{35},\ \frac4{35},\ \frac9{35}$; $P_2$ & $1$ & $1$ \\
+$\frac1{10}$ & $P_1$ & $1$ & $2$ \\
+$\frac1{10}$ & $y=\frac25,\ \frac{29}{35},\ \frac35,\ \frac{46}{35}$ & $0$ & $1$ \\\bottomrule
+\end{tabular}
+\caption{The dimension, modulo $p$, of the space of vectors $X$ that solve the equations.}\label{tab:ex341-types}
+\end{table}
+
+Two types with different labels can also occur together.  Then they have the same weight $h$, and modulo $p$ this happens for solutions of the five equations only in two cases:
+\begin{equation}\label{eq:ex341-pairs}
+  \{(0,\tfrac15),\ (\tfrac1{10},P_1)\}\ \text{ with }h=\tfrac15,\qquad\{(\tfrac1{10},\tfrac25),\ (0,P_2)\}\ \text{ with }h=\tfrac12 .
+\end{equation}
+
+\begin{proposition}\label{prop:ex341-twelve}
+\begin{enumerate}\itemsep0pt
+\item[(a)] $\mathcal A=\mathcal A_{\mathsf S}$.
+\item[(b)] The lowest space of a simple Neveu--Schwarz $\mathcal A$-module is either a single line, of one of the ten types that have the dimension $1$ in the third column of Table~\ref{tab:ex341-types}, or the sum of two lines that form one of the pairs \eqref{eq:ex341-pairs}.  Each of these twelve possibilities belongs to at most one module, up to isomorphism and parity.
+\end{enumerate}
+So there are at most twelve simple Neveu--Schwarz $\mathcal A$-modules up to parity.
+\end{proposition}
+
+\noindent In (b) the fractions in the table are residues of the coordinates $y$, which are rational numbers with denominators prime to $p$.  The proof, in Section~\ref{sec:ex341-count}, shows that the equations hold for every simple module, that nothing is lost modulo $p$, and that over each residue lies at most one $y$.  Part (a) is needed because the equations are derived for modules of $\mathcal A_{\mathsf S}$; it follows from the same analysis.
+
+\paragraph{At most twelve modules.}  By the count above and Proposition~\ref{prop:ex341-twelve}, $\operatorname{rank}\mathrm{Rep}(U)\le12$.
+
+\paragraph{Two lowest weights.}  By Table~\ref{tab:ex341-spectra} there are currents of $\mathfrak{so}(8)'\oplus\mathfrak g_2$ on which $T_{(1)}$ has the eigenvalues $\frac2{35}$
+and $\frac37$.  The vector $\omega_{D_4}$ acts on them by $0$, so these are their weights for $L_0^U$.  Each such vector lies in a sum of simple $U$-modules.  Their lowest weights are congruent to $\frac2{35}$, resp.\ $\frac37$, modulo $1$, not larger, and positive.  So they are equal to $\frac2{35}$ and
+$\frac37$.
+
+\paragraph{The look-up.}  By part (2) of the theorem $U$ is strongly rational and unitary, and its simple modules other than $U$ have positive lowest weights.  So
+Proposition~\ref{prop:ex-identify}(a) applies.  Under Hypothesis~\ref{hyp:atlas}, $\mathrm{Rep}(U)$ has a datum of the Atlas of rank $\le12$ with
+positive dimensions and central charge $\frac{32}5$ modulo $8$.  The only one of these with the twists $e^{2\pi i\cdot2/35}$ and
+$e^{2\pi i\cdot3/7}$ is \texttt{B11-00120} (exact, from the Atlas records).  So $\mathrm{Rep}(U)$ has this datum.  In particular it has rank $11$: one of the twelve possible types does not occur.
+
+\subsection{The characters}\label{sec:ex341-chars}
+
+This is step (7).  By Proposition~\ref{prop:ex-identify}(b) the characters of the simple $U$-modules lie in the space $\mathfrak V(\rho_U;\varepsilon)$ of vector-valued modular functions for the representation $\rho_U$ given by the datum and the central charge.  Here $\varepsilon_i$ is a lower bound for the lowest weight of the $i$-th module.  We take the smallest positive
+representatives of the twists, with $\varepsilon_i=1$ for the second object of twist $1$, and $\varepsilon_0=0$ for $U$; this is allowed because the lowest weights are positive.
+
+\paragraph{The dimension of the space.}  We apply Lemma~\ref{lem:ex-enclosure} with weight $k_F=0$, $n_0=16$ orders and $256$ bits, and with the vacuum coefficients of $q^0$ and $q^1$ as the chosen ones.  (These are the terms $1$ and $\dim U_1$, with the common factor $q^{-4/15}$ left out.)  The square matrix of the lemma is certified to be invertible, and its error number is $\vartheta<1$.  So $\dim\mathfrak V(\rho_U;\varepsilon)\le2$, and the two coefficients determine an element.  Whether the dimension is $1$ or $2$ is not decided, and we do not need to know it.
+
+\paragraph{The result.}  By part (1) of the theorem $\dim U_1=28$.  This fixes the element with vacuum coefficients $1,28$.  Enclosed with
+$20$ coefficients of each component, its vacuum row is
+\[
+  1,\ 28,\ 160,\ 866,\ 3484,\ 12685,\ 40935,\ \dots
+\]
+The dimensions $160,866,3484$ are those of Theorem~\ref{thm:ex341}(1).  Each of the $176$ listed coefficients of \cand{341}, $16$ for each of the $11$ modules, is the only integer in its ball.  So the characters of the simple $U$-modules are the rows of
+\cand{341}.  This proves part (3), and the theorem.\hfill$\square$
+
+\subsection{What has been achieved}\label{sec:ex341-obs}
+
+The proof does not use this subsection.  \voa{341} is the first exotic algebra in this paper on a completely anisotropic datum.  It is strongly rational and all its modules are unitary, without hypotheses, and only the look-up of the datum relies on the Atlas.
+
+\paragraph{Why the usual criterion does not suffice.}  One of the eleven simple modules has lowest weight $1$.  Its lowest space is the representation $3\cdot\mathbf 1\oplus2(\mathbf 8_v\oplus\mathbf 8_s\oplus\mathbf 8_c)$ of $\mathfrak{so}(8)$, of dimension $51$.  Because of its three
+invariant vectors, on which $(L_0^A,L_0^B)=(0,1),(\frac1{10},\frac9{10}),(\frac35,\frac25)$, Lemma~\ref{lem:ex-vacext} does not exclude
+an extension of $U$ by this module, in the sense of Section~\ref{sec:ex-rat-what}.  So another criterion of rationality was needed, that of the dual pair.
+
+\paragraph{A search for a positive formula.}  In the part of $U_2$ fixed by a subalgebra $\mathfrak g_2$ of $U_1=\mathfrak{so}(8)$, which is $9$-dimensional, a numerical search finds $123$ Virasoro vectors.  Those with $c<1$ have $c=\frac12,\frac7{10},\frac{52}{55},\frac{21}{22}$, and none of them has a component along the vector $\omega_B$ of Theorem~\ref{thm:ex341}(1), so no positive combination of them is $\omega_U$.  This is the analogue of Lemma~\ref{lem:ex298-virasoro}.
+
+\paragraph{What comes next.}  The proof of the theorem is complete, up to the propositions and lemmas proved in the technical part, which fills the rest of this section.  A reader who skips it can continue with \cand{359} and its partner \cand{360}, in the sections that follow.  They use the same ambient algebra and the same idea, a dual pair.
+
+\subsection{Technical part: the computations behind the propositions}\label{sec:ex341-tech}
+
+The rest of this section proves what the main text has used: Lemma~\ref{lem:ex341-involution} in Section~\ref{sec:ex341-involution}, Lemmas~\ref{lem:ex341-ranks} and~\ref{lem:ex341-exact} in Section~\ref{sec:ex341-ranks}, Proposition~\ref{prop:ex341-model} in Sections~\ref{sec:ex341-model} and~\ref{sec:ex341-recognise}, and Propositions~\ref{prop:ex341-content}, \ref{prop:ex341-strong}, \ref{prop:ex341-nilpotent} and~\ref{prop:ex341-twelve} in one subsection each.  Table~\ref{tab:ex341-certificates} lists the computations with their arithmetic.  Every computation modulo a prime is used in the direction in which it proves something: full ranks and non-vanishing numbers from below, dimensions of kernels and quotients from above.
+
+\begin{table}[htp]\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{5.6cm} >{\raggedright}p{4.6cm} >{\raggedright\arraybackslash}p{4.4cm}@{}}\toprule
+statement & used for & arithmetic \\\midrule
+exact bases of $13$ small spaces & part (1) of the theorem; \S\ref{sec:ex341-recognise} & exact over $K$, by a bound and at most five primes \\
+bounds for $\dim C_{[n]}$ and $\dim(\ker L_0^A\cap C_{[n]})$, $n\le6$ & part (1); \S\ref{sec:ex341-recognise}, \S\ref{sec:ex341-crossing} & modulo prime ideals; for $n\ge4$ Lemma~\ref{lem:ex341-ranks} \\
+the model: strong generation, dimensions, Zhu varieties & \S\ref{sec:ex341-model} & exact over $\Q$ \\
+$I_1,I_2,I_3,I_5$; the invariants of $G'$ & \S\ref{sec:ex341-recognise} & exact over $K$ \\
+the vector $\tau$ & \S\ref{sec:ex341-crossing} & exact over $K$, by a bound and three primes \\
+no odd channels; even channels at most once & \S\ref{sec:ex341-crossing} & one prime for each of $57$ channels \\
+the solutions of the crossing equations, hence \eqref{eq:ex341-content}; the equalities \eqref{eq:ex341-CS} & \S\ref{sec:ex341-strong}, \S\ref{sec:ex341-nilpotent}, \S\ref{sec:ex341-count} & exact over $\Q$ \\
+basic vectors reached by products & \S\ref{sec:ex341-strong}; steps (N3), (N4) & full column rank modulo two primes \\
+Fact B: each Fock module is generated by its lowest vector, and modulo its $C_1$-part it has the four basic vectors of depths $0,\frac12,\frac32,2$ & \S\ref{sec:ex341-nilpotent} & two primes; through the depths $\frac{29}2$ for $L(\frac{27}5)$, $10$ for $L(10)$, and $\frac{13}2,4,5,5$ for $L(\frac{67}5),L(16),L(\frac{87}5),L(\frac{97}5)$ \\
+two relations of weight $18$ in $C_2(B_{\rm mod})$; the relation for $W^3$ of weight $12$ & step (N1) & exact over $\Q$ \\
+dimensions of the fibres; the contradiction & step (N1) & eleven primes \\
+$\theta^{(0,0)}(\beta_2)\ne0$ & step (N2) & exact over $\Q(\lambda)$ \\
+functionals between two lines; the polynomials in $y$ and their roots; the dimensions in Table~\ref{tab:ex341-types} & \S\ref{sec:ex341-count} & modulo $2096221$, as upper bounds \\
+lowest vectors of six types & \S\ref{sec:ex341-count} & exact over $K$ \\\bottomrule
+\end{tabular}
+\caption{The computations of the technical part.}\label{tab:ex341-certificates}
+\end{table}
+
+\subsection{The involution that fixes \texorpdfstring{$T$}{T}}\label{sec:ex341-involution}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ex341-involution}]
+The standard involution $\phi$ is an automorphism of $H$ because the signs $\varepsilon(\alpha,\beta)$ in the products of the $e^\gamma$ are given by a function that is multiplicative in each argument with values $\pm1$, so that
+$\varepsilon(-\alpha,-\beta)=\varepsilon(\alpha,\beta)$; and for such signs it defines a positive definite invariant form \cite{DongLin:2014}.  Transported by an element of the positive part of the torus it becomes an involution with $\phi'(e^\gamma)=r(\gamma)e^{-\gamma}$, where $r$ can be any homomorphism from the lattice to the positive real numbers.
+
+Compare the coefficient $c(\gamma,\mathrm{osc})$ of a monomial of $T$, with momentum $\gamma$ and oscillator part $\mathrm{osc}$, with that of the monomial with momentum $-\gamma$ and the same oscillators.  On all $132$ terms, exactly in $K$,
+\[
+  c(-\gamma,\mathrm{osc})=(-1)^{\#\mathrm{osc}}\,\overline{c(\gamma,\mathrm{osc})}\;r(\gamma)
+\]
+with numbers $r(\gamma)\in\Q(\sqrt5)$ that depend only on the momentum.  This equation says that $\phi'(T)=T$, if $r$ is the restriction of a homomorphism from the lattice to the positive real numbers.  This is verified exactly:
+\begin{itemize}
+\item $r(\gamma)$ is positive in both real embeddings of $\Q(\sqrt5)$, $r(\gamma)r(-\gamma)=1$, and $r=1$ on the terms without momentum;
+\item the $88$ momenta of the terms of $T$ span a lattice of rank $7$, so there are $81$ independent rational relations $\sum_\gamma n_\gamma\gamma=0$ between them.  For a basis of these relations, scaled to integers $n_\gamma$, the products $\prod_\gamma r(\gamma)^{n_\gamma}$ are $1$.  Since the $r(\gamma)$ are positive, the same holds for every integral relation.
+\end{itemize}
+So $r$ is a homomorphism on the lattice spanned by the momenta of $T$.  This lattice consists of vectors orthogonal to $\xi$.  We extend $r$ to $\Lambda$ with $r=1$ on multiples of $\xi$, and to $E_8\oplus E_8$ with $r=1$ on vectors orthogonal to $\Lambda$.  This gives the torus element that we need, and $\phi'$ fixes $T$.  It also fixes $\omega_H$ and $\omega_{D_4}$, hence $\omega_U$ and $T'$, and it maps $\xi$ to $-\xi$.
+
+\emph{The involution preserves $\mathfrak g_2$.}  The triality automorphism of $V_{D_4''}$ fixes $T$, because $T$ lies in $D_{4,1}'\otimes G_{2,1}$.  It permutes the momenta and multiplies the $e^\gamma$ by signs.  So $r(\gamma')=\pm r(\gamma)$ when it maps the momentum $\gamma$ to $\gamma'$, and the sign is $+$ because $r$ is positive.  It also fixes $\xi$.  So $r$ is invariant under triality.  The standard involution $\phi$ commutes with triality too.  Indeed, if triality maps $e^\gamma$ to $\pm e^{\gamma'}$, it maps $e^{-\gamma}$ to $\pm e^{-\gamma'}$ with the same sign: the product of lowest weight $e^\gamma_{(n)}e^{-\gamma}$ is $\varepsilon(\gamma,\gamma)\mathbf 1=(-1)^{(\gamma,\gamma)/2}\mathbf 1$ for the signs used here (they satisfy $\varepsilon(\alpha,\alpha)=-1$ on a basis of simple roots), and triality preserves norms.  Hence $\phi'$ commutes with triality, and it maps the fixed subalgebra $\mathfrak g_2$ to itself.  It fixes the Sugawara vector $\omega_{G_2}$ and the conformal vector $\omega_{F_4}$ of the commutant of $\mathfrak g_2$ in the second $V_{E_8}$.
+\end{proof}
+
+\subsection{The first dimensions: ranks and exact vectors}\label{sec:ex341-ranks}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ex341-ranks}]
+\emph{Step 1: a smaller space.}  By \eqref{eq:ex341-where}, $C_{[n]}$ lies in $D_{4,1}'\otimes G_{2,1}$, and $(C_a)_{[n]}$ in $L_{D_4'}(\lambda_a)\otimes G_{2,1}$, and these vectors are $\xi$-neutral.  The operator $(\omega_{6/5})_{(1)}$ annihilates them.  We recall why, without unitarity: for the fourteen currents $J$ of $\mathfrak g_2$ one has $(\omega_{6/5})_{(k)}J=0$ for $k\ge0$, exactly.  By the commutator formula the modes $(\omega_{6/5})_{(k)}$, $k\ge0$, then commute with all modes of the currents $J$.  They annihilate $\mathbf 1$, so
+they annihilate $G_{2,1}$, which the currents generate.
+
+Let $\mathcal K_n$ be the space of the $\xi$-neutral states of weight $n$ of $V_\Lambda$ that are annihilated by $(\omega_{6/5})_{(1)}$, and $\mathcal K^a_{7/2}$ the corresponding space for $V_{D_4'+\lambda_a}\otimes V_{D_4''}$.  So $C_{[n]}\subseteq \mathcal K_n$ and $(C_a)_{[7/2]}\subseteq \mathcal K^a_{7/2}$.  We do not remove the oscillators of $\xi$, so these spaces are larger than the commutant of $\mathcal H_\xi$.  Their dimensions are
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+space & $\mathcal K^a_{7/2}$, each $a\ne0$ & $\mathcal K_4$ & $\mathcal K_5$ & $\mathcal K_6$ \\\midrule
+dimension & $1616$ & $3477$ & $14038$ & $50675$ \\\bottomrule
+\end{tabular}
+\end{center}
+These are the dimensions of the $\xi$-neutral parts of $L_{D_4'}(\lambda_a)\otimes G_{2,1}$, known from the Weyl--Kac character of $G_{2,1}$ and the theta series of $D_4$.
+
+\emph{Step 2: square matrices.}  Let $\mathfrak p$ be a prime ideal of $K$ of degree one over $p=16777141$; Lemma~\ref{lem:ex-modp} holds for any prime.  Modulo $\mathfrak p$ let $\mathsf P$ be a matrix whose columns form a basis of $\ker(\omega_{6/5})_{(1)}$ on the $\xi$-neutral states, in reduced form: certain rows, the pivot rows, form the identity matrix.  Let $\mathsf J_T$ and $\mathsf J_A$ be the pivot rows of $T_{(1)}\mathsf P$ and of $(\omega_A)_{(1)}\mathsf P$.  By
+Lemma~\ref{lem:ex-modp}(b), applied to the pair $(T_{(1)}-n,(\omega_{6/5})_{(1)})$, $\dim C_{[n]}$ is at most the dimension of the common kernel modulo $\mathfrak p$.  This kernel consists of the vectors $\mathsf Px$ with $(T_{(1)}-n)\mathsf Px=0$.  Looking at the pivot rows we see that such $x$ lie in $\ker(\mathsf J_T-n)$.  Hence
+\[
+  \dim C_{[n]}\le\dim\ker(\mathsf J_T-n),\quad \dim(\ker L_0^A\cap C_{[n]})\le\dim\ker\bigl((\mathsf J_T-n)+t\mathsf J_A\bigr)\quad\text{for any }t\in\mathbb F_p .
+\]
+For the second bound note that a common kernel of two matrices lies in the kernel of their sum.  So no kernel vectors have to be computed, only ranks.  The same holds for $(C_a)_{[7/2]}$.
+
+\emph{Step 3: ranks from below.}  Let $N$ be a square matrix over $\mathbb F_p$ and $u,v$ any vectors.  The matrix with the entries $s_{i+j}=u^{\rm T}N^{i+j+1}v$ is a \emph{Hankel matrix}: its entries depend only on $i+j$.  It factors through $N$, so its rank is at most that of $N$.  The algorithm of Berlekamp and Massey finds the length $l$ of the shortest linear recursion of an initial part of the sequence.  If this part has length at least $2l$, the Hankel matrix of size $l\times l$ at the beginning is invertible.  So $\operatorname{rank}N\ge l$.
+We apply this to $N=\mathsf J\Delta$ for $\mathsf J=\mathsf J_T-n$ and for $\mathsf J=(\mathsf J_T-n)+t\mathsf J_A$, with a randomly chosen diagonal matrix $\Delta$, which makes it likely that the length found reaches the true rank (any choice gives a valid bound), and use $\operatorname{rank}\mathsf J\ge\operatorname{rank}\mathsf J\Delta$.  For a matrix with $m$ rows we use $2m+64$ terms of the sequence.  The resulting bounds for the kernels are the numbers stated.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ex341-exact}]
+\emph{The guess.}  In each block we reconstruct a basis over $K$ from its residues at $8$ to $10$ primes $p<2^{21}$, at the four prime ideals of $K$ above each prime, by the Chinese remainder theorem and rational reconstruction.  (For $C_{[4]}$, $C_{[5]}$ and the three blocks $(C_a)_{[7/2]}$ even the kernels modulo the ideals came from a randomised method.)  We now prove that every reconstructed vector $u$ satisfies
+\[
+  (T_{(1)}-n)u=0,\qquad(\omega_{6/5})_{(1)}u=0 .
+\]
+
+\emph{Verification.}  Multiply $(T_{(1)}-n)u$ by the product of the common denominators of the mode coefficients, of $T$, of $u$ and of $n$.  The result $Z$ has integral coordinates in the basis $1,\sqrt5,i,i\sqrt5$ of $K$.  A bound $\beta_{\max}$ for these integers is computed in advance, from the absolute values of the mode coefficients, of the coordinates of $T$ and of those of $u$.  It is at most $10^{36.7}$, and the largest value occurs at $C_{[5]}$.  We then compute $Z$ modulo primes $p<2^{25}$ that split
+completely in $K$, through its residues at the four prime ideals above $p$, which determine its coordinates modulo $p$.  We continue until the product of the primes exceeds $4\beta_{\max}$.  At most five primes are needed.  (The bound $\beta_{\max}$ is evaluated in floating point and doubled to cover rounding.)  $Z$ vanishes modulo each prime, hence $Z=0$.  The same is done for $(\omega_{6/5})_{(1)}u$.  So $u$ lies in the block, as was explained after \eqref{eq:ex341-where}.
+
+\emph{Independence.}  The vectors of each block are linearly independent, because their rank modulo a prime ideal is full (Lemma~\ref{lem:ex-modp}(a)).
+\end{proof}
+
+\paragraph{The smaller blocks.}  For $C_{[n]}$ with $n\le3$, and for $(C_v)_{[m]}$ with $m=\frac12,\frac32,\frac52,\frac72$ (the sector $v$ of Section~\ref{sec:ex341-dims}), the blocks have at most $4248$ states, and the kernels modulo prime ideals are computed by ordinary elimination.  In the same way we bound the joint eigenvalues of $L_0^A$ and $L_0^B$.  On the kernel of $T_{(1)}-n$ in $C_{[n]}$, or of $T_{(1)}-n-\frac12$ in $(C_v)_{[n+1/2]}$, we compute the dimensions of the kernels of $(\omega_A)_{(1)}-e$ for every $e=h+k$, where $h\in\{0,\frac1{10},\frac35,\frac32\}$ runs over the lowest weights of the minimal model with $c=\frac7{10}$ that can occur here (Section~\ref{sec:ex341-c2}) and $k\ge0$ over the integers, modulo prime ideals of two primes.  This proves the two facts about $C_v$ stated in Section~\ref{sec:ex341-dims}.
+
+\subsection{The free-field model}\label{sec:ex341-model}
+
+This subsection collects what we need to know about the model $\mathfrak B_{\rm mod}=\langle\omega,G'\rangle$ and its even counterpart $B_{\rm mod}=\langle\omega,W\rangle$, which were defined in Section~\ref{sec:ex341-c2}.  It takes place outside $H$.  All statements are exact over $\Q$ unless a prime is mentioned.
+
+\paragraph{The invariant form on odd vectors.}  A superalgebra has an invariant bilinear form with the same rule for moving a mode from one side to the other as for vertex algebras.  Only the sign $(-1)^{\operatorname{wt}s}$ needs a meaning when $s$ is odd.  For $s$ of weight $w\in\frac12+\Z$ we read it as $i^{2w}$, with an additional sign $-1$ if the vector on which the mode acts is odd.  With this convention the form is symmetric, and by unitarity it is non-degenerate on $\mathcal A$.  But unlike the Hermitian form it is not positive on odd vectors that are fixed by the involution; for example $(f_i,f_i)=\sqrt{-1}$.  This is why positivity is used below only for even vectors.
+
+Both $B_{\rm mod}$ and $\mathfrak B_{\rm mod}$ have no vectors of weight $1$, and therefore carry a unique invariant bilinear form with $(\mathbf 1,\mathbf 1)=1$ \cite{Li:1994} (for odd vectors with the sign convention just explained).
+
+\paragraph{Strong generation of the model.}  The following is computed exactly over $\Q$, with the matrices of the modes on the spaces of free-field states.  (Linearly independent monomials are selected modulo a prime; that every other monomial lies in their span is then checked exactly.)
+\begin{itemize}
+\item $B_{\rm mod}$ has the dimensions $1,0,1,1,3,3,7,8,15,19,32,41,65$ in the weights $0,\dots,12$.
+\item All $72$ products $s_{(i)}s'$ with $s,s'\in\{\omega,W,Q\}$ and $i\ge0$ lie in the span of the monomials in $\omega,W,Q$.  So $B_{\rm mod}$ is strongly generated by $\omega,W,Q$ (Lemma~\ref{lem:ex-recursive-letters}).  Its invariant form is non-degenerate through weight $12$.
+\item All $184$ products $s_{(i)}s'$ with $s,s'\in\{\omega,G',W,Q,\Psi\}$ and $i\ge0$ lie in the span of the monomials in these five vectors, and $\Psi$ does not lie in the span of the monomials in $\omega,G',W,Q$ alone.  So $\mathfrak B_{\rm mod}$ is strongly generated by $\omega,G',W,Q,\Psi$.  Its even part has the dimensions of $B_{\rm mod}$ through weight $11$.
+\end{itemize}
+
+\paragraph{The modules: a line of them.}  A free boson has one simple module for each value $\lambda$ of its zero mode, called the \emph{momentum}.  Together with the fermion it gives a \emph{Fock module} of $\mathfrak B_{\rm mod}$ for each $\lambda$.  (The letter $\lambda$ without an index always means this number; the $\lambda_a$ are the weights of $D_4$.)  The lowest vector $v_y$ has the weight $y$ given by
+\[
+  15\lambda^2=\lambda-2y .
+\]
+For a given $y$ there are two roots $\lambda$, so two Fock modules.  What we use about $v_y$ depends only on $y$, and $v_y$ stands for the lowest vector of either of them.
+On it the weight-preserving modes act by polynomials in $y$; the parts proportional to $\lambda$ cancel:
+\begin{align*}
+  o(W)&=-\tfrac{45}{244}\,y(505y-143),\qquad o(Q)=\tfrac{1125}{52094}\,y(3213315y^2-1376669y+1270852),\\
+  &\langle v_y|\,G'_{1/2}G'_{-1/2}\,|v_y\rangle=\tfrac{45}4\,y(5y+2).
+\end{align*}
+Here $\langle v_y|\,x\,|v_y\rangle$ is the coefficient of $v_y$ in $xv_y$.  The last formula is a polynomial of degree at most $2$ in $y$, and it is checked exactly at $30$ values.  It says when $v_y$ has an odd partner $G'_{-1/2}v_y$ of weight $y+\frac12$: always, except for $y=0$ and $y=-\frac25$.
+
+\paragraph{There are no other modules.}  Which numbers $(y,w_W,w_Q)$ can be the eigenvalues of $o(\omega),o(W),o(Q)$ on a lowest vector of a Neveu--Schwarz module of $\mathfrak B_{\rm mod}$?  Zhu's algebra answers this.  For superalgebras it is due to Kac and Wang \cite{KacWang:1994}.  The following elements act by zero on every lowest space:
+\begin{gather*}
+  (L_{-1}+L_0)b,\qquad g\circ_nb=\sum_j\tbinom{\operatorname{wt}g}jg_{(j-2-n)}b\ \ (g\in\{\omega,W,Q\}),\\
+  G'\circ_nb=\sum_j\tbinom2jG'_{(j-1-n)}b\ \ (b\text{ odd}),
+\end{gather*}
+for every $n\ge0$ and every $b\in\mathfrak B_{\rm mod}$ of the right parity.
+We form all of them through weight $10$ and reduce them to polynomials in $o(\omega),o(W),o(Q)$.  This gives $8$ polynomials over $\Q$ in $(y,w_W,w_Q)$ that vanish at every module.  By Gr\"obner bases over $\Q$, with inclusions in both directions, the ideal that they generate is
+\[
+  I(\mathcal E)\cap I(P_1)\cap I(P_2),
+\]
+the ideal of a curve and two points:
+\begin{itemize}
+\item $\mathcal E=\{(y,o(W)(y),o(Q)(y))\}$ is the curve of the lowest vectors $v_y$ of the Fock modules;
+\item $P_1=(\frac1{10},-\frac{135}{122},\frac{19943550}{26047})$ and $P_2=(\frac12,\frac{585}{61},\frac{1049474250}{26047})$ belong to the modules with lowest vector $G'_{-1/2}v_y$ at $y=-\frac25$ and at $y=0$, where the norm $\frac{45}4y(5y+2)$ vanishes.
+\end{itemize}
+The set of these triples, the curve and the two points, is called the \emph{Zhu variety} of $\mathfrak B_{\rm mod}$.
+
+\paragraph{The three zero modes commute.}  To apply these relations we need common eigenvectors.  Exactly over $\Q$, the class of $\sum_{j=0}^3\binom3jW_{(j)}Q$, which is $[W]*[Q]-[Q]*[W]$ in Zhu's algebra (here $[x]$ is the class of $x$ there), is zero, for $\mathfrak B_{\rm mod}$ by relations through weight $10$, and for $B_{\rm mod}$ through weight $12$.  The class $[\omega]$ is central.  And $[\omega],[W],[Q]$ generate Zhu's algebra: this follows from strong generation, because odd generators can be removed.  Indeed the relation $G'\circ_0b=0$ expresses $G'_{(-1)}b$ by the vectors $G'_{(0)}b$ and $G'_{(1)}b$, which have smaller weight.  By induction on the weight only words in even generators remain.  The same argument works for every odd generator.  So Zhu's
+algebra is commutative.  The lowest space of an irreducible module (which has countable dimension) is then a line, on which $o(\omega),o(W),o(Q)$ act by numbers, by Schur's lemma.  So the relations apply to every lowest space, and they hold for every quotient of $\mathfrak B_{\rm mod}$.
+
+\subsection{Proof of Proposition~\ref{prop:ex341-model}: the algebra inside \texorpdfstring{$\mathcal A$}{A}}\label{sec:ex341-recognise}
+
+The bilinear form is positive definite on the even vectors that are fixed by the antilinear involution; we call them \emph{real}.  So a real vector of norm zero vanishes, and relations can be proved by computing norms.
+
+\paragraph{The recursion principle.}  Let $\mathcal V$ be a vertex algebra or superalgebra with an invariant bilinear form, strongly generated by a set $\mathsf S$ of quasi-primary vectors.  Let $M$ be $\mathcal V$ itself, with $m=\mathbf 1$, or a module generated by a lowest vector $m$, with an invariant form.  To pair two monomials in $\mathsf S$, applied to $m$, move the first mode of one of them to the other side,
+\[
+  (s_{(-k)}x,y)=(-1)^{\operatorname{wt}s}(x,s_{(2\operatorname{wt}s-2+k)}y) ,
+\]
+and commute it through the other monomial with
+\[
+  [s_{(p)},t_{(l)}]=\sum_i\tbinom pi(s_{(i)}t)_{(p+l-i)}
+\]
+(with signs for odd vectors; the sign $(-1)^{\operatorname{wt}s}$ was explained in Section~\ref{sec:ex341-model}).  The total weight has dropped, and we repeat.  (This is the recursion of the proof of Lemma~\ref{lem:ex-recursive}.)  Modes of products are expressed by modes of the factors with the \emph{iterate formula}
+\[
+  (a_{(p)}b)_{(q)}=\sum_{i\ge0}(-1)^i\tbinom pi\bigl(a_{(p-i)}b_{(q+i)}-(-1)^pb_{(p+q-i)}a_{(i)}\bigr) ,
+\]
+which we shall use often.  What enters are only the products $s_{(i)}t$ with $i\ge0$, the action of the zero modes on $m$, and the normalisation of the form.  So:
+\begin{quote}
+\emph{if these data are given by the same expressions for two algebras (or two modules), then all inner products of monomials are the same for both.}
+\end{quote}
+
+\paragraph{The even subalgebra $B$.}  We treat the even part first.  In $C_{[4]}$ we look for a vector $W$ that is $\omega_B$-primary and commutes with $\omega_A$: the conditions
+\[
+  (\omega_A)_{(1)}x=(\omega_A)_{(2)}x=(\omega_B)_{(2)}x=(\omega_B)_{(3)}x=0
+\]
+cut out a line in $C_{[4]}$.  An explicit vector satisfies them, exactly.  There is no second one: a solution lies in the kernel of $L_0^A$ on $C_{[4]}$, which has dimension at most $3$ by Lemma~\ref{lem:ex341-ranks}.  This kernel contains $L^B_{-4}\mathbf 1$ and $(L^B_{-2})^2\mathbf 1$, and a solution is $\omega_B$-primary, so it is orthogonal to both.  The line is mapped to itself by $\phi'$, and we take $W$ in it with $\phi'(W)=W$.  Let
+\[
+  B=\langle\omega_B,W\rangle\subseteq\ker L_0^A\cap C .
+\]
+By Lemma~\ref{lem:ex-L0}(b) $\ker L_0^A\cap C$ is the commutant of $\mathrm{Vir}(\omega_A)$ in $C$, so it is a vertex subalgebra, and it contains $B$.  The non-negative modes of $\omega_U-\omega_B=\omega_{D_4}+\omega_A$ annihilate $B$.  So on $B$ the operators $L_n$ and $L_n^B$ agree for $n\ge-1$.  That $B$ lies in $\mathfrak B$, which the name ``even subalgebra'' suggests, is proved below, with the products of odd vectors.
+
+\paragraph{The lemma for $B$.}  Suppose that $B$ is not larger than the model in weights up to $6$, and that four numbers have the values of the model.  Then $B$ is a quotient of the model.  The four numbers $I_1,I_2,I_3,I_5$ are normalised so that they do not change when $W$ is multiplied by a number; the index $5$ recalls the mode $Q^{\rm pr}_{(5)}$ in the last one.  We state the lemma for an arbitrary unitary algebra.
+
+\begin{lemma}\label{lem:ex341-B0}
+Let $\mathcal V$ be a unitary vertex operator algebra with antilinear involution $\phi$ and invariant bilinear form $(\,,)$, $\omega_B\in\mathcal V_2$ a
+$\phi$-fixed Virasoro vector of central charge $\frac{17}{10}$, $W\in\mathcal V_4$ a $\phi$-fixed $\omega_B$-primary vector, and $B=\langle\omega_B,W\rangle$,
+and suppose that $(\omega_{\mathcal V}-\omega_B)_{(n)}$ annihilates $\omega_B$ and $W$ for $n\ge0$ (so $L_n=L_n^B$ on $B$ for $n\ge-1$).  Suppose
+\begin{enumerate}\itemsep0pt
+\item[(H1)] $\dim B_n\le1,0,1,1,3,3,7$ for $n=0,\dots,6$, and
+\item[(H2)] with $Q^{\rm pr}$ the $\omega_B$-primary part of $W_{(1)}W$ (that is, $W_{(1)}W$ minus its orthogonal projection to the Virasoro modules generated by $\mathbf 1$ and $W$), the
+  invariants
+  \[
+  I_1=\tfrac{(W,W_{(3)}W)^2}{(W,W)^3},\quad I_2=\tfrac{(Q^{\rm pr},Q^{\rm pr})}{(W,W)^2},\quad I_3=\tfrac{(Q^{\rm pr},W_{(3)}Q^{\rm pr})(W,W_{(3)}W)}{(W,W)^2(Q^{\rm pr},Q^{\rm pr})},\quad
+  I_5=\tfrac{(Q^{\rm pr},Q^{\rm pr}_{(5)}Q^{\rm pr})}{(W,W)(Q^{\rm pr},Q^{\rm pr})}
+  \]
+  have the values of the model, $I_1=\frac{49140100}{643977}$, $I_2=\frac{1322519754920}{19510254459}$, $I_3=\frac{2725375840}{29206251}$,
+  $I_5=-\frac{1583091405481040}{15042406187889}$.
+\end{enumerate}
+Then $B$ is strongly generated by $\omega_B,W,Q^{\rm pr}$, and, after rescaling $W$ by a non-zero real number, there is a surjective homomorphism of
+vertex algebras $\pi\colon B_{\rm mod}\to B$ with $\omega\mapsto\omega_B$, $W\mapsto W$, whose kernel is the radical of the invariant form of $B_{\rm mod}$ (the vectors that the form pairs to zero with every vector); in particular
+$\dim B_n=\dim(B_{\rm mod})_n=1,0,1,1,3,3,7,8,15,19,32,41,65$ for $n=0,\dots,12$.
+\end{lemma}
+
+\paragraph{The idea of the proof.}  The generators will be $\omega_B$, $W$ and $Q^{\rm pr}$.  By the recursion principle it is enough to express all their products $s_{(i)}s'$, $i\ge0$, by the same formulas as in the model.  Products of weight at most $6$ are determined by their inner products with a basis of $B_{\le6}$, and these reduce to the four invariants (Step 1).  Products of weight $7$, $8$ and $9$ lie beyond the range of (H1).  For them we do not know a basis, but we can still compute norms.  The model tells us what the product should be.  The
+difference between the product and the expected expression has a norm that is given by the same formula as in the model, so it is zero, and by positivity the difference vanishes (Steps 2 and 3).  The remaining products follow algebraically (Step 4).  A reader who accepts this can skip the proof.
+
+\begin{proof}
+\emph{Conventions.}  In this proof $c=\frac{17}{10}$, $L_n=L^B_n=(\omega_B)_{(n+1)}$, and a \emph{primary} is a vector of $B$ annihilated by all $L_k$ with $k\ge1$.  The five numbers that enter are called the \emph{data}:
+\[
+  \nu_4=(W,W),\ \ \Gamma=(W,W_{(3)}W),\ \ \nu_6=(Q^{\rm pr},Q^{\rm pr}),\ \ \zeta=(Q^{\rm pr},W_{(3)}Q^{\rm pr})/\nu_6,\ \ x_5=(Q^{\rm pr},Q^{\rm pr}_{(5)}Q^{\rm pr}) .
+\]
+We also write $\varrho=\nu_6/\nu_4$.
+
+\emph{Formulas for primaries.}  Since $L_1=L_1^B$ on
+$B$, the vectors $\omega_B$, $W$ and (by Step 0) $Q^{\rm pr}$ are quasi-primary in $\mathcal V$, so $(a_{(m)}u,v)=(-1)^{\operatorname{wt}a}(u,a_{(2\operatorname{wt}a-2-m)}v)$ for them.
+In particular $(L_nu,v)=(u,L_{-n}v)$, and $(L_{-1}y,P)=(y,L_1P)=0$ for a primary $P$.  A \emph{word} is a vector $L_{-\mu}X=L_{-\mu_1}\cdots L_{-\mu_r}X$, where $\mu=(\mu_1,\dots,\mu_r)$ is a sequence of positive integers with sum $|\mu|$; its \emph{parts} are the $\mu_i$.  For primaries $a,b$ the commutator formula gives
+\begin{equation}\label{eq:ex341-Lcomm}
+\begin{gathered}
+[L_k,a_{(n)}]=\bigl((k+1)\operatorname{wt}a-k-n-1\bigr)a_{(n+k)}\quad(k\in\Z),\\
+(L_{-\mu}X,a_{(n)}b)=f(\mu;\operatorname{wt}a,n)\,(X,a_{(n+|\mu|)}b)
+\end{gathered}
+\end{equation}
+for every $X$, with $f=\prod_i((\mu_i+1)\operatorname{wt}a-\mu_i-n_i-1)$ and $n_i=n+\mu_1+\dots+\mu_{i-1}$.  (The
+adjoint applies $L_{\mu_1}$ first, and $L_kb=0$.)  Skew-symmetry reads $a_{(n)}b=\sum_{j\ge0}(-1)^{n+j+1}L_{-1}^jb_{(n+j)}a/j!$.
+
+\emph{Universal expressions.}  We call an expression \emph{universal} if it is a rational function of $c$ and the data that is obtained by the operations above and below.  These operations are valid in every vertex
+algebra with an invariant form in which the conclusions of Step 0 hold, so a universal expression has the same value in $B$ and in the model.
+
+\emph{Reality.}  The bilinear form is $(u,v)=\langle u,\phi(v)\rangle$ \cite{DongLin:2014}.  On the real space $\mathcal V^\phi$ of $\phi$-fixed vectors it is real and
+positive definite.  Since $\phi$ is an antilinear automorphism, the products of modes of $\omega_B$ and $W$, with arbitrary indices, applied to $\mathbf 1$, lie in $\mathcal V^\phi$, and
+$B=B^\phi\oplus iB^\phi$.  Every vector of $B$ below is a real combination of such products, so it lies in $B^\phi$.  We shall use this in two ways: a vector $X\in B^\phi$
+with $(X,X)=0$ is zero, and the form is non-degenerate on every subspace spanned by vectors of $B^\phi$.
+
+\medskip\noindent\emph{Step 0: weights $\le6$ (uses (H1)).}  The aim is a basis of $B_n$ for $n\le6$.
+
+\emph{Virasoro modules at $c=\frac{17}{10}$.}  Let $M(c,h)$ be the Verma module, the Virasoro module with the basis $L_{-\mu_1}\cdots L_{-\mu_r}v_h$, $\mu_1\ge\dots\ge\mu_r\ge1$, on a lowest vector $v_h$ of weight $h$.  Its invariant form is called the Shapovalov form, and the Kac determinant formula says for which $h$ it is degenerate.  Write $c=13-6(t+t^{-1})$.  Then $t+t^{-1}=\frac{113}{60}$, so $t$ lies on the unit circle and is not real.  The
+zeros of the determinant are
+\[
+  h_{r,s}=\tfrac14\bigl((r^2-1)t+(s^2-1)t^{-1}-2(rs-1)\bigr).
+\]
+They are non-real for $r\ne s$, and for $r=s$ they are $h_{r,r}=\frac{(r^2-1)(1-c)}{24}\le0$, with equality only for $r=1$.
+\begin{itemize}
+\item For $h>0$ the form of $M(c,h)$ is therefore non-degenerate.
+\item For $h=0$ the determinant in weight $n$ vanishes, as a function of $h$, to the order $\dim M(c,1)_n$ at $h=0$, which is the number of partitions of $n-1$; this comes from the factor of $h_{1,1}$.  So the radical in weight $n$
+has at most this dimension (by the Smith normal form over $\C[h]$).  It contains $M(c,1)_n$, the submodule generated by $L_{-1}v_0$.  So the form is non-degenerate on the quotient $V_c=M(c,0)/M(c,1)$, which has the basis of the words $L_{-\mu}\mathbf 1$ whose parts are all $\ge2$.
+\end{itemize}
+
+\emph{The Virasoro modules in $B$.}  Let $X\in B^\phi$, $X\ne0$, be a primary of weight $h$.  The space $\mathrm{Vir}\,X\subseteq B$ that it generates under the $L_{-k}$ is a quotient of $M(c,h)$, or of $V_c$ if $X=\mathbf 1$.  Its form is $(X,X)$ times the Shapovalov form, and it is non-degenerate by reality.  So the quotient map is injective, and the words $L_{-\mu}X$ are a basis of $\mathrm{Vir}\,X$.  Moreover $\mathrm{Vir}\,\mathbf 1\perp\mathrm{Vir}\,W$: moving modes across turns an inner product $(L_{-\mu}\mathbf 1,L_{-\mu'}W)$ into numbers
+$(L_{-\kappa}\mathbf 1,W)=(\mathbf 1,L_{\kappa_r}\cdots L_{\kappa_1}W)=0$.
+
+\emph{Counting.}  So $(\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W)_n$ has the
+dimensions $1,0,1,1,3,3,6$ for $n=0,\dots,6$.  By (H1) it is $B_n$ for $n\le5$, and for $n=6$ at most one dimension is missing.  By definition $Q^{\rm pr}=W_{(1)}W-\widehat W$, where $\widehat W$ is the orthogonal projection of $W_{(1)}W\in B_6$ to
+$(\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W)_6$.  It lies in $B^\phi$, and $I_2\ne0$ gives $\nu_6\ne0$, so $Q^{\rm pr}\ne0$.  Hence
+$B_6=(\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W)_6\oplus\C Q^{\rm pr}$.
+
+\emph{$Q^{\rm pr}$ is primary.}  For $k\ge1$ the vector $L_kQ^{\rm pr}$ lies in $B_{6-k}=(\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W)_{6-k}$.  For $y$ in this space
+$(L_kQ^{\rm pr},y)=(Q^{\rm pr},L_{-k}y)=0$.  So $L_kQ^{\rm pr}=0$.
+
+The result of Step 0 is:
+\begin{equation}\label{eq:ex341-basis}
+\begin{gathered}
+\text{for }n\le6\text{ the words }L_{-\mu}\mathbf 1\ (\text{parts}\ge2),\ L_{-\mu}W,\text{ and }Q^{\rm pr}\text{ if }n=6,\\
+\text{form a basis }\mathfrak b_n\text{ of }B_n,\text{ with Gram matrix }\operatorname{diag}(\mathrm{Sh}_0,\nu_4\,\mathrm{Sh}_4,\nu_6).
+\end{gathered}
+\end{equation}
+Here $\mathrm{Sh}_h$ is the matrix of the Shapovalov form of $M(c,h)$ (for $h=0$, of $V_c$).
+
+\emph{Normalisation.}  Rescale $W$ by a positive number so that
+$\nu_4$ has the value of the model, and by $-1$ if needed so that $\Gamma$ has it too.  This is possible because $\Gamma$ is real, $\Gamma\ne0$ and $\Gamma^2=I_1\nu_4^3$.  The invariants do not change.  Then
+$\nu_6=I_2\nu_4^2$, $\zeta=I_3\nu_4^2/\Gamma$ and $x_5=I_5\nu_4\nu_6$ have the values of the model as well.  So all data are equal.
+
+\medskip\noindent\emph{Step 1: products of weight $\le6$ (uses Step 0).}  Let $a,b\in\{W,Q^{\rm pr}\}$ and $n\ge0$ with $\operatorname{wt}(a_{(n)}b)\le6$.  By \eqref{eq:ex341-basis}
+$a_{(n)}b$ is determined by its inner products with the basis $\mathfrak b$.  By \eqref{eq:ex341-Lcomm} these are factors $f$ times numbers $(X,a_{(k)}b)$ with
+$X\in\{\mathbf 1,W,Q^{\rm pr}\}$ and $\operatorname{wt}X=\operatorname{wt}(a_{(k)}b)$.  By the adjoint relation, skew-symmetry and $(L_{-1}y,P)=0$ the latter are
+\begin{equation}\label{eq:ex341-data}
+\begin{gathered}
+(\mathbf 1,a_{(k)}b)=\delta_{ab}(a,a),\qquad(W,W_{(3)}W)=\Gamma,\qquad(Q^{\rm pr},Q^{\rm pr}_{(5)}Q^{\rm pr})=x_5,\\
+(W,W_{(5)}Q^{\rm pr})=(W_{(1)}W,Q^{\rm pr})=\nu_6=(W,Q^{\rm pr}_{(5)}W)=(Q^{\rm pr},W_{(1)}W),\\
+(Q^{\rm pr},W_{(3)}Q^{\rm pr})=(Q^{\rm pr},Q^{\rm pr}_{(3)}W)=(W,Q^{\rm pr}_{(7)}Q^{\rm pr})=\zeta\nu_6,
+\end{gathered}
+\end{equation}
+and all others vanish, for reasons of weight or because $W\perp Q^{\rm pr}$.  So $a_{(n)}b$ is a universal combination of the basis $\mathfrak b$.  The cases that we shall need explicitly are
+\begin{equation}\label{eq:ex341-exp}
+\begin{gathered}
+Q^{\rm pr}=W_{(1)}W-\nu_4\,\mathbf v_1-\tfrac\Gamma{\nu_4}\,\mathbf w_1,\qquad W_{(3)}Q^{\rm pr}=\zeta Q^{\rm pr}+\varrho\bigl(\tfrac{100}{257}L_{-2}W-\tfrac{143}{6168}L_{-1}^2W\bigr),\\
+W_{(4)}Q^{\rm pr}=\tfrac\varrho4L_{-1}W,\qquad W_{(5)}Q^{\rm pr}=\varrho W,\qquad W_{(6)}Q^{\rm pr}=W_{(7)}Q^{\rm pr}=0,\\
+Q^{\rm pr}_{(j)}Q^{\rm pr}=\delta_{j5}\tfrac{x_5}{\nu_6}Q^{\rm pr}+\nu_6\mathbf v_j+\zeta\tfrac{\nu_6}{\nu_4}\mathbf w_j\quad(j=5,\dots,8).
+\end{gathered}
+\end{equation}
+Here $\mathbf v_1,\mathbf v_j\in\mathrm{Vir}\,\mathbf 1$ and $\mathbf w_1,\mathbf w_j\in\mathrm{Vir}\,W$ are vectors whose coefficients are obtained by applying $\mathrm{Sh}_0^{-1}$, resp.\ $\mathrm{Sh}_4^{-1}$, to the factors
+$f$.  They are rational and depend on $c$ only.  Finally $W_{(0)}W=\frac12\sum_{j\ge1}(-1)^{j+1}L_{-1}^jW_{(j)}W/j!$, by skew-symmetry.
+
+The products obtained so far are called the \emph{known products}: $W_{(k)}W$ for $k\ge0$, $W_{(k)}Q^{\rm pr}$ and $Q^{\rm pr}_{(k)}W$ for $k\ge3$, and $Q^{\rm pr}_{(k)}Q^{\rm pr}$ for $k\ge5$.  Still missing are $W_{(j)}Q^{\rm pr}$ for $j=0,1,2$, of weights $9,8,7$, and $Q^{\rm pr}_{(j)}Q^{\rm pr}$ for $j\le4$.
+
+\medskip\noindent\emph{Step 2: inner products in weights $7$, $8$, $9$ (uses Step 1; no count of $B$ above weight $6$).}  We first collect two tools.
+
+\emph{Tool~1 Reduction of inner products.}  Let $a,a'\in\{W,Q^{\rm pr}\}$, and let
+$\mathsf X$ be a combination of words $L_{-\mu}X$ with $X\in\{\mathbf 1,W,Q^{\rm pr}\}$.  Then $(a,\mathsf X_{(q)}a')$ is a universal combination of the numbers
+\eqref{eq:ex341-data}.  To see this, use induction on the length of the word.  For $n\ge2$ the iterate formula gives
+\[
+  (L_{-n}\mathsf X')_{(q)}=\sum_{i\ge0}(-1)^i\tbinom{1-n}i\bigl(L_{-n-i}\mathsf X'_{(q+i)}-(-1)^{1-n}\mathsf X'_{(1-n+q-i)}(\omega_B)_{(i)}\bigr) .
+\]
+In the first term, for every vector $z$, $(a,L_{-n-i}z)=(L_{n+i}a,z)=0$.  In the second, $(\omega_B)_{(i)}a'$ is $L_{-1}a'$ for $i=0$, $(\operatorname{wt}a')a'$ for $i=1$, and $0$ for $i\ge2$; and $\mathsf X'_{(r)}L_{-1}a'=L_{-1}\mathsf X'_{(r)}a'+r\,\mathsf X'_{(r-1)}a'$ with
+$(a,L_{-1}z)=0$.  For $n=1$, $(L_{-1}\mathsf X')_{(q)}=-q\,\mathsf X'_{(q-1)}$.  By Step 1, Tool~1 applies to $\mathsf X=W_{(i)}W$ for all $i\ge0$.
+
+\emph{Tool~2 Formal words.}  For $n\le9$ the \emph{formal words} of weight $n$ are the $L_{-\mu}X$ with $X\in\{\mathbf 1,W,Q^{\rm pr},W_{(-1)}W\}$.  They have two properties.
+\begin{itemize}
+\item \emph{The $L_k$ with $k\ge1$ map them to universal combinations of formal words.}  This follows from the Virasoro relations, from $L_kX=0$ for $X\in\{\mathbf 1,W,Q^{\rm pr}\}$, and from
+$L_kW_{(-1)}W=(3k+4)W_{(k-1)}W$, which is a known product, by \eqref{eq:ex341-Lcomm}.
+\item \emph{In the model they span $(B_{\rm mod})_n$ for $n\le9$.}  The model is strongly generated by $\omega,W,Q$, and $Q-Q^{\rm pr}$ is a combination of words on $\mathbf 1$ and $W$.  In a monomial the modes $L_{-k}$ are moved to
+the left by \eqref{eq:ex341-Lcomm}.  A monomial of weight $\le9$ contains at most two factors $W$ or one factor $Q$.  Those with two factors $W$ are then
+$W_{(-1)}W$, $W_{(-2)}W$ and $W_{(-1)}L_{-1}W=L_{-1}W_{(-1)}W-W_{(-2)}W$.  By skew-symmetry $2W_{(-2)}W=L_{-1}W_{(-1)}W+\sum_{j\ge2}(-1)^{j+1}L_{-1}^jW_{(j-2)}W/j!$, with known products in the sum.
+\end{itemize}
+
+\emph{Claim.}  For $n=7,8,9$ and $j=9-n$ the following are universal:
+\begin{enumerate}\itemsep0pt
+\item[(a)] the Gram matrix of the formal words of weight $n$;
+\item[(b)] their inner products with $W_{(j)}Q^{\rm pr}$;
+\item[(c)] the norm of $W_{(j)}Q^{\rm pr}$.
+\end{enumerate}
+
+\emph{Proof of (a).}  Let $u=L_{-\mu}X$ and $u'=L_{-\mu'}X'$ with $\operatorname{wt}X\le\operatorname{wt}X'$.  Then $(u,u')=(X,x)$, where
+$x=L_{\mu_r}\cdots L_{\mu_1}u'$ is a universal combination of formal words of weight $\operatorname{wt}X$, by Tool~2.  If $\operatorname{wt}X\le6$, we expand $x$ in the basis
+$\mathfrak b$ (Step 1) and read $(X,x)$ from \eqref{eq:ex341-basis}.  Otherwise $X=X'=W_{(-1)}W$, and $(X,x)=(W,W_{(7)}x)$.  We move $W_{(7)}$ to the
+right through the factors $L_{-k}$ of $x$, with $[W_{(7)},L_{-k}]=(3k+4)W_{(7-k)}$, and use $(W,L_{-\mu}y)=0$ for non-empty $\mu$.  Only numbers
+$(W,W_{(r)}X'')$ with $W_{(r)}X''$ of weight $4$ remain:
+\begin{gather*}
+(W,W_{(-1)}\mathbf 1)=\nu_4,\qquad(W,W_{(3)}W)=\Gamma,\qquad(W,W_{(5)}Q^{\rm pr})=\nu_6,\\
+(W,W_{(7)}W_{(-1)}W)=\nu_4^2+\sum_{i=0}^7\tbinom7i(W,(W_{(i)}W)_{(6-i)}W).
+\end{gather*}
+The last line is the commutator formula with $W_{(7)}W=\nu_4\mathbf 1$, and its sum is given by Tool~1.
+
+\emph{Proof of (b).}  By
+\eqref{eq:ex341-Lcomm}, $(L_{-\mu}X,W_{(j)}Q^{\rm pr})=f\cdot(X,W_{(j+|\mu|)}Q^{\rm pr})$.  For $X\in\{\mathbf 1,W,Q^{\rm pr}\}$ this is the inner product of $X$ with a known product.
+For $X=W_{(-1)}W$ we have $j+|\mu|=1$, and
+\begin{align*}
+(W_{(-1)}W,W_{(1)}Q^{\rm pr})&=(W,W_{(7)}W_{(1)}Q^{\rm pr})\\
+&=(W,W_{(1)}W_{(7)}Q^{\rm pr})+\sum_{i=0}^7\tbinom7i(W,(W_{(i)}W)_{(8-i)}Q^{\rm pr}).
+\end{align*}
+Here $W_{(7)}Q^{\rm pr}=0$ by \eqref{eq:ex341-exp}, and the sum is given by Tool~1.
+
+\emph{Proof of (c).}  In the same way
+\begin{align*}
+(W_{(j)}Q^{\rm pr},W_{(j)}Q^{\rm pr})&=(Q^{\rm pr},W_{(6-j)}W_{(j)}Q^{\rm pr})\\
+&=(W_{(6-j)}Q^{\rm pr},W_{(6-j)}Q^{\rm pr})+\sum_{i=0}^{6-j}\tbinom{6-j}i(Q^{\rm pr},(W_{(i)}W)_{(6-i)}Q^{\rm pr}).
+\end{align*}
+The first term is the norm of a known product, because $6-j\ge4$, and the sum is given by Tool~1.  (The
+number $x_5$ enters here, through $W_{(1)}W=Q^{\rm pr}+\widehat W$.)
+
+\medskip\noindent\emph{Step 3: the products $W_{(j)}Q^{\rm pr}$ for $j=0,1,2$.}  In the model $W_{(j)}Q^{\rm pr}=\sum_uc_uu$ with rational numbers $c_u$ and formal words $u$ of weight $9-j$, by Tool~2.  In $B$
+put
+\[
+  X_j=W_{(j)}Q^{\rm pr}-\sum_uc_uu\in B^\phi .
+\]
+Its norm is
+\[
+  (X_j,X_j)=(W_{(j)}Q^{\rm pr},W_{(j)}Q^{\rm pr})-2\sum_uc_u(u,W_{(j)}Q^{\rm pr})+\sum_{u,u'}c_uc_{u'}(u,u') .
+\]
+By (a)--(c) this is the same expression in the data in $B$ and in the model, and in the model it is $0$.  So $(X_j,X_j)=0$ in $B$, and by positivity $X_j=0$.  Now every $W_{(k)}Q^{\rm pr}$ with $k\ge0$
+is a universal combination of formal words.
+
+\medskip\noindent\emph{Step 4: the products $Q^{\rm pr}_{(j)}Q^{\rm pr}$ for $j\ge0$.}  Let $\mathsf S_B=\{\omega_B,W,Q^{\rm pr}\}$.  We first show that $W_{(l)}u$, for $l\ge0$ and a formal word $u$, is a universal combination of monomials in
+$\mathsf S_B$.  Move $W_{(l)}$ through the $L_{-k}$ with $[W_{(l)},L_{-k}]=(3k+l-3)W_{(l-k)}$.  What remains are vectors $W_{(r)}X$.
+\begin{itemize}
+\item For $r<0$ this is a monomial.
+\item For $r\ge0$ and $X\in\{\mathbf 1,W,Q^{\rm pr}\}$ it is a known product or a product of Step 3.
+\item For $r\ge0$ and $X=W_{(-1)}W$ the commutator formula gives
+\[
+  W_{(r)}W_{(-1)}W=W_{(-1)}W_{(r)}W+\sum_i\tbinom ri(W_{(i)}W)_{(r-1-i)}W .
+\]
+Here $W_{(i)}W$ is a combination of words on $\mathbf 1,W,Q^{\rm pr}$.  By the iterate formula its modes act
+on $W$ through the $L_k$, the $W_{(r)}W$ and the $Q^{\rm pr}_{(r)}W$.  For $r<0$ the last two are monomials.  For $r\ge0$ they are known; $Q^{\rm pr}_{(r)}W$ follows from the $W_{(k)}Q^{\rm pr}$ by skew-symmetry.  The $L_k$ act on monomials by \eqref{eq:ex341-Lcomm} and produce such products again.  The recursion stops, because a formal word
+has at most two factors $W$.
+\end{itemize}
+Now $Q^{\rm pr}=W_{(1)}W-\widehat W$ with $\widehat W\in\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W$, so $Q^{\rm pr}_{(j)}Q^{\rm pr}=(W_{(1)}W)_{(j)}Q^{\rm pr}-\widehat W_{(j)}Q^{\rm pr}$.  The iterate formula
+\[
+  (W_{(1)}W)_{(j)}=W_{(1)}W_{(j)}+W_{(1+j)}W_{(0)}-W_{(0)}W_{(j+1)}-W_{(j)}W_{(1)}
+\]
+expresses the first term by modes of $W$ acting on the $W_{(k)}Q^{\rm pr}$, which we have just treated.  The second term involves only $\omega_B$ and the $W_{(r)}Q^{\rm pr}$.  So $Q^{\rm pr}_{(j)}Q^{\rm pr}$
+is a universal combination of monomials in $\mathsf S_B$.
+
+\medskip\noindent\emph{Step 5: conclusion.}  Every product $s_{(i)}s'$ with $s,s'\in \mathsf S_B$ and $i\ge0$ is now a universal combination of monomials in $\mathsf S_B$: $(\omega_B)_{(i)}s'$ by the Virasoro
+relations, $W_{(i)}W$, $W_{(i)}Q^{\rm pr}$ and $Q^{\rm pr}_{(i)}Q^{\rm pr}$ by Steps 1, 3 and 4, and the others by skew-symmetry.
+
+\emph{Strong generation.}  By Lemma~\ref{lem:ex-recursive-letters}, where now the products of all elements of $\mathsf S_B$ are checked directly, so that its condition (b) is empty, $\mathcal N(\mathsf S_B)$ is the vertex subalgebra generated by $\mathsf S_B$, which is $B$.
+
+\emph{Equal Gram matrices.}  By the recursion principle the inner products of monomials are universal.  So they are the same in $B$ and in the model.
+
+\emph{The homomorphism.}  Map a monomial of $B_{\rm mod}$ to the same monomial of $B$.  This is well defined: a linear relation among monomials of $B_{\rm mod}$ of weight $n$ makes their
+combination in $B$ orthogonal to all monomials of weight $n$, which span $B_n$, and the form of $B$ is non-degenerate.  The
+map $\pi$ is linear and surjective, and its kernel is the radical of the form of $B_{\rm mod}$.  It commutes with the modes of the generators
+(computed by the same recursion), hence with those of all vectors, by the iterate formula.  So $\pi$ is a homomorphism of vertex algebras.  ($Q$ and $Q^{\rm pr}$ differ by an
+element of $\mathcal N(\{\omega,W\})$, so it does not matter which of them is used as a generator.)  The form of $B_{\rm mod}$ is non-degenerate through weight $12$, which gives the dimensions.
+
+\medskip\noindent\emph{The model satisfies the assumptions.}  $B_{\rm mod}$ satisfies (H1), by its dimensions, and (H2), since the numbers $I_k$ are defined by their values there.  Its form is non-degenerate through weight $12$, and $(W,W)$ and $(Q^{\rm pr},Q^{\rm pr})$ are not zero there.
+So Steps 0--2 hold in it with ``non-degenerate'' in place of ``positive'', and in Step 3 the $X_j$ of the model vanish by the choice of the $c_u$.
+Positivity is used only in $B$.
+\end{proof}
+
+\paragraph{The assumptions of the lemma in $U$: the easy ones.}  We apply the lemma to $\mathcal V=U$ with $\phi=\phi'$.  The vector $\omega_B$ is fixed by $\phi'$ (Section~\ref{sec:ex341-dims}), and $W$ is chosen fixed.  Both lie in $\ker L_0^A\cap C$, so the non-negative modes of $\omega_U-\omega_B=\omega_{D_4}+\omega_A$ annihilate them.
+
+For (H1) note that $B_n\subseteq\ker L_0^A\cap C_{[n]}$.  For $n\le3$ the exact spaces are $C_{[0]}=\C\mathbf 1$, $C_{[1]}=0$, $C_{[2]}=\langle\omega_A,\omega_B\rangle$ and $C_{[3]}=\langle L_{-1}\omega_A,L_{-1}\omega_B\rangle$, so the dimensions of $\ker L_0^A\cap C_{[n]}$ are $1,0,1,1$.  For $n=4,5,6$ they are at most $3,3,7$ by Lemma~\ref{lem:ex341-ranks}.  Only this statement of Lemma~\ref{lem:ex341-ranks} is used here.
+
+\paragraph{The invariant $I_1$.}  (H2) must be verified exactly over $K$.  The first invariant is computed directly.  The exact $W$ has $7416$
+coordinates, and in its normalisation
+\[
+  (W,W)=\tfrac{9895608172800}{3396649},\qquad(W,W_{(3)}W)=\tfrac{271923396102005760000}{6260024107},
+\]
+so $I_1=\frac{49140100}{643977}$, as required.
+
+\paragraph{The other invariants: the idea.}  The vector $Q^{\rm pr}$ has weight $6$, where there are $190208$ states, and a direct computation of $I_2,I_3,I_5$ would be large.  We avoid it by letting $B$ act on a small module.  Suppose that $B$ acts on a lowest vector $z$ of low weight in $H$.  Then the products in question can be read off from their zero modes on $z$, and these are computed with vectors close to $z$, of weight at most $4$.
+
+\paragraph{The lowest vector.}  Let $z\in H$ be the current of $\mathfrak{so}(8)'\oplus\mathfrak g_2$ of charge $0$ with
+$(L_0^A,L_0^B)=(0,y)$, $y=\frac2{35}$: on it $L_0^A$ vanishes and $T_{(1)}$ has the eigenvalue $\frac2{35}$ (computed exactly over $K$, as for the vectors at the end of Section~\ref{sec:ex341-count}).  By Table~\ref{tab:ex341-spectra} the eigenvalue $\frac2{35}$ of $T_{(1)}$ is simple among the currents of $\mathfrak{so}(8)'\oplus\mathfrak g_2$ of charge $0$, so this is a line, and it is exact.  It is mapped to itself by $\phi'$, so $z$ is a multiple of a $\phi'$-fixed vector, and $(z,z)\ne0$.  We write
+\[
+  \langle x\rangle=(z,xz)/(z,z)
+\]
+for an operator $x$.
+\begin{itemize}
+\item \emph{$z$ is a lowest vector for $B$.}  The vector $z$ has weight $1$ in $H$, so a lowering mode of $B$ maps it to the weight-zero space $\C\mathbf 1$ or to $0$.  For a homogeneous $a\in B$ the number $(\mathbf 1,a_{(\operatorname{wt}a)}z)$ is, by invariance of the form, the inner product of $z$ with a vector of $B_1=0$.  For $a=\omega_B$ this says $(\mathbf 1,L_1^Bz)=(L_{-1}^B\mathbf 1,z)=0$.
+\item \emph{$z$ is an eigenvector of $o(W)$ and $o(Q^{\rm pr})$.}  The zero modes of $B$ preserve the charge, the
+eigenvalues of $L_0^A$ and $L_0^B$, the space $D_{4,1}'\otimes G_{2,1}$, which contains $B$ and $z$, and the weight in $H$ (they preserve $L_0$ of $\omega_U$ and commute with $T'$).  So they preserve the line of $z$.  Let $w_z$ and $u_z$ be the eigenvalues.
+\end{itemize}
+
+\paragraph{Zero modes of products from commutators.}  Consider the alternating sums
+\begin{gather*}
+\Sigma_0=\sum_{i=0}^5(-1)^i\tbinom5i\langle[W_{(i)},Q^{\rm pr}_{(8-i)}]\rangle,\qquad\Sigma_3=\sum_{i=0}^3(-1)^i\tbinom3i\langle[W_{(3+i)},Q^{\rm pr}_{(5-i)}]\rangle,\\
+\Sigma_5=\sum_{i=0}^5(-1)^i\tbinom5i\langle[Q^{\rm pr}_{(3+i)},Q^{\rm pr}_{(7-i)}]\rangle .
+\end{gather*}
+By the
+commutator formula and the identity $\sum_{i=0}^r(-1)^i\binom ri\binom{m+i}j=(-1)^r\binom m{j-r}$, which is $0$ for $j<r$, almost all terms cancel, and
+\begin{gather*}
+\Sigma_0=-\langle o(W_{(5)}Q^{\rm pr})\rangle,\qquad\Sigma_3=-\sum_{j=3}^6\tbinom3{j-3}\langle o(W_{(j)}Q^{\rm pr})\rangle,\qquad
+\Sigma_5=-\sum_{j=5}^8\tbinom3{j-5}\langle o(Q^{\rm pr}_{(j)}Q^{\rm pr})\rangle .
+\end{gather*}
+The products on the right are known from \eqref{eq:ex341-exp} in terms of the data.  This is legitimate, because Steps 0 and 1 of the proof of Lemma~\ref{lem:ex341-B0} hold in $U$.  They use (H1) and reality, and Step 0 also uses $Q^{\rm pr}\ne0$.  In the lemma this came from $I_2$.  Here we get it from the lattice side: $\varrho=-\Sigma_0/w_z\ne0$, as computed below, and the relation $W_{(5)}Q^{\rm pr}=\varrho W$ holds without assuming $Q^{\rm pr}\ne0$.  It needs only (H1) in weights $2$ and $4$.  (The component of $W_{(5)}Q^{\rm pr}$ in $\mathrm{Vir}\,\mathbf 1$ is fixed by its inner products with $L_{-4}\mathbf 1$ and $L_{-2}^2\mathbf 1$.  These reduce to inner products of $L_4Q^{\rm pr}\in B_2$ and of $L_2Q^{\rm pr}\in B_4=(\mathrm{Vir}\,\mathbf 1\oplus\mathrm{Vir}\,W)_4$.  Both vectors vanish, because $Q^{\rm pr}$ is orthogonal to the Virasoro modules of $\mathbf 1$ and $W$.)
+
+\paragraph{Zero modes of words.}  On a lowest vector $z$ with $L_0^Bz=yz$ the iterate formula, as in Tool~1, gives for every homogeneous $a\in B$
+\[
+  o(L_{-n}a)z=(-1)^n(\operatorname{wt}a+(n-1)y)\,o(a)z .
+\]
+So the zero modes of the words in \eqref{eq:ex341-exp} on $z$ are explicit multiples of $1$ and of $w_z$.  For example $o(L_{-2}W)z=\frac{142}{35}w_zz$ and
+$o(L_{-1}^2W)z=20w_zz$.  In $\Sigma_3$ the terms with $j=4$ and $j=5$ cancel.  The result is
+\begin{gather*}
+\Sigma_0=-\varrho w_z,\qquad\Sigma_3=-\zeta u_z-\varrho w_z\bigl(\tfrac{142}{35}\cdot\tfrac{100}{257}-20\cdot\tfrac{143}{6168}\bigr),\\
+\Sigma_5=-\tfrac{x_5}{\nu_6}u_z-\nu_6\sum_j\tbinom3{j-5}\langle o(\mathbf v_j)\rangle-\zeta\tfrac{\nu_6}{\nu_4}\sum_j\tbinom3{j-5}\langle o(\mathbf w_j)\rangle .
+\end{gather*}
+Since $w_z,u_z\ne0$, these equations determine $\varrho$, $\zeta$ and $x_5$, and hence $I_2,I_3,I_5$, from the five numbers $\Sigma_0,\Sigma_3,\Sigma_5,w_z,u_z$.
+
+\paragraph{The five numbers.}  They are computed inside
+$V_\Lambda$ in weights $\le4$, exactly over $K$.
+\begin{itemize}
+\item By $(z,a_{(m)}b_{(n)}z)=(a_{(2\operatorname{wt}a-2-m)}z,b_{(n)}z)$ the left sides are inner products of vectors of the module $Bz$ whose weight is at most $3$ above that of $z$.
+\item The vectors $W_{(n)}z$ and $(\omega_B)_{(n)}z$ come from the exact structure constants of the
+lattice algebra, and the $Q^{\rm pr}_{(n)}z$ from them by the iterate formula.  Every intermediate vector has weight $\le4$.
+\item The form of $Bz$, at each weight up to $3$ above that of $z$, is $(z,z)$ times a matrix.  This matrix is found from the adjoint relation $(g_{(m)}x,x')=(x,g_{(2\operatorname{wt}g-2-m)}x')$ for $g\in\{\omega_B,W\}$, applied to a
+spanning set of monomials in $\omega_B$ and $W$, applied to $z$.  It is a linear system whose coefficient matrix has full column rank, exactly.  So its solution is unique, and every
+equation is checked.
+\end{itemize}
+The result is $w_z=\frac{12784}{1843}$, $u_z=-\frac{415348379264000}{369253109439}$, and $I_2,I_3,I_5$ have the values of
+(H2); their coefficients at $\sqrt5$, $i$ and $i\sqrt5$ are zero.
+
+\paragraph{Conclusion for $B$.}  Lemma~\ref{lem:ex341-B0} applies.  So $B$ is a quotient of $B_{\rm mod}$, and every relation of $B_{\rm mod}$ holds in $B$.
+
+\paragraph{The odd vector $G'$: its module under $B$.}  Now we add $G'$.  First we show that the $B$-module that it generates is the one of the model.
+\begin{enumerate}
+\item \emph{Normalisation.}  The line of $G'$ is mapped to itself by $\phi'$.  We take a $\phi'$-fixed vector in it, times the non-zero number, real or imaginary, for which $(G',G')$ has the value of the model.  Then the products $G'_{(n)}G'$ are real combinations of $\phi'$-fixed vectors, so the argument with vectors of norm zero applies to them.
+\item \emph{$G'$ is a lowest vector for $B$}, because $C_v$ has no vector with $L_0^A=0$ of weight less than $\frac52$.
+\item \emph{The eigenvalue of $o(W)=W_{(3)}$.}  $G'$ is an eigenvector of $W_{(3)}$.  Let $w_W$ be the eigenvalue.  Exactly over $K$,
+\[
+  \frac{w_W^2}{(W,W)}=\frac{6900}{1037},\qquad\frac{w_W\,(W,W_{(3)}W)}{(W,W)^2}=\frac{70100}{3111} .
+\]
+These are the values of the model, where $w_W=\frac{46575}{61}$.  With $W$ normalised as in Step 0 of the proof of the lemma, $w_W=\frac{46575}{61}$ here too.
+\item \emph{The eigenvalue of $o(Q)$.}  The Zhu relations of $B_{\rm mod}$ through weight $12$, without the odd part, are two polynomials in $(y,w_W,w_Q)$, exact over $\Q$.  They hold on the lowest space of every $B$-module, because $\pi$ is surjective.  At $(y,w_W)=(\frac52,\frac{46575}{61})$ they have, as polynomials in $w_Q$, a single common root, $w_Q=\frac{70725767625}{26047}$.  This is the value of the model.
+\end{enumerate}
+The $B$-module generated by $G'$ is irreducible, since it is unitary and generated by a lowest vector that spans the space of its weight.  Its zero modes on the lowest vector are those of the model.  By the recursion principle the map of monomials applied to $G'$ is an isomorphism from the module of the model, modulo the radical of its form, onto this module.
+
+\paragraph{The products of odd vectors.}  It remains to express all products of $G'$ and $\Psi=W_{(1)}G'$ by the formulas of the model.  The argument is that of Steps 1 to 3: small weights by inner products, larger weights by vectors of norm zero.
+\begin{enumerate}
+\item \emph{$G'_{(n)}G'$ for $n\ge0$.}  These products have weight $\le4$ and $L_0^A=0$, so they lie in $\ker L_0^A\cap C_{[\le4]}$.  This space is $B_{\le4}$: its dimensions are at most $1,0,1,1,3$, by the exact $C_{[n]}$ and by Lemma~\ref{lem:ex341-ranks} in weight $4$, and these are the dimensions of $B$ by Lemma~\ref{lem:ex341-B0}.  So the products are determined by their inner products with $B$, as in Step 1.
+\item \emph{$G'_{(n)}G'$ for $-4\le n\le-1$}, of weights $5$ to $8$.  Their inner products with the monomials of $B$, and their norms, are computed by the recursion principle from the $G'_{(k)}G'$ with $0\le k\le4$ and from the structure of the module of $G'$; note that the adjoint of $G'_{(n)}$ is $\pm i\,G'_{(3-n)}$.  So they are the same expressions as in the model.  In the model $G'_{(n)}G'$ lies in $B_{\rm mod}$, because the even part of $\mathfrak B_{\rm mod}$ has
+the dimensions of $B_{\rm mod}$ through weight $11$.  So the difference of $G'_{(n)}G'$ and the expression of the model in monomials of $B$ is a real vector of norm zero, and it vanishes.  Hence $G'_{(n)}G'\in B$ for all $n\ge-4$, with the expression of the model.  In the model $W$ lies in $\mathfrak B_{\rm mod}=\langle\omega,G'\rangle$, and the only vectors of weight $4$ made from $\omega$ and $G'$ are Virasoro words and $G'_{(0)}G'$.  So $G'_{(0)}G'$ has a non-zero component along $W$ there.  Since the same expression holds here, $W\in\mathfrak B$, and hence $B\subseteq\mathfrak B$.
+\item \emph{Products with $\Psi$ that reduce to products already known.}  By the commutator and iterate formulas the $G'_{(i)}\Psi$ (weight $\le6$) and
+$\Psi_{(0)}\Psi$, $\Psi_{(1)}\Psi$ (weights $8$ and $7$) are obtained by applying modes of $\omega_B$ and $W$ to the $G'_{(k)}G'$ with $k\ge-4$
+and to vectors of the module of $G'$.  Every product of two odd vectors that occurs has weight $\le8$.
+\item \emph{$\Psi_{(i)}\Psi$ for $i\ge2$.}  These have weight $\le6$ and $L_0^A=0$, so they lie in
+$\ker L_0^A\cap C_{[\le6]}=B_{\le6}$.  The equality holds by the bounds $3,3,7$ of Lemma~\ref{lem:ex341-ranks} in the weights $4,5,6$ and by $\dim B_n=3,3,7$ there.  They are determined as in Step 1.
+\item \emph{Products of $\omega_B,W,Q^{\rm pr}$ with $G'$ and $\Psi$} are those of the module.
+\end{enumerate}
+
+\paragraph{Conclusion for $\mathfrak B$.}  So every product $s_{(i)}s'$ with $i\ge0$ and
+$s,s'\in\{\omega_B,G',W,Q^{\rm pr},\Psi\}$ has the expression of the model.  We now argue as in Step 5.  We use Lemma~\ref{lem:ex-recursive-letters}, whose proof holds word for word for vertex superalgebras, with the signs of the commutator formula for odd vectors; the recursion principle; and the non-degeneracy of the form on $\mathfrak B$.  (The form is non-degenerate there because $\phi'$ maps $\mathfrak B$ to itself: its generators $\omega_B$ and $G'$ are multiples of vectors fixed by $\phi'$.)  So $\mathfrak B$ is strongly generated by these five vectors, and it is the image of
+$\mathfrak B_{\rm mod}$ under a homomorphism of vertex superalgebras whose kernel is the radical of the form.  In particular the polynomial relations between the zero modes, which define the Zhu
+variety of the model, hold in $\mathfrak B$ and in $B$.
+
+This proves Proposition~\ref{prop:ex341-model}: (a) and (b) are the two conclusions just drawn, with the dimensions of Lemma~\ref{lem:ex341-B0}, and (c) follows from (a), (b) and the result on the lowest spaces in Section~\ref{sec:ex341-model}.
+
+\subsection{Proof of Proposition~\ref{prop:ex341-content}: the summands and their products}\label{sec:ex341-crossing}
+
+We know $\mathcal A'=SM(3,5)\otimes\mathfrak B$.  First we determine the other summands of $\mathcal A$ up to weight $6$, which is part (a).  Then we find out which summands appear when $\mathcal T$ is multiplied with itself and with $\mathcal P_{10}$.
+
+\paragraph{The possible summands.}  By unitarity $\mathcal A$ is a direct sum of modules $SM_\iota\otimes L$ with $\iota\in\{0,\frac1{10}\}$ and irreducible $\mathfrak B$-modules $L$.  (Tensor products of irreducible modules of $SM(3,5)$ and $\mathfrak B$ are irreducible.  For superalgebras such a product can split in two, but only if each factor has an invertible map to itself that exchanges the even and the odd part and commutes with the algebra up to signs.  $SM_0$ and $SM_{1/10}$ have no such map, because the weights of their even and odd parts differ modulo $1$.)  By Proposition~\ref{prop:ex341-model}(c) the lowest vector of $L$ belongs to the curve or to one of the points $P_1,P_2$.  The weights of $\mathcal A$ lie in $\frac12\Z$ and $\mathcal A_{1/2}=0$.  At $P_1$, where $y=\frac1{10}$, the lowest weight $\iota+y$ is $\frac1{10}$ or $\frac15$, which is not in $\frac12\Z$.  At $P_2$, where $y=\frac12$, it is $\frac12$, excluded by $\mathcal A_{1/2}=0$, or $\frac35$, not in $\frac12\Z$.  So apart from the vacuum summand $\mathcal A'$ only the $SM_\iota\otimes L(y)$ are left.  Here $L(y)$ is determined by $y$, because a simple module is determined by its lowest space as a module of Zhu's algebra.  Concretely, it is the simple quotient of the submodule that $v_y$ generates in the Fock module.
+
+\paragraph{The summands through weight $6$.}  In larger weights we only need dimensions.
+\begin{enumerate}
+\item The algebra $\mathcal A'$ has the dimensions $7,9,23$ in $C_{[4]},C_{[5]},C_{[6]}$.  This follows from the characters of the $L(\frac7{10},h)$ and of $B_{\rm mod}$, and from the fact that the $B$-module generated by $G'$ has dimension $3$ in weight
+$\frac92$: the Gram matrix of $L_{-2}G'$, $L_{-1}^2G'$ and $\Psi$ in the model is non-singular, exactly, and it is the same in $U$ by the recursion principle.
+\item By Lemma~\ref{lem:ex341-ranks}, $\dim C_{[4]}\le7$ and $\dim C_{[5]}\le9$.  So no further summand has a vector in $C$ of weight $\le5$.
+\item Suppose that a further summand $SM_\iota\otimes L(y)$ has its lowest vector in $C_v$, of weight $w\le\frac{11}2$.  Then it has a vector in $C$ of weight $w+\frac12$.
+  \begin{itemize}
+  \item For $\iota=\frac1{10}$ this is $\sigma'\otimes v_y$, with $L_0^A=\frac35$.  By 2 it must have weight $6$, so $w=\frac{11}2$ and $y=\frac{27}5$: the summand is isomorphic to $\mathcal T$.
+  \item For $\iota=0$ the lowest vector is $\mathbf 1\otimes v_y$ with $y=w$, and $G'_{-1/2}v_y\ne0$, because $\frac{45}4y(5y+2)\ne0$.  This vector lies in $\ker L_0^A\cap C_{[w+1/2]}$.  But by the bounds of Lemma~\ref{lem:ex341-ranks} (and the exact $C_{[n]}$ below weight $4$) this space is filled by $B$.  So this case is excluded.
+  \end{itemize}
+\item The summand $\mathcal T$ does occur, because a vector $\tau\in C_{[6]}$ with $L_0^A\tau=\frac35\tau$ exists (next paragraph).  It is not in $\mathcal A'$: $SM(3,5)$ contains only $L(\frac7{10},0)$ and $L(\frac7{10},\frac32)$, so no eigenvalue of $L_0^A$ on $\mathcal A'$ lies in $\frac35+\Z$.  It has two dimensions in weight $6$, $\tau$ and $\sigma\otimes G'_{-1/2}v_{27/5}$.  Since $\dim C_{[6]}\le25=23+2$, it occurs once, and nothing else has a vector in $C_{[6]}$.
+\end{enumerate}
+So through weight $6$ the summands are $\mathcal A'$ and $\mathcal T$, each once.  The spaces $(C_v)_{[9/2]}$ and $(C_v)_{[11/2]}$ did not have to be computed.
+
+\paragraph{The vector $\tau$ exists.}  We must exhibit a vector $\tau\in C_{[6]}$ with $L_0^A\tau=\frac35\tau$, that is, a common solution of
+\[
+  (T_{(1)}-6)\tau=0,\qquad\bigl((\omega_A)_{(1)}-\tfrac35\bigr)\tau=0 .
+\]
+Here $\tau$ is sought among the $190208$ $\xi$-neutral states of weight $6$ of $V_\Lambda$.  A common solution does lie in $C_{[6]}$: the first equation says that $(\omega_\Lambda-T)_{(1)}\tau=0$, and on $V_\Lambda$ the non-negative modes of $T'$ act as those of $\omega_\Lambda-T$, so $\tau\in\ker T'_{(1)}=U$; it involves only the vacuum of the first $D_4$, so it lies in $C$.
+We guess a vector from residues, and then prove both equations by divisibility and size.
+\begin{enumerate}
+\item \emph{The guess.}  Take five primes $p<2^{31}$ and the four prime ideals above each.  Modulo each of these twenty ideals we compute the kernel vector of the two operators, and from these vectors we reconstruct a vector $\tau$ over $K$.  The numerators and denominators of its coordinates are at most $10^{13}$.  (It also reduces to the kernel vector at two ideals of a sixth prime.)  It is not zero.
+\item \emph{Divisibility.}  The proof starts here.  Take three primes $p<2^{62}$ and the four prime ideals above each.  We evaluate the two residuals $(T_{(1)}-6)\tau$ and $((\omega_A)_{(1)}-\frac35)\tau$ modulo each of these twelve ideals.  All of them vanish.  So, after multiplication by a common denominator, all their coordinates lie in $\Pi\,\mathcal O_K$, where $\Pi$ is the product of these three primes, about $10^{56.0}$.
+\item \emph{Size.}  An a priori bound for all conjugates of these coordinates is $10^{42.8}$ for the first residual and $10^{36.2}$ for the second.  Both are smaller than $\Pi$, and a non-zero element of $\Pi\,\mathcal O_K$ has a conjugate of absolute value at least $\Pi$.  So both residuals are zero.
+\end{enumerate}
+This completes the proof of part (a).
+
+\paragraph{A finite list of channels.}  A product can have a component in an irreducible summand, and there either in the even or in the odd part of $L(y)$.  Such a pair of a summand and a part is called a \emph{channel}.  We consider products of $\tau$ and $\varpi_{10}$.  Under $\omega_A$ these have the weights $\frac35$ and $0$, and in the minimal model with $c=\frac7{10}$ the product of two copies of $L(\frac7{10},\frac35)$ is $L(\frac7{10},0)\oplus L(\frac7{10},\frac35)$ (the fusion rule of the Fibonacci category, Section~\ref{sec:background-example}).  So these products contain only the modules $L(\frac7{10},0)$ and $L(\frac7{10},\frac35)$.  So a summand $SM_\iota\otimes L(y)$ contributes only through $\mathbf 1\otimes L(y)$ or through $\sigma'\otimes L(y)$.  Moreover the weights in $C$ are integers.  So only the even part of $L(y)$ contributes, with
+lowest vector $v_y$, or only its odd part, with lowest vector $G'_{-1/2}v_y$.  Every summand other than $\mathcal A'$ and $\mathcal T$ has lowest weight $y+\iota\ge\frac{13}2$.  Through total weight $20$ this leaves the following channels, with $\mathcal T$ included ($k=0$):
+\begin{center}\small
+\begin{tabular}{@{}l l l r@{}}\toprule
+label $\iota$ & part of $L(y)$ & $L_0^B$-weight of $x$ & number \\\midrule
+$0$ & even & $7,\dots,20$ & $14$ \\
+$0$ & odd & $7,\dots,20$ & $14$ \\
+$\frac1{10}$ & even & $\frac{27}5+k$, $0\le k\le14$ & $15$ \\
+$\frac1{10}$ & odd & $\frac{27}5+k$, $2\le k\le15$ & $14$ \\\bottomrule
+\end{tabular}
+\end{center}
+Here $x$ is the lowest vector of the part: $x=v_y$ for the even part, of weight $y$, and $x=G'_{-1/2}v_y$ for the odd part, of weight $y+\frac12$.  The \emph{total weight} of a channel is the weight of the vector of $C$ that it contributes.  That vector is $\mathbf 1\otimes x$ for the label $0$, of weight $\operatorname{wt}x$, and $\sigma'\otimes x$ for the label $\frac1{10}$, of weight $\operatorname{wt}x+\frac35$.
+These are $57$ channels.  (The last one, $k=15$ in the last line, has total weight $21$.  It is included because the lowest vector $\sigma\otimes v_y$ of its
+module, with $y=\operatorname{wt}x-\frac12$, has weight $\frac1{10}+y=20$.)
+
+\paragraph{How many ways a channel can contribute: Frenkel--Zhu functionals.}  Fix two vectors $v_1,v_2$ of $\mathfrak B$-modules that are lowest vectors for $B$ (the lowest vector of the $\mathfrak B$-module, or its odd partner), fixed by $\phi'$, and let $M_1,M_2$ be the $\mathfrak B$-modules that contain them.  We want to know in how many ways a product of $v_1$ and $v_2$ can have a component in a third module $L(y)$.  By skew-symmetry and invariance of the form, such a component can be read off from the matrix elements, between $v_1$ and $v_2$, of the modes of the vectors $u\in L(y)$, taken as an intertwining operator of type $L(y)\times M_2\to M_1$.  So it gives the function
+\[
+  \theta(u)=\langle v_1|\,o(u)\,|v_2\rangle,\qquad u\in L(y),
+\]
+where $o(u)$ is the weight-preserving mode of the corresponding intertwining operator, a bilinear product between modules, and $\theta(u)$ is the coefficient of $v_1$ in $o(u)v_2$.  Frenkel and Zhu showed that $\theta$ determines the operator, and that it satisfies linear relations \cite{FrenkelZhu:1992}.  They have the same origin as Zhu's algebra.  Let $g\in\{\omega_B,W,Q\}$, and let $e^{\rm l}_g$ and $e^{\rm r}_g$ be the eigenvalues of $o(g)$ on $v_1$ and on $v_2$.  The products $o(g)o(u)$ and $o(u)o(g)$ are again the modes $o(u')$ of vectors $u'\in L(y)$, called the \emph{left} and \emph{right action} of $g$ on $u$.  This gives, for all $u\in L(y)$,
+\begin{equation}\label{eq:ex341-FZ}
+\begin{gathered}
+  \theta(g\circ_n u)=0\ (n\ge0),\qquad
+  \theta\Bigl(\sum_i\tbinom{\operatorname{wt}g}ig_{(i-1)}u\Bigr)=e^{\rm l}_g\,\theta(u),\qquad
+  \theta\Bigl(\sum_i\tbinom{\operatorname{wt}g-1}ig_{(i-1)}u\Bigr)=e^{\rm r}_g\,\theta(u),\\
+  \theta\Bigl(\sum_i\tbinom{\operatorname{wt}g-1}ig_{(i)}u\Bigr)=(e^{\rm l}_g-e^{\rm r}_g)\,\theta(u) .
+\end{gathered}
+\end{equation}
+The first relation is the one of Zhu's algebra (Section~\ref{sec:ex341-model}).  The last one is the difference of the two before it.  We call a solution $\theta$ of these relations a \emph{Frenkel--Zhu functional}.  Computing its values is linear algebra in a Fock module.
+
+Computations with $L(y)$ are made in the Fock module, through depths at which $v_y$ generates it.  There a statement that some vectors span, or that the relations force a functional to vanish, holds for the quotient $L(y)$ too; and where a vector must be non-zero in $L(y)$, this is seen from a non-zero pairing, such as its norm.
+
+\paragraph{Odd channels do not occur, and even ones occur in at most one way.}  The vectors that are multiplied are $\tau$ and $\varpi_{10}$, so there are the products $\tau\times\tau$, $\varpi_{10}\times\tau$ and $\varpi_{10}\times\varpi_{10}$.  For each of the $57$ channels and each
+of these pairs, take all relations whose terms have depth $\le8$ ($\le\frac{17}2$ on the odd part), including the difference of the left and the right action.  (The difference is listed separately because its terms have one depth less than those of the two actions, so it can be used once more often.)  Modulo a prime, one for each channel, the outcome is:
+\begin{itemize}
+\item for the odd part (lowest vector $x=G'_{-1/2}v_y$), there is no non-zero solution;
+\item for the even part (lowest vector $x=v_y$), there is no non-zero solution that vanishes on $v_y$.
+\end{itemize}
+The Fock module is generated by $v_y$ through these depths, so this holds for the functionals on $L(y)$.  The conformal blocks below also need values of the functionals at larger depths, at most $14$.  There the module is spanned by the vectors $g_{(-k)}u$ with $g\in\{\omega_B,W,Q\}$ and $k\ge1$, and $L_{-1}u$ (a rank modulo the same prime).  So the
+relations determine a functional there from its values at smaller depths.  Hence the odd channels do not occur.  An even channel has at most one functional up to a factor, and it is determined by its value on the lowest vector.
+
+\emph{Odd total weights.}  In the products $\tau\times\tau$ and
+$\varpi_{10}\times\varpi_{10}$ of a vector with itself only channels of even total weight $w$ occur.  Indeed, for an even vector $e$ of $\mathcal A$ skew-symmetry gives $e_{(n)}e=(-1)^{n+1}e_{(n)}e+L_{-1}(\cdots)$.  With $n=2\operatorname{wt}e-1-w$ and $w$ odd, $e_{(n)}e$ lies in $L_{-1}C$, and
+the lowest vector of the channel is orthogonal to $L_{-1}C$.
+
+\paragraph{Crossing symmetry: the idea.}  So each channel that is left (the even part of $L(y)$) contributes unknown numbers, the \emph{couplings}: one for each copy of the summand in $\mathcal A$.  A summand may occur several times; we choose orthogonal copies.  To define the couplings, we choose $\tau$, $\varpi_{10}$ and all the vectors $\varpi_w$, $\tau_w$ fixed by the involution $\phi'$ and of norm $1$.  They are even, so this is possible.  (The vectors $\sigma$ and $\chi$, with $\tau=G_{A,-1/2}\chi$, are then determined, and they do not have norm $1$.)  The coupling of $\tau\times\tau$ to $\mathcal P_w$, for example, is the inner product of $\varpi_w$ with the product $\tau_{(11-w)}\tau$ of weight $w$.  It is a real number, so its square is $\ge0$.  The unknowns $\mathsf N_w$ and so on in the table below are sums over the copies of the squares, or of products, of couplings.
+
+To find these numbers, consider a four-point function such as
+\[
+  \langle\tau\,\tau\,\tau\,\tau\rangle=(\tau,\,Y(\tau,z_1)Y(\tau,z_2)\tau) .
+\]
+It is a rational function, because $C$ has integral weights and its products are associative and commutative, and its poles are bounded by the weight of $\tau$.  So it depends on finitely many parameters.  It is also symmetric under exchange of the four vectors.  On the other hand, expand it by inserting all summands between the two pairs.  Up to a fixed power of $z_1$, this reads
+\[
+  (\tau,\,Y(\tau,z_1)Y(\tau,z_2)\tau)=\sum(\text{coupling})^2\,F^A_h(z_2/z_1)\,F^B_x(z_2/z_1),
+\]
+where the sum runs over the channels and the copies of each summand.  Here $F^A_h$ is the series of the Virasoro algebra of $c=\frac7{10}$ for the module, between the two pairs, of lowest weight $h\in\{0,\frac35\}$, and $F^B_x$ is the series of $\mathfrak B$ for the part of $L(y)$ with lowest vector $x$; it is the sum over that part, computed with the Frenkel--Zhu functional and the invariant form.  These series are called \emph{conformal blocks}.  For other four-point functions the square is replaced by a product of two couplings.  Comparing coefficients gives linear equations for these products, and in $\tau\times\tau\to\tau\times\tau$ they are squares of real numbers, so they are
+$\ge0$.  Often this leaves only one solution.
+
+Besides the channels, the summand $\mathcal A'$ itself contributes, through the vacuum module of $\mathfrak B$.  Its coupling is known: it is the norm $(\tau,\tau)=1$, or $(\varpi_{10},\varpi_{10})=1$; in $\langle\varpi_{10}\tau\tau\tau\rangle$ it is $(\varpi_{10},\tau)=0$.  These known terms are the inhomogeneous part of the equations.
+
+\paragraph{The systems.}  We use the following four-point functions.
+\begin{enumerate}
+\item $\langle\tau\tau\tau\tau\rangle$, and the two functions in which one $\tau$ is replaced by one of the vectors
+$\tau'=L^A_{-1}\tau-\frac1{10}L_{-1}\tau$ and $\tau''=(L^A_{-1})^2\tau-\frac{11}{35}L_{-1}L^A_{-1}\tau+\frac{33}{2275}L_{-1}^2\tau$, of weights $7$ and $8$; here $L_n=L^A_n+L^B_n$ are the modes of $T$, not of $\omega_B$ alone as in Lemma~\ref{lem:ex341-B0}.  (The coefficients are chosen so that $L_1$ annihilates them.)  We call these the \emph{functions of $\tau$}.  The three rational functions have $5+4+5=14$ parameters.
+\item $\langle\varpi_{10}\varpi_{10}\tau\tau\rangle$.
+\item $\langle\varpi_{10}\varpi_{10}\varpi_{10}\varpi_{10}\rangle$.
+\item $\langle\varpi_{10}\tau\tau\tau\rangle$.
+\end{enumerate}
+The unknowns are the parameters of the rational functions, which can have any sign, and the following couplings.
+\begin{center}\small
+\begin{tabular}{@{}l l l l l@{}}\toprule
+symbol & products & channel & kind & function \\\midrule
+$\mathsf N_w$ & $\tau\times\tau$ & $\mathcal P_w$ & square, $\ge0$ & 1 \\
+$\mathsf M_w$ & $\tau\times\tau$ & $\mathcal T_w$ & square, $\ge0$ & 1 \\
+$\mathsf m_w$ & $\varpi_{10}\times\tau$ & $\mathcal T_w$ & square, $\ge0$ & 2 \\
+$\mathsf D_w$, $w=10,16,20$ & $\varpi_{10}\times\varpi_{10}$ and $\tau\times\tau$ & $\mathcal P_w$ & mixed, any sign & 2 \\
+$\mathsf n_w$ & $\varpi_{10}\times\varpi_{10}$ & $\mathcal P_w$ & square, $\ge0$ & 3 \\
+$\mathsf D'_w$, $w=6,14,18,20$ & $\varpi_{10}\times\tau$ and $\tau\times\tau$ & $\mathcal T_w$ & mixed, any sign & 4 \\\bottomrule
+\end{tabular}
+\end{center}
+Every channel that is left has an unknown coupling.  There is one exception: the functions in 2 and 4 are solved after those in 1, and the couplings of $\tau\times\tau$ that vanish in the solution of the latter through weight $20$ are omitted.  This is allowed because the squared coupling is a sum of squares, so each of them vanishes.
+
+\emph{The Cauchy--Schwarz inequality.}  Suppose that a module, say of type $\mathcal P_w$, occurs several times in $\mathcal A$.  Then each of $\mathsf n_w$, $\mathsf N_w$ and $\mathsf D_w$ is a sum over the copies, of $u^2$, $u'^2$ and $uu'$, where $u,u'$ are the couplings of $\varpi_{10}\times\varpi_{10}$ and $\tau\times\tau$ to the copy.  So $\mathsf D_w^2\le\mathsf n_w\mathsf N_w$.  In the same way $(\mathsf D'_w)^2\le\mathsf m_w\mathsf M_w$.
+
+All coefficients are exact.  Those of the conformal blocks of $\mathfrak B$ come from the Frenkel--Zhu functionals and the invariant forms of the Fock modules, computed over
+$\Q(\lambda)$; the parts proportional to $\lambda$ vanish.  The other factor of each conformal block is one of the Virasoro algebra of $c=\frac7{10}$, also exact.  The systems are solved exactly over $\Q$.
+
+\paragraph{The solutions.}
+\begin{itemize}
+\item \emph{The functions of $\tau$.}  Through weight $14$ there are
+$45$ equations for $23$ unknowns, the $14$ parameters and $9$ squared couplings, and the rank is $22$.  There is a unique solution with non-negative squared couplings; we call it the non-negative solution.  At it
+\[
+  \mathsf M_6=\frac{235465682816}{4334674875} ,
+\]
+the square of the coupling $\mathsf C_{\tau\tau\tau}$ of $\tau\times\tau$ to $\mathcal T$ itself.  Through weights $16$ and
+$20$ there is again a unique non-negative solution, with the same values.
+
+\emph{The component of type $\mathcal P_{10}$ is not zero.}  Among the values just found, we have $\mathsf N_{10}>0$: the product $\tau\times\tau$ has a non-zero component in a summand of the type of $\mathcal P_{10}$.  The factor from $SM(3,5)$ in this component is the vacuum, whose modes commute with $G_A$, and $\tau=G_{A,-1/2}\chi$.  So moving $G_A$ from one vector to the other shows that the component for $\tau\times\tau$ is that for $\chi\times\chi$ times the number $2h=\frac15$, up to sign, where $h=\frac1{10}$ is the $L_0^A$-weight of $\sigma$.  This is the factor in $(G_{A,-1/2}\chi,G_{A,-1/2}\chi)=2h(\chi,\chi)$.  Hence the same holds for $\chi\times\chi$, and there the component of weight $10$ is that of $\chi_{(0)}\chi$.  This proves (b) and defines $\varpi_{10}$, with the functions of $\tau$ alone.  The other systems, which involve $\varpi_{10}$, are solved after this.
+
+\item \emph{$\langle\varpi_{10}\varpi_{10}\tau\tau\rangle$ and $\langle\varpi_{10}^4\rangle$} through weight
+$20$ each have a unique point that is non-negative in the squared couplings.  For the second one the lower bound $\mathsf n_{10}\ge\mathsf D_{10}^2/\mathsf N_{10}$ from the Cauchy--Schwarz inequality is used as well, with the exact values of $\mathsf D_{10}$ and $\mathsf N_{10}$ found before.
+\item \emph{$\langle\varpi_{10}\tau\tau\tau\rangle$} through weight $20$ is a homogeneous system with a one-dimensional space of solutions.
+\item \emph{The Cauchy--Schwarz inequalities between the couplings are equalities}, exactly:
+\begin{equation}\label{eq:ex341-CS}
+  \mathsf n_w\mathsf N_w=\mathsf D_w^2\quad(w=10,16,20),\qquad (\mathsf D'_w)^2\,\mathsf m_6\mathsf M_6=(\mathsf D'_6)^2\,\mathsf m_w\mathsf M_w\quad(w=14,18,20) .
+\end{equation}
+\end{itemize}
+
+\paragraph{What the equalities mean.}  If a type occurred twice in $\mathcal A$, and the two products saw different copies, then the Cauchy--Schwarz inequality would be strict.  Equality means that both products lead to the same copy.  For the $\mathcal T_w$ this needs one more remark.  The equations for $\langle\varpi_{10}\tau\tau\tau\rangle$ are homogeneous, so they fix the $\mathsf D'_w$ only up to a common factor.  But $\mathcal T=\mathcal T_6$ occurs only once in $\mathcal A$, so $(\mathsf D'_6)^2=\mathsf m_6\mathsf M_6$, and this fixes the factor up to a sign.  Then the second group of equations becomes $(\mathsf D'_w)^2=\mathsf m_w\mathsf M_w$ for the other $w$.
+
+\paragraph{How uniqueness is certified.}  Let the columns of a matrix $\mathsf K$ form a basis of the kernel of the linear system, let $Z$ be a set of squared couplings that vanish at the solution, and $\mathsf K_Z$ the rows of $\mathsf K$ with indices in $Z$.  The certificate is an exact vector $\mathsf l$ with positive entries and $\mathsf l^{\rm T}\mathsf K_Z=0$, together with the fact that
+$\mathsf K_Z$ has full column rank.  It proves uniqueness: if the squared couplings of the solution plus $\mathsf Kt$ are non-negative, then
+$\mathsf K_Zt\ge0$, and $\mathsf l^{\rm T}\mathsf K_Zt=0$ gives $\mathsf K_Zt=0$, so $t=0$.
+
+\paragraph{From $\tau$ and $\varpi_{10}$ to whole modules.}  If the projection of the product of $\tau$ with itself (or of $\varpi_{10}$ with $\tau$) to a summand vanishes, then so does that of $\mathcal T\times\mathcal T$ (or of $\mathcal P_{10}\times\mathcal T$).  The reason is that
+the projection is an intertwining operator of $\mathcal A'$-modules, and $\tau$ and $\varpi_{10}$ generate the simple modules $\mathcal T$ and $\mathcal P_{10}$.  So the couplings that vanish in the solutions give the lists in \eqref{eq:ex341-content}.  The solutions through weight $20$ give the lists for $\varpi_{10}\times\varpi_{10}$ and $\tau\times\tau$, and the squared coupling $\mathsf N_{20}$ of $\tau\times\tau$ to $\mathcal P_{20}$ is positive.
+
+\paragraph{Conclusion.}  Parts (b) and (c) are the statements just proved, since the squared couplings to the summands listed are positive, among them $\mathsf m_{20}$ (the module $\mathcal T_{20}$ has lowest weight $\frac{39}2$).  Part (d) is the meaning of the equalities \eqref{eq:ex341-CS}.\hfill$\square$
+
+\subsection{Proof of Proposition~\ref{prop:ex341-strong}: strong generation}\label{sec:ex341-strong}
+
+\paragraph{The two conditions to be checked.}  We use Lemma~\ref{lem:ex-recursive-letters}, in its version for vertex superalgebras.  That lemma distinguishes a subset of $\mathsf S$, of the vectors whose products are checked directly.  Here this subset, which we call $\mathsf S'$, consists of all elements of $\mathsf S$ except $\varpi_{10}$ and $\varpi^\circ$.  The lemma has two conditions.
+
+In both we need the Frenkel--Zhu functionals between vectors of $L(\frac{27}5)$.  Recall that $\beta_0=v_{27/5}$ and $\beta_{1/2}=G'_{-1/2}\beta_0$ in $L(\frac{27}5)$.  Let $\theta^{(i,j)}$, with $i,j\in\{0,1\}$, be the Frenkel--Zhu functional between the vectors $(G'_{-1/2})^i\beta_0$ and $(G'_{-1/2})^j\beta_0$, into a third module $L(y)$, which is clear from the context; these four are the restrictions to these pairs of vectors of one intertwining operator between $\mathfrak B$-modules, each satisfying the relations \eqref{eq:ex341-FZ} with its own eigenvalues $e^{\rm l}_g,e^{\rm r}_g$; the operator is normalised by $\theta^{(0,0)}=1$ on the lowest vector of $L(y)$.  Only $\theta^{(0,0)}$ is solved from the relations.  The other three are computed from it, by moving $G'_{\pm1/2}$ through $o(u)$ with the commutator formula of the intertwining operator; for $\theta^{(1,1)}$ this also uses the norm $\frac{45}4y(5y+2)$ of $G'_{-1/2}v_y$ (with $y=\frac{27}5$ here).
+\begin{enumerate}
+\item[(b)] \emph{$\varpi_{10}$ and $\varpi^\circ$ are obtained from the others.}  Recall that $\chi=\sigma\otimes\beta_0$ is the lowest vector of $\mathcal T$.  They come from $\chi_{(0)}\chi$ and from $\chi_{(0)}(\sigma\otimes \beta_{1/2})$.  For the first, the component along $\varpi_{10}$ is not zero by the definition of $\mathcal P_{10}$; the other components of the product are monomials in vectors of smaller weight.  For the second we need that this product has a component along $\varpi^\circ$.  Up to non-zero factors the component is the value of $\theta^{(0,1)}$ at $\beta_{1/2}\in L(10)$, which is
+\[
+  \theta^{(0,1)}(\beta_{1/2})=\tfrac{555}{13}+\tfrac{225}{26}\lambda\ne0,\qquad15\lambda^2=\lambda-20 .
+\]
+It is not zero, because $\lambda$ is irrational.
+\item[(a)] \emph{All products of a vector of $\mathsf S'$ with one of $\mathsf S$ lie in the span of the monomials.}  The basic vectors of $\mathcal T$ have weight at most $\frac{17}2$.  Products with a generator of $\mathcal A'$ stay in $\mathcal A'$, $\mathcal T$ and $\mathcal P_{10}$.  The other products to be examined have weight at most $16$ in $\mathcal T\times\mathcal T$, and at most $18$ in $\mathcal P_{10}\times\mathcal T$.  By \eqref{eq:ex341-content} we know in which summands they lie.  In the summands $\mathcal A'$ and $\mathcal T$ everything is spanned by monomials in $\mathsf S$, because $\mathsf S$ contains all basic vectors of $\mathcal T$.  The remaining basic vectors are those of $\mathcal T_{14}$, $\mathcal P_{16}$ and $\mathcal T_{18}$, and the basic vectors $\beta_{3/2},\beta_2$ of $\mathcal P_{10}$, which are not in $\mathsf S$.  We must show that they are reached by
+monomials $g_{(k)}g'$ with $k\le-1$ and $g,g'\in \mathsf S$.  This is enough: the $C_1$-part of a module consists of products of $\mathcal A'$ with vectors of smaller weight, and these are treated by induction on the weight.
+\end{enumerate}
+
+\paragraph{A rank computation.}  It is enough to use few monomials.  We take for $g$ and $g'$ only the following six vectors, built from lowest vectors of $L(\frac{27}5)$ and $L(10)$ and their odd partners:
+\[
+  \sigma\otimes\beta_0,\quad\sigma\otimes \beta_{1/2},\quad\sigma'\otimes\beta_0,\quad\sigma'\otimes \beta_{1/2}\ \text{ in }\mathcal T,\qquad\text{and}\qquad\varpi_{10},\ \varpi^\circ .
+\]
+For each weight $n$ consider all products $g_{(k)}g'$ of weight $n$ with $k\le-1$.  We sort them by the first factors $s,s'\in\{\sigma,\sigma'\}$ of $g$ and $g'$ (for $\varpi_{10}$ and $\varpi^\circ$ the first factor is $\mathbf 1$).  For each choice of $s,s'$, the components of these products at those basic vectors of weight $n$ whose first factor lies in a module of $SM(3,5)$ that occurs in the product of $s$ and $s'$ form a matrix.  The products with this choice have components only there.  Every basic vector that we need occurs in one of these matrices, so all of them are reached if each matrix has full column rank.  This is checked modulo two primes, which proves it (Lemma~\ref{lem:ex-modp}(a)).  The cases are:
+\begin{itemize}
+\item products of two vectors of $\mathcal T$ in the weights up to $16$, for the basic vectors of $\mathcal P_{10}$, $\mathcal T_{14}$ and $\mathcal P_{16}$;
+\item the same products in weight $\frac{33}2$, for the basic vector $L^A_{-1}\sigma\otimes\beta_2$ of $\mathcal T_{14}$.  This basic vector is needed because $\mathcal T_{14}$ also occurs in $\mathcal P_{10}\times\mathcal T$, where the weights go up to $18$;
+\item products of $\varpi_{10}$ or $\varpi^\circ$ with a vector of $\mathcal T$ in the weights up to $20$, for the basic vectors of $\mathcal T_{18}$ and $\mathcal T_{20}$.  For strong generation weight $18$ is enough; weight $20$ will be used for the nilpotency of $\varpi_{10}$.
+\end{itemize}
+
+\paragraph{How components are read off.}  The choice of $\beta_{3/2}$ and $\beta_2$ as $\omega_B$-primary vectors matters, because we read off components with the invariant form.  At depths $\le2$ the $C_1$-part is spanned by derivatives $L^B_{-1}x$ and, at depth $2$, by $L^B_{-2}v_y$, since the other strong generators $G',W,Q,\Psi$ of $\mathfrak B$ have weights above $2$.  As $(\beta,L^B_{-n}x)=(L^B_n\beta,x)$, the $\omega_B$-primary $\beta_d$ is orthogonal to the $C_1$-part.  So if a vector of depth $d$ is $a\beta_d$ plus an element of the $C_1$-part, its inner product with $\beta_d$ is $a(\beta_d,\beta_d)$.  For another vector of depth $\frac32$ outside the $C_1$-part this fails.
+
+\paragraph{The entries of the matrix.}  This paragraph is for reference.  The functionals $\theta^{(i,j)}$ were defined above.  For $\mathcal P_{10}\times\mathcal T$ the left vector is $\varpi_{10}$ or $\varpi^\circ$ instead.  The component of a product at the basic vector with $\beta_d$ (of depth $d$) is $\theta^{(\cdot,\cdot)}(\beta_d)/(\beta_d,\beta_d)$ times factors that, within one matrix, depend on the column only; the division by $(\beta_d,\beta_d)$ is the reading-off just described.  These factors do not vanish.  They are products of
+\begin{itemize}
+\item the couplings of $\mathcal T\times\mathcal T$, resp.\ $\mathcal P_{10}\times\mathcal T$, to the module of the column, which are not zero, because their squares are positive in the solution of the crossing equations;
+\item the couplings of $SM(3,5)$ for the product of $s$ and $s'$ into the first factor of the column, which are not zero; $s$ and $s'$ are fixed within a matrix.  In detail: a product of two fields of type $SM_{1/10}$ with a component in $SM_{1/10}$ has two constants, $k_1$ for the product of two vectors $\sigma$ and $k_2$ for the product of two vectors $\sigma'$, both with component $\sigma'$.  Moving $G_A$ from one vector to another gives $k_2=(3h-\frac12)k_1$ with $h=\frac1{10}$.
+\end{itemize}
+For the derivative basic vectors $L^A_{-1}\sigma\otimes\beta_d$ there is a further factor
+\[
+  h_\sigma(h^B_{g'}-h^B_g)-h_\beta(h^A_{g'}-h^A_g) ,
+\]
+which depends on the two generators of the product $g_{(k)}g'$: $h^A_g,h^A_{g'}$ and $h^B_g,h^B_{g'}$ are their weights for $L_0^A$ and $L_0^B$, $h_\sigma=\frac1{10}$, and $h_\beta$ is the $L_0^B$-weight of $\beta_d$.  This factor is part of the matrix.  The matrix whose rank is computed has the entries $\theta^{(\cdot,\cdot)}(\beta_d)$, times this factor for the derivative columns.  It is the matrix of components with each column multiplied by a number, $(\beta_d,\beta_d)$ times the inverse of the factors above.  If it has full column rank, no column vanishes, so these numbers are not zero, and the matrix of components has full column rank too.  The values are computed exactly over
+$\Q(\lambda)$, from the Frenkel--Zhu functionals and the modes of $G'$.  The ranks are computed modulo two primes at which every $\lambda$ that occurs is defined.
+
+\paragraph{Back to the fermions.}  So $\mathcal A_{\mathsf S}$ is strongly generated by $\mathsf S$.  By induction on the weight and on the number of factors in a monomial, $U_{\mathsf S}=(F^8\otimes\mathcal A_{\mathsf S})^{\rm even}$ is strongly generated by the vectors \eqref{eq:ex341-gens}.\hfill$\square$
+
+\subsection{Proof of Proposition~\ref{prop:ex341-nilpotent}: nilpotency, point by point}\label{sec:ex341-nilpotent}
+
+By Section~\ref{sec:ex-c2-algebra}, $U_{\mathsf S}$ is $C_2$-cofinite if every generator in \eqref{eq:ex341-gens} is nilpotent in $R=U_{\mathsf S}/C_2(U_{\mathsf S})$.
+
+\paragraph{Points.}  $R$ is a finitely generated commutative graded algebra.  A homomorphism of algebras $\eta\colon R\to\C$ is called a \emph{point} of $R$: it assigns a number to every generator, such that all relations hold.  By Hilbert's Nullstellensatz an element is nilpotent if and only if every point sends it to $0$.  So we take an arbitrary point $\eta$ and show, generator by generator, that it vanishes.  For $x\in U_{\mathsf S}$ we write $\eta(x)$ for the value of $\eta$ at the class $[x]$ of $x$ in $R$, and for $x\in \mathcal A_{\mathsf S}$ even we write $\eta(x)$ for $\eta(1\otimes x)$.
+Since $R$ is graded, a point can be rescaled: multiply its value on each element of weight $n$ by $t^n$ with a number $t\ne0$.  So a value $\eta(x)\ne0$ on a homogeneous $x$ of positive weight can be assumed to be $1$.
+
+\paragraph{The easy generators.}  The currents of $\mathfrak{so}(8)$ generate the $C_2$-cofinite algebra $D_{4,1}$, so they are nilpotent.  The vectors $f_i\otimes s$ are charged under $\mathfrak{so}(8)$, so they are nilpotent by Lemma~\ref{lem:ex-charged}.  The same lemma says that a bracket of a charged vector $x$ with any $y$ (the class of $x_{(0)}y$) is nilpotent.  What remains are the vectors of $\mathcal A_{\mathsf S}$: the $1\otimes g$ with $g\in \mathsf S$ even, and the $1\otimes s_{(-1)}s'$ with $s,s'\in \mathsf S$ odd.
+
+\paragraph{Products of two odd vectors.}  The $1\otimes s_{(-1)}s'$ are nilpotent as well.  This is seen by adding a fermion to both factors, which makes them even.  Let $s,s'\in \mathcal A_{\mathsf S}$ be odd and $k\ge1$.  Then
+\begin{equation}\label{eq:ex341-odd}
+  1\otimes s_{(-k)}s'=\pm(f_i\otimes s)_{(-k+1)}(f_i\otimes s')+(\text{terms with a factor }(f_i)_{(-j)}f_i,\ j\ge2) .
+\end{equation}
+\begin{itemize}
+\item The vectors $f_i\otimes s$ and $f_i\otimes s'$ are charged.  So the first term is a bracket of charged vectors for $k=1$ and a product of charged vectors for $k=2$, and it lies in $C_2(U_{\mathsf S})$ for $k\ge3$.
+\item The other terms are products $(x\otimes\mathbf 1)_{(-1)}(1\otimes y)$ with $x=(f_i)_{(-j)}f_i$ of positive weight in $L_{D_4}(\lambda_0)$.
+\end{itemize}
+By Lemma~\ref{lem:ex-charged} all these terms are nilpotent, so $1\otimes s_{(-k)}s'$ is nilpotent for every $k\ge1$.  We shall use this for larger $k$ too.  What remains are the $1\otimes g$ with $g\in \mathsf S$ even.
+
+\paragraph{Order of the proof.}  The values of $\eta$ are shown to vanish in this order:
+\begin{center}\small
+\setlength\tabcolsep{4pt}\begin{tabular}{@{}l l p{7.6cm}@{}}\toprule
+step & vectors & reason \\\midrule
+(N1) & $\omega_A$; $\omega_B$, $W$, $Q$ & three contradictory relations of weight $12$ \\
+(N2) & $\tau$ and $\sigma\otimes\beta_{1/2}$ (weight $6$) & their squares, compared with a nilpotent vector \\
+(N3) & the even basic vectors of weights $7$ and $8$ & their squares lie in $C_2(U_{\mathsf S})$ up to nilpotent terms \\
+(N4) & $\varpi_{10}$ (weight $10$) & its square is a multiple of the value at a vector of weight $20$ \\\bottomrule
+\end{tabular}
+\end{center}
+Before the steps we record two facts.  First a remark that they use.  $\mathcal A_{\mathsf S}$ contains $\mathcal A'$, so it is an $\mathcal A'$-submodule of $\mathcal A$, which is a direct sum of simple $\mathcal A'$-modules.  Hence, when a vector of $\mathcal A_{\mathsf S}$ is split into its components in the summands of the various types, each component lies in $\mathcal A_{\mathsf S}$, together with the simple $\mathcal A'$-module that it generates; and the $C_1$-parts below are formed inside these modules.
+
+\paragraph{Fact A: what follows from the vanishing on $\mathcal A'$.}  \emph{Suppose that $\eta$ vanishes at $\omega_A,\omega_B,W,Q$.  Then it vanishes at every $1\otimes x$ where $x$ is one of the following:}
+\begin{enumerate}\itemsep0pt
+\item[(i)] \emph{an even vector of positive weight in $\mathcal A'$;}
+\item[(ii)] \emph{an even vector $a_{(-n)}y+L_{-1}y'$ of a $C_1$-part, with $a\in\mathcal A'$ of positive weight and $n\ge1$;}
+\item[(iii)] \emph{a vector $h_\beta L^A_{-1}\sigma\otimes\beta-h_\sigma\sigma\otimes L^B_{-1}\beta$, with $h_\beta$ the weight of $\beta$ and $h_\sigma=\frac1{10}$; modulo a derivative it is a non-zero multiple of the derivative basic vector $L^A_{-1}\sigma\otimes\beta$.}
+\end{enumerate}
+\emph{Proof.}  Derivatives $L_{-1}y'$ lie in $C_2(U_{\mathsf S})$.  For (i) and (ii) it is enough to take for $a$ a generator of $\mathcal A'$.  Indeed a general $a$ is a combination of monomials in the generators, and by the iterate formula $a_{(-n)}y$ is then a sum of vectors $s_{(-k)}y''$ with a generator $s$ and $k\ge1$, by induction on the length of the monomials.  Let $a$ be an even generator.  Then $a_{(-1)}y$ has the value $\eta(a)\eta(y)=0$, and $a_{(-k)}y$ with $k\ge2$ lies in $C_2(U_{\mathsf S})$.  If $a$ is an odd generator of $\mathcal A'$ and $y$ is odd, then $1\otimes a_{(-n)}y$ is nilpotent by \eqref{eq:ex341-odd}.  For (iii), modulo $L_{-1}\mathcal A_{\mathsf S}\subseteq C_2(U_{\mathsf S})$ the vector is a multiple of $(\omega_A)_{(0)}(\sigma\otimes\beta)$.  This is a bracket with $\omega_A$, which is nilpotent, so it is nilpotent.\hfill$\square$
+
+\paragraph{Fact B: what is left in a module.}  \emph{Modulo $C_1$-parts the even part of a module $SM_\iota\otimes L(y)$ is spanned by its basic vectors.}  For $\mathcal T$ these are the ones in $\mathsf S$.  For $\mathcal P_w$ they are $\beta_0$ and $\beta_2$.  In $\mathcal P_{10}$, for example, $\beta_2$ is the $\omega_B$-primary vector of depth $2$: the even part of
+$L(10)$ at depth $2$ is three-dimensional, and its $C_1$-part is spanned by $L_{-2}\varpi_{10}$ and $L_{-1}^2\varpi_{10}$.  Fact B is computed in the model, at two primes for each module (Table~\ref{tab:ex341-certificates}).
+
+\subsubsection*{Step (N1): $\omega_A,\omega_B,W,Q$}
+
+\paragraph{The vector $\omega_A$.}  $\omega_A$ generates the minimal model $L(\frac7{10},0)$, which is $C_2$-cofinite.  So $\eta(\omega_A)=0$ at every point, and $\omega_A$ is nilpotent.
+
+\paragraph{Relations between $\omega_B$, $W$ and $Q$.}  Exactly over $\Q$, the vectors
+\[
+  \omega^3(W-a'\omega^2)^3\qquad\text{and}\qquad(Q-b'\omega^3)^3,\qquad a'=-\tfrac{22725}{244},\quad b'=\tfrac{516425625}{7442},
+\]
+of weight $18$ vanish in $R_{B_{\rm mod}}$.  (Products are those of the $C_2$-algebra.)  The numbers $a'$ and $b'$ are the leading coefficients of the polynomials $o(W)$ and $o(Q)$ in $y$.  In detail, the two vectors are combinations of $444$ elements
+$s_{(-k)}x$ of $C_2(B_{\rm mod})$ with $s\in\{\omega,W,Q\}$, $k\ge2$ and $x$ a monomial.  This is checked on all $2741$ coordinates of the space of free-field states, as an identity of rational numbers.
+
+These relations hold in $R$ too.  Indeed the homomorphism $\pi$ of Lemma~\ref{lem:ex341-B0}, followed by $u\mapsto1\otimes u$, is a homomorphism of vertex algebras $B_{\rm mod}\to U_{\mathsf S}$.  (Note that $B\subseteq \mathcal A_{\mathsf S}$, because $\omega_B,W\in \mathsf S$.)  It maps $C_2(B_{\rm mod})$ into $C_2(U_{\mathsf S})$ and induces a homomorphism $R_{B_{\rm mod}}\to R$.  So $\eta$ gives a point of $R_{B_{\rm mod}}$.
+
+\paragraph{The case to be excluded.}  Suppose that $\eta(\omega_B)\ne0$.  We rescale to $\eta(\omega_B)=1$.  Then the relations give $\eta(W)=a'$ and $\eta(Q)=b'$.  This is a real possibility for $\mathfrak B$ alone, whose model has a continuous family of modules.  The products of $\mathcal T$ will exclude it.
+
+\paragraph{Few unknowns: the fibres.}  Let $M$ be a module of $B_{\rm mod}$, namely $B_{\rm mod}$ itself, $L(10)$ or $L(\frac{27}5)$, and let $C_2(M)$ be the span of the $a_{(-k)}m$ with $a$ in this algebra, $m\in M$ and $k\ge2$.  We attach to the point a linear form on $M$: for $M=B_{\rm mod}$ it is $x\mapsto\eta(1\otimes x)$, for $M=L(10)$ it is the same on the even part and zero on the odd part, and for $M=L(\frac{27}5)$ it is $x\mapsto\eta(\sigma'\otimes x)$ on the even part and $x\mapsto\eta(\sigma\otimes x)$ on the odd part (here $\pi$ is used to map $B_{\rm mod}$ into $\mathcal A_{\mathsf S}$).  It vanishes on $C_2(M)$, and it is compatible with multiplication by $\omega_B,W,Q$, which act on the second factor only and whose values are now $1,a',b'$.  So it is a linear form on the quotient of $M$ by $C_2(M)$ and by the images of $(\omega_B)_{(-1)}-1$, $W_{(-1)}-a'$ and $Q_{(-1)}-b'$, which is called the \emph{fibre} of $M$ over the point.  The dimensions of the fibres are bounded by computations modulo primes:
+\begin{itemize}\itemsep0pt
+\item the fibre of $B_{\rm mod}$ itself is a line;
+\item the fibres of the even parts of $L(10)$ and $L(\frac{27}5)$ are at most lines, and those of their odd parts vanish.
+\end{itemize}
+Now consider $\mathcal T=SM_{1/10}\otimes L(\frac{27}5)$ and $\mathcal P_{10}=SM_0\otimes L(10)$.  On the first factors $\eta$ is almost trivial.
+\begin{itemize}\itemsep0pt
+\item $\eta(\omega_A)=0$, so $\eta$ vanishes on the even vectors $(\omega_A)_{(-n)}x$ with $n\ge1$.
+\item It vanishes on $L^A_{-1}x=(\omega_A)_{(0)}x$, a bracket with the nilpotent $\omega_A$.
+\item It vanishes on $(G_A)_{(-n)}x$ for odd $x$ and $n\ge1$, by \eqref{eq:ex341-odd}.
+\end{itemize}
+Only vectors $\sigma'\otimes x$ with $x$ in the even part of $L(\frac{27}5)$, $\sigma\otimes x$ with $x$ in its odd part, and $\mathbf 1\otimes x$ with $x$ in the even part of $L(10)$ remain.  On the second kind $\eta$ vanishes, because the odd fibre does.  So on $\mathcal T$ and $\mathcal P_{10}$ the point $\eta$ is given by two numbers, $\eta(\tau)$ and $\eta(\varpi_{10})$, with both vectors normalised to length $1$.  We multiply them by the couplings and put
+\[
+  \eta_\varpi=\mathsf C_{\tau\tau\varpi_{10}}\,\eta(\varpi_{10}),\qquad \eta_\tau=\mathsf C_{\tau\tau\tau}\,\eta(\tau),\qquad\mathsf C_{\tau\tau\tau}^2=\mathsf M_6 ,
+\]
+where $\mathsf C_{\tau\tau\varpi_{10}}$ is the coupling of $\tau\times\tau$ to $\varpi_{10}$.
+
+\paragraph{The value of a product of weight $12$.}  Consider two vectors of $\mathcal T$ of the same kind, both of the form $\sigma\otimes b_1,\sigma\otimes b_2$ or both $\sigma'\otimes b_1,\sigma'\otimes b_2$, and their product $g_{(-k)}g'$ of weight $12$.  By \eqref{eq:ex341-content} it has components in $\mathcal A'$, $\mathcal T$ and $\mathcal P_{10}$ only, and the first and last do not depend on the kind.  So
+\[
+  \eta(g_{(-k)}g')=k_{\rm vac}\,\bigl(\kappa_0+\eta_\varpi\,\kappa_\varpi\pm \eta_\tau\,\kappa_\tau\bigr) .
+\]
+Here $k_{\rm vac}\ne0$ is the constant of $SM(3,5)$ for the vacuum component, which depends on the kind of $g,g'$; it is $1$ for $\tau_{(-1)}\tau$, with $\tau$ of norm $1$, and it drops out of an equation whose right side is $0$.  Moreover $\kappa_0,\kappa_\varpi,\kappa_\tau$ are numbers defined as follows.  Up to vectors that $\eta$ kills (see the three bullets above) and up to the factor from $SM(3,5)$, the components of $g_{(-k)}g'$ in $\mathcal A'$, $\mathcal P_{10}$ and $\mathcal T$ are equal to $t_0$, $\mathsf C_{\tau\tau\varpi_{10}}\,t_\varpi$ and $\mathsf C_{\tau\tau\tau}\,t_\tau$, with definite vectors $t_0\in B_{\rm mod}$, $t_\varpi\in L(10)$ and $t_\tau\in L(\frac{27}5)$, of $L_0^B$-weights $12$, $12$ and $\frac{57}5$.  These vectors depend on $b_1,b_2$ and are determined by the Frenkel--Zhu functionals, normalised to the value $1$ on the lowest vector for $b_1=b_2=\beta_0$.  Then $\kappa_0,\kappa_\varpi,\kappa_\tau$ are the values of the fibre functionals of $B_{\rm mod}$, $L(10)$ and $L(\frac{27}5)$ at $t_0,t_\varpi,t_\tau$; each fibre functional is normalised to the value $1$ on $\mathbf 1$, resp.\ on the lowest vector.
+
+\emph{The sign.}  The sign is $+$ for vectors with $\sigma'$ and $-$ for vectors with $\sigma$.  It comes from supersymmetry: by $k_2=(3h-\frac12)k_1$, and after division by the norm $(G_{A,-1/2}\chi,G_{A,-1/2}\chi)=2h(\chi,\chi)$, the ratio of the two cases is $(3h-\frac12)/2h=-1$ at $h=\frac1{10}$.  For the vacuum and $\varpi_{10}$, whose modes commute with $G_A$, it is $+1$.
+
+\paragraph{Three relations.}  We know the value of three such products.  A superscript $\circ$ refers to the pair $b_1=b_2=\beta_{1/2}$ instead of $b_1=b_2=\beta_0$.
+\begin{align*}
+  \text{(a)}\quad&1\otimes\chi_{(-2)}\chi:&\kappa_0+\eta_\varpi\kappa_\varpi-\eta_\tau\kappa_\tau&=0,\\
+  \text{(b)}\quad&(\sigma\otimes\beta_{1/2})_{(-1)}(\sigma\otimes\beta_{1/2}):&\kappa_0^\circ+\eta_\varpi\kappa_\varpi^\circ-\eta_\tau\kappa_\tau^\circ&=0,\\
+  \text{(c)}\quad&\tau_{(-1)}\tau:&\kappa_0+\eta_\varpi\kappa_\varpi+\eta_\tau\kappa_\tau&=\eta(\tau)^2=\eta_\tau^2/\mathsf M_6 .
+\end{align*}
+\begin{itemize}
+\item In (a) the vector $\chi=\sigma\otimes\beta_0$, the lowest vector of $\mathcal T$, is odd, so we do not know that $1\otimes\chi_{(-2)}\chi$ lies in $C_2(U_{\mathsf S})$.  But it is nilpotent, by \eqref{eq:ex341-odd} with $k=2$.
+\item In (b) the value is $\eta(\sigma\otimes\beta_{1/2})^2$, and this is $0$ because the odd fibre of $L(\frac{27}5)$ vanishes.
+\item (c) is the square of $\eta(\tau)$.
+\end{itemize}
+Besides the content \eqref{eq:ex341-content} through weight $12$, they use that $\mathcal T$ occurs only once in $\mathcal A$.
+
+\paragraph{The contradiction.}  Relations (a) and (b) are linear in $\eta_\varpi$ and $\eta_\tau$.  They determine both, and $\eta_\tau\ne0$.  On the other hand, subtracting (a) from (c) gives $2\eta_\tau\kappa_\tau=\eta_\tau^2/\mathsf M_6$, so $\eta_\tau=0$ or $\eta_\tau=2\kappa_\tau \mathsf M_6$.  The value from (a) and (b) is neither.
+
+\emph{Certificate.}  This is checked modulo each of
+eleven primes, with the fibre functionals computed in the model there.  The following numbers are not zero: the determinant of (a), (b); $\eta_\tau$; $\eta_\tau-2\kappa_\tau \mathsf M_6$; and
+$\kappa_0\kappa_\tau^\circ-\kappa_0^\circ\kappa_\tau$, $\kappa_0\kappa_\varpi^\circ-\kappa_\varpi\kappa_0^\circ$, $\kappa_0$, $\kappa_0^\circ$.  (By Cramer's rule $\kappa_0\kappa_\tau^\circ-\kappa_0^\circ\kappa_\tau$ and $\kappa_0\kappa_\varpi^\circ-\kappa_\varpi\kappa_0^\circ$ are the numerators of $\eta_\varpi$ and $\eta_\tau$.)  The other numbers are needed because the fibres of $L(10)$ and $L(\frac{27}5)$ were only shown to be at most lines.  If the fibre of $L(10)$ is zero, then $\eta_\varpi=0$, and (a), (b) read $\kappa_0=\eta_\tau\kappa_\tau$ and $\kappa_0^\circ=\eta_\tau\kappa_\tau^\circ$, which contradicts $\kappa_0\kappa_\tau^\circ-\kappa_0^\circ\kappa_\tau\ne0$.  If the fibre of $L(\frac{27}5)$ is zero, then $\eta_\tau=0$, and (a), (b) contradict $\kappa_0\kappa_\varpi^\circ-\kappa_\varpi\kappa_0^\circ\ne0$.  If both are zero, (a) reads $\kappa_0=0$, which is false.  A number that is not zero modulo a prime is not zero.  The passage to a prime is also legitimate for the functionals.  If the fibre modulo $p$ is a line on which the lowest vector is not zero, the rational fibre has dimension at most one, and when it has dimension one, its functional reduces to the one modulo $p$.
+
+So $\eta(\omega_B)=0$.
+
+\paragraph{$W$ and $Q$.}  Now $\eta(Q)=0$, by $(Q-b'\omega^3)^3\in C_2(B_{\rm mod})$.  For $W$ we use one more relation in the model, of weight $12$ and exact over $\Q$ by rational linear algebra on the free-field states:
+\[
+  W_{(-1)}W_{(-1)}W\in C_2(B_{\rm mod})+\omega_{(-1)}B_{\rm mod}+Q_{(-1)}B_{\rm mod} .
+\]
+So, in the $C_2$-algebra of $B_{\rm mod}$, where $[x]$ now denotes the class of $x$, $[W]^3$ lies in the ideal generated by $[\omega]$ and $[Q]$, and $\eta(W)^3=0$.
+
+Hence $\eta$ vanishes at $\omega_A,\omega_B,W,Q$, and Fact A applies at every point.
+
+\subsubsection*{Step (N2): $\tau$ and $\sigma\otimes\beta_{1/2}$}
+
+\paragraph{The nilpotent vector again.}  The vector $1\otimes\chi_{(-2)}\chi$ of weight $12$ is nilpotent.  Look at its components.
+\begin{itemize}
+\item Those in $\mathcal A'$ and $\mathcal T$ are killed by $\eta$, by Fact A.  The basic vectors of $\mathcal T$ have weight at most $\frac{17}2$, so in weight $12$ there is only the $C_1$-part.
+\item The component in $\mathcal P_{10}$ is a $C_1$-part plus a multiple of $\beta_2$, by Fact B.  The multiple is a product of three factors: the coupling of $\sigma\times\sigma$ to the vacuum of $SM(3,5)$; the coupling of $\mathcal T\times\mathcal T$ to $\mathcal P_{10}$, which is not zero because $\varpi_{10}$ is by definition a non-zero multiple of the component of $\chi_{(0)}\chi$; and $\theta^{(0,0)}(\beta_2)$, where $\theta^{(0,0)}$ is the Frenkel--Zhu functional of the
+channel $L(10)$ between two lowest vectors of weight $\frac{27}5$.
+\end{itemize}
+Exactly over $\Q(\lambda)$, $\theta^{(0,0)}(\beta_2)\ne0$, with
+\[
+  \theta^{(0,0)}(\beta_2)^2/(\beta_2,\beta_2)=\tfrac{2425000}{2196051} .
+\]
+So $\eta(\beta_2)=0$ for the basic vector $\beta_2$ of $\mathcal P_{10}$.
+
+\paragraph{The squares.}  The products $\tau_{(-1)}\tau$ and $(\sigma\otimes\beta_{1/2})_{(-1)}(\sigma\otimes\beta_{1/2})$ have weight $12$ and components in the same three modules.  All of these are now killed by $\eta$.  So $\eta(\tau)^2=0$ and $\eta(\sigma\otimes\beta_{1/2})^2=0$.
+
+\subsubsection*{Step (N3): the basic vectors of weights $7$ and $8$}
+
+The even basic vectors of $\mathcal T$ that are left are $\sigma\otimes\beta_{3/2}$ of weight $7$, $\sigma'\otimes\beta_2$ of weight $8$, and derivative basic vectors, to which Fact A applies.  The squares of the first two have the weights $14$ and $16$.  By \eqref{eq:ex341-content} their components lie in $\mathcal A',\mathcal T,\mathcal P_{10},\mathcal T_{14},\mathcal P_{16}$.
+\begin{itemize}
+\item The components in the first three are killed by Fact A.  The basic vectors of these modules have smaller weights, so only $C_1$-parts occur.
+\item The basic vectors of $\mathcal T_{14}$ and $\mathcal P_{16}$ of
+these weights are combinations of monomials $g_{(k)}g'$, up to $C_1$-parts and components in $\mathcal A'$, $\mathcal T$, $\mathcal P_{10}$, which $\eta$ kills by Fact A.  Here $g,g'$ are vectors $\sigma\otimes\beta_0$, $\sigma\otimes \beta_{1/2}$, $\sigma'\otimes\beta_0$, $\sigma'\otimes \beta_{1/2}$ of $\mathcal T$, with
+$\operatorname{wt}g+\operatorname{wt}g'\le13$.  This is part of the rank computation of Section~\ref{sec:ex341-strong}.  For the weight $14$ or $16$ to be reached, $k\le-2$.  So such a monomial lies in $C_2(U_{\mathsf S})$ if $g,g'$ are even, and it is nilpotent by \eqref{eq:ex341-odd} if they are odd.
+\end{itemize}
+So $\eta$ vanishes at both squares, and hence at both basic vectors.
+
+\subsubsection*{Step (N4): $\varpi_{10}$}
+
+\paragraph{The square of $\varpi_{10}$.}  By the solution of $\langle\varpi_{10}^4\rangle$ through weight $20$, the vector $\varpi_{10(-1)}\varpi_{10}$ has components only in $\mathcal A'$,
+$\mathcal P_{10}$ and $\mathcal P_{16}$, and along the lowest vector $\varpi_{20}$ of $\mathcal P_{20}$.  So
+\[
+  \eta(\varpi_{10})^2=\mathrm{const}\cdot\eta(\varpi_{20}) .
+\]
+(The components in $\mathcal A'$, $\mathcal P_{10}$ and $\mathcal P_{16}$ are killed by $\eta$: in weight $20$ these modules have only $C_1$-parts, and Fact A applies.)  It remains to see that $\eta(\varpi_{20})=0$.
+
+\paragraph{A vector of $C_2(U_{\mathsf S})$ that contains $\varpi_{20}$.}  The vector $1\otimes\tau_{(-9)}\tau$ has weight $20$ and lies in $C_2(U_{\mathsf S})$, so $\eta$ kills it.  By the solution of the functions of $\tau$ through weight $20$, its components lie in
+\[
+  \mathcal A',\ \mathcal T,\ \mathcal P_{10},\ \mathcal T_{14},\ \mathcal P_{16},\ \mathcal T_{18},\ \mathcal T_{20},\ \mathcal P_{20},
+\]
+and the
+one along $\varpi_{20}$ is not zero, because $\mathsf N_{20}$, the squared coupling of $\tau\times\tau$ to $\mathcal P_{20}$, is positive.
+\begin{itemize}
+\item The basic vectors of the first five modules have weight less than $20$, so their components are killed by Fact A.
+\item The basic vectors of $\mathcal T_{18}$ and $\mathcal T_{20}$ of weight $20$ are, again up to parts that $\eta$ kills by Fact A, combinations of monomials $g_{(k)}g'$ with $g\in\{\varpi_{10},\varpi^\circ\}$ and $g'\in\mathcal T$, by the rank computation for $\mathcal P_{10}\times\mathcal T$ in Section~\ref{sec:ex341-strong}.  Here $g$ has weight at most $\frac{21}2$ and $g'$ at most $\frac{13}2$, so weight $20$ requires $k\le-4$.  So the monomials lie in $C_2(U_{\mathsf S})$, or they are nilpotent by \eqref{eq:ex341-odd}.
+\end{itemize}
+Here it matters that the modules in the different products are the same.  This is the meaning of the equalities \eqref{eq:ex341-CS}.  So $\eta(\varpi_{20})=0$, and $\eta(\varpi_{10})=0$.
+
+\paragraph{Conclusion.}  Every generator in \eqref{eq:ex341-gens} vanishes at every point, so all are nilpotent, and $U_{\mathsf S}$ is $C_2$-cofinite.
+
+\subsection{Proof of Proposition~\ref{prop:ex341-twelve}: the simple modules}\label{sec:ex341-count}
+
+\paragraph{Plan.}  We study the simple modules of the subalgebra $\mathcal A_{\mathsf S}=\langle \mathsf S\rangle\subseteq\mathcal A$: the operators on a lowest space, the equations, and the passage from residues to rational numbers.  With the result we prove that $\mathcal A=\mathcal A_{\mathsf S}$.  So the count applies to $\mathcal A$.
+
+\subsubsection*{The lowest space of a module of $\mathcal A_{\mathsf S}$}
+
+\paragraph{The modules considered.}  Fix the prime $p=2096221$.  Let $M$ be a simple Neveu--Schwarz $\mathcal A_{\mathsf S}$-module with these two properties:
+\begin{itemize}\itemsep0pt
+\item it is a direct sum of modules $SM_\iota\otimes L$ with irreducible $\mathfrak B$-modules $L$ (this follows if $M$ is unitary);
+\item the numbers $y$ that occur in its lowest space are rational with denominators prime to $p$.
+\end{itemize}
+Later we show that all modules that we need have the second property.
+
+\paragraph{The lowest space.}  Let $\Omega$ be the lowest space of $M$ and $h$ its weight.  It is a simple module of Zhu's algebra $A(\mathcal A_{\mathsf S})$ \cite{KacWang:1994}.  It is spanned by lines, whose types were defined in Section~\ref{sec:ex341-modules}.  Let $\Omega_t$ be the sum of the lines of type $t$ in $\Omega$.
+
+\paragraph{The operators.}  $\mathcal A_{\mathsf S}$ is strongly generated by $\mathsf S$, so $A(\mathcal A_{\mathsf S})$ is generated by the classes of the even elements of $\mathsf S$ (odd elements of $\mathsf S$ can be removed from a word, as in Section~\ref{sec:ex341-model}).  They act on lines as follows.
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}\toprule
+element of $\mathsf S$ & action on a line \\\midrule
+$\omega_A,\omega_B,W,Q$ & numbers, given by the type \\
+$\varpi_{10}$ & keeps the label \\
+$\tau$ and $\sigma'\otimes\beta_2$ & keep the label $\frac1{10}$, kill the label $0$ \\
+$\sigma\otimes\beta_{1/2}$, $\sigma\otimes\beta_{3/2}$, $L^A_{-1}\sigma\otimes\beta_{1/2}$, $L^A_{-1}\sigma\otimes\beta_{3/2}$ & exchange the labels $0$ and $\frac1{10}$ \\\bottomrule
+\end{tabular}
+\end{center}
+The last three lines follow from the fusion rules of the modules of $c=\frac7{10}$.  A line has the $L_0^A$-weight $0$ or $\frac1{10}$, its label, and $o(x)$ maps the lowest space to itself.  An element whose first factor is $\sigma'$, of $L_0^A$-weight $\frac35$, takes $0$ to $\frac35$ only, so it kills the label $0$; it takes $\frac1{10}$ to $\frac1{10}$ or $\frac32$, of which only $\frac1{10}$ is a label.  An element whose first factor is $\sigma$ or $L^A_{-1}\sigma$ takes $0$ to $\frac1{10}$, and $\frac1{10}$ to $0$ or $\frac35$.  We call the four elements in the last line \emph{exchanging}.  We shall show that each of them acts by a multiple of one map, that of $\sigma\otimes\beta_{1/2}$, and that lines of different types are connected only by exchanging elements.
+
+\paragraph{Functionals between lines.}  The matrix elements of $\varpi_{10}$, $\tau$ and the other vectors of $\mathcal P_{10}$ and $\mathcal T$ between two lines are given by the Frenkel--Zhu functionals of $L(10)$ and $L(\frac{27}5)$ between the corresponding lowest vectors.  The dimensions of the spaces of these functionals are computed modulo $p$.  They are upper bounds, since a space of solutions can only grow modulo $p$.
+\begin{enumerate}
+\item \emph{Between a curve type and a point type} with the same label and the same weight there is no non-zero functional.
+\item \emph{Between two lines of the same type} the space of functionals has dimension at most one.
+\end{enumerate}
+These are the dimensions of the whole space of solutions of the relations with all terms of depth $\le8$ (for $L(10)$), resp.\ $\le10$ (for $L(\frac{27}5)$).  The relations are \eqref{eq:ex341-FZ}, where now $v_1$ and $v_2$ are the left and the right line.  The last relation is needed: without it the space has dimension $4$.
+
+\emph{In 2 the value at the lowest vector is not zero}, for every $y\in\mathbb F_p$.  To see this, take a maximal minor of the relation matrix on the columns other than that of the lowest vector.  It is a polynomial in $y$ of degree $8$, resp.\ $12$.  Where it is not zero the claim holds.  At each of its roots in $\mathbb F_p$ the dimension is again one.  And a functional with value $1$ at the lowest vector exists at every $y$, because it can be chosen polynomial in $y$: the polynomial is found by interpolation and verified as an identity on all relations.  So the claim holds at the roots too.  At $P_1$ and $P_2$ the space also has dimension one, with non-zero value at the lowest vector.
+
+\paragraph{Consequence.}  By 1, the generators that keep the label map each $\Omega_t$ to itself.
+
+\subsubsection*{The equations}
+
+\paragraph{The unknowns.}  On a line of type $t$ let $o(\tau)$, $o(\varpi_{10})$ and $o(\tau_{14})$ act by numbers; here $\tau_{14}=\sigma'\otimes v_{67/5}$ is the vector of weight $14$ in $\mathcal T_{14}$.  With the couplings of $\tau\times\tau$ to these vectors we put
+\[
+  x_\varpi=\mathsf C_{\tau\tau\varpi_{10}}\,o(\varpi_{10}),\qquad x_\tau=\mathsf C_{\tau\tau\tau}\,o(\tau),\qquad x_{14}=\mathsf C_{\tau\tau\tau_{14}}\,o(\tau_{14}),\qquad
+  X=(1,x_\varpi,x_\tau,x_{14},x_\tau^2) .
+\]
+For the label $0$, $x_\tau=x_{14}=0$.
+
+\paragraph{Five equations and a sixth.}  In Zhu's algebra $o(e*e')=o(e)o(e')$.  Let $e=\tau$, and let $e'$ be $\tau$, the quasi-primary vector $\sigma'\otimes(W_{(1)}b-k_0\,L^B_{-2}b)$ of weight $8$, where $b=v_{27/5}$ and the number $k_0$ is chosen so that $L_1$ annihilates the vector, or one of the three vectors $\tau'$, $\tau''$ of Section~\ref{sec:ex341-crossing} and
+\[
+  \tau'''=(L^A_{-1})^3\tau-\tfrac35L_{-1}(L^A_{-1})^2\tau+\tfrac{11}{125}L_{-1}^2L^A_{-1}\tau-\tfrac{11}{4375}L_{-1}^3\tau ,
+\]
+of weight $9$.  The left side is a combination of zero modes of vectors in $\mathcal A'$, $\mathcal T$, $\mathcal P_{10}$, $\mathcal T_{14}$, by \eqref{eq:ex341-content}.  The right side is a multiple of $o(\tau)^2$, because by 2 above the zero mode of every vector of $\mathcal T$ is a known multiple of $o(\tau)$.  So we get five \emph{linear} equations for $X$, with coefficients that depend on the type.
+
+The exchanging element $\sigma\otimes \beta_{1/2}$ gives a sixth, $o\bigl((\sigma\otimes \beta_{1/2})*(\sigma\otimes \beta_{1/2})\bigr)=o(\sigma\otimes \beta_{1/2})^2$.  In it the term with $x_\tau$ carries the sign $-1$ of $SM(3,5)$, as in the relations (a) and (b) of Section~\ref{sec:ex341-nilpotent}.  On a line on which no exchanging element acts, the right side is $0$.
+
+\paragraph{The solutions modulo $p$.}  Modulo $p=2096221$ the coefficients are polynomials in $y$.  (This holds because the functional with value $1$ at the lowest vector is polynomial in $y$.)  The equations have a non-zero solution only for few $y$.
+\begin{itemize}
+\item \emph{Label $\frac1{10}$.}  The determinant of the five equations has
+degree $12$ and exactly seven roots in $\mathbb F_p$, all simple: $\frac1{35},\frac4{35},\frac9{35},\frac25,\frac{29}{35},\frac35,\frac{46}{35}$.
+\item \emph{Label $0$.}  Only $1$ and $x_\varpi$ are left.  The $2\times2$ minors have a greatest common divisor of degree $5$ with the simple roots $0,\frac2{35},\frac15,\frac37,\frac{32}{35}$.
+\end{itemize}
+Fractions stand for their residues modulo $p$.  Table~\ref{tab:ex341-types} gives the dimension of the space of solutions $X$ at these $y$ and at the point types.
+
+\paragraph{Pairs.}  Two lines of different labels with solutions of the five equations have the same weight $h$, already modulo $p$, only in the two cases \eqref{eq:ex341-pairs}.
+
+\emph{How a pair can be connected.}  Between the two lines of each pair there is, modulo $p$, at most a one-dimensional space of Frenkel--Zhu functionals of the odd part of $L(\frac{27}5)$, in each direction (relations of depth $\le\frac{21}2$), and the value at the lowest odd vector $\beta_{1/2}$ is not zero on it.  So each of the four exchanging elements acts in each direction as a multiple of $o(\sigma\otimes \beta_{1/2})$.
+
+Two lines with the same label and weight have different types only if one is a curve type and the other a point type.  Then $y=\frac1{10}$ or $\frac12$ on the curve, where the five equations have no solution.  So at one weight there is a single type, or the two types of one of the pairs, and never three.
+
+\paragraph{The lowest space is a line or a pair of lines.}  On $\Omega_t$ the equations hold for matrices.  $X$ is then a vector of matrices whose first entry is the identity, and since the equations are linear, $X$ lies in the space of solutions tensored with the space of matrices.
+\begin{itemize}
+\item If the space of solutions of the five equations is a line, all entries of $X$ are multiples of the identity.
+\item If it has dimension $2$, which happens only for $(\frac1{10},P_1)$, they lie in the span of the identity and one further matrix.
+\end{itemize}
+In both cases they commute.
+
+An actual module gives a solution of the following kind.  Suppose that an exchanging element acts, and let $x$ be a common eigenvector of the entries of $X$ on $\Omega_t$, where $t$ is the type of label $\frac1{10}$, and $x'=o(\sigma\otimes\beta_{1/2})x$ in $\Omega_{t'}$, of the other type.  By the sixth equation $o(\sigma\otimes\beta_{1/2})^2x$ is a combination of entries of $X$ applied to $x$, so it is $x_{\rm ex}x$ with a number $x_{\rm ex}$.  Then also $o(\sigma\otimes\beta_{1/2})^2x'=o(\sigma\otimes\beta_{1/2})\,(x_{\rm ex}x)=x_{\rm ex}x'$.  So the sixth equations of the two lines have the same right side.  Moreover $x'\ne0$: otherwise $\C x$ would be stable under all the operators, the exchanging ones being multiples of $o(\sigma\otimes\beta_{1/2})$, and so would be a proper submodule of $\Omega$, which has two types.  Accordingly, for a pair we write down the five equations and the sixth for each of the two lines, twelve equations in one system, with the unknowns
+\[
+  (1,\ x_\varpi^{(1)},\ x_\varpi^{(2)},\ x_\tau,\ x_{14},\ x_\tau^2,\ x_{\rm ex}) .
+\]
+Here $x_\varpi^{(1)},x_\varpi^{(2)}$ belong to the two lines.  The unknowns $x_\tau,x_{14},x_\tau^2$ occur only in the equations of the line with label $\frac1{10}$, since they vanish for the label $0$.  The right side of both sixth equations is $x_{\rm ex}$.  The space of solutions of the system has dimension $1$ modulo $p$, with $x_{\rm ex}\ne0$.
+
+\paragraph{The two possibilities.}  \emph{No exchanging element acts on $\Omega$.}  Then $\Omega=\Omega_t$ is a simple module of a commutative algebra, so it is a line.
+
+\emph{An exchanging element acts.}  Then $\Omega=\Omega_t\oplus\Omega_{t'}$ is one of the pairs \eqref{eq:ex341-pairs}, with $t$ of label $\frac1{10}$ and $t'$ of label $0$.  Take $x$ and $x'$ as above.  The generators that keep the label act on $\Omega_{t'}$ by numbers, because the space of solutions for $t'$ is a line, and $o(\sigma\otimes\beta_{1/2})x'=x_{\rm ex}x$.  So $x$ and $x'$ span a submodule, which is $\Omega$.  Moreover $x_{\rm ex}\ne0$, since otherwise $\C x'$ would be a proper submodule.
+
+In both cases the module is determined by its type or pair of types, the vector $X$ and $x_{\rm ex}$.
+
+\paragraph{Counting solutions over $\C$.}  At a given $y$ the coefficients of the equations are integral at $p$.  So their space of solutions over $\C$ has at most the dimension that it has modulo $p$.  Where it is one-dimensional, the condition that the first entry is $1$ leaves at most one $X$.  From Table~\ref{tab:ex341-types} we read off how many modules are possible:
+\begin{itemize}\itemsep0pt
+\item five with a single line of label $0$;
+\item five with a single line of label $\frac1{10}$;
+\item two pairs, each with at most one module.
+\end{itemize}
+This makes at most twelve, provided that each residue in the table comes from at most one number $y$.  We show this next.
+
+\subsubsection*{From residues to numbers}
+
+\paragraph{Why $y$ is integral at $p$.}  We claim that for a module realised in $H$ the number $y$ is $p$-integral, for every prime $p>7$.  Note first that $y$ is an eigenvalue of
+$(\omega_B)_{(1)}$ on a vector of $H$.  The idea is that a multiple of $\omega_B$ lies in an integral form of a lattice algebra.
+\begin{enumerate}
+\item The vector $\omega_B$ lies in $V_{D_4'}\otimes G_{2,1}$.  The coordinates of $T$ and
+$\omega_A$ in the monomials of $V_\Lambda$ have the common denominator $\mathrm{den}=2^53^65^47^4$.
+\item It is enough to look at the smaller algebra $V_{E_8}\otimes V_{D_4''}\subset H$.  Indeed the second $V_{E_8}$ of $H$ is
+$\bigoplus_\mu L_{F_4}(\nu_\mu)\otimes L_{G_2}(\mu)$, a sum over the two simple modules of $G_{2,1}$.  Both $L_{G_2}(\mu)$ occur in $V_{D_4''}$, and $\omega_B$ acts trivially
+on the factors of $F_4$.  So every eigenvalue of $(\omega_B)_{(1)}$ on $H$ is one on $V_{E_8}\otimes V_{D_4''}=V_{E_8\oplus D_4''}$.
+\item The vertex subring of $V_{E_8\oplus D_4''}$ generated by the $e^\beta$ is Borcherds' integral form
+\cite{Borcherds:1986,FrenkelLepowskyMeurman:1988}.  Its weight spaces are free $\Z$-modules of finite rank, preserved by all modes of its elements, and it contains the
+monomials $\alpha_{i_1}(-n_1)\cdots\alpha_{i_l}(-n_l)e^\beta$ of a lattice basis.  So $\mathrm{den}\,\omega_B$ lies in this form tensored with $\mathcal O_K$.
+\item Hence $\mathrm{den}\,(\omega_B)_{(1)}$ has on each weight space a monic characteristic polynomial with coefficients in $\mathcal O_K$, and $\mathrm{den}\,y$ is an algebraic integer; note that $\mathrm{den}$ is prime to every prime $p>7$.
+\end{enumerate}
+
+\paragraph{Why $y$ is rational.}  For a simple $\mathcal A$-module the lowest weight $h$ is that of a $C$-module.  $C$ is strongly rational, so $h$ is rational \cite{DongLiMason:2000}, and so is
+$y=h-\iota$.  For an $\mathcal A_{\mathsf S}$-submodule of $\mathcal A$ itself, $h\in\frac12\Z$.
+
+So $y$ has a residue in $\mathbb F_p$, and for a curve type this is one of the roots listed.
+
+\paragraph{Over a simple root lies at most one $y$.}  This is a version of Hensel's lemma: two solutions with the same residue would give a double root.  To apply it, the determinant must be defined not only modulo $p$ but over a ring of $p$-integral numbers.  Let $\bar y$ be one of the roots.
+\begin{enumerate}
+\item \emph{The ring.}  Take a number field that contains the
+momenta $\lambda$ of the Fock modules of weights $10$, $\frac{27}5$, $\frac{67}5$, and a prime ideal $\mathfrak p$ above $p$ of degree one in its ring of integers.  Let $\mathcal O$ be the localisation at $\mathfrak p$, let $y$ now be a variable, and let $\mathcal R$ be the localisation of $\mathcal O[y]$ at
+$(\mathfrak p,y-\bar y)$.
+\item \emph{The functional over the ring.}  At $\bar y$ the space of functionals is a line on which the value at the lowest vector is
+not zero.  So some minor of maximal size of the relation matrix, on the columns other than that of the lowest vector, is a unit of $\mathcal R$.  Solving these rows gives a functional $\theta(y)$ over $\mathcal R$
+with value $1$ at the lowest vector.  Every functional at a $p$-integral $y$ with residue $\bar y$ is its value at the lowest vector times $\theta(y)$.
+\item \emph{The module $\mathcal T_{14}$} enters the five equations
+only through the depths $0$ and $1$ of $L(\frac{67}5)$.  Depth $1$ is $\C L_{-1}v_{67/5}$, on which the functional between two lines with equal $y$ is a
+known multiple of its value at the lowest vector.
+\item \emph{The determinant.}  So the five equations have coefficients in $\mathcal R$.  Their determinant (for label $0$, each $2\times2$ minor) reduces modulo $\mathfrak p$ to the polynomial computed above, because $\theta(y)$ is unique modulo $\mathfrak p$.  It vanishes at every $y$ with residue $\bar y$ that carries a line.  Two such $y$
+would give a double root modulo $p$, but the roots are simple.
+\end{enumerate}
+
+\paragraph{Result.}  A module $M$ of the kind considered has one of at most twelve \emph{lowest types} (a type or a pair), and each of them belongs to at most one module.
+
+\subsubsection*{The superalgebra is generated by $\mathsf S$}
+
+\paragraph{What has to be shown.}  The result is about modules of $\mathcal A_{\mathsf S}$.  With it we now prove that $\mathcal A=\mathcal A_{\mathsf S}$, so that it applies to $\mathcal A$.  There is no circle: the analysis above used only the relations of $\mathcal A_{\mathsf S}$, the decomposition into modules $SM_\iota\otimes L$, and the rationality and $p$-integrality of $y$.
+
+\paragraph{The argument.}  Suppose that the
+orthogonal complement of $\mathcal A_{\mathsf S}$ in $\mathcal A$ is not zero.  It is a unitary $\mathcal A_{\mathsf S}$-module realised in $H$, so its $y$ are $p$-integral.  Its
+lowest weight $h$ lies in $\frac12\Z$, and the lowest type of a simple summand is one of the twelve.  We determine $h=\iota+y$ for all twelve types.
+\begin{itemize}
+\item For the point types $(0,P_1)$, $(\frac1{10},P_1)$, $(\frac1{10},P_2)$ and for the two pairs, $h$ is known: it is $\frac1{10}$, $\frac15$, $\frac35$, and $\frac15$, $\frac12$.
+\item For $(0,0)$ we have $h=0$.  The vacuum line of $\mathcal A_{\mathsf S}$ has $y=0$, and over the simple residue $0$ lies at most one $y$.
+\item For the six other curve types we show below that the fraction in the table is $y$ itself, and not only its residue.  This gives $h=\frac2{35},\frac37,\frac{32}{35}$ for the label $0$ and $\frac9{70},\frac3{14},\frac5{14}$ for the label $\frac1{10}$.
+\end{itemize}
+So $h\in\frac12\Z$ only for $h=0$ or $h=\frac12$.  But $\mathcal A_0=\C\mathbf 1\subset \mathcal A_{\mathsf S}$
+and $\mathcal A_{1/2}=0$.  This is a contradiction, so $\mathcal A=\mathcal A_{\mathsf S}$.
+
+\paragraph{The six curve types: what has to be found.}  It is enough to exhibit, for each of the six types, a module of $\mathcal A_{\mathsf S}$ whose lowest space has this $\iota$ and exactly the fraction as $y$.  Since at most one rational $y$ lies over a simple residue, this is then the only one.  We find such modules in lattice algebras.  First we explain why these are $\mathcal A_{\mathsf S}$-modules.
+
+\paragraph{$\mathcal A$ inside a lattice superalgebra.}  Recall from Section~\ref{sec:ex341-c2} the lattice
+\[
+  \Lambda_+=\Lambda\cup(\Lambda+(\lambda_v,0)),\qquad\Lambda=D_4'\oplus D_4'' ,
+\]
+where $\lambda_v$ is the coset of $D_4'$ that carries $C_v$, and that $\mathcal A=C\oplus C_v$ is the commutant of $\mathrm{Vir}(\omega_\Lambda-T)$ in $V_{\Lambda_+}$.
+\begin{itemize}
+\item \emph{The commutant of $\mathrm{Vir}(\omega_\Lambda-T)$ in $V_{\Lambda_+}$ is the space $C\oplus C_v$ that was defined inside $U$.}  On $V_{D_4'+\lambda_a}\otimes V_{D_4''}$, tensored with the vacuum of the rest of $H$, the non-negative modes of $T'$ act as those of $\omega_\Lambda-T$, with $\omega_\Lambda=\omega_{D_4'}+\omega_{D_4''}$.  It is a subalgebra, because products of
+vectors annihilated by these modes are annihilated by them.
+\item \emph{It is unitary.}  $\phi'$ fixes $\omega_\Lambda$ and $T$.  The standard involution and the positive torus
+element extend to $V_{\Lambda_+}$ and its modules \cite{DongLin:2014}.
+\item \emph{The product on $C_v$ is unique up to a factor.}  $C_v$ is a simple current of the rational algebra $C$, so the products $C_v\times C_v\to C$ form a line.  So if one takes the product of $C_v$ with itself from $U$ instead of $V_{\Lambda_+}$, the two superalgebras are isomorphic: the isomorphism is the identity on $C$ and multiplication by a number on $C_v$.  This number changes neither the subspaces $\mathcal A_{\mathsf S}$ and $SM(3,5)\otimes\mathfrak B$ nor the submodules of a module, and so it does not matter below.
+\end{itemize}
+So every $V_{\Lambda_+}$-module is an $\mathcal A$-module, and hence an $\mathcal A_{\mathsf S}$-module.
+
+\paragraph{How a lowest vector is recognised.}  For a coset $\lambda_b$ of $D_4''$ the space
+$V_{\Lambda_++(0,\lambda_b)}$ is a unitary Neveu--Schwarz $\mathcal A$-module.  Let $L_0^T=T_{(1)}$, and let $L_0$ be the operator of $\omega_\Lambda$, whose eigenvalue we call the \emph{lattice weight}.  Here a block is given by a lattice weight and a charge under $\xi$.
+\begin{enumerate}
+\item \emph{The modes of $\mathcal A$ commute with $L_0-L_0^T$ and with $\xi_{(0)}$.}  The first holds because the non-negative modes of $\omega_\Lambda-T$ annihilate $\mathcal A$.  For the second, $\mathcal A$ commutes with $\mathcal H_\xi$: on $C\oplus C_v$
+the non-negative operators $L_0$ of $\mathcal H_\xi$ and of its commutant in $\Com(\mathrm{Vir}(T),V_{\Lambda_+})$ add up to $L_0^{\omega_\Lambda-T}=0$.
+\item So let $x$ be a common eigenvector of $(\omega_A)_{(1)}$ and $T_{(1)}$, with eigenvalues $\iota$ and $h$, in one block.  A mode of $\mathcal A$ that lowers the weight by $d\in\frac12\Z_{>0}$ maps it to the block of the same charge with lattice weight lower by $d$, and there to an eigenvector of $T_{(1)}$ with eigenvalue $h-d$.  \emph{If no such block has the eigenvalue $h-d$, all lowering modes of $\mathcal A$ annihilate $x$.}  For $h<\frac12$ there is nothing to check, since $L_0^T\ge0$.
+\item The $\mathcal A_{\mathsf S}$-submodule generated by such an $x$ has finite-dimensional weight spaces, since each lies in finitely many blocks, and a positive form, and $\mathcal A_{\mathsf S}$ is mapped to itself by $\phi'$.  So it is a
+sum of simple Neveu--Schwarz $\mathcal A_{\mathsf S}$-modules.  Each non-zero component of $x$ in one of them lies in the lowest space, and this has weight $h$.
+\item The analysis above applies to $\mathcal A_{\mathsf S}$ on this space.  Each of its lines has $y=h$ or $y=h-\frac1{10}$, with $h$
+one of the exact values below.  So $y$ is rational with a denominator that divides $70$, and $p$-integral.  The analysis shows that the space is a line, because a pair has
+$h=\frac15$ or $\frac12$.  The label of this line is $\iota$, and $y=h-\iota$.
+\end{enumerate}
+
+\paragraph{The six vectors.}  Each is a vector $x$ as above.  It generates an $\mathcal A$-module inside $V_{\Lambda_+}$ (first three rows of the table) or inside $V_{\Lambda_++(0,\lambda_b)}$ (last row); the table names the even or odd part of this space that contains $x$.  The vectors exist: they solve $(\omega_A)_{(1)}x=\iota x$ and $T_{(1)}x=hx$ exactly over $K$ (each equation over $K$ is written as four equations over $\Q$, in the basis $1,\sqrt5,i,i\sqrt5$, and the ranks are computed over $\Q$; in blocks of $2$ to $32$ states, with common kernels of dimension one):
+\begin{center}\small
+\begin{tabular}{@{}l l c l@{}}\toprule
+type $(\iota,y)$ & $x$ lies in & lattice weight & $h$ \\\midrule
+$(0,\frac2{35})$, $(0,\frac37)$ & $V_\Lambda$ & $1$ & $\frac2{35}$, $\frac37$ \\
+$(\frac1{10},\frac4{35})$, $(\frac1{10},\frac9{35})$ & $V_{\Lambda+(\lambda_v,0)}$ & $\frac12$ & $\frac3{14}$, $\frac5{14}$ \\
+$(\frac1{10},\frac1{35})$ & $V_{\Lambda+(\lambda_v,0)}$ & $\frac32$ & $\frac9{70}$ \\
+$(0,\frac{32}{35})$ & $V_{\Lambda+(0,\lambda_b)}$, $\lambda_b\ne0$ & $\frac32$ & $\frac{32}{35}$ \\\bottomrule
+\end{tabular}
+\end{center}
+Only the last one has $h\ge\frac12$.  There the only
+lower block to check, of lattice weight $1$ in $V_{\Lambda+(\lambda_v,\lambda_b)}$, does not have the eigenvalue $\frac{32}{35}-\frac12=\frac{29}{70}$.  Each $y$ in the table has the residue
+of its type.  So the six curve types have exactly these $y$, as claimed, and the proof of $\mathcal A=\mathcal A_{\mathsf S}$ is complete.
+
+\paragraph{Conclusion.}  The simple Neveu--Schwarz modules of $\mathcal A=\mathcal A_{\mathsf S}$ are unitary and realised in $H$, and their $y$ are rational and $p$-integral.  So the result applies to all of them, and Proposition~\ref{prop:ex341-twelve} is proved.\hfill$\square$

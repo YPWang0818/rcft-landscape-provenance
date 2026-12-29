@@ -1,0 +1,576 @@
+{
+ "source": "computed",
+ "p": 2097143,
+ "sqrtD": 810102,
+ "top": 6,
+ "umax": 4,
+ "dims_C": [
+  1,
+  0,
+  2,
+  5,
+  16,
+  35,
+  87
+ ],
+ "rule": {
+  "cartan_matrix": [
+   [
+    2,
+    -1,
+    0,
+    0
+   ],
+   [
+    -1,
+    2,
+    -1,
+    -1
+   ],
+   [
+    0,
+    -1,
+    2,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    2
+   ]
+  ],
+  "tops": {
+   "0": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "v": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "s": [
+    1,
+    0,
+    0,
+    -1
+   ],
+   "c": [
+    1,
+    0,
+    -1,
+    0
+   ]
+  },
+  "allowed_weights": 25,
+  "centre": 1,
+  "centre_norm": 12,
+  "centre_pairings": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "results": {
+  "0;0": {
+   "rank_relations": 144,
+   "dim": 2,
+   "complement_weights": [
+    0,
+    2
+   ],
+   "one_in_ideal": false,
+   "condition_b": true,
+   "condition_c": true,
+   "spectrum": [
+    {
+     "root": 0,
+     "multiplicity": 1
+    },
+    {
+     "root": 1258286,
+     "multiplicity": 1
+    }
+   ],
+   "eigenvalues_display": [
+    "0",
+    "1/5"
+   ],
+   "label": "0",
+   "nu": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "half_norm": "0",
+   "relations_before_closure": 144,
+   "seconds": 0.1
+  },
+  "0;2": {
+   "rank_relations": 142,
+   "dim": 4,
+   "complement_weights": [
+    0,
+    2,
+    2,
+    3
+   ],
+   "one_in_ideal": false,
+   "condition_b": true,
+   "condition_c": true,
+   "spectrum": [
+    {
+     "root": 699048,
+     "multiplicity": 2
+    },
+    {
+     "root": 1398096,
+     "multiplicity": 2
+    }
+   ],
+   "eigenvalues_display": [
+    "1/3",
+    "2/3"
+   ],
+   "label": "0",
+   "nu": [
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "half_norm": "1/6",
+   "relations_before_closure": 142,
+   "seconds": 0.0
+  },
+  "0;4": {
+   "rank_relations": 144,
+   "dim": 2,
+   "complement_weights": [
+    0,
+    2
+   ],
+   "one_in_ideal": false,
+   "condition_b": true,
+   "condition_c": true,
+   "spectrum": [
+    {
+     "root": 1,
+     "multiplicity": 1
+    },
+    {
+     "root": 838858,
+     "multiplicity": 1
+    }
+   ],
+   "eigenvalues_display": [
+    "1",
+    "4/5"
+   ],
+   "label": "0",
+   "nu": [
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "half_norm": "2/3",
+   "relations_before_closure": 144,
+   "seconds": 0.0
+  }
+ },
+ "info": {
+  "rank_O_C": 68,
+  "charged_block_pairs": 1826,
+  "dims_C": [
+   1,
+   0,
+   2,
+   5,
+   16,
+   35,
+   87
+  ]
+ },
+ "seconds": 1225.8,
+ "smoke_reference": {
+  "top": 4,
+  "source": "the original program at TOP = 4 (2026-12-23)",
+  "results": {
+   "0;0": {
+    "rank_relations": 17,
+    "dim": 7,
+    "relations_before_closure": 17,
+    "half_norm": "0",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "complement_weights": [
+     0,
+     2,
+     2,
+     3,
+     4,
+     4,
+     4
+    ],
+    "one_in_ideal": false,
+    "condition_b": false,
+    "condition_c": false
+   },
+   "v;0": {
+    "rank_relations": 22,
+    "dim": 2,
+    "relations_before_closure": 20,
+    "half_norm": "1/2",
+    "label": "v",
+    "nu": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "complement_weights": [
+     4,
+     4
+    ],
+    "one_in_ideal": true,
+    "condition_b": false,
+    "condition_c": false
+   },
+   "0;2": {
+    "rank_relations": 15,
+    "dim": 9,
+    "relations_before_closure": 15,
+    "half_norm": "1/6",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "complement_weights": [
+     0,
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4
+    ],
+    "one_in_ideal": false,
+    "condition_b": false,
+    "condition_c": false
+   },
+   "0;4": {
+    "rank_relations": 17,
+    "dim": 7,
+    "relations_before_closure": 17,
+    "half_norm": "2/3",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "complement_weights": [
+     0,
+     2,
+     2,
+     3,
+     4,
+     4,
+     4
+    ],
+    "one_in_ideal": false,
+    "condition_b": false,
+    "condition_c": false
+   },
+   "0;1": {
+    "rank_relations": 21,
+    "dim": 3,
+    "relations_before_closure": 18,
+    "half_norm": "1/24",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "complement_weights": [
+     4,
+     4,
+     4
+    ],
+    "one_in_ideal": true,
+    "condition_b": false,
+    "condition_c": false
+   }
+  }
+ },
+ "validation": {
+  "top": 5,
+  "source": "the original program at TOP = 5 (2026-12-23): a cross-check against the route in U, not used by the proof",
+  "results": {
+   "0;0": {
+    "rank_relations": 57,
+    "dim": 2,
+    "relations_before_closure": 57,
+    "half_norm": "0",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "complement_weights": [
+     0,
+     2
+    ],
+    "one_in_ideal": false,
+    "condition_b": true,
+    "condition_c": true,
+    "spectrum": [
+     {
+      "root": 0,
+      "multiplicity": 1
+     },
+     {
+      "root": 1258286,
+      "multiplicity": 1
+     }
+    ],
+    "eigenvalues_display": [
+     "0",
+     "1/5"
+    ]
+   },
+   "0;2": {
+    "rank_relations": 55,
+    "dim": 4,
+    "relations_before_closure": 55,
+    "half_norm": "1/6",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "complement_weights": [
+     0,
+     2,
+     2,
+     3
+    ],
+    "one_in_ideal": false,
+    "condition_b": true,
+    "condition_c": false,
+    "spectrum": [
+     {
+      "root": 699048,
+      "multiplicity": 2
+     },
+     {
+      "root": 1398096,
+      "multiplicity": 2
+     }
+    ],
+    "eigenvalues_display": [
+     "1/3",
+     "2/3"
+    ]
+   },
+   "0;4": {
+    "rank_relations": 57,
+    "dim": 2,
+    "relations_before_closure": 56,
+    "half_norm": "2/3",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "complement_weights": [
+     0,
+     2
+    ],
+    "one_in_ideal": false,
+    "condition_b": true,
+    "condition_c": true,
+    "spectrum": [
+     {
+      "root": 1,
+      "multiplicity": 1
+     },
+     {
+      "root": 838858,
+      "multiplicity": 1
+     }
+    ],
+    "eigenvalues_display": [
+     "1",
+     "4/5"
+    ]
+   },
+   "0;1": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "1/24",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "0;3": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "3/8",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "0;-2": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "1/6",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     -2
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "v;2": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "2/3",
+    "label": "v",
+    "nu": [
+     1,
+     0,
+     0,
+     0,
+     2
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "s;1": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "13/24",
+    "label": "s",
+    "nu": [
+     1,
+     0,
+     0,
+     -1,
+     1
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "c;-1": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "13/24",
+    "label": "c",
+    "nu": [
+     1,
+     0,
+     -1,
+     0,
+     -1
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "0;6": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "3/2",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     6
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   },
+   "0;-4": {
+    "rank_relations": 59,
+    "dim": 0,
+    "relations_before_closure": 59,
+    "half_norm": "2/3",
+    "label": "0",
+    "nu": [
+     0,
+     0,
+     0,
+     0,
+     -4
+    ],
+    "one_in_ideal": true,
+    "complement_weights": []
+   }
+  }
+ },
+ "replaces": "converted from the original run (2026-12-23, 80 minutes of wall-clock time): the quotients of Proposition ex-zhu-coset at TOP = 6 for (0;0), (0;2), (0;4), modulo p0, with the relations O(C), Phi_nu(a * b) and Phi_nu(a o b) for all rows of the blocks of U through weight 4, and the closure under C[2], C[3]"
+}

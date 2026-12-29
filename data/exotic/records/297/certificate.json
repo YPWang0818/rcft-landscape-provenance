@@ -1,0 +1,152 @@
+{
+ "source": "full run of this repository (voaclass.exotic.c300, 2026-12-01, 343 s)",
+ "bits": 62,
+ "wmax": 4,
+ "runs": [
+  {
+   "p": 4611686018427387817,
+   "ideal": [
+    2024700679738304567
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.4,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387817,
+   "ideal": [
+    2586985338689083250
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.4,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    2790643297789021082
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.4,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    1821042720638366679
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.4,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387751,
+   "ideal": [
+    1831743383217042415
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.7,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387751,
+   "ideal": [
+    2779942635210345336
+   ],
+   "rank_W": [
+    1,
+    3,
+    54,
+    277,
+    1338
+   ],
+   "checked": 537,
+   "failures": 0,
+   "seconds": 9.7,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 271,
+   "Y0Y_hw_total": 29,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 245,
+   "s2_failures": 0
+  }
+ ],
+ "primes": [
+  4611686018427387751,
+  4611686018427387761,
+  4611686018427387817
+ ],
+ "log10_product": 55.9915791935005,
+ "comment": "3 primes p < 2^62 splitting in Q(sqrt -11), both ideals of each (ideal = sqrt(-11) mod p): W_w and the closure for w <= 4 (certificate.Engine.ideal_run) and the conditions of Proposition ex-next (principal.next_conditions)"
+}

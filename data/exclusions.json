@@ -1,0 +1,27 @@
+{
+ "description": "The excluded vectors: the 10 excluded candidates (by number) and the twelve vectors that the tests of stage B exclude (by key \"<Atlas identifier>/<a>\"), each -> the label of the section of the paper with the argument that excludes it.",
+ "excluded": {
+  "196": "sec:branching",
+  "199": "sec:residue",
+  "220": "sec:residue",
+  "367": "sec:fourth",
+  "373": "sec:residue",
+  "393": "sec:fourth",
+  "395": "sec:fourth",
+  "397": "sec:residue",
+  "402": "sec:fourth",
+  "489": "sec:globaldim",
+  "B08-00290/0,1,2": "sec:residue",
+  "B09-00082/3,4": "sec:branching",
+  "B12-00200/3,0,0": "sec:fourth",
+  "B12-00200/4,0,0": "sec:fourth",
+  "B12-00200/3,0,1": "sec:residue",
+  "B12-00200/0,1,0": "sec:residue",
+  "B12-00200/1,1,0": "sec:residue",
+  "B12-00282/0,1": "sec:residue",
+  "B12-00547/1,2,0": "sec:residue",
+  "B12-01183/1,1,0,1": "sec:residue",
+  "B12-01183/2,0,0,1": "sec:residue",
+  "B12-01183/1,2,0,0": "sec:branching"
+ }
+}

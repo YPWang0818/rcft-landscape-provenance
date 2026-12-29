@@ -1,0 +1,2739 @@
+{
+ "description": "Gluing partners of the candidates classified by the gluing principle with hosts of central charge 8 and 16 (method G of data/classifications.json; paper, Section 'Classification', 'The gluing principle', 'Alternative current algebras', 'The two candidates with two VOAs').  Per candidate: a vertex operator algebra W on the complex conjugate of the candidate's modular datum, the host's central charge, the argument, and why a matching Cartan datum is one conjugacy class of embeddings.",
+ "fields": {
+  "index": "candidate number",
+  "host": "central charge of the holomorphic host: 8 (V_E8) or 16 (V_E8+E8, V_D16+); 24 for the hosts of Schellekens' list (other entries may carry their own fields)",
+  "blocks": "the affine factors of W, 'X_n,k' (type, rank, level)",
+  "generators": "generators of the simple-current group of W: one integrable weight (Dynkin labels) per block",
+  "argument": "gluing (count the classes of embeddings of W whose commutant reproduces the candidate) or alternative (exclude the admissible current algebras the current-algebra theorems leave open)",
+  "uniqueness": "why each matching Cartan datum is a single conjugacy class of embeddings (for alternative: the argument)",
+  "classes": "for a matching Cartan datum of a shape of Minchenko's Table 9: its conjugacy classes, each with the weight-one Lie algebra (with levels) of the commutant; excluded = true: the class is excluded by the conformal test (c = c_Sugawara(V_1) and a row of the candidate is not a non-negative combination of characters of L(V_1)); caveat: what the resolution takes from the records without computing it"
+ },
+ "partners": [
+  {
+   "index": 14,
+   "host": 8,
+   "blocks": [
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 (Theorem A: one VOA); the alternatives A1,1+A1,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 35,
+   "host": 8,
+   "blocks": [
+    "A1,12"
+   ],
+   "generators": [
+    [
+     [
+      12
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 39,
+   "host": 16,
+   "blocks": [
+    "F4,2"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 40,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A2,6",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class",
+   "classes": {
+    "reason": "sl3 of index 6 in e8 has one Cartan datum up to W(E8) but two conjugacy classes, A2^6(1) and A2^6(2), with centralizers sl2 of index 1 and 16 (Minchenko 2006, Tables 9 and 14).  The other copy holds A1,1 + E7,1, whose centralizer is 0, so V_1 = A1,1 resp. A1,16.  c = 8/3 = c(A1,16): the second would be a conformal extension of L(sl2, 16).",
+    "classes": [
+     {
+      "weight_one": [
+       "A1,1"
+      ]
+     },
+     {
+      "weight_one": [
+       "A1,16"
+      ],
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "index": 47,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,5",
+    "F4,1",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 75,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,11"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      11
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 89,
+   "host": 8,
+   "blocks": [
+    "A1,20"
+   ],
+   "generators": [
+    [
+     [
+      20
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 96,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,6",
+    "D5,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      6
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 106,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,6",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 107,
+   "host": 8,
+   "blocks": [
+    "A1,6",
+    "A1,2"
+   ],
+   "generators": [
+    [
+     [
+      6
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,1 + A1,6 (Theorem A: one VOA); the alternatives A1,1+A1,1+A1,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 108,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,13",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      13
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 116,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 133,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,15"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      15
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 144,
+   "host": 16,
+   "blocks": [
+    "F4,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 + G2,1 (Theorem A: one VOA); the alternatives A1,1+A1,1+G2,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 147,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,7",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 148,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,7",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 149,
+   "host": 16,
+   "blocks": [
+    "E7,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,1 + A1,7 (Theorem A: one VOA); the alternatives A1,1+A1,1+A1,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 155,
+   "host": 8,
+   "blocks": [
+    "A1,3",
+    "G2,1"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,8 (Theorem A: one VOA); the alternatives A1,1+A1,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 159,
+   "host": 8,
+   "blocks": [
+    "A1,24"
+   ],
+   "generators": [
+    [
+     [
+      24
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 167,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "G2,1",
+    "G2,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 184,
+   "host": 16,
+   "blocks": [
+    "A1,5",
+    "A1,5",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 185,
+   "host": 16,
+   "blocks": [
+    "A4,2",
+    "A4,2"
+   ],
+   "generators": [
+    [
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 205,
+   "host": 16,
+   "blocks": [
+    "A1,17",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      17
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 225,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "A1,5",
+    "D5,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 226,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "C5,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 227,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "A1,5",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 229,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "A1,5",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 230,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,5",
+    "A3,1",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 261,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,10",
+    "D5,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      10
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 265,
+   "host": 16,
+   "blocks": [
+    "A3,1",
+    "B2,3"
+   ],
+   "generators": [
+    [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal'); the shape sl4 + so5 of indices (1, 1) in one copy is one conjugacy class (sl4 is a regular A3 with centralizer so(10), the so5 acts on its 10 as 5 + 5x1 or (4 x 2) + 2x1, and the two decompose 248 differently: voaclass.classify.gluing.so5_sl4_classes)"
+  },
+  {
+   "index": 268,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,10",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 278,
+   "host": 16,
+   "blocks": [
+    "E7,1",
+    "C4,1"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,4 (Theorem A: one VOA); the alternatives A1,1+A1,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 283,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,12"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      12
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 286,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,12",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      12
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 290,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "A1,12"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      12
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 313,
+   "host": 8,
+   "blocks": [
+    "A1,32"
+   ],
+   "generators": [
+    [
+     [
+      32
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 324,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,10",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 325,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,10",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      10
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 327,
+   "host": 8,
+   "blocks": [
+    "A1,36"
+   ],
+   "generators": [
+    [
+     [
+      36
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 332,
+   "host": 16,
+   "blocks": [
+    "A1,21",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      21
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 336,
+   "host": 16,
+   "blocks": [
+    "B3,1",
+    "B2,3"
+   ],
+   "generators": [
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 364,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A5,1",
+    "A2,7"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      7,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')",
+   "classes": {
+    "reason": "sl3 of index 6 in e8 has one Cartan datum up to W(E8) but two conjugacy classes, A2^6(1) and A2^6(2), with centralizers sl2 of index 1 and 16 (Minchenko 2006, Tables 9 and 14).  The other copy holds the regular A1 + A5 + A2 with trivial centralizer, so V_1 = A1,1 resp. A1,16: two VOAs on the candidate, not isomorphic (different levels).",
+    "classes": [
+     {
+      "weight_one": [
+       "A1,1"
+      ]
+     },
+     {
+      "weight_one": [
+       "A1,16"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "index": 378,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,7",
+    "E6,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 403,
+   "host": 16,
+   "blocks": [
+    "E6,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 + A2,1 (Theorem A: one VOA); the alternatives A1,1+A1,1+A2,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 446,
+   "host": 16,
+   "blocks": [
+    "A2,6",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8)",
+   "classes": {
+    "reason": "sl3 of index 6 in e8 has one Cartan datum up to W(E8) but two conjugacy classes, A2^6(1) and A2^6(2), with centralizers sl2 of index 1 and 16 (Minchenko 2006, Tables 9 and 14).  The other copy holds E7,1 (regular), with centralizer the sl2 of index 1, so V_1 = A1,1 + A1,1 resp. A1,1 + A1,16; c = 11/3 = c(A1,1 + A1,16).",
+    "classes": [
+     {
+      "weight_one": [
+       "A1,1",
+       "A1,1"
+      ]
+     },
+     {
+      "weight_one": [
+       "A1,1",
+       "A1,16"
+      ],
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "index": 452,
+   "host": 16,
+   "blocks": [
+    "A1,5",
+    "A1,8",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      5
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal'); the records found two embeddings in the centralizer of the sl2 of index 8 (class 2A2 of E8), which place the sl2 of index 4 (class G2(a1)) in one of the two G2 factors of the centralizer G2 + G2: they are conjugate, since the reductive centralizer of 2A2 is (G2 x G2).2 with the outer component exchanging the factors (Liebeck-Seitz, Unipotent and nilpotent classes in simple algebraic groups and Lie algebras, Table 22.1.1); here they have one Cartan datum"
+  },
+  {
+   "index": 455,
+   "host": 16,
+   "blocks": [
+    "A1,3",
+    "A1,5",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 456,
+   "host": 16,
+   "blocks": [
+    "A1,3",
+    "A1,5",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 457,
+   "host": 16,
+   "blocks": [
+    "A1,3",
+    "A1,5",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 458,
+   "host": 8,
+   "blocks": [
+    "A1,11"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 461,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,11"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      11
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 479,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,5",
+    "D5,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      5
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 483,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,5",
+    "D7,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      5
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 491,
+   "host": 8,
+   "blocks": [
+    "A1,40"
+   ],
+   "generators": [
+    [
+     [
+      40
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev)"
+  },
+  {
+   "index": 497,
+   "host": 16,
+   "blocks": [
+    "A1,7",
+    "C5,1"
+   ],
+   "generators": [
+    [
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 500,
+   "host": 16,
+   "blocks": [
+    "B7,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 502,
+   "host": 16,
+   "blocks": [
+    "B3,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 + B4,1 (Theorem A: one VOA); the alternatives A1,1+A1,1+B4,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 503,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,2",
+    "G2,2"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 504,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,2",
+    "G2,2"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 505,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,2",
+    "G2,2"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 506,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,7",
+    "E7,1"
+   ],
+   "generators": [
+    [
+     [
+      2
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 508,
+   "host": 16,
+   "blocks": [
+    "B4,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 + B3,1 (Theorem A: one VOA); the alternatives A1,1+A1,1+B3,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 511,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "A1,7",
+    "D7,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 514,
+   "host": 16,
+   "blocks": [
+    "B5,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "alternative",
+   "uniqueness": "V_1 is the true algebra A1,1 + A1,7 + B2,1 (Theorem A: one VOA); the alternatives A1,1+A1,1+B2,1 are excluded by the joint Cartan data with W_1"
+  },
+  {
+   "index": 517,
+   "host": 16,
+   "blocks": [
+    "B6,1",
+    "G2,2"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 520,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,2",
+    "A1,7",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 522,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "D7,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 525,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 528,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "A3,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 531,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "A3,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 534,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "D5,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 536,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,8",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 539,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 541,
+   "host": 16,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3",
+    "D4,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      2
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 543,
+   "host": 8,
+   "blocks": [
+    "A1,2",
+    "A1,3",
+    "A1,3"
+   ],
+   "generators": [
+    [
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 547,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,8",
+    "A5,1"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 550,
+   "host": 16,
+   "blocks": [
+    "G2,3",
+    "G2,1"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal'); an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 551,
+   "host": 16,
+   "blocks": [
+    "G2,3",
+    "F4,1"
+   ],
+   "generators": [],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 565,
+   "host": 16,
+   "blocks": [
+    "A1,5",
+    "F4,1",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a regular subalgebra (simply laced, index 1) is determined by its root subsystem up to W(E8); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 568,
+   "host": 16,
+   "blocks": [
+    "F4,1",
+    "A2,6"
+   ],
+   "generators": [
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class",
+   "classes": {
+    "reason": "sl3 of index 6 in e8 has one Cartan datum up to W(E8) but two conjugacy classes, A2^6(1) and A2^6(2), with centralizers sl2 of index 1 and 16 (Minchenko 2006, Tables 9 and 14).  The other copy holds F4 of index 1, with centralizer G2 of index 1 (Dynkin), so V_1 = G2,1 + A1,1 resp. G2,1 + A1,16; c = 82/15 = c(G2,1 + A1,16).",
+    "classes": [
+     {
+      "weight_one": [
+       "G2,1",
+       "A1,1"
+      ]
+     },
+     {
+      "weight_one": [
+       "G2,1",
+       "A1,16"
+      ],
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "index": 570,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "A2,6"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 571,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "A2,6"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "an embedding in so(32) is an orthogonal representation of dimension 32, unique up to O(32) (Malcev); the two classes under SO(32) are the two spinor cosets of D16, both listed"
+  },
+  {
+   "index": 572,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,3",
+    "A2,6"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class",
+   "classes": {
+    "reason": "sl3 of index 6 in e8 has one Cartan datum up to W(E8) but two conjugacy classes, A2^6(1) and A2^6(2), with centralizers sl2 of index 1 and 16 (Minchenko 2006, Tables 9 and 14).  The other copy holds A1,1 + A1,3 with centralizer F4 of index 1, so V_1 = F4,1 + A1,1 resp. F4,1 + A1,16; c = 118/15 = c(F4,1 + A1,16).",
+    "classes": [
+     {
+      "weight_one": [
+       "F4,1",
+       "A1,1"
+      ]
+     },
+     {
+      "weight_one": [
+       "F4,1",
+       "A1,16"
+      ],
+      "excluded": true
+     }
+    ]
+   }
+  },
+  {
+   "index": 575,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,5",
+    "D6,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      5
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 576,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,1",
+    "A1,5"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      5
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 581,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,11",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 582,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,11",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class; an sl2 subalgebra of e8 is determined up to conjugacy by its characteristic, i.e. by its Cartan datum (Dynkin, Malcev); a factor diagonal over the two copies is unique up to Aut(V_E8+E8) because each of its components is and the automorphisms of the embedded algebra that preserve the Cartan datum are absorbed (paper, Lemma 'diagonal')"
+  },
+  {
+   "index": 583,
+   "host": 16,
+   "blocks": [
+    "A1,1",
+    "A1,11",
+    "F4,1"
+   ],
+   "generators": [
+    [
+     [
+      1
+     ],
+     [
+      11
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  },
+  {
+   "index": 584,
+   "host": 8,
+   "blocks": [
+    "A1,1",
+    "A1,1",
+    "A1,3",
+    "A1,11"
+   ],
+   "generators": [
+    [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      3
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "argument": "gluing",
+   "uniqueness": "a linear equivalence class of embeddings of a semisimple algebra in E8 is one conjugacy class outside the shapes of Minchenko's Table 9 (Minchenko 2006, Theorem 7), and the Cartan datum up to W(E8) fixes the linear class"
+  }
+ ]
+}

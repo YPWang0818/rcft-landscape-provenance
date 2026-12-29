@@ -1,0 +1,160 @@
+{
+ "source": "computed",
+ "states_weight6": 190208,
+ "coordinates": 166940,
+ "primes": [
+  4611686018427387761,
+  4611686018427387709,
+  4611686018427387701
+ ],
+ "runs": [
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    4335648460775868184,
+    3481184452870754207
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    4335648460775868184,
+    1130501565556633554
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    276037557651519577,
+    3481184452870754207
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387761,
+   "ideal": [
+    276037557651519577,
+    1130501565556633554
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    4105796949896845729,
+    332795564299355040
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    4105796949896845729,
+    4278890454128032669
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    505889068530541980,
+    332795564299355040
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    505889068530541980,
+    4278890454128032669
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387701,
+   "ideal": [
+    3671749674912124205,
+    1516271632427511319
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387701,
+   "ideal": [
+    3671749674912124205,
+    3095414385999876382
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387701,
+   "ideal": [
+    939936343515263496,
+    1516271632427511319
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  },
+  {
+   "p": 4611686018427387701,
+   "ideal": [
+    939936343515263496,
+    3095414385999876382
+   ],
+   "coordinates": 166940,
+   "states": 190208,
+   "residual_T_nonzero": 0,
+   "residual_omega_A_nonzero": 0
+  }
+ ],
+ "primes_log10_product": 55.992,
+ "residuals": {
+  "T": {
+   "log10_bound": 42.8,
+   "certified": true
+  },
+  "omega_A": {
+   "log10_bound": 36.2,
+   "certified": true
+  }
+ },
+ "eigenvalues": {
+  "T": "6",
+  "omega_A": "3/5"
+ },
+ "seconds": 1233.4
+}

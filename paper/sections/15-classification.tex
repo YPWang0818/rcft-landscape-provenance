@@ -1,0 +1,81 @@
+\section{When is the algebra unique?}\label{sec:classification}
+
+For $574$ candidates we now know one VOA that has the right characters.  Is it the only one?  Different VOAs can have the same characters, so this question needs an argument of a new kind.  This section says what has to be proved, lists the six methods, and states the result.  The exotic candidates are not treated in this part.
+
+\paragraph{What we want to prove.}  A candidate is \emph{classified} when we know, up to isomorphism, all VOAs on its modular datum whose modules have its characters, up to a relabelling of the modules; the VOA is \emph{unique} when there is exactly one.  We call them the VOAs \emph{on the candidate}.  Recall that in this paper the word VOA always means a strongly rational one with unitary modules (Section~\ref{sec:background-voa}).
+
+\paragraph{The pattern of every argument.}  Let $V$ be an \emph{arbitrary} VOA with the characters of the candidate.  We may not assume that $V$ is the example that we know; the only information about $V$ is its characters and its modular datum.
+\begin{enumerate}
+\item From these we derive facts that hold for every such $V$, until $V$ is given by one of finitely many choices.  A choice can be a group of simple currents, an automorphism of a known algebra, an embedding of a known algebra in a holomorphic VOA, a lattice with an automorphism, or a Virasoro vector (a state of weight two that is the conformal vector of a smaller subalgebra) in a known VOA.
+\item We list all choices, in exact arithmetic, up to the symmetries of the known algebra: choices related by a symmetry give isomorphic VOAs (for extensions this is Lemma~\ref{lem:claut}).
+\item We compare the characters of each choice with the candidate.
+\end{enumerate}
+The number of choices that survive is an upper bound for the number of VOAs.  We call the statement that there are no further VOAs \emph{the bound}.  When one choice survives, the VOA constructed in Part~\ref{part:identifications} shows that there is exactly one.  When two survive, we construct both and show that they are not isomorphic.
+
+\paragraph{Different currents, different algebras.}  An isomorphism maps currents to currents and preserves their bracket and their invariant bilinear form.  So VOAs whose current algebras have different types or levels are not isomorphic.  The possible current algebras of a candidate can therefore be treated one by one, and the resulting numbers of VOAs added up.
+
+\paragraph{The six methods.}  The numbers in brackets say how many candidates each method settles.
+\begin{enumerate}
+\item \emph{The currents} (Section~\ref{sec:clcurrent}; $387$ candidates).  The space $V_1$ is a Lie algebra, and it generates a subalgebra of $V$.  If this subalgebra has the same central charge as $V$, then $V$ is an extension of it.  If its central charge is smaller by less than $1$, its commutant contains a Virasoro minimal model, and $V$ is an extension of the tensor product of the two.  So $V$ is a sum of modules of a known algebra, and its vacuum character is a sum of their characters.  The method allows at most one abelian current.  If there is one, the Heisenberg algebra that it generates lies in a lattice algebra $V_{\sqrt{2N}\Z}\subset V$ of rank one; the characters do not show the norm $2N$ of its generator, but an estimate bounds it.  So only finitely many sums are possible, and under conditions that we check for each candidate, each sum belongs to at most one VOA.
+\item \emph{Lattices} (Section~\ref{sec:cllattice}; $33$ candidates).  For some data the modular datum itself shows that every such $V$ is a lattice algebra, or the fixed points of an involution of one.  We then list the lattices with the determinant that the datum prescribes, and their involutions.
+\item \emph{Gluing} (Sections~\ref{sec:gluing}, \ref{sec:clgluing} and~\ref{sec:clgluing24}; $102$ candidates, two of them with two VOAs).  When the currents generate too small a subalgebra, we use a second algebra.  Suppose that we know a \emph{partner}, a VOA whose category is that of $V$ with the braiding reversed.  Then $V$ is the commutant of the partner in a holomorphic VOA, the \emph{host}, as in Section~\ref{sec:glance-gluing}.  We list the ways in which the partner embeds into the hosts of central charge $8$, $16$ or $24$; the partners used here have enough currents that Lie subalgebras describe these embeddings.  (Four candidates are variants.  For \cand{217} only a part of $V$ is glued, the commutant of its currents, and Nos.~\nr{246}, \nr{306} and~\nr{309} are reduced to \cand{38}, which is settled by gluing.)
+\item \emph{Reduction} (Section~\ref{sec:clreduction}; $33$ candidates).  From $V$ one builds another VOA $\tilde V$, on a candidate that is already classified, so $\tilde V$ is known.  To recover $V$ from $\tilde V$ one needs one more choice: for example a group acting on $\tilde V$ whose fixed points are $V$, or a small subalgebra of $\tilde V$ whose commutant is $V$.  We list these choices up to automorphisms of $\tilde V$.
+\item \emph{Undoing an orbifold} (Section~\ref{sec:clorbifold}; $3$ candidates).  Here $\tilde V$ is an orbifold of $V$ by a cyclic group.  Such an orbifold can be undone, so $V$ is an orbifold of the classified algebra $\tilde V$, and we find all orbifolds of $\tilde V$ that could be $V$.
+\item \emph{The structure of $V$} (Section~\ref{sec:clexplicit}; $14$ candidates).  For these candidates the currents are not enough, and Lie subalgebras do not describe the embedding of a partner.  We then look for a few states of low weight that determine $V$, or the part of it that the currents do not see.  In the main case $V$, or a part of it, is the commutant in a known VOA of a subalgebra that we do not know completely, often a partner.  A commutant depends only on the conformal vector of the subalgebra (Section~\ref{sec:background-commutant}), so it is enough to find this one vector.  It satisfies polynomial equations, and we find all solutions.  Section~\ref{sec:clexplicit} lists the other cases; three of them need no equations.
+\end{enumerate}
+
+\paragraph{The result.}  Table~\ref{tab:classification} gives the numbers.  Of the $574$ candidates, $570$ have exactly one VOA, and two, Nos.~\nr{364} and~\nr{550}, have exactly two (Section~\ref{sec:cltwo}).  The hypotheses on which these counts rest are explained after the table.  For the remaining two, \voa{398} and \voa{487}, we know a VOA but cannot show that it is the only one (Section~\ref{sec:clopen}).
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r l l@{}}\toprule
+result & method & candidates & hypotheses for the bound & section \\\midrule
+one VOA & the currents & $387$ & none & \ref{sec:clcurrent} \\
+ & lattices & $33$ & none & \ref{sec:cllattice} \\
+ & gluing, hosts with $c=8$ and $16$ & $86$ & none & \ref{sec:clgluing} \\
+ & gluing, hosts with $c=24$ & $14$ & category ($1$), commutant ($2$) & \ref{sec:clgluing24} \\
+ & reduction to a classified candidate & $33$ & none & \ref{sec:clreduction} \\
+ & undoing an orbifold & $3$ & none & \ref{sec:clorbifold} \\
+ & the structure of $V$ & $14$ & commutant ($7$) & \ref{sec:clexplicit} \\\midrule
+two VOAs & gluing: \cand{364}, \cand{550} & $2$ & none & \ref{sec:cltwo} \\\midrule
+not decided & \cand{398}, \cand{487} & $2$ & & \ref{sec:clopen} \\\midrule
+total & & $574$ & & \\\bottomrule
+\end{tabular}
+\caption{Uniqueness for the $574$ identified candidates. The column of hypotheses concerns only the bound: ``category'' is Hypothesis~\ref{hyp:mtc}, ``commutant'' is Hypothesis~\ref{hyp:commutant}, and the number in brackets counts the candidates that use it.  Each candidate is counted once, in the row of the section that treats it.  The last column of the table in Appendix~\ref{app:identifications} gives the method and the hypotheses for every candidate.}
+\label{tab:classification}
+\end{table}
+
+\paragraph{What the result rests on.}  A classification says two things, and each may rest on hypotheses.
+For \emph{existence}, one algebra on each candidate was constructed in Part~\ref{part:identifications}, partly under hypotheses: $96$ identifications use Hypothesis~\ref{hyp:atlas} (the list of modular data is complete) and twelve Hypothesis~\ref{hyp:commutant}, only \cand{570} both (Appendix~\ref{app:identifications} lists them).
+
+The \emph{bound} uses two hypotheses.  The first is Hypothesis~\ref{hyp:commutant} of Section~\ref{sec:identhyp}.  It says that the commutant $\Com(W,H)$ of a strongly rational subalgebra $W$ of a VOA $H$ is $C_2$-cofinite, and hence strongly rational, if $W$ is in turn the commutant of $\Com(W,H)$ and the unitary structures are compatible.
+
+The second hypothesis concerns a single modular datum.  Gluing needs more than complex conjugate matrices $S$ and $T$ for $V$ and the partner: the two \emph{categories} must be equivalent after the braiding of one is reversed.  In general a modular datum does not determine its category \cite{MignardSchauenburg:2021}.  For all data to which we apply gluing except one, Theorem~\ref{thm:category} proves that the datum does determine the category.  For the datum of \cand{217}, where we need the category of $V$ to find that of the commutant of its currents, we have to assume it.
+
+\begin{hypothesis}\label{hyp:mtc}
+The modular datum \texttt{B09-00143} of \voa{217} determines its category: every VOA on this datum has a category of modules that is braided equivalent to that of \voaname{217}.
+\end{hypothesis}
+
+\paragraph{Where the two hypotheses are used.}  The bound uses neither of them for $562$ of the $572$ classified candidates ($570$ with one VOA and two with two).  It uses one of them for the other ten.
+\begin{itemize}
+\item \emph{The category of the datum} (Hypothesis~\ref{hyp:mtc}): \cand{217}.
+\item \emph{A commutant inside the unknown $V$} (Hypothesis~\ref{hyp:commutant}): Nos.~\nr{306} and~\nr{309}, treated by gluing, and Nos.~\nr{454} and~\nr{579}, treated by the structure of $V$.  Here $V$ contains an affine algebra $A$, such as $G_{2,1}$ or $F_{4,1}$, and the argument needs that $\Com(A,V)$ is strongly rational.  The hypothesis applies with $W=A$ and $H=V$: the commutant of $\Com(A,V)$ is an extension of $A$ with the same conformal vector, and $A$ has no proper extension, because its other modules do not have integral weight.
+\item \emph{A partner that is itself a commutant} (Hypothesis~\ref{hyp:commutant}): Nos.~\nr{135}, \nr{198}, \nr{328}, \nr{368} and~\nr{369}, treated by the structure of $V$.  Each of them is glued with a partner that is a commutant in a known VOA.  Gluing needs the partner to be strongly rational, and the hypothesis supplies this.
+\end{itemize}
+The construction of the second VOA of Nos.~\nr{364} and~\nr{550} also uses Hypothesis~\ref{hyp:commutant}, and so does the identification of \cand{550}.  (See also Table~\ref{tab:clhyp}.)
+
+\paragraph{In which order the results depend on each other.}  Some candidates are classified with the help of another candidate, whose uniqueness must then be known first.  When that candidate is classified by its currents or by its lattice, there is no danger of a circle, because Sections~\ref{sec:clcurrent} and~\ref{sec:cllattice} use no other candidate.  These are the remaining dependences:
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}\toprule
+is classified first & by & and is used for \\\midrule
+\cand{14} & gluing & Nos.~\nr{500}, \nr{517} \\
+\cand{38} & gluing & Nos.~\nr{246}, \nr{306}, \nr{309} \\
+\cand{40} & gluing & \cand{448} \\
+\cand{265} & gluing & Nos.~\nr{271}, \nr{280}, \nr{320}, \nr{340} \\
+\cand{504}, \cand{543} & gluing & \cand{510} and \cand{542}, respectively \\
+\cand{505} & gluing & Nos.~\nr{499}, \nr{501}, \nr{515}, \nr{518} \\
+\cand{302}, \cand{518} & reduction & Nos.~\nr{495}, \nr{496}, and \cand{509}, respectively \\
+\cand{459} & reduction & \cand{579} \\
+\cand{78} & the structure of $V$ & Nos.~\nr{374}, \nr{375}, \nr{376}, \nr{549} \\\bottomrule
+\end{tabular}
+\end{center}
+There is no circle: a candidate of the last column occurs in the first one only in the case of \cand{518}, which rests on \cand{505}.  The other three candidates in the last row are treated together with \cand{78}.  Only one dependence points forward: \cand{374} is treated by reduction, and it rests on \cand{78}, which is treated later, in Section~\ref{sec:clexplicit}, by an argument that does not use the reductions.

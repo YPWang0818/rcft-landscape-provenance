@@ -1,0 +1,319 @@
+\section{Special constructions}\label{sec:special}
+
+The families treated so far leave ten of the $574$ candidates.  Each of them needs a small variation on a construction that we already know.  For example, we took commutants in holomorphic algebras; now the host has modules of its own.  We took fixed points of lattice algebras; now we take them in an extension of the product of a lattice algebra and an affine algebra.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{7.2cm} l l l@{}}\toprule
+construction & candidates & hypotheses & section \\\midrule
+commutants in an inner orbifold & \cand{376}, \cand{549} & none & \ref{sec:orbcommutant} \\
+a commutant in an extension of affine algebras & \cand{454} & none & \ref{sec:affinehost} \\
+a mirror extension & \cand{398} & \ref{hyp:commutant} & \ref{sec:mirror} \\
+fixed points of the exchange of two factors & \cand{237} & \ref{hyp:atlas} & \ref{sec:permorbifold} \\
+fixed points of an involution of an extension & \cand{492}, \cand{493} & \ref{hyp:atlas} & \ref{sec:fixedcomm} \\
+simple-current extensions of commutants & \cand{249}, \cand{365} & \ref{hyp:atlas} & \ref{sec:specialext} \\
+a simple-current extension of a parafermion algebra and lattice algebras & \cand{369} & none & \ref{sec:specialext} \\\bottomrule
+\end{tabular}
+\caption{The ten candidates of this section.}\label{tab:special}
+\end{table}
+
+\paragraph{The common pattern.}  All but \cand{369} take the second route of Section~\ref{sec:identroutes}.  So we show that each algebra is a VOA, find its central charge, the number of its simple modules and their weights modulo $1$, and, if the datum carries several candidates, $n_1$.  For Nos.~\nr{376}, \nr{549}, \nr{454} and~\nr{398} the construction also gives the category, from algebras whose fusion rules and twists the first route computes, and the datum is found without Hypothesis~\ref{hyp:atlas}.  The first three constructions rest on one lemma about commutants, with which we begin.  The other subsections can be read separately.
+
+\subsection{Commutants in a VOA that is not holomorphic}\label{sec:dualpairs}
+
+In Section~\ref{sec:commutants} the host was holomorphic, and the modules of a commutant corresponded to those of its partner.  If the host $V$ has modules of its own, the modules of the commutant are labelled by pairs: a module of the partner and a module of $V$.
+
+\begin{lemma}[dual pairs in a VOA]\label{lem:dualpairs}
+Let $V$ be a VOA, $A\subset V$ a unitary subalgebra whose conformal vector lies in $V_2$ and is killed by $L_1$, and $C=\Com(A,V)$.  Suppose that $A$ and $C$ are strongly rational, that $A=\Com(C,V)$, and that every simple $A$-module occurs in $V$.  Then:
+\begin{enumerate}
+\item[(a)] $\mathrm{Rep}(C)\simeq\mathrm{Rep}(A)^{\rm rev}\boxtimes\mathrm{Rep}(V)$.  Here $\mathrm{Rep}$ denotes the category of modules, and $\rm rev$ means that the braiding is reversed.
+\item[(b)] Each simple $V$-module decomposes as $M=\bigoplus_XX\otimes(X,M)$ over the simple $A$-modules $X$.  The $(X,M)$ are simple $C$-modules, and every simple $C$-module is $(X,M)$ for exactly one pair.
+\item[(c)] The weights of $(X,M)$ lie in $h_M-h_X+\Z$.
+\item[(d)] $C$ is a VOA; in particular all $(X,M)$ are unitary.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By (I6)(c), $V=\bigoplus_XX\otimes C^{(X)}$, where $X$ runs over all simple $A$-modules and the $C^{(X)}$ are distinct simple $C$-modules, with $C^{(A)}=C$; and there is a braid-reversed embedding of $\mathrm{Rep}(A)$ into $\mathrm{Rep}(C)$ whose image $\mathcal S$ consists of the $C^{(X)}$.  It is a modular subcategory.  So it is a tensor factor \cite{Mueger:2003}: $\mathrm{Rep}(C)=\mathrm{Rep}(A)^{\rm rev}\boxtimes\mathcal S'$, with $\mathcal S'$ the centraliser of $\mathcal S$.
+
+The $V$-modules are the local modules of the condensable algebra $V$ in $\mathrm{Rep}(A)\boxtimes\mathrm{Rep}(A)^{\rm rev}\boxtimes\mathcal S'$.  The algebra $V$ lies in the first two factors.  There its only simple local module is $V$ itself, because it glues these two full categories (I4)(a).  So the $V$-modules form the category $\mathcal S'$.  The $V$-module $M$ that belongs to a simple object $Y$ of $\mathcal S'$ is $\bigoplus_XX\otimes(C^{(X)}\boxtimes Y)$.  With $(X,M)=C^{(X)}\boxtimes Y$ this gives (a) and (b).  The weights of $M$ lie in $h_M+\Z$, which gives (c).
+
+Finally, $C$ is unitary by (I6)(a).  Its module $(X,M)$ lies in $M$, which is unitary because $V$ is a VOA, so it is unitary by restriction.
+\end{proof}
+
+\subsection{Commutants in an orbifold: \texorpdfstring{\cand{376} and \cand{549}}{Nos. 376 and 549}}\label{sec:orbcommutant}
+
+Section~\ref{sec:innerfirst} constructed the orbifold $\widetilde U=G_{2,3}/\!/\langle g\rangle$, which is \voa{78}.  It is a VOA by Theorem~\ref{thm:innerorb}(d), of central charge $6$, with the currents $\mathfrak{so}(8)$ at level $1$, and with six modules of weights $0,\frac17,\frac27,\frac47,\frac23,1$.  We now take two commutants in it.
+
+\paragraph{\cand{376}: taking out an $A_{1,1}$.}  Take a Cartan subalgebra of $\mathfrak{so}(8)$ that is stable under the antilinear involution (there is one, since the involution comes from the compact real form), and one of its roots.  The $\mathfrak{sl}_2$ of this root is stable under the involution and has level $1$.  So it generates a unitary subalgebra $A_{1,1}=V_{\sqrt2\Z}$.  Let $C=\Com(A_{1,1},\widetilde U)$, of central charge $6-1=5$.
+\begin{itemize}
+\item $C$ is strongly rational by (I6)(e), because $A_{1,1}$ is a lattice algebra.
+\item $A_{1,1}=\Com(C,\widetilde U)$, because its other module $L(1)$ has the weight $\frac14$, so $A_{1,1}$ has no proper extension.
+\item $L(1)$ occurs in $\widetilde U$, already among the currents.  Our root belongs to a set of four orthogonal roots of $\mathfrak{so}(8)$.  Under their four commuting $\mathfrak{sl}_2$ one has $28=4\cdot3+2\cdot2\cdot2\cdot2$, and the last summand consists of doublets for each of them.
+\end{itemize}
+So Lemma~\ref{lem:dualpairs} applies: $C$ is a VOA with $2\cdot6=12$ simple modules $(L(m),N)$, $m\in\{0,1\}$, of weight $h_N-\frac{m^2}4$ modulo $1$:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c c@{}}\toprule
+$h_N$ & $0$ & $\frac17$ & $\frac27$ & $\frac47$ & $\frac23$ & $1$ \\\midrule
+$m=0$ & $0$ & $\frac17$ & $\frac27$ & $\frac47$ & $\frac23$ & $1$ \\
+$m=1$ & $\frac34$ & $\frac{25}{28}$ & $\frac1{28}$ & $\frac9{28}$ & $\frac5{12}$ & $\frac34$ \\\bottomrule
+\end{tabular}
+\end{center}
+These are the weights of \cand{376}, the only candidate on \texttt{B12-00107}.  By Lemma~\ref{lem:dualpairs}(a) the category of $C$ is that of $A_{1,1}$ with the braiding reversed times that of $\widetilde U$, which is the category of $G_{2,3}$ (Theorem~\ref{thm:innerorb}).  The first route computes the fusion rules and twists of both factors, and those of the product are the ones of \texttt{B12-00107}.  (The currents of $C$ form $\mathfrak{sl}_2^{\oplus3}$, of dimension $9$.)
+
+\paragraph{\cand{549}: taking out a $G_{2,1}$.}  Now we use a copy of $\mathfrak g_2$ in the currents of $\widetilde U$, unrelated to that of $G_{2,3}$: $\mathfrak g_2\subset\mathfrak{so}(7)\subset\mathfrak{so}(8)=\widetilde U_1$.  $G_{2,1}$ is not a lattice algebra, so we need another argument for the strong rationality of its commutant.
+
+\begin{proposition}\label{prop:g2}
+Let $V$ be a VOA such that $V_1$ has an ideal $\mathfrak{so}(8)$ of level $1$, and let $\mathfrak g_2\subset\mathfrak{so}(8)$, of index $1$.  Then $C=\Com(G_{2,1},V)$ is a VOA of central charge $c(V)-\frac{14}5$, and $\mathrm{Rep}(C)\simeq\mathrm{Rep}(G_{2,1})^{\rm rev}\boxtimes\mathrm{Rep}(V)$.  Each simple $V$-module $M$ gives two simple $C$-modules, with weights in $h_M+\Z$ and in $h_M-\frac25+\Z$, and these are all.
+\end{proposition}
+\begin{proof}
+We take the embedding of $\mathfrak g_2$ to be stable under the antilinear involution, so $G_{2,1}$ is a unitary subalgebra and $C$ is unitary (I6)(a).
+
+\emph{$C$ is strongly rational.}  By (I6)(b) it is enough to find in $C$ a strongly rational subalgebra with the same conformal vector, whose simple modules other than itself have positive lowest weights.  It has two parts.
+\begin{itemize}
+\item $D_{4,1}$ is the lattice algebra $V_{D_4}$.  So $B=\Com(D_{4,1},V)$ is strongly rational (I6)(e).  Every simple $B$-module occurs in a $V$-module, so it is unitary, and if it has a vector of weight $0$ it is $B$ itself.
+\item In the chain $G_{2,1}\subset B_{3,1}\subset D_{4,1}$ the central charges are $\frac{14}5$, $\frac72$ and $4$.  The differences are $\frac7{10}$ and $\frac12$.  So the commutant of $G_{2,1}$ in $D_{4,1}$ contains $\mathcal M(5,4)\otimes\mathcal M(4,3)$ with the same conformal vector.
+\end{itemize}
+So $\mathcal M(5,4)\otimes\mathcal M(4,3)\otimes B$ is the subalgebra that we need.
+
+\emph{The modules.}  $G_{2,1}$ has the modules $L(0)$ and $L(\mathbf7)$, of weights $0$ and $\frac25$.  Since $\frac25$ is not an integer, $G_{2,1}$ has no proper extension and is equal to $\Com(C,V)$.  And $L(\mathbf7)$ occurs in $V$, already in $D_{4,1}$.  So Lemma~\ref{lem:dualpairs} applies with $A=G_{2,1}$.
+\end{proof}
+
+For $V=\widetilde U$ the commutant has central charge $6-\frac{14}5=\frac{16}5$ and twelve modules.  Their weights are $h_M$ and $h_M-\frac25$ modulo $1$ for $h_M\in\{0,\frac17,\frac27,\frac47,\frac23,1\}$.  These are the weights of the datum \texttt{B12-01018}, on which \cand{549} is the only candidate.  As for \cand{376}, the category of Proposition~\ref{prop:g2}, with the fusion rules and twists of $G_{2,1}$ and $G_{2,3}$ computed by the first route, has those of this datum.
+
+\subsection{A commutant in an extension of affine algebras: \texorpdfstring{\cand{454}}{No. 454}}\label{sec:affinehost}
+
+\paragraph{The idea.}  \cand{454} has $52=\dim\mathfrak f_4$ currents and central charge $\frac{236}{35}$.  The algebra $\mathfrak e_7$ contains commuting subalgebras $\mathfrak{sl}_2$, of level $3$ in $E_{7,1}$, and $\mathfrak f_4$.  The commutant of the first in $E_{7,1}$ has the right currents, but the central charge only $7-\frac95=\frac{26}5$.  So we add a factor $A_{1,5}$ and take the commutant of the diagonal $\mathfrak{sl}_2$, of level $8$, instead.  This adds $\frac95+\frac{15}7-\frac{12}5=\frac{54}{35}$ to the central charge, as needed.  An extension by a simple current keeps the number of modules small.
+
+\paragraph{The host.}  Let $H=\Ex_{\Z_2}(E_{7,1}\otimes A_{1,5})$, extended by the simple current $L(\omega_7)\otimes L(5)$ of weight $\frac34+\frac54=2$, where $L(\omega_7)$ is the non-trivial module of $E_{7,1}$.  Its central charge is $7+\frac{15}7=\frac{64}7$.  It has three modules, of weights $0,\frac27,\frac67$, and its currents are $H_1=\mathfrak e_7\oplus\mathfrak{sl}_2$.
+
+\paragraph{The subalgebra.} Three mutually orthogonal roots of $\mathfrak e_7$ give three commuting copies of $\mathfrak{sl}_2$, each of level $1$.  We take, in Bourbaki's numbering of the simple roots,
+\[
+  \beta_1=\alpha_1,\qquad\beta_2=\alpha_2,\qquad\beta_3=\alpha_1+2\alpha_2+2\alpha_3+4\alpha_4+3\alpha_5+2\alpha_6+\alpha_7 .
+\]
+The roots of $\mathfrak e_7$ that are orthogonal to all three are $24$ in number and form the root system $D_4$, so an $\mathfrak{so}(8)$ commutes with the three $\mathfrak{sl}_2$.  Let $\mathfrak s\subset\mathfrak e_7$ be the diagonal $\mathfrak{sl}_2$ of the three.
+
+\emph{The vectors of $\mathfrak e_7$ that commute with $\mathfrak s$ form an $\mathfrak f_4$.}  The algebra $\mathfrak e_7$ has a maximal subalgebra $\mathfrak{sl}_2\oplus\mathfrak f_4$ \cite{Dynkin:1952}, \cite[Table~1]{LiebeckSeitz:2004}, under which
+\[
+  \mathfrak e_7=(\mathbf3,\mathbf1)\oplus(\mathbf1,\mathbf{52})\oplus(\mathbf3,\mathbf{26}),\qquad 133=3+52+78
+\]
+\cite[Table~10.1]{LiebeckSeitz:2004}.  We show that $\mathfrak s$ is conjugate to this $\mathfrak{sl}_2$.  The coroots of both take only the values $0$ and $\pm2$ on the roots of $\mathfrak e_7$; for $\beta_1^\vee+\beta_2^\vee+\beta_3^\vee$ one counts $72$ roots with $0$ and $27$ each with $\pm2$.  Up to the Weyl group there is only one such element, the one that is $2$ on $\alpha_7$ and $0$ on the other simple roots, because $\alpha_7$ is the only simple root with coefficient $1$ in the highest root.  And two subalgebras $\mathfrak{sl}_2$ with conjugate coroots are conjugate \cite{Dynkin:1952}.
+
+Now consider the diagonal $\mathfrak{sl}_2\subset H_1$ of $\mathfrak s$ and of the $\mathfrak{sl}_2$ of $A_{1,5}$.  Levels add for a diagonal, so it has level $3+5=8$ and generates $A_{1,8}$.  We put $B=\Com(A_{1,8},H)$.
+
+\begin{proposition}\label{prop:468}
+$B$ is a VOA of central charge $c(H)-c(A_{1,8})=\frac{64}7-\frac{12}5=\frac{236}{35}$.  It has twelve simple modules, one for each pair $(X,M)$ of a simple module $X$ of $\Ex_{\Z_2}(A_{1,8})$ and a simple module $M$ of $H$.  The weight of the module $(X,M)$ lies in $h_M-h_X+\Z$.  Its currents are $B_1=\mathfrak f_4$.
+\end{proposition}
+
+\begin{proof}
+\emph{Strong rationality.}  The roots $\beta_1,\beta_2,\beta_3$ and the $\mathfrak{so}(8)$ that commutes with them give $A_{1,1}^{\otimes3}\otimes D_{4,1}\subset E_{7,1}$ with the same conformal vector.  We reach $A_{1,8}$ by three diagonal steps, and each has a minimal model as commutant:
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}\toprule
+step & commutant & central charge \\\midrule
+$A_{1,6}\subset A_{1,5}\otimes A_{1,1}$ & $\mathcal M(8,7)$ & $\frac{25}{28}$ \\
+$A_{1,7}\subset A_{1,6}\otimes A_{1,1}$ & $\mathcal M(9,8)$ & $\frac{11}{12}$ \\
+$A_{1,8}\subset A_{1,7}\otimes A_{1,1}$ & $\mathcal M(10,9)$ & $\frac{14}{15}$ \\\bottomrule
+\end{tabular}
+\end{center}
+So, as in Theorem~\ref{thm:cosetchain}, $B$ contains the strongly rational subalgebra $D_{4,1}\otimes\mathcal M(8,7)\otimes\mathcal M(9,8)\otimes\mathcal M(10,9)$.  Its central charge is $4+\frac{25}{28}+\frac{11}{12}+\frac{14}{15}=\frac{236}{35}$, that of $B$.  So $B$ is strongly rational (I6)(b).
+
+\emph{The double commutant is $\Ex_{\Z_2}(A_{1,8})$.}  $\Com(B,H)$ is an extension of $A_{1,8}$, and its weights are integers.  The lowest weight $\frac{\lambda(\lambda+2)}{40}$ of $L(\lambda)$, $0\le\lambda\le8$, is an integer only for $\lambda=0$ and $\lambda=8$, where it is $0$ and $2$.
+
+The simple current $L(8)$ does occur.  Indeed the vector $\frac12(\beta_1+\beta_2+\beta_3)$ has norm $\frac32$ and lies in the coset of the root lattice that belongs to $L(\omega_7)$.  So it is the weight of a lowest state of $L(\omega_7)$, and the coroot of $\mathfrak s$ has the value $3$ on it.  Together with the highest-weight vector of $L(5)$ it gives a state of $H$ of charge $3+5=8$ and weight $\frac34+\frac54=2$.  The coroot of the diagonal $\mathfrak{sl}_2$ has norm $2\cdot8=16$ as a current, and $2=\frac{8^2}{2\cdot16}$.  So by Lemma~\ref{lem:saturated} this state lies in $\Com(B,H)$, and it generates $L(8)$.  Hence $\Com(B,H)=L(0)\oplus L(8)=\Ex_{\Z_2}(A_{1,8})$.  We call this algebra $E$.  It is a unitary subalgebra by (I6)(a) and strongly rational by (I2)(b).
+
+\emph{All its modules occur in $H$.}  $E$ has four simple modules: $E=L(0)\oplus L(8)$ itself, the module $L(2)\oplus L(6)$ of label $2$, and two modules that are each $L(4)$ as $A_{1,8}$-modules.  The module of label $2$ occurs, because $L(2)$ occurs in $H$: the currents in $(\mathbf3,\mathbf{26})$ commute with the $\mathfrak{sl}_2$ of $A_{1,5}$, so they form triplets of the diagonal $\mathfrak{sl}_2$.  The modules of $E$ that occur in $H$ form a subcategory closed under fusion \cite[Thm.~1.1]{McRae:2024}, and the one generated by the module of label $2$ is the whole category.  Indeed $L(2)\boxtimes L(2)=L(0)\oplus L(2)\oplus L(4)$ for $A_{1,8}$.  For even $\lambda$, $E\boxtimes L(\lambda)$ is an $E$-module, and the map $L(\lambda)\mapsto E\boxtimes L(\lambda)$ respects fusion.  It takes $L(2)$ to the module of label $2$, and $L(4)$ to the sum of the two modules over $L(4)$.  So the fusion product of the module of label $2$ with itself contains both of them.
+
+\emph{The modules of $B$.}  $H$ is a VOA, as a simple-current extension of a product of affine algebras (Lemma~\ref{lem:extunitary}).  So Lemma~\ref{lem:dualpairs} applies to $E$ and $B$ in $H$.  The four modules of $E$ and the three modules of $H$ give twelve.  Finally, a vector of $H_1=\mathfrak e_7\oplus\mathfrak{sl}_2$ commutes with the diagonal $\mathfrak{sl}_2$ exactly when it lies in $\mathfrak e_7$ and commutes with $\mathfrak s$.  So $B_1=\mathfrak f_4$.
+\end{proof}
+
+\paragraph{The identification.}  The weights are $h_M-h_X$ modulo $1$, with $h_M\in\{0,\frac27,\frac67\}$ and $h_X\in\{0,\frac15,\frac35,\frac35\}$.  These are the twelve weights of \cand{454} on \texttt{B12-00583}, and $n_1=\dim\mathfrak f_4=52$ singles it out among the candidates on this datum.  The datum itself is computed: by Lemma~\ref{lem:dualpairs}(a) the category of $B$ is that of $E$ with the braiding reversed times that of $H$, the first route gives the fusion rules and twists of $E$ and of $H$, and their product has those of \texttt{B12-00583}.
+
+\subsection{A mirror extension: \texorpdfstring{\voa{398}}{No. 398}}\label{sec:mirror}
+
+\paragraph{The idea.}  Let $A\otimes C\subset V$ be a dual pair, and suppose that $A$ has an extension with the same conformal vector, made of modules that occur in $V$.  Then $C$ has a corresponding extension, although nothing in $C$ itself tells us so: the \emph{mirror extension} (I6)(c).  The extensions of both sides can be glued again, and this gives a new algebra on the datum of $V$.
+
+\paragraph{The dual pair.}  The long roots of $\mathfrak g_2$ form an $\mathfrak{sl}_3$.  So $V=G_{2,5}$ contains $A=A_{2,5}$; we take the long roots with respect to a Cartan subalgebra stable under the antilinear involution, so that $A_{2,5}$ is a unitary subalgebra, as Hypothesis~\ref{hyp:commutant} and Lemma~\ref{lem:dualpairs} require.  The commutant $C=\Com(A_{2,5},G_{2,5})$ has central charge $\frac{70}9-5=\frac{25}9$.  We need two facts about the decomposition $G_{2,5}=\bigoplus_\lambda L(\lambda)\otimes C_\lambda$ into $A_{2,5}$-modules.
+\begin{itemize}
+\item \emph{$A_{2,5}$ is its own double commutant.}  A larger double commutant would contain a further module $L(\lambda)$ of integral weight.  The only non-zero label of $A_{2,5}$ of integral weight is $(2,2)$, of weight $1$.  It belongs to the representation of $\mathfrak{sl}_3$ of dimension $27$, which does not occur among the $14$ currents of $G_{2,5}$.
+\item \emph{All modules of $A_{2,5}$ occur in $G_{2,5}$.}  By the first fact Hypothesis~\ref{hyp:commutant} applies to $W=A_{2,5}$ in $H=G_{2,5}$, and gives that $C$ is strongly rational (Section~\ref{sec:identhyp}).  So the $A_{2,5}$-modules that occur are closed under fusion \cite[Thm.~1.1]{McRae:2024}.  Since $\mathfrak g_2=\mathbf8\oplus\mathbf3\oplus\overline{\mathbf3}$ under $\mathfrak{sl}_3$, the module $L(1,0)$ occurs among the currents, and it generates all modules of $A_{2,5}$ under fusion.
+\end{itemize}
+Now Lemma~\ref{lem:dualpairs} shows that the category of $C$ is $\mathrm{Rep}(A_{2,5})^{\rm rev}\boxtimes\mathrm{Rep}(G_{2,5})$.  Moreover $C$ is \emph{completely unitary} (Section~\ref{sec:toolkit-language}), because it is the strongly rational commutant of the unitary subalgebra $A_{2,5}$ of $G_{2,5}$, and both are affine algebras \cite[Theorem~I]{Gui:2026}, \cite[Cor.~4.15]{CarpiGaudioGiorgettiHillier:2023}.
+
+\paragraph{The extension of $A_{2,5}$.}  The symmetric square of the $3$-dimensional representation of $\mathfrak{sl}_3$ has dimension $6$.  It gives an embedding $\mathfrak{sl}_3\subset\mathfrak{sl}_6$ of index $5$, and so $A_{2,5}\subset A_{5,1}$.  Both algebras have central charge $5$, and
+\[
+  A_{5,1}=L(0,0)\oplus L(2,2) .
+\]
+The algebra $A_{5,1}$ has six modules $A_{5,1}^{(i)}=L(\omega_i)$, $i\in\Z/6$ (with $\omega_0=0$), all of them simple currents.  Each is a sum of $A_{2,5}$-modules $L(\lambda)$, say over $\lambda\in I_i$.
+
+\paragraph{The mirror extension of $C$.}  It is $C^e=C_{(0,0)}\oplus C_{(2,2)}$ \cite{Xu:2007,DongJiaoXu:2014,Lin:2017}.  As an extension of a completely unitary algebra with the same conformal vector it is completely unitary \cite{Gui:2022}, \cite[Thm.~4.7]{CarpiGaudioGiorgettiHillier:2023}, and it is strongly rational (I6)(b).  The extension takes place in the first factor of the category of $C$, where it is the mirror image of $A_{2,5}\subset A_{5,1}$.  So the category of $C^e$ is $\mathrm{Rep}(A_{5,1})^{\rm rev}\boxtimes\mathrm{Rep}(G_{2,5})$.  The modules of $C^e$ that come from the first factor are $C^e_i=\bigoplus_{\lambda\in I_i}C_\lambda$, $i\in\Z/6$.
+
+\paragraph{The new algebra.}  Now we can glue $C^e$ to $A_{5,1}$ (I4)(a):
+\[
+  V'=\bigoplus_{i\in\Z/6}A_{5,1}^{(i)}\otimes C^e_i .
+\]
+This is a VOA of central charge $\frac{70}9$, with unitary modules.  Indeed $V'$ is a simple extension of CFT type, with the same conformal vector, of $A_{2,5}\otimes C=\Com(A_{2,5}\otimes\mathbf1,\,G_{2,5}\otimes A_{2,5})$, a strongly rational commutant of a unitary subalgebra between products of affine algebras; so $V'$ is completely unitary \cite[Theorem~I]{Gui:2026}, \cite[Cor.~4.15]{CarpiGaudioGiorgettiHillier:2023}.  Gluing removes the first factor of the category and leaves $\mathrm{Rep}(G_{2,5})$ (I4)(a), \cite{Lin:2017}.  So $V'$ has the datum of $G_{2,5}$, which the first route identifies as \texttt{B12-00200} (it is \voa{396}), and twelve modules with the weights of $G_{2,5}$ modulo $1$.  Its currents contain $\mathfrak{sl}_6$, so $n_1\ge35$.  The largest value of $n_1$ among the candidates on this datum is $35$, and only \cand{398} has it.  So the currents are exactly $\mathfrak{sl}_6$, and the candidate is \cand{398}.  ($G_{2,5}$ itself has only $14$ currents.)
+
+\subsection{The exchange of two factors: \texorpdfstring{\cand{237}}{No. 237}}\label{sec:permorbifold}
+
+In a product $W\otimes W$ of an algebra with itself, the exchange $\sigma$ of the two factors is an automorphism.  We keep its fixed vectors.
+
+\paragraph{The algebra.}  Let $W=G_{2,1}$, of central charge $\frac{14}5$, with the modules $L(0)$ of weight $0$ and $L(\mathbf7)$ of weight $\frac25$.  By (I5)(a) the fixed-point algebra $(W\otimes W)^{\langle\sigma\rangle}$ is strongly rational and unitary, of central charge $\frac{28}5$.  Its modules are unitary by Section~\ref{sec:identstatus}.
+
+\paragraph{The modules.}  There are three kinds.
+\begin{itemize}
+\item \emph{Two different factors.}  The modules $L(0)\otimes L(\mathbf7)$ and $L(\mathbf7)\otimes L(0)$ are exchanged by $\sigma$ and give one module, of weight $\frac25$.
+\item \emph{Two equal factors.}  For each module $M$ of $W$, the exchange acts on $M\otimes M$, which splits into its symmetric and its alternating part (both are non-zero).  The symmetric parts have the weights $0$ and $\frac45$, the alternating ones $1$ and $\frac45$.
+\item \emph{Twisted modules.}  By (I5)(d) there is one $\sigma$-twisted module $T(M)$ for each $M$, with weights in $\frac12h_M+\frac c{16}+\frac12\Z$, where $c=\frac{14}5$.  A field of a vector fixed by $\sigma$ changes weights by integers, and one of a vector negated by $\sigma$ changes them by half-integers.  So $T(M)$ splits into two eigenspaces of $\sigma$, whose lowest weights differ by $\frac12$.  This gives $\frac7{40}$ and $\frac{27}{40}$ for $M=L(0)$, and $\frac38$ and $\frac78$ for $M=L(\mathbf7)$.
+\end{itemize}
+
+\paragraph{The identification.}  These $1+4+4=9$ modules have the weights of \cand{237}, the only candidate on the datum \texttt{B09-00260}.
+
+\subsection{Fixed points inside an extension: \texorpdfstring{\cand{492} and \cand{493}}{Nos. 492 and 493}}\label{sec:fixedcomm}
+
+A lattice algebra has the involution $\theta$ that lifts $\alpha\mapsto-\alpha$ (Section~\ref{sec:fixedpoints}).  We combine it with an involution of an affine algebra, on an extension of the product of the two.
+
+\paragraph{The ingredients.}  In both cases $U=\Ex_{\Z_2}(V_{\sqrt{10}\Z}\otimes A)$ with an affine algebra $A$, and we use the following objects.
+\begin{itemize}
+\item The simple modules of $V_{\sqrt{10}\Z}\otimes A$ are $V_{m/\sqrt{10}+\sqrt{10}\Z}\otimes L(\lambda)$.  We label them $(m,\lambda)$, with $m\in\Z/10$ and $\lambda$ a highest weight of $A$.  The weight is $\frac{m^2}{20}+h_\lambda$ modulo $1$.
+\item $J$ is the simple current with label $(5,\lambda_J)$, where $L(\lambda_J)$ is the non-trivial simple current of $A$.  Its weight is $\frac54+\frac34=2$, so we can extend by it: $U$ is a VOA (I2)(b).  Fusion with $L(\lambda_J)$ exchanges, for \cand{492}, $\lambda=0$ with $\omega_3$ and $\omega_1$ with $\omega_2$, and for \cand{493}, $0$ with $3$ and $1$ with $2$.  We write $\lambda'$ for the partner of $\lambda$, so that $J\boxtimes(m,\lambda)=(m+5,\lambda')$.
+\item $x$ is an element of the Cartan subalgebra of $A$ such that $\iota=e^{2\pi ix_{(0)}}$ is an involution of $A$.  In the first case $\alpha_1,\alpha_2,\alpha_3$ are the simple roots of $\mathfrak{sp}_6$, with $\alpha_3$ long.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}l l l l l l l@{}}\toprule
+ & datum & $A$ & $c(A)$ & $\lambda_J$ & values of $x$ on the simple roots & central charge of $U$ \\\midrule
+\cand{492} & \texttt{B12-00797} & $C_{3,1}$ & $\frac{21}5$ & $\omega_3$ & $(x,\alpha_j)=(0,0,\frac12)$ & $\frac{26}5$ \\
+\cand{493} & \texttt{B12-00798} & $A_{1,3}$ & $\frac95$ & $3$ & $(x,\alpha)=\frac12$ & $\frac{14}5$ \\\bottomrule
+\end{tabular}
+\end{center}
+Below, ``respectively'' refers to \cand{492} and \cand{493} in this order.
+
+\paragraph{The plan.}  Let $\theta$ be the standard lift of $-1$ on the lattice $\sqrt{10}\Z$, and put $g_0=\theta\otimes\iota$ on $V_{\sqrt{10}\Z}\otimes A$.  We first compute the weights of the $g_0$-twisted modules.  Then we need an involution $g$ of $U$ that extends $g_0$.  An extension of $g_0$ exists, because $g_0$ turns $J$ into an isomorphic module, but we must also know that it has order $2$ and preserves the inner product.  Both can be checked in a lattice algebra.  So we embed $U$ into a lattice algebra $V_K$, write down an involution there, and restrict it to $U$.  (Section~\ref{sec:identstatus} uses the same embedding for the unitarity of the modules.)  The modules of $U^g$ then follow from (I5)(a).
+
+\paragraph{The weights of the $g_0$-twisted modules.}  By (I5)(b) and (c), the $g_0$-twisted modules of $V_{\sqrt{10}\Z}\otimes A$ are $T_\theta\otimes\Delta(x)L(\lambda)$, where $\Delta(x)$ is Li's operator and $T_\theta$ is a $\theta$-twisted module of the lattice algebra.  There are two such $T_\theta$, one for each of the $\theta$-stable modules $m=0$ and $m=5$, and both have the lowest weight $\frac1{16}$.  Let $k$ be the level of $A$ and $\lambda(x)$ the value of the weight $\lambda$ on $x$.  A lowest state of $T_\theta$ times the highest-weight vector of $L(\lambda)$ has the weight
+\[
+  w(\lambda)=\tfrac1{16}+h_\lambda+\lambda(x)+\tfrac k2(x,x) .
+\]
+All other states have the same weight modulo $\frac12$, because the weights of $T_\theta$ lie in $\frac1{16}+\frac12\Z$, and the charges in $L(\lambda)$ differ from $\lambda(x)$ by multiples of $\frac12$ (all $(x,\alpha_j)$ lie in $\frac12\Z$).  We have $(x,x)=\frac38$ and $k=1$ for \cand{492}, and $(x,x)=\frac18$ and $k=3$ for \cand{493}.  In both cases $\frac k2(x,x)=\frac3{16}$, so $w(\lambda)=\frac14+h_\lambda+\lambda(x)$:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c c c c@{}}\toprule
+ & \multicolumn{4}{c}{\cand{492}, $A=C_{3,1}$} & \multicolumn{4}{c}{\cand{493}, $A=A_{1,3}$} \\
+$\lambda$ & $0$ & $\omega_1$ & $\omega_2$ & $\omega_3$ & $0$ & $1$ & $2$ & $3$ \\\midrule
+$h_\lambda$ & $0$ & $\frac7{20}$ & $\frac35$ & $\frac34$ & $0$ & $\frac3{20}$ & $\frac25$ & $\frac34$ \\
+$\lambda(x)$ & $0$ & $\frac14$ & $\frac12$ & $\frac34$ & $0$ & $\frac14$ & $\frac12$ & $\frac34$ \\
+$w(\lambda)$ modulo $\frac12$ & $\frac14$ & $\frac7{20}$ & $\frac7{20}$ & $\frac14$ & $\frac14$ & $\frac3{20}$ & $\frac3{20}$ & $\frac14$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The involution, from a lattice algebra.}  Let $A'=A_{1,3}$ if $A=C_{3,1}$, and $A'=C_{3,1}$ if $A=A_{1,3}$.
+
+\begin{lemma}\label{lem:latticehost506}
+There is an even lattice $K$ with $U=\Com(A',V_K)$ and $A'=\Com(U,V_K)$.  There is an involution $\tilde g$ of $V_K$, the product of a standard lift of an isometry of $K$ with $e^{2\pi ix_{(0)}}$, that preserves the inner product, is trivial on $A'$, and maps $U$ to itself.  Its restriction to $V_{\sqrt{10}\Z}\otimes A$ is $g_0$.
+\end{lemma}
+\noindent We write $g$ for the restriction of $\tilde g$ to $U$.  So $g$ is an involution of $U$ that preserves the inner product and extends $g_0$.
+\begin{proof}
+\emph{Step 1: the two affine algebras are dual to each other in $V_{D_6}$.}  The action of $\mathfrak{sp}_6\oplus\mathfrak{sl}_2$ on $\C^6\otimes\C^2$ gives $\mathfrak{sp}_6\oplus\mathfrak{sl}_2\subset\mathfrak{so}_{12}$.  The space $\C^6\otimes\C^2$ consists of two copies of $\C^6$ for $\mathfrak{sp}_6$ and six copies of $\C^2$ for $\mathfrak{sl}_2$.  The normalised form of $\mathfrak{so}_{12}$ is half the trace form on $\C^{12}$, while those of $\mathfrak{sp}_6$ and $\mathfrak{sl}_2$ are the trace forms on $\C^6$ and $\C^2$.  So the levels are half the numbers of copies: $\mathfrak{sp}_6$ gets the level $1$ and $\mathfrak{sl}_2$ the level $3$.  Hence $A\otimes A'\subset V_{D_6}$.  The central charges agree: $\frac{21}5+\frac95=6$.  So the commutant of $A'$ in $V_{D_6}$ is an extension of $A$ with the same conformal vector.  No simple $A$-module other than $A$ has integral lowest weight, so this commutant is $A$.  In the same way the commutant of $A$ is $A'$.
+
+\emph{Step 2: a spinor module contains $L(\lambda_J)$.}  The simple modules of $V_{D_6}$ are $V_{D_6}$, the vector module and two spinor modules.  The lowest spaces of the two spinor modules have dimension $32$ and weight $\frac34$.  They decompose under $\mathfrak{sp}_6\oplus\mathfrak{sl}_2$ as
+\[
+  \mathbf{32}=\mathbf{14}'\otimes\mathbf1\oplus\mathbf6\otimes\mathbf3\qquad\text{and}\qquad\mathbf{32}=\mathbf{14}\otimes\mathbf2\oplus\mathbf1\otimes\mathbf4 .
+\]
+Here numbers denote irreducible representations by their dimensions; $\mathbf{14}'$ is the lowest space of $L(\omega_3)$, and $\mathbf{14}$ that of $L(\omega_2)$.  To see the decompositions, split $\C^2=\ell\oplus\ell'$ into the two weight lines of the Cartan subalgebra of $\mathfrak{sl}_2$.  Then $\C^6\otimes\ell$ is a maximal isotropic subspace of $\C^{12}$, and the sum of the two spinor representations is $\bigoplus_{j=0}^6\Lambda^j\C^6$, with $\Lambda^j\C^6$ in the $\mathfrak{sl}_2$-weight $j-3$; the two spinors are the parts with $j$ odd and $j$ even.  Under $\mathfrak{sp}_6$, $\Lambda^1=\Lambda^5=\mathbf6$, $\Lambda^3=\mathbf{14}'\oplus\mathbf6$, $\Lambda^2=\Lambda^4=\mathbf{14}\oplus\mathbf1$ and $\Lambda^0=\Lambda^6=\mathbf1$.  Collecting the $\mathfrak{sl}_2$-weights gives the two decompositions.
+
+If $A'=A_{1,3}$ we use the spinor module with the first decomposition, and if $A'=C_{3,1}$ the second.  Let $s+D_6$ be the class of $D_6^*/D_6$ that belongs to this spinor module, with $s$ of smallest norm, $\frac32$.  The part of $V_{s+D_6}$ on which $A'$ acts as on its vacuum module has the form $A'\otimes R$, with $R$ an $A$-module whose states of weight $\frac34$ form the lowest space of $L(\lambda_J)$.  The weights of $R$ lie in $\frac34+\Z$, and $L(\lambda_J)$ is the only simple $A$-module with such a weight.  So $R$ is a sum of copies of $L(\lambda_J)$, and each copy has its lowest space in weight $\frac34$.  There is room for only one, so $R=L(\lambda_J)$.
+
+\emph{Step 3: $U$ is a commutant in a lattice algebra.}  Let $K$ be the lattice generated by $D_6\oplus\sqrt{10}\Z$ and the vector $(s,\frac{\sqrt{10}}2)$.  It is even, since the norm of this vector is $\frac32+\frac52=4$.  By Steps 1 and 2
+\[
+  \Com(A',V_K)=\bigl(V_{\sqrt{10}\Z}\otimes A\bigr)\oplus\bigl(V_{\sqrt{10}/2+\sqrt{10}\Z}\otimes L(\lambda_J)\bigr)=U .
+\]
+Conversely $\Com(U,V_K)$ is contained in the commutant of $V_{\sqrt{10}\Z}\otimes A$, so it is $A'$.
+
+\emph{Step 4: the automorphism $\tilde g$.}  Choose the embedding $A\otimes A'\subset V_{D_6}$ of Step~1 stable under the antilinear involution $\phi$ of $V_K$, and the Cartan subalgebra of $A$ inside that of $V_{D_6}$, so $x\in D_6\otimes\Q$.  Both are possible at once: the embedding comes from compact groups $Sp(3)\times SU(2)\subset SO(12)$, and an element of the compact group, whose action commutes with $\phi$, moves a maximal torus of $Sp(3)$ into the standard one.  Then $A'$ is a unitary subalgebra, and $U=\Com(A',V_K)$ carries the unitary structure restricted from $V_K$ (I6)(a).  The isometry $r\colon(a,b)\mapsto(a,-b)$ of $D_6\oplus\sqrt{10}\Z$ preserves $K$ and fixes $x$.  Let $\tilde g$ be the product of its standard lift with $e^{2\pi ix_{(0)}}$.  Both factors preserve the inner product of $V_K$.  We take the restriction of the standard lift to $V_{\sqrt{10}\Z}$ as $\theta$.  Then $\tilde g$ restricts to $g_0$ on $V_{\sqrt{10}\Z}\otimes A$.  It is trivial on $A'$, so it preserves the commutant $U$ of $A'$.
+
+\emph{Step 5: $\tilde g^2=1$.}  By Lemma~\ref{lem:liftorder}, for the lattice $K$, the isometry $r$ and the shift $x$, we have to show that $2(x,\alpha)+\frac12(\alpha,r\alpha)$ is an integer for all $\alpha$ in a set of generators of $K$.  We use that $x_{(0)}$ acts on the states built on $e^\alpha$ as the number $(x,\alpha)$.
+\begin{itemize}
+\item \emph{$\alpha\in D_6$.}  Then $\frac12(\alpha,r\alpha)=\frac12(\alpha,\alpha)$ is an integer.  The weights of an $A$-module and an $A'$-module whose product lies in $V_{D_6}$ add up to an integer.  By the row $h_\lambda$ of the table, which contains the weights for both algebras, only the $A$-modules with $\lambda\in\{0,\omega_2\}$, respectively $\{0,2\}$, can occur in $V_{D_6}$.  Their charges lie in $\lambda(x)+\frac12\Z=\frac12\Z$.  So $(x,\alpha)\in\frac12\Z$, and $2(x,\alpha)$ is an integer.
+\item \emph{$\alpha=\sqrt{10}\,n$.}  Then $(x,\alpha)=0$ and $\frac12(\alpha,r\alpha)=-5n^2$.
+\item \emph{One vector $\alpha=(a,b)$ with $a\in s+D_6$ and $b\in\frac{\sqrt{10}}2+\sqrt{10}\Z$.}  Here $(a,a)\equiv\frac32$ and $(b,b)\equiv\frac52$ modulo $2$, so $\frac12(\alpha,r\alpha)=\frac12((a,a)-(b,b))\in\frac12+\Z$.  We choose $\alpha$ such that states built on $e^\alpha$ occur in $J\subset V_K$.  The charges of $x$ on $J$ lie in $\lambda_J(x)+\frac12\Z=\frac34+\frac12\Z$.  So $2(x,\alpha)\in\frac12+\Z$, and the sum is an integer.\qedhere
+\end{itemize}
+\end{proof}
+
+\paragraph{The modules of $U$.}  $V_{\sqrt{10}\Z}\otimes A$ has $40$ simple modules.  Half of them have trivial monodromy charge with respect to $J$, and $J$ exchanges them in pairs, so $U$ has ten simple modules, labelled by the orbits $\{(m,\lambda),(m+5,\lambda')\}$.  The automorphism $g$ maps the module with the orbit of $(m,\lambda)$ to the module with the orbit of $(-m,\lambda)$, because $\theta$ negates the momentum and the inner automorphism $\iota$ changes no label.  The two orbits agree only if $-m\equiv m$ modulo $10$, because $J$ changes every $\lambda$.  So $m$ is $0$ or $5$, and it is enough to take $m=0$.  Of the four modules $(0,\lambda)$ only two have trivial monodromy charge with respect to $J$.  (For \cand{492} and $\lambda=\omega_1$, for example, the charge is $2+\frac7{20}-(\frac54+\frac35)=\frac12$.)  So there are two $g$-stable modules, those of $(0,\lambda)$ with $\lambda\in\{0,\omega_2\}$, respectively $\lambda\in\{0,2\}$.
+
+\paragraph{The twisted modules of $U$.}  All weights of an irreducible $g$-twisted $U$-module lie in one class $w(\lambda)+\frac12\Z$.  First, some of them do: the module contains an irreducible $g_0$-twisted module of $V_{\sqrt{10}\Z}\otimes A$, because every $g_0$-twisted module is a direct sum of irreducible ones.  (The fixed-point algebra $(V_{\sqrt{10}\Z}\otimes A)^{g_0}$ is rational (I5)(a), and twisted modules with their actions of $g_0$ are modules of it.)  Second, $g$ has order $2$, so the fields of $U$ change weights by multiples of $\frac12$, and they reach the whole module from any state.
+
+\begin{proposition}\label{prop:currentinvolution}
+$U^g$ is a VOA of central charge $1+c(A)$.  Its simple modules are:
+\begin{enumerate}
+\item[(a)] one for each pair $\{M,g\cdot M\}$ of non-isomorphic simple $U$-modules, where $g\cdot M$ is the module into which $g$ turns $M$ (I5)(a), of weight $h_M$;
+\item[(b)] the two eigenspaces of $g$ on each $g$-stable $M$, both of weight $h_M$ modulo $1$;
+\item[(c)] the two eigenspaces of each irreducible $g$-twisted module; there are as many of these modules as $g$-stable $M$.  Their weights modulo $1$ are $w(\lambda)$ and $w(\lambda)+\frac12$ for some $\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $g$ preserves the inner product of $U$, (I5)(a) applies: $U^g$ is strongly rational and unitary, its simple modules are the non-zero eigenspaces of $g$ on the simple and on the $g$-twisted $U$-modules, and there are as many twisted modules as $g$-stable modules.  The involution $g$ negates the Heisenberg current of $V_{\sqrt{10}\Z}$.  So all the eigenspaces in question are non-zero, and those of a twisted module have the weights stated (Remark~\ref{rem:eigenspaces}).  The modules are unitary by Proposition~\ref{prop:unit506} in Section~\ref{sec:identstatus}.
+\end{proof}
+
+\paragraph{The identification.}  The numbers of modules in (a), (b) and (c) are $4$, $4$ and $4$, so there are twelve.  The weights in (a) and (b) come from the ten modules of $U$.  These are the labels $(m,\lambda)$ with $0\le m\le4$ and trivial monodromy charge: for even $m$ they have $\lambda\in\{0,\omega_2\}$, respectively $\{0,2\}$, and for odd $m$ the other two values of $\lambda$.  The weight is $\frac{m^2}{20}+h_\lambda$ modulo $1$.  The two modules with $m=0$ are the $g$-stable ones, which gives (b).  The other eight are exchanged in pairs by $g$: since $-1\equiv4+5$ and $-2\equiv3+5$ modulo $10$, it exchanges $m=1$ with $m=4$ and $m=2$ with $m=3$.  So the modules with $m=1,2$ represent the pairs, which gives (a).
+
+The proposition does not say which $\lambda$ belongs to which twisted module.  By the table $w(\lambda)$ takes two values modulo $\frac12$.  With two twisted modules this leaves $2^2=4$ choices.  Two of them, those in which the two modules have different values, give the weights of the candidate, which are modulo $1$:
+\begin{center}\small
+\begin{tabular}{@{}l l l l@{}}\toprule
+ & (a) & (b) & (c) \\\midrule
+\cand{492} & $\frac15,\frac25,\frac45,\frac45$ & $0,0,\frac35,\frac35$ & $\frac14,\frac34,\frac7{20},\frac{17}{20}$ \\
+\cand{493} & $\frac15,\frac15,\frac35,\frac45$ & $0,0,\frac25,\frac25$ & $\frac14,\frac34,\frac3{20},\frac{13}{20}$ \\\bottomrule
+\end{tabular}
+\end{center}
+With either of the other two choices the twists are those of no datum, so Hypothesis~\ref{hyp:atlas} excludes them.  The central charges are $\frac{26}5$ and $\frac{14}5$, and each candidate is the only one on its datum.  So $U^g$ has the characters of \cand{492}, respectively \cand{493}.
+
+\subsection{Three special simple-current extensions}\label{sec:specialext}
+
+The last three algebras are extensions by simple currents (I2)(b).  The algebras that we extend are commutants of Heisenberg algebras (I6)(e), for \cand{369} times two lattice algebras.  They are VOAs, since their modules lie in modules of affine algebras; so the extensions and their modules are unitary by Lemma~\ref{lem:extunitary}.  We shall see that in all three cases no module of trivial monodromy charge is fixed by a non-trivial simple current of the group.  So extending by a group $G$ divides the number of modules by $|G|^2$: only a fraction $1/|G|$ of the modules has trivial monodromy charge, and these fall into orbits of length $|G|$.
+
+\subsubsection*{\texorpdfstring{\voa{365}: a parafermion algebra of $\mathfrak{sl}_3$}{No. 365: a parafermion algebra of sl3}}
+
+\paragraph{The starting algebra.}  $\mathrm{PF}(A_{2,7})$ is the commutant in $A_{2,7}$ of the Heisenberg algebra of the Cartan subalgebra (Section~\ref{sec:blocks}).  It has central charge $\frac{28}5-2=\frac{18}5$, and it is a VOA by (I6)(e).  Its simple modules $M^{\lambda,\mu}$ (Section~\ref{sec:blocks}) are given by pairs $(\lambda,\mu)$ of a highest weight of $A_{2,7}$ and a charge, up to identifications.  Let $Q$ be the root lattice of $\mathfrak{sl}_3$.  There are $36$ highest weights, and for each of them the charge $\mu$ runs over the $49$ classes of $\lambda+Q$ modulo $7Q$; and every module has three labels, because $A_{2,7}$ has three simple currents, and fusion with them fixes no highest weight, as $3$ does not divide $7$.  So there are $36\cdot49/3=588$ modules.  The
+weight of $M^{\lambda,\mu}$ is $h_\lambda-\frac{(\mu,\mu)}{14}$ modulo $1$.
+
+\paragraph{The simple currents.}  The simple currents $M^{0,\beta}$, $\beta\in Q/7Q$, have weight $-\frac{(\beta,\beta)}{14}$ modulo $1$.  For $\beta=\alpha_1+3\alpha_2$, where $\alpha_1,\alpha_2$ are the simple roots of $\mathfrak{sl}_3$, we have $(\beta,\beta)=2+18-6=14$.  So the multiples of $\beta$ give a group $\Z_7$ of simple currents of integral weight, and $\Ex_{\Z_7}(\mathrm{PF}(A_{2,7}))$ is a VOA.
+
+\paragraph{The identification.}  A non-trivial simple current of the group shifts the charge $\mu$, and it fixes no module.  Indeed, if it fixed a module, it would permute the three labels of this module, and since its order is $7$ it would fix each of them; but it changes $\mu$.  So the extension has $588/7^2=12$ simple modules.  Their weights are given by the formula above.  Modulo $1$ they are $0$ (three modules), $\frac15$ (two), $\frac3{10}$, $\frac12$, $\frac35$ (two) and $\frac45$ (three).  These are the weights of \cand{365}, the only candidate on \texttt{B12-00069}.
+
+\subsubsection*{\texorpdfstring{\voa{249}: a commutant in $C_{3,3}$}{No. 249: a commutant in C(3,3)}}
+
+\paragraph{A lattice algebra inside $C_{3,3}$.}  The plan is to split off the Heisenberg algebra of one Cartan element $x$ of $C_{3,3}$, to take its commutant $W$, and to extend $W$ by a group $\Z_3$ of simple currents.  In the Cartan subalgebra of $\mathfrak{sp}_6$ let $x=\alpha_1^\vee+2\alpha_2^\vee+3\alpha_3^\vee$, where $\alpha_3$ is the long simple root.  Then $(x,\alpha_j)=(0,0,2)$, and the vectors that commute with $x$ form a $\mathfrak{gl}_3$.  In $C_{3,3}$ the zero mode $x_{(0)}$ has even eigenvalues, and it has integral eigenvalues on all modules.  The norm of $x$ as a current is $3(x,x)=18$.
+
+The three positive long roots of $\mathfrak{sp}_6$ are orthogonal to each other, and each has charge $2$.  Apply the product of the third powers of their three modes $(e_\gamma)_{(-1)}$ to the vacuum.  At level $3$ the result is not zero (Section~\ref{sec:innerfirst}).  It is a state of charge $3\cdot3\cdot2=18$ and weight $9=\frac{18^2}{2\cdot18}$.  By Lemma~\ref{lem:saturated} this state has weight $0$ for the commutant of the Heisenberg algebra of $x$, so it is the vector $e^{\sqrt{18}}$ of a lattice algebra.  The negative roots give $e^{-\sqrt{18}}$ in the same way.  So $C_{3,3}$ contains $V_{\sqrt{18}\Z}$, and by (I6)(e)
+\[
+  C_{3,3}=\bigoplus_{\mu\ \mathrm{even\ mod}\ 18}V_{\mu/\sqrt{18}+\sqrt{18}\Z}\otimes W_\mu ,
+\]
+where the $\mu$-th summand contains the states on which $x_{(0)}$ is $\mu$ modulo $18$.
+
+\paragraph{The commutant and its extension.}  $W=W_0$ is the commutant of the Heisenberg algebra of $x$ in $C_{3,3}$.  It is a VOA of central charge $9-1=8$, and its currents are $\mathfrak{sl}_3$ at level $6$.  The $W_\mu$ are simple currents of $W$, and $W_\mu\boxtimes W_\nu\cong W_{\mu+\nu}$ \cite{CreutzigKanadeLinshawRidout:2019}.  Those with $\mu\in\{0,6,12\}$ have integral weight, because the lattice factor has weight $\frac{\mu^2}{36}$ modulo $1$.  They form a group $\Z_3$.  Their sum $\Ex_{\Z_3}(W)$ is a VOA of central charge $8$; this is the algebra for \cand{249}.
+
+\paragraph{The modules.}  As for $C_{3,3}$ itself, a $C_{3,3}$-module $L(\lambda)$ is a sum of products of $V_{\mu/\sqrt{18}+\sqrt{18}\Z}$ and a $W$-module $W_{\lambda,\mu}$ (so $W_\mu=W_{0,\mu}$), whose weight is $h_\lambda-\frac{\mu^2}{36}$ modulo $1$.
+\begin{itemize}
+\item \emph{The labels.}  For each of the $20$ weights $\lambda$ there are nine values of $\mu$ modulo $18$, those of one parity, which is determined by $\lambda$.
+\item \emph{Two labels name the same module:} $W_{\lambda,\mu}\cong W_{\lambda',\mu+9}$, where $L(\lambda')$ is the fusion of $L(\lambda)$ with the non-trivial simple current of $C_{3,3}$, of weight $\frac94$.  The reason is that this simple current has a state of charge $9$ and weight $\frac{9^2}{2\cdot18}=\frac94$, so it contains $V_{9/\sqrt{18}+\sqrt{18}\Z}$ times the vacuum of $W$: fusing with it shifts $\mu$ by $9$ and leaves the module of $W$ unchanged.  There are no other coincidences.  Indeed $C_{3,3}$ is an extension of $V_{\sqrt{18}\Z}\otimes W$ by a group $\Z_9$ of simple currents that fix no module, because they shift the lattice label.  So $18$ times the number of $W$-modules is $20\cdot9^2$, and $W$ has $90=20\cdot9/2$ simple modules.
+\item \emph{Trivial monodromy.}  The monodromy charge of $W_{\lambda,\mu}$ with $W_6$ is $\frac\mu3$ modulo $1$ up to the sign, so the modules with $3\mid\mu$ remain.
+\item \emph{The orbits.}  Fusion with $W_6$ takes $W_{\lambda,\mu}$ to $W_{\lambda,\mu+6}$.  So for each $\lambda$ the three labels with $3\mid\mu$ form one orbit under $\Z_3$.  Since $\mu+6$ and $\mu+12$ are neither $\mu$ nor $\mu+9$ modulo $18$, no module is fixed by a non-trivial element of the group.  Each orbit is counted twice, once with $\lambda$ and once with $\lambda'$.  So the extension has $20/2=10$ modules.
+\end{itemize}
+
+\paragraph{The identification.}  The weights modulo $1$ are $0$ (three modules) and $\frac17,\frac27,\frac37,\frac47,\frac57,\frac67,\frac12$ (one each).  These are the weights of \cand{249} on \texttt{B10-00041}, and $n_1=8$ singles out the candidate.  Here $n_1$ is the number of currents of $W$, because $W_6$ and $W_{12}$ contain no state of weight one.  Together with the lattice factor such a state would give a state of $C_{3,3}$ of charge $\pm6$ and weight $1+1=2$.  But the charge of a state of $C_{3,3}$ is at most twice its weight, because each mode $a_{(-m)}$, $m\ge1$, of a current raises the weight by at least $1$ and changes the charge by at most $2$.
+
+\subsubsection*{\texorpdfstring{\voa{369}: a parafermion algebra and two lattice algebras}{No. 369: a parafermion algebra and two lattice algebras}}
+
+This candidate takes the first route of Section~\ref{sec:identroutes}: its $S$-matrix is computed, and no hypothesis is needed.
+
+\paragraph{The idea.}  The datum of \cand{369} is that of $\Ex_{\Z_2}(A_{1,1}\otimes A_{1,23})$.  Here $A_{1,1}$ is a lattice algebra, and $A_{1,23}$ is an extension of $\mathrm{PF}_{23}$ times a lattice algebra.  An orbifold by an automorphism from the Cartan subalgebra changes only the lattice part.  The name \voaname{369} records the algebra as such an orbifold.  Here we give it directly as an extension of $\mathrm{PF}_{23}$ times two lattice algebras of rank one, so that its matrix $S$ can be computed.  All that we need of the simple current $J$ is checked below.
+
+\paragraph{The algebra.}  Let $A=\mathrm{PF}_{23}\otimes V_{\sqrt6\Z}\otimes V_{\sqrt{138}\Z}$, of central charge $\frac{44}{25}+2=\frac{94}{25}$, and let
+\[
+  J=M^{0,2}\otimes V_{1/\sqrt6+\sqrt6\Z}\otimes V_{37/\sqrt{138}+\sqrt{138}\Z},\qquad h_J=\tfrac{22}{23}+\tfrac1{12}+\tfrac{1369}{276}=6 .
+\]
+Here $M^{0,2}$ is a simple current of $\mathrm{PF}_{23}$ from \eqref{eq:pfsl2}.  The powers of $J$ form a cyclic group of simple currents of order $138$.  The weight of $J^n$ is $n^2(-\frac1{23}+\frac1{12}+\frac{1369}{276})=5n^2$ modulo $1$, so it is an integer.  No module of trivial monodromy charge is fixed by a non-trivial element: $J^n$ shifts the two lattice labels by $n$ modulo $6$ and by $37n$ modulo $138$, and both shifts vanish only if $138$ divides $n$.  The algebra $\mathrm{PF}_{23}$ has $276$ modules, so $A$ has $276\cdot6\cdot138$ of them, and the extension of $A$ by this group is a VOA with $276\cdot6\cdot138/138^2=12$ simple modules (I1), (I2)(b).
+
+\paragraph{The identification.}  Item (I2)(b) gives the matrix $S$ of the extension from the matrices of the blocks, and the Verlinde formula gives the fusion rules.  The twelve lowest weights are
+\[
+  0,\ \tfrac2{25},\ \tfrac15,\ \tfrac6{25},\ \tfrac6{25},\ \tfrac7{25},\ \tfrac25,\ \tfrac{12}{25},\ \tfrac35,\ \tfrac{17}{25},\ \tfrac45,\ \tfrac{22}{25} .
+\]
+Under a suitable bijection of the modules with the objects of the datum \texttt{B12-00079}, the fusion rules, these weights and the first $16$ coefficients of every character agree with those of \cand{369}.  Its $n_1=2$ currents are the Heisenberg currents of the two lattice algebras; \cand{368}, on the same datum, has none.
+
+\paragraph{What has been achieved.}  Every construction of this part has now been given, for all $574$ candidates.  One obligation is left.  A VOA in our sense has unitary modules, and we have often referred to the next section for this.

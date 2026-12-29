@@ -1,0 +1,42 @@
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*-blx.bib
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+# C
+*.o
+*.so
+# editors / OS
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# built C programs
+c-src/vvmf/vvmf_hejhal
+c-src/vvmf/vvmf_solve
+.pytest_cache/
+paper/main.pdf
+c-src/residue/hejhal_real
+logs/
+
+# promote() keeps the replaced record here (local backup, never tracked)
+data/exotic/records/*/previous/
+/.env/

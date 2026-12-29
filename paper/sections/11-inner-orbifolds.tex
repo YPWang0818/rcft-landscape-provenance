@@ -1,0 +1,295 @@
+\section{Inner orbifolds}\label{sec:orbifolds}
+
+Let $G$ be a finite group of automorphisms of an algebra $U$.  Sometimes one can add parts of the twisted modules to the fixed-point algebra $U^G$ and obtain a new algebra, the orbifold $U/\!/G$ (Section~\ref{sec:background-orbifold}), whose category is again that of $U$.
+This is exactly what we need when a modular datum carries several candidates: if one of them is realised by $U$, an orbifold of $U$ may realise another.  This section asks when the orbifold exists and what its characters are, and it identifies $16$ candidates (Table~\ref{tab:innerfamily}).
+
+\paragraph{The idea.}  Two things can go wrong when one adds twisted modules.  Their weights may not be integers, and their fusion may fail to be associative in the simple way that an algebra needs.  For \emph{inner} automorphisms, those of the form $e^{2\pi iy_{(0)}}$ with $y$ a current, both problems can be solved by looking at weights.  The reason is that the twisted modules are then ordinary modules with a changed action of $U$ and a shifted grading (I5)(c), so everything about them can be computed.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r l l@{}}\toprule
+group of inner automorphisms & candidates & which & section \\\midrule
+cyclic & $11$ & Table~\ref{tab:cyclicinner} & \ref{sec:delta} \\
+Klein four-group & $4$ & \cand{160}, \cand{310}, \cand{368}, \cand{487} & \ref{sec:klein} \\
+$S_3$ & $1$ & \cand{374} & \ref{sec:s3inner} \\\midrule
+total & $16$ & & \\\bottomrule
+\end{tabular}
+\caption{The candidates realised in this section.}\label{tab:innerfamily}
+\end{table}
+
+\paragraph{How the candidates are recognised.}  We use the second route of Section~\ref{sec:identroutes}.  The datum of $U/\!/G$ is known at once: it is that of $U$, because the two algebras have the same category (Theorem~\ref{thm:innerorb}) and the same central charge.  The datum of $U$ is computed by the first route, without a hypothesis, except for \cand{217} and \cand{336}, which need Hypothesis~\ref{hyp:atlas}.  A few dimensions, mostly $n_1=\dim V_1$, then single out the candidate on the datum.
+
+\paragraph{Plan.}  We work out one orbifold by hand (Section~\ref{sec:innerfirst}), state the general theorem (Section~\ref{sec:innerorb}), and apply it to the three kinds of groups.  The proof of the theorem, which can be skipped at a first reading, comes last (Section~\ref{sec:innerproof}).
+
+\subsection{A first example: \texorpdfstring{\voa{78}}{No. 78}}\label{sec:innerfirst}
+
+The datum \datum{B06-00157}{\mathrm G_{2,3}} has $c=6$ and six simple objects.  It carries two candidates.  One is realised by the affine algebra $U=G_{2,3}$, which is \cand{77}.  It has $14$ currents and modules of lowest weights $0,\frac87,\frac27,\frac47,\frac23,1$.  The other, \cand{78}, has $28$ currents, and the weight $\frac87$ is replaced by $\frac17$.  We obtain it from $U$ by an orbifold of order $3$.
+
+\paragraph{The automorphism.}  Let $\alpha_1$ (short) and $\alpha_2$ (long) be the simple roots of $\mathfrak g_2$, with the form normalised so that long roots have norm $2$.  Then $\alpha_1$ has norm $\frac23$, and $(\alpha_1,\alpha_2)=-1$.  Let $x$ be the element of the Cartan subalgebra with
+\[
+  (x,\alpha_1)=\tfrac13,\qquad(x,\alpha_2)=0,\qquad\text{that is,}\qquad x=2\alpha_1+\alpha_2 .
+\]
+The zero mode $x_{(0)}$ gives each state a number $t$, its \emph{charge}.  Here and below, $t$ is always the charge of a state in $U$ (or in a $U$-module), before any shift.  A root vector $e_\beta$ has charge $(x,\beta)=\frac13m_1(\beta)$, where $m_1(\beta)$ is the coefficient of $\alpha_1$ in $\beta$.  So all charges in $U$ lie in $\frac13\Z$, and $g=e^{2\pi ix_{(0)}}$ is an automorphism of $U$ of order $3$.  It fixes exactly the states of integral charge.
+
+\paragraph{The twisted modules.}  By (I5)(c), Li's operator $\Delta(x)$ turns $U$ into a $g$-twisted module $\Delta(x)U$.  This is the same space as $U$, but a state of weight $w$ and charge $t$ gets the new weight $w+t+\frac\kappa2$, where $\kappa$ is the norm of $x$ as a current.  Here the level is $3$ and $(x,x)=\frac23$, so $\kappa=3\cdot\frac23=2$.  In the same way $\Delta(2x)U$ is a module twisted by $g^2$; the charge with respect to $2x$ is $2t$, and the norm of $2x$ is $4\kappa=8$.  So the new weights are
+\[
+  w+t+1\ \text{ in }\Delta(x)U,\qquad w+2t+4\ \text{ in }\Delta(2x)U .
+\]
+They are integers exactly when $t$ is an integer.
+
+\paragraph{The orbifold.}  We keep the states with integral charge in all three modules:
+\[
+  \widetilde U=U/\!/\langle g\rangle=\bigoplus_{j=0}^2\bigl(\Delta(jx)U\bigr)_{t\in\Z} .
+\]
+The summand $j=0$ is the fixed-point algebra $U^{\langle g\rangle}$.  Theorem~\ref{thm:innerorb} below shows that $\widetilde U$ is indeed a VOA, with the same category of modules as $U$.  We now count its currents, the states of new weight $1$.
+\begin{itemize}
+\item \emph{$j=0$.}  The roots with $m_1(\beta)\in3\Z$ are the six long roots $\pm\alpha_2$, $\pm(3\alpha_1+\alpha_2)$, $\pm(3\alpha_1+2\alpha_2)$.  Together with the Cartan subalgebra they give a subalgebra $\mathfrak{sl}_3$ of $\mathfrak g_2$.  So there are $8$ fixed currents.
+\item \emph{$j=1$.}  We need states of $U$ of charge $-w$.  The states of $U$ are made from the vacuum by the modes $v_{(-m)}$ of the currents $v$.  Such a mode raises the weight by $m\ge1$, and it lowers the charge by at most $1$, because $|m_1(\beta)|\le3$ for all roots.  So only $m=1$ is allowed, and only two currents, $e_{-\beta}$ and $e_{-\beta'}$ with $\beta=3\alpha_1+\alpha_2$ and $\beta'=3\alpha_1+2\alpha_2$.  The states are
+  \[
+    (e_{-\beta})_{(-1)}^p\,(e_{-\beta'})_{(-1)}^{p'}\,\mathbf1,\qquad p+p'=w .
+  \]
+  Since $\alpha_2=\beta'-\beta$, the $\mathfrak{sl}_2$ of the root $\alpha_2$ acts on them, and for fixed $w$ they form the irreducible representation generated by the highest-weight vector $(e_{-\beta})_{(-1)}^w\mathbf1$, of dimension $w+1$, if this vector is not zero.  At level $k$ the vector $(e_\gamma)_{(-1)}^w\mathbf1$ of a long root $\gamma$ is zero exactly when $w>k$: the modes $(e_\gamma)_{(-1)}$ and $(e_{-\gamma})_{(1)}$ generate an $\mathfrak{sl}_2$, for which $\mathbf1$ is an extremal vector of a representation of dimension $k+1$.  Here $k=3$, so there are $1+2+3+4=10$ states.
+\item \emph{$j=2$.}  This summand has $10$ states as well, because an automorphism of $U$ carries the summand $j=1$ to it.  We see this in two steps.
+
+  First, $\Delta(2x)U\cong\Delta(-x)U$.  Indeed $g^3=1$, so $\Delta(3x)U$ is an ordinary $U$-module.  It is a simple current with the inverse $\Delta(-3x)U$, because $\Delta(3x)M\cong\Delta(3x)U\boxtimes M$ for every $U$-module $M$ \cite{Li:1997,DongLiMason:1996}.  But by its fusion rules $G_{2,3}$ has no simple current except $U$ itself.  So $\Delta(3x)U\cong U$, and applying $\Delta(-x)$ to both sides gives the claim.
+
+  Second, the Weyl group of $\mathfrak g_2$ contains $-1$, so $U$ has an automorphism that sends $x$ to $-x$ and each $e_\beta$ to a multiple of $e_{-\beta}$.  It turns $\Delta(x)U$ into $\Delta(-x)U$, and every representation of the fixed $\mathfrak{sl}_3$ into its dual.  It keeps the condition $t\in\Z$, because here it says that the eigenvalue $t+j\kappa=t+2j$ of $x_{(0)}$ on $\Delta(jx)U$ is an integer.
+\end{itemize}
+So $n_1=8+10+10=28$, as in \cand{78}.
+
+\paragraph{Which Lie algebra is it?}  This is needed only in Section~\ref{sec:special}.  The currents $e_{\pm\alpha_2}$ have charge $0$, so their zero modes on $\Delta(x)U$ are those on $U$.  Hence the ten states of the summand $j=1$ split under the $\mathfrak{sl}_2$ of $\alpha_2$ into representations of dimensions $1,2,3,4$.  Among the representations of $\mathfrak{sl}_3$ of dimension $10$ only the symmetric cube $\mathbf{10}$ of the $3$-dimensional one and its dual $\overline{\mathbf{10}}$ split in this way.  So $\widetilde U_1$ is $\mathbf8\oplus\mathbf{10}\oplus\overline{\mathbf{10}}$ as a representation of $\mathfrak{sl}_3$.  These three representations are irreducible and pairwise different, so every ideal is a sum of some of them.  If $\widetilde U_1$ were a sum of two ideals, one of them would contain $\mathbf8=\mathfrak{sl}_3$, which acts non-trivially on $\mathbf{10}$ and $\overline{\mathbf{10}}$, while different ideals commute.  So $\widetilde U_1$ is simple.  The only simple Lie algebra of dimension $28$ is $\mathfrak{so}(8)$.  At level $k$ it generates an affine algebra of central charge $\frac{28k}{k+6}$, which is at most $c=6$.  This forces $k=1$.
+
+\paragraph{The modules.}  The same recipe applies to every simple $U$-module $M$: take $M$, $\Delta(x)M$ and $\Delta(2x)M$, and keep the states of integral charge.  By Theorem~\ref{thm:innerorb}(e) this gives a simple module $N(M)$ of $\widetilde U$.  The table is computed from the characters of the modules $M$, refined by the charge.
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c c@{}}\toprule
+lowest weight of $M$ & $0$ & $\frac87$ & $\frac27$ & $\frac47$ & $\frac23$ & $1$ \\
+dimension of the lowest space & $1$ & $77$ & $7$ & $14$ & $27$ & $64$ \\\midrule
+lowest weight of $N(M)$ & $0$ & $\frac17$ & $\frac27$ & $\frac47$ & $\frac23$ & $1$ \\
+dimension of the lowest space & $1$ & $2$ & $1$ & $24$ & $27$ & $50$ \\\bottomrule
+\end{tabular}
+\end{center}
+Only one weight changes: the lowest space of the module of weight $\frac87$ contains one state of charge $-2$, which gets the weight $\frac87-2+1=\frac17$ in $\Delta(x)M$, and one of charge $+2$, which gets the same weight in $\Delta(2x)M\cong\Delta(-x)M$.  Modulo $1$ the weights are unchanged, as they must be.  These are the weights and lowest dimensions of \cand{78}.  So by the second route the characters of $\widetilde U$ are those of \cand{78}.
+
+The product $A_{1,1}\otimes\widetilde U$ realises \cand{375}, which Table~\ref{tab:families} counts among the mixed products.  The algebra $\widetilde U$ will be used again in Sections~\ref{sec:s3inner} and~\ref{sec:special}.
+
+\subsection{When the orbifold exists}\label{sec:innerorb}
+
+\paragraph{The question.}  In the example the twisted modules could be combined into an algebra; this we have not proved.  For a holomorphic algebra $U$ it is known that twisted modules can be assembled into a new VOA $U/\!/G$ when a certain obstruction, called the \emph{anomaly}, vanishes \cite{vanEkerenMoellerScheithauer:2020}.  Our algebras $U$ are not holomorphic.  But we need only groups of inner automorphisms, and this makes the problem as easy as the holomorphic one.
+
+\paragraph{The setting.}  Let $U$ be a VOA and $G$ a finite group of automorphisms.  We assume that every element of $G$ has the form $a=e^{2\pi iy_{(0)}}$, where $y$ lies in a Cartan subalgebra of $U_1$ and $y_{(0)}$ is self-adjoint for the inner product of $U$.  (The last condition holds when $y$ is a real combination of coroots, and it is kept by automorphisms that preserve the inner product.)  Different elements may use different Cartan subalgebras, so $G$ need not be abelian.
+
+\paragraph{Fusion of twisted modules.}  Twisted modules have a fusion product too.  The product of an $a$-twisted and a $b$-twisted module is $ab$-twisted.  An element $b\in G$ also acts on twisted modules, by changing the action of $U$ by $b$; it turns an $a$-twisted module into a $bab^{-1}$-twisted one.  For $a=e^{2\pi iy_{(0)}}$ every $a$-twisted module is $\Delta(y)M$ for some $U$-module $M$, because $\Delta(-y)$ turns it back into a $U$-module (I5)(c).  Moreover $\Delta(y)M\cong\Delta(y)U\boxtimes M$ \cite{Li:1997,DongLiMason:1996}.  So $\Delta(y)U$ is invertible: its fusion product with $\Delta(-y)U$ is $U$.
+
+\paragraph{Two definitions.}
+\begin{itemize}
+\item A \emph{sector} of $a$ is an invertible $a$-twisted module, that is, one that has an inverse for the fusion product.  For example, $\Delta(y)U$ is a sector of $e^{2\pi iy_{(0)}}$.  The sectors are the twisted analogues of simple currents.  (In physics every twisted module is called a twisted sector; ours must be invertible.)
+\item Let $a$ have order $n$.  The weights of a sector of $a$ lie in one class modulo $\frac1n\Z$.  We say that $a$ has \emph{type $0$} for this sector if all weights lie in $\frac1n\Z$.  Then some states of the sector can have integral weight.
+\end{itemize}
+
+\paragraph{The anomaly.}  Suppose that we have chosen a sector $D_a$ for each $a\in G$, with $D_a\boxtimes D_b\cong D_{ab}$.  The two ways to combine three sectors, $(D_a\boxtimes D_b)\boxtimes D_{b'}$ and $D_a\boxtimes(D_b\boxtimes D_{b'})$, can differ by a phase $\Omega(a,b,b')$ when they are compared through chosen isomorphisms $D_a\boxtimes D_b\to D_{ab}$.  The phases define a class in a finite abelian group, the cohomology group $H^3(G,\C^\times)$, and the class is $0$ if and only if the isomorphisms can be chosen so that all phases are $1$.  This class is the anomaly.  An algebra structure on $\bigoplus_{a\in G}D_a$ needs it to vanish.
+
+When it does, there can be several essentially different choices of the isomorphisms; they are counted by a second finite group, $H^2(G,\C^\times)$.  Each choice makes $\bigoplus_aD_a$ into an algebra with a product.  It also gives an action of $G$ on the sum which respects this product: $b\in G$ maps $D_a$ to $D_{bab^{-1}}$.  The fixed vectors of this action form $U/\!/G$.  The theorem says that for our groups the anomaly can be read off from the weights.
+
+\begin{theorem}\label{thm:innerorb}
+Let $U$ and $G$ be as in the setting above, with $G$ solvable, and let $D_a$, $a\in G$, be sectors of $a$ with $D_1=U$ such that
+\begin{enumerate}
+\item[(i)] $D_a\boxtimes D_b\cong D_{ab}$, and $b$ maps $D_a$ to $D_{bab^{-1}}$, for all $a,b\in G$;
+\item[(ii)] every $a\in G$ has type $0$ for $D_a$;
+\item[(iii)] the restriction map $H^3(G,\C^\times)\to\prod_CH^3(C,\C^\times)$, the product over the cyclic subgroups $C$ of $G$, is injective.
+\end{enumerate}
+Then the following hold.
+\begin{enumerate}
+\item[(a)] $\bigoplus_{a\in G}D_a$ carries a product and an action of $G$ that respects it and permutes the summands by conjugation, so that $U/\!/G=\bigl(\bigoplus_{a\in G}D_a\bigr)^G$ is a simple, strongly rational vertex operator algebra of CFT type that contains $U^G$.
+\item[(b)] The category of modules of $U/\!/G$ is equivalent to that of $U$ as a braided category.  In particular it has the same modular datum.
+\item[(c)] Up to rescaling the summands $D_a$, there are $|H^2(G,\C^\times)|$ choices of the product in \textup{(a)}, and each determines the action.  The statements hold for each choice.
+\item[(d)] If $G$ is abelian, then $U/\!/G$ and all its simple modules are unitary, so $U/\!/G$ is a VOA.
+\item[(e)] Let $G=\langle g\rangle$ be cyclic of order $n$ with $g=e^{2\pi ix_{(0)}}$, and let $D_{g^j}=\Delta(jx)U$.  Let $\kappa$ be the norm of $x$.  Then the module of $U/\!/G$ that corresponds to a simple $U$-module $M$ is
+  \begin{equation}\label{eq:orbmodules}
+    N(M)=\bigoplus_{j=0}^{n-1}\bigl(\Delta(jx)M\bigr)_{\,t\in-j\kappa/2+\Z} .
+  \end{equation}
+  The subscript selects the states of $M$ whose charge $t$ satisfies $t+j\kappa/2\in\Z$.  Here the charge is the eigenvalue of $x_{(0)}$ on $M$ itself, before the shift of (I5)(c).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{What the theorem says.}  Condition (iii) says that an anomaly of $G$ is always visible on some cyclic subgroup, where (ii) excludes it.  The result has the same category as $U$ but in general different characters.  The notation $U/\!/G$ does not show that the algebra depends on the sectors $D_a$ and on the product chosen in (c).
+
+Part (e) makes the action explicit for a cyclic group.  The product requires that $g$ acts on its own sector $\Delta(x)U$ as $e^{2\pi iL_0}$ (Step~3 of the proof), that is, by \eqref{eq:deltaweight}, as $e^{2\pi i(t+\kappa/2)}$, and so on $\Delta(jx)U$ as $e^{2\pi i(t+j\kappa/2)}$, because the action respects the product and the eigenvalues $t+j\kappa$ of $x_{(0)}$ add under fusion.  (This differs from $e^{2\pi ix_{(0)}}$, which would give $t+j\kappa$.)  So \eqref{eq:orbmodules} for $M=U$ consists of the fixed vectors.  Their weights are integers: by \eqref{eq:deltaweight} a state of weight $w$ and charge $t$ in $U$ has in $\Delta(jx)U$ the weight $w+jt+\frac{j^2\kappa}2=w+j\bigl(t+\frac{j\kappa}2\bigr)$.  In the example $\kappa=2$, so the condition is $t\in\Z$.
+
+\paragraph{The conditions for a cyclic group.}  Let $G=\langle g\rangle$ with $g=e^{2\pi ix_{(0)}}$ of order $n$, and $D_{g^j}=\Delta(jx)U$.
+\begin{itemize}
+\item[(i)] holds if $\Delta(nx)U\cong U$, because $\Delta(j'x)U\boxtimes\Delta(jx)U\cong\Delta((j'+j)x)U$, and the inner automorphism $g$ maps each $\Delta(jx)U$ to an isomorphic module.  The condition $\Delta(nx)U\cong U$ holds if $U$ has a state of charge $-n\kappa$ and weight $\frac12n^2\kappa$: by \eqref{eq:deltaweight} this state has the weight $\frac12n^2\kappa-n\cdot n\kappa+\frac12n^2\kappa=0$ in $\Delta(nx)U$.  Since $g^n=1$, $\Delta(nx)U$ is an ordinary simple $U$-module, and $U$ is the only simple module with a state of weight $0$.
+\item[(ii)] holds for every element of $G$ if $n\kappa/2\in\Z$.  The charges lie in $\frac1n\Z$.  So the weights of $\Delta(jx)U$ lie in $\frac{j^2\kappa}2+\frac jn\Z+\Z=\frac{j^2\kappa}2+\frac dn\Z$, with $d$ the greatest common divisor of $j$ and $n$.  The order of $g^j$ is $\frac nd$, and $\frac nd\cdot\frac{j^2\kappa}2=\frac{j^2}d\cdot\frac{n\kappa}2$ is an integer.  So $g^j$ has type $0$.
+\item[(iii)] holds automatically, because $G$ is itself one of the subgroups $C$.
+\end{itemize}
+Moreover $H^2(\Z_n,\C^\times)=0$, so by (c) these sectors give only one algebra.
+
+\paragraph{Condition (i) for other groups.}  When $G$ is not cyclic, the sectors come from different Cartan subalgebras, and condition (i) is less obvious.  The next lemma gives it for free when $U$ has no simple current other than $U$.
+
+\begin{lemma}\label{lem:sectors}
+If the vacuum module is the only invertible simple $U$-module, every $a\in G$ has exactly one sector, and these satisfy \textup{(i)}.
+\end{lemma}
+\begin{proof}
+Every $a$ has a sector, namely $\Delta(y)U$.  If $D$ and $D'$ are sectors of $a$, then $D^{-1}\boxtimes D'$ is an invertible $U$-module, so it is $U$, and $D'\cong D$.  Both $D_a\boxtimes D_b$ and $D_{ab}$ are sectors of $ab$, so they are isomorphic.  The image of $D_a$ under $b$ is a sector of $bab^{-1}$, so it is $D_{bab^{-1}}$.
+\end{proof}
+
+\subsection{Cyclic groups}\label{sec:delta}
+
+\paragraph{The construction.}  Let $U$ be a tensor product of affine algebras and of the Ising model $\mathcal M(4,3)$, or a simple-current extension of such a product.  Take a Cartan subalgebra in the Lie algebra of each affine factor, and let $x$ be a real combination of their coroots such that $g=e^{2\pi ix_{(0)}}$ has order $n$ on $U$.  Table~\ref{tab:cyclicinner} lists the eleven candidates with their data.  The element $x$ is given by its values $(x,\alpha_j)$ on the simple roots of each factor, numbered as by Bourbaki.  In particular the short simple roots are $\alpha_1$ of $\mathfrak g_2$, the last one of $B_n$, all but the last one of $C_n$, and $\alpha_3,\alpha_4$ of $F_4$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r l l c c r@{}}\toprule
+candidate & $U$ & values $(x,\alpha_j)$ on the factors & $n$ & $\kappa$ & $n_1$ \\\midrule
+\cand{78} & $G_{2,3}$ & $(\frac13,0)$ & $3$ & $2$ & $28$ \\
+\cand{147} & $G_{2,1}\otimes G_{2,2}$ & $(\frac13,0)$;\ $(\frac13,0)$ & $3$ & $2$ & $52$ \\
+\cand{197} & $G_{2,4}$ & $(\frac13,0)$ & $3$ & $\frac83$ & $8$ \\
+\cand{198} & $G_{2,4}$ & $(0,\frac12)$ & $2$ & $2$ & $11$ \\
+\cand{217} & $\Ex_{\Z_3}(A_{2,9})$ & $(\frac13,\frac13)$ & $3$ & $2$ & $8$ \\
+\cand{268} & $\Ex_{\Z_2}(A_{3,1}\otimes B_{2,3})$ & $(\frac12,0,\frac12)$;\ $(0,\frac12)$ & $2$ & $2$ & $29$ \\
+\cand{336} & $\Ex_{\Z_2}(C_{3,2}\otimes\mathcal M(4,3))$ & $(0,\frac12,0)$ on $C_{3,2}$ & $2$ & $2$ & $30$ \\
+\cand{372} & $A_{1,1}\otimes G_{2,3}$ & $(1)$;\ $(0,\frac12)$ & $2$ & $2$ & $17$ \\
+\cand{394} & $G_{2,5}$ & $(\frac13,0)$ & $3$ & $\frac{10}3$ & $8$ \\
+\cand{503} & $B_{4,1}\otimes\Ex_{\Z_2}(A_{1,1}\otimes A_{1,7})$ & $(0,0,0,\frac12)$;\ $(\frac12)$;\ $(\frac12)$ & $2$ & $2$ & $46$ \\
+\cand{571} & $F_{4,1}\otimes\Ex_{\Z_2}(A_{1,16})$ & $(\frac13,0,0,\frac13)$;\ $(\frac13)$ & $3$ & $2$ & $37$ \\\bottomrule
+\end{tabular}
+\caption{The eleven cyclic inner orbifolds $U/\!/\langle g\rangle$, $g=e^{2\pi ix_{(0)}}$ of order $n$.  The number $\kappa$ is the norm of $x$ as a current of $U$, with the levels included, and $n_1$ is the number of currents of the orbifold.}\label{tab:cyclicinner}
+\end{table}
+
+\paragraph{A component that acts trivially.}  In \cand{372} the element $x$ has the value $1$ on the root of $A_{1,1}$, so $g$ acts trivially on this factor.  Still, the component matters.  It contributes $\frac12$ to $\kappa$; without it the norm would be $\frac32$, and $g$ would not have type $0$.  It also changes the sector: the twisted module is $L(1)$ on the factor $A_{1,1}$, not the vacuum module.
+
+\paragraph{What is computed.}  The conditions of Theorem~\ref{thm:innerorb} are checked as in Section~\ref{sec:innerorb}: $g$ has order exactly $n$ on $U$, $n\kappa/2$ is an integer, and $U$ has a state of charge $-n\kappa$ and weight $\frac12n^2\kappa$.  The modules \eqref{eq:orbmodules} are computed exactly.  The characters of the affine modules, refined by the charge of $x$ (I3), give the dimensions of the joint eigenspaces of $L_0$ and $x_{(0)}$, and \eqref{eq:deltaweight} moves these spaces to their twisted weights.  In all eleven cases the conditions hold, and the number of modules, their weights modulo $1$ and the dimensions that single out the candidate (Table~\ref{tab:separation}) are those of the candidate in the table.  So by the second route its vector of characters is that of $U/\!/\langle g\rangle$.
+
+\subsection{A Klein four-group}\label{sec:klein}
+
+The four candidates of this subsection have no currents.  A cyclic inner orbifold cannot produce them, because the automorphism $e^{2\pi ix_{(0)}}$ always fixes the current $x$ itself.  We need a group that fixes no current at all, and the smallest one is a Klein four-group.
+
+\paragraph{The group.}  The automorphisms of $\mathfrak{sl}_2$ that preserve its positive inner product form the group $SO(3)$, and all of them are inner.  Let $\mathcal K\cong\Z_2\times\Z_2$ be the subgroup generated by the rotations by $\pi$ about three orthogonal axes.  Each non-trivial element fixes one axis and negates the other two, so $\mathcal K$ fixes no vector of $\mathfrak{sl}_2$.  We let $\mathcal K$ act simultaneously on some affine factors $A_{1,k}$ of an algebra $U$.  (This action is defined on the algebras $U$ below, because under the simultaneous action of $\mathfrak{sl}_2$ only representations of odd dimension occur in them.)  Let $x$ be a quarter of the coroot of $\mathfrak{sl}_2$, so $(x,x)=\frac18$.  Then $g_1=e^{2\pi ix_{(0)}}$ is a rotation by $\pi$, and every non-trivial element of $\mathcal K$ is conjugate to it in $SO(3)$.  So these elements have the form required in Section~\ref{sec:innerorb}, but with three different Cartan subalgebras.
+
+\paragraph{The four candidates.}  The norm of $x$ as a current is $\kappa=\frac18\sum_fk_f$, where $f$ runs over the factors on which $\mathcal K$ acts and $k_f$ is the level.
+\begin{center}\small
+\begin{tabular}{@{}r l l l c@{}}\toprule
+candidate & datum & $U$ & factors on which $\mathcal K$ acts & $\kappa=\frac18\sum_fk_f$ \\\midrule
+\cand{160} & \texttt{B08-00280} & $\Ex_{\Z_2}(A_{1,24})$ & $A_{1,24}$ & $\frac{24}8=3$ \\
+\cand{310} & \texttt{B10-00303} & $\Ex_{\Z_2}(A_{1,32})$ & $A_{1,32}$ & $\frac{32}8=4$ \\
+\cand{368} & \texttt{B12-00079} & $\Ex_{\Z_2}(A_{1,1}\otimes A_{1,23})$ & both, simultaneously & $\frac{1+23}8=3$ \\
+\cand{487} & \texttt{B12-00772} & $\Ex_{\Z_2}(A_{1,40})$ & $A_{1,40}$ & $\frac{40}8=5$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+In each row, $U$ has the datum shown, by the first route of Section~\ref{sec:identroutes}.  By Theorem~\ref{thm:innerorb}(b), $U/\!/\mathcal K$ has the same datum.
+
+\paragraph{The conditions of Theorem~\ref{thm:innerorb}.}
+\begin{itemize}
+\item[(i)] In each case the datum shows that $U$ has no invertible module other than itself, so Lemma~\ref{lem:sectors} applies.
+\item[(ii)] Since $g_1$ has order $n=2$, it has type $0$ when $n\kappa/2=\kappa$ is an integer.  The last column of the table shows that it is.  The other two elements are conjugate to $g_1$, and so their sectors have the same weights.
+\item[(iii)] By the K\"unneth formula $H^3(\Z_2^2,\C^\times)\cong\Z_2^3$.  Generators are the classes of the phase functions $(-1)^{a_1b_1b'_1}$, $(-1)^{a_2b_2b'_2}$ and $(-1)^{a_1b_2b'_2}$ of three elements $a,b,b'\in\Z_2^2$, where $a_1,a_2$ are the two components of $a$.  The non-zero element of $H^3(\Z_2,\C^\times)\cong\Z_2$ is the class of $(-1)^{abb'}$.  So on the subgroups generated by $(1,0)$, $(0,1)$ and $(1,1)$ the three classes restrict to $(1,0,1)$, $(0,1,1)$ and $(0,0,1)$.  These triples are linearly independent over $\Z_2$, so the restriction map is injective.
+\end{itemize}
+The group $\mathcal K$ is abelian, so $U/\!/\mathcal K$ is a VOA by part (d).  Since $H^2(\mathcal K,\C^\times)\cong\Z_2$, there are two choices of the product.  What we say holds for both algebras $U/\!/\mathcal K$, whether or not they are isomorphic.
+
+\paragraph{The number of currents is $0$.}  The second summand of $U$, the one added by $\Ex_{\Z_2}$, has lowest weight $\frac14\sum_fk_f\ge6$.  So all currents of $U$ lie in the copies of $\mathfrak{sl}_2$ on which $\mathcal K$ acts, and $\mathcal K$ fixes none.  It remains to see that the twisted modules contribute none.  A state of $U$ of weight $w$ and charge $t$ has the weight $w+t+\frac\kappa2$ in the sector of $g_1$, so we need a lower bound for $w+t$.  A mode $v_{(-m)}$, $m\ge1$, of a current $v$ raises the weight by $m\ge1$ and lowers the charge by at most $\frac12$, so $w+t$ can only grow when such modes are applied.  Both summands of $U$ are spanned by such modes applied to their lowest spaces, so it suffices to check that $w+t\ge0$ there.  It is $0$ on the vacuum.  On the lowest space of the second summand it is at least $0$ too: for the module $L(k)$ of $A_{1,k}$ the weight is $\frac k4$ and the charges are at least $-\frac k4$, and for $L(1)\otimes L(23)$ the weight is $6$ and the charges are at least $-6$.  So the lowest weight of a sector of $g_1$ is $\frac\kappa2=\frac1{16}\sum_fk_f\ge\frac32$, and there is no state of weight $1$.  Hence $n_1=0$.
+
+\paragraph{The identification.}  On each of the four data there is one candidate with $n_1=0$, and by the second route it is the vector of characters of $U/\!/\mathcal K$.  (On the datum of \cand{310} a second vector with $n_1=0$ is excluded in Proposition~\ref{prop:b10}.)
+
+\subsection{\texorpdfstring{A group $S_3$: \voa{374}}{A group S3: No. 374}}\label{sec:s3inner}
+
+The product $U=A_{1,1}\otimes G_{2,3}$, which is \cand{371}, has central charge $7$ and twelve modules, on the datum \texttt{B12-00101}.  Two orbifolds of $U$ have appeared already: \voa{372} by a group of order $2$, and $A_{1,1}\otimes\widetilde U$ (\cand{375}) by the group $\langle g\rangle$ of order $3$ that acts on the second factor only.  We now combine two such automorphisms to a group $S_3$ and obtain \cand{374} on the same datum.
+
+\paragraph{The element of order $3$.}  Let $g=e^{2\pi ix_{(0)}}$ be the automorphism of Section~\ref{sec:innerfirst}, acting on the factor $G_{2,3}$: $(x,\alpha_1)=\frac13$ and $(x,\alpha_2)=0$.  Its norm is $\kappa=2$, so it has type $0$ for $\Delta(x)U$.
+
+\paragraph{An involution that inverts it.}  The Weyl group of $\mathfrak g_2$ contains $-1$, as the cube of the product of the two simple reflections.  Choose an automorphism $\nu$ of $\mathfrak g_2$ that acts on the Cartan subalgebra by this $-1$ and lies in the \emph{compact form} of the group $G_2$ of automorphisms of $\mathfrak g_2$, that is, in the subgroup of those that preserve the positive inner product of $\mathfrak g_2$.  Since $\nu$ acts by $-1$ on the Cartan subalgebra, which contains $x$, we have $\nu g\nu^{-1}=g^{-1}$.  On root vectors it acts by $e_\beta\mapsto c_\beta e_{-\beta}$ with numbers $c_\beta$.  Since it preserves the invariant form, $c_\beta c_{-\beta}=1$.  So $\nu^2$ fixes all root vectors and the Cartan subalgebra, and $\nu^2=1$.
+
+To compute twisted modules we write $\nu$ as $e^{2\pi iy_{(0)}}$.  The compact form is a compact connected group, so $\nu$ lies in one of its maximal tori.  This means that $\nu=e^{2\pi iy_{(0)}}$ with $y$ a real combination of coroots in another Cartan subalgebra (the maximal torus is conjugate to the standard one by an element of the compact form, so $y_{(0)}$ is self-adjoint, as Section~\ref{sec:innerorb} requires), and $(y,\alpha)\in\frac12\Z$ for its roots $\alpha$, because $\nu^2=1$.  Modulo the elements with integral values on all roots, which do not change $\nu$, there are three non-zero possibilities for $y$, and the Weyl group permutes them transitively.  So for a suitable choice of $y$ and of the simple roots of this Cartan subalgebra, $(y,\alpha_1)=0$ and $(y,\alpha_2)=\frac12$.
+
+\paragraph{A correction on the factor $A_{1,1}$.}  The norm of $y$ is $3(y,y)=\frac32$, so the weights of the sector $\Delta(y)G_{2,3}$ lie in $\frac34+\frac12\Z$, and $\nu$ does not have type $0$ for it.  We repair this as in \cand{372}.  Let $\zeta=e^{2\pi iu_{(0)}}$, where $u$ is half the coroot of $\mathfrak{sl}_2$, so that $(u,\alpha)=1$ for the root $\alpha$ of $\mathfrak{sl}_2$.  It acts trivially on $A_{1,1}$ and by $-1$ on the module $L(1)$.  Put
+\[
+  \tau=\zeta\times\nu=e^{2\pi i(u+y)_{(0)}},\qquad G=\langle g,\tau\rangle\cong S_3 .
+\]
+(This $\tau$ is not the variable of the characters.)  The norm of $u+y$ is $(u,u)+3(y,y)=\frac12+\frac32=2$, so $\tau$ has type $0$ for the sector $\Delta(u+y)U=L(1)\otimes\Delta(y)G_{2,3}$.  On $U$ itself $\tau$ acts in the same way as $1\times\nu$.  What has changed is the sector: its first factor is now $L(1)$ instead of $L(0)$.
+
+\paragraph{The conditions of Theorem~\ref{thm:innerorb}.}
+\begin{itemize}
+\item[(i)] The datum of $G_{2,3}$ has no non-trivial invertible object.  So every $a\in S_3$, acting on $G_{2,3}$, has a unique sector $D'_a$, and these satisfy (i) by Lemma~\ref{lem:sectors}.  The lemma does not apply to $U$ itself: $L(1)\otimes L(0)$ is a simple current of $U$, so each element has two sectors, and we must choose one.  On $U$ we take
+  \[
+    D_a=L(0)\otimes D'_a\ \text{ for $a$ of order $1$ or $3$},\qquad D_a=L(1)\otimes D'_a\ \text{ for $a$ of order $2$}.
+  \]
+  They satisfy (i) because $L(1)\boxtimes L(1)=L(0)$.
+\item[(ii)] For $a=\tau$ the sector $D_\tau$ is $\Delta(u+y)U$, and we computed that $\tau$ has type $0$ for it.  The other elements of order $2$ are conjugate to $\tau$, and $g$ has type $0$ as well.
+\item[(iii)] $H^3(S_3,\C^\times)\cong\Z_6$, and it restricts injectively to the subgroups $\langle g\rangle$ and $\langle\tau\rangle$, which are Sylow subgroups \cite[Ch.~III, \S10]{Brown:1982}.
+\end{itemize}
+So $U/\!/S_3$ is a strongly rational vertex operator algebra on the datum of $U$.  Since $H^2(S_3,\C^\times)=0$, there is only one choice in part (c) of the theorem.  The group is not abelian, so part (d) does not apply.  Proposition~\ref{prop:unit380} in Section~\ref{sec:identstatus} proves that the algebra and its modules are unitary.
+
+\paragraph{The vacuum character.}  It can be expressed through the two cyclic orbifolds $N_g=U/\!/\langle g\rangle$ and $N_\tau=U/\!/\langle\tau\rangle$, with the sectors $D_a$ just chosen.  The first is $A_{1,1}\otimes\widetilde U$ (\cand{375}), and the second is the algebra of \cand{372} in Table~\ref{tab:cyclicinner}.  Here $\chi(W)$ denotes the series in $q$ of the graded dimensions of a space $W$, without the factor $q^{-c/24}$.  The claim is
+\begin{equation}\label{eq:s3character}
+  \chi\bigl(U/\!/S_3\bigr)=\chi(N_\tau)+\tfrac12\bigl(\chi(N_g)-\chi(U)\bigr) .
+\end{equation}
+\emph{Subgroups.}  Let $H$ be $\langle g\rangle$ or $\langle\tau\rangle$.  The part of $\bigoplus_{a\in H}D_a$ fixed by $H$, with the product and the action restricted from $\bigoplus_{a\in G}D_a$, is $U/\!/H$.  Indeed the restricted product is one of the products counted in part (c) of the theorem for $H$, because no product of two summands vanishes in a simple algebra; and there is only one, since $H^2(H,\C^\times)=0$.
+
+\emph{The three parts.}  The group $G$ permutes the summands $D_a$ by conjugation of $a$ and preserves weights, and its action on $D_1=U$ is the given one.  An invariant vector is determined by its components for one $a$ in each conjugacy class, and this component can be any vector of $D_a$ fixed by the centraliser of $a$.  So the character is a sum of three parts.
+\begin{enumerate}
+\item \emph{The untwisted part $U^G$.}  Let $p_1$, $p_{\rm sgn}$ and $p_2$ be the graded multiplicities in $U$ of the trivial, the sign and the two-dimensional representation of $S_3$.  Then
+  \[
+    \chi(U^{\langle g\rangle})=p_1+p_{\rm sgn},\qquad\chi(U^{\langle\tau\rangle})=p_1+p_2,\qquad\chi(U)=p_1+p_{\rm sgn}+2p_2 ,
+  \]
+  so $\chi(U^G)=p_1=\frac12\bigl(\chi(U^{\langle g\rangle})+2\chi(U^{\langle\tau\rangle})-\chi(U)\bigr)$.
+\item \emph{The elements of order $3$.}  The centraliser of $g$ is $\langle g\rangle$.  So this part is the $\langle g\rangle$-invariant part of $D_g$, one of the two twisted summands of $N_g$.  The involution $\tau$ inverts $g$ and exchanges the two, so each has the character $\frac12\bigl(\chi(N_g)-\chi(U^{\langle g\rangle})\bigr)$.
+\item \emph{The elements of order $2$.}  In the same way the centraliser of $\tau$ is $\langle\tau\rangle$, and the part is the twisted summand of $N_\tau$, with the character $\chi(N_\tau)-\chi(U^{\langle\tau\rangle})$.
+\end{enumerate}
+The sum of the three is \eqref{eq:s3character}.
+
+\paragraph{The result.}  Part (e) of the theorem gives $\chi(N_g)$ and $\chi(N_\tau)$.  They are computed exactly from the refined characters of $A_{1,1}$, $L(1)$ and $G_{2,3}$.  The vacuum character of $U/\!/S_3$ begins with $1+24q+211q^2$ (for the currents, $17+\frac12(31-17)=24$), and this singles out \cand{374} on the datum (Table~\ref{tab:separation}).
+
+\subsection{Proof of Theorem~\ref{thm:innerorb}}\label{sec:innerproof}
+
+\paragraph{The idea.}  We look for $U/\!/G$ among the extensions of $U^G$.  Extensions correspond to condensable algebras in the category of $U^G$-modules (Section~\ref{sec:background-extension}).  We show that this category is a product of two factors.  One factor is the category of $U$-modules.  The other depends only on the group $G$ and contains two condensable algebras.  The first gives back $U$, and the second gives $U/\!/G$.
+
+\begin{lemma}\label{lem:deltaunitary}
+Let $U$ be a VOA, and let $y$ be an element of a Cartan subalgebra of $U_1$ such that $y_{(0)}$ is self-adjoint and $e^{2\pi iy_{(0)}}$ has finite order.  Then for every simple $U$-module $M$ the twisted module $\Delta(y)M$ is unitary, with the inner product of $M$.
+\end{lemma}
+\begin{proof}
+Let $\phi$ be the antilinear involution of $U$.  A module, twisted or not, is unitary if the adjoint of each field $Y(v,z)$ is the field, at $\bar z^{-1}$, of the vector $e^{\bar zL_1}(-\bar z^{-2})^{L_0}\phi v$ (Section~\ref{sec:identstatus}).  So we have to move $\Delta(y,z)$ through this operator.  That $y_{(0)}$ is self-adjoint means $\phi(y)=-y$, so $\phi\,y_{(m)}=-y_{(m)}\,\phi$ on $U$; and $L_1y=0$ gives $[L_1,y_{(m)}]=-m\,y_{(m+1)}$.  Expanding the exponential in $\Delta(y,z)$ with these two rules gives
+\[
+  e^{\bar zL_1}(-\bar z^{-2})^{L_0}\phi\,\Delta(y,z)=\Delta(y,\bar z^{-1})\,e^{\bar zL_1}(-\bar z^{-2})^{L_0}\phi\qquad\text{on }U .
+\]
+So the invariance of the inner product of $M$ under the fields $Y(v,z)$ turns into its invariance under the fields $Y(\Delta(y,z)v,z)$ of $\Delta(y)M$, in the sense of \cite[Def.~10.8]{Gui:2024}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:innerorb}]
+\emph{Step 1: the modules of $U^G$.}  The elements $e^{2\pi iy_{(0)}}$ of $G$ preserve the inner product, because the $y_{(0)}$ are self-adjoint.  So $U^G$ is strongly rational and unitary by (I5)(a).  Its simple modules are contained in the twisted modules $\Delta(y)M$, which are unitary by Lemma~\ref{lem:deltaunitary}.  So all simple $U^G$-modules are unitary \cite[Prop.~10.9]{Gui:2024}, and $U^G$ is a VOA.  Hence the simple modules other than $U^G$ have positive lowest weights (Section~\ref{sec:background-voa}), and all quantum dimensions are positive.
+
+Let $\mathcal C$ be the category of all twisted $U$-modules, for all elements of $G$.  It is a sum $\bigoplus_{a\in G}\mathcal C_a$, with $\mathcal C_a$ the category of $a$-twisted modules, and $\mathcal C_1$ is the category of $U$-modules.  We say that the objects of $\mathcal C_a$ have \emph{degree} $a$.  Here the braiding is twisted: for $X$ of degree $a$ it is an isomorphism $X\boxtimes Y\to a(Y)\boxtimes X$, where $a(Y)$ is the image of $Y$ under the action of $a$.  With the fusion product and the action of $G$ described above, $\mathcal C$ is what is called a \emph{braided $G$-crossed category}.  The category of $U^G$-modules is its \emph{equivariantization} $\mathcal C^G$: its objects are the objects $X$ of $\mathcal C$ together with isomorphisms $b(X)\to X$, $b\in G$, that compose as the elements of $G$ do \cite{McRae:2021,DongRenXu:2017,DongNgRen:2025}.  (The fixed vectors in such an object form the corresponding $U^G$-module.)
+
+\emph{Step 2: the anomaly vanishes.}  By (i) the direct sums of the $D_a$ form a subcategory $\mathcal P$ of $\mathcal C$ that is closed under fusion and under $G$.  Its part of degree $1$ contains only multiples of $U$.  So $\mathcal P$ is the category $\mathrm{Vec}_G^\Omega$: its objects are $G$-graded vector spaces, and the associativity of its tensor product is given by the phases $\Omega$ of the anomaly.
+
+On a cyclic subgroup $C$ of order $n$ the class of $\Omega$ can be read off from the weights of the sector of a generator, as in the holomorphic case \cite{vanEkerenMoellerScheithauer:2020}.  Holomorphy is not needed for this: the part of $\mathcal P$ with degrees in $C$ is $\mathrm{Vec}_C$ with the phases $\Omega$, and the twists of its equivariantization, which are given by the weights modulo $1$ of the states of the sectors, determine the class of $\Omega$.  Explicitly, $H^3(\Z_n,\C^\times)\cong\Z_n$, and the weights of the sector of the generator lie in $\frac l{n^2}+\frac1n\Z$, where $l\in\Z/n$ is the class.  So the class vanishes if the weights lie in $\frac1n\Z$.  By (ii) this is so for every cyclic subgroup, and by (iii) the class of $\Omega$ is $0$.
+
+So $\mathcal P$ is the category $\mathrm{Vec}_G$ of $G$-graded vector spaces with the ordinary tensor product.  This identification uses a choice of isomorphisms $D_a\boxtimes D_b\to D_{ab}$, which may be changed by a class in $H^2(G,\C^\times)$; we fix one.  This is the choice in (c).  The action of $G$ on these sectors now comes from the twisted braiding $D_b\boxtimes D_a\to b(D_a)\boxtimes D_b$: it identifies $b(D_a)$ with $D_{bab^{-1}}$, and by the axioms of the crossed braiding these identifications compose as the elements of $G$ do, all associator phases being $1$.
+
+\emph{Step 3: the category splits.}  $\mathcal P^G\subset\mathcal C^G$ is a braided subcategory.  Its global dimension is $|G|^2$, because $\mathcal P$ has $|G|$ simple objects, all invertible, and equivariantization multiplies the global dimension by $|G|$.  It is modular, because the part of $\mathcal P$ of degree $1$ is trivial and every $a\in G$ occurs as a degree \cite[Prop.~4.56]{DrinfeldGelakiNikshychOstrik:2010}.  In fact it is the \emph{Drinfeld centre} $\mathcal Z(\mathrm{Vec}_G)$, a modular category that is determined by $G$ alone \cite[Prop.~4.61]{DrinfeldGelakiNikshychOstrik:2010}.  Its objects are $G$-graded vector spaces with an action of $G$ in which $b$ maps degree $a$ to degree $bab^{-1}$, and the twist on degree $a$ is given by the action of $a$.  For abelian $G$ its simple objects are the pairs $(a,\lambda)$ of an element and a character of $G$ (a homomorphism $\lambda\colon G\to\C^\times$), with twist $\lambda(a)$; all are invertible, and $(a,\lambda)\boxtimes(a',\lambda')=(aa',\lambda\lambda')$.  A modular subcategory is a tensor factor \cite{Mueger:2003}.  So
+\[
+  \mathcal C^G\simeq\mathcal Z(\mathrm{Vec}_G)\boxtimes\mathcal U ,
+\]
+where $\mathcal U$ is the centraliser of $\mathcal P^G$, that is, the subcategory of the objects that have trivial double braiding with all of $\mathcal P^G$.  Step~4 will show that it is the category of $U$-modules.
+
+An object of $\mathcal Z(\mathrm{Vec}_G)$ is a graded space $\bigoplus_aW_a$ with an action of $G$.  Under the identification of Step~2 it is the object $\bigoplus_aW_a\otimes D_a$ of $\mathcal C$, with $G$ acting on both factors, and the $U^G$-module that belongs to it is the space of fixed vectors.
+
+\emph{Step 4: two condensable algebras.}  $\mathcal Z(\mathrm{Vec}_G)$ contains two condensable algebras of dimension $|G|$.  Passing to the local modules of a condensable algebra divides the global dimension by the square of its dimension.  Here it leaves $|G|^2/|G|^2=1$.  So within $\mathcal Z(\mathrm{Vec}_G)$ each of the two algebras has only one simple local module, itself.
+\begin{itemize}
+\item \emph{The functions on $G$}, all in degree $1$, with $G$ acting by translation and with the pointwise product.  The $U^G$-module that belongs to them consists of the functions $f\colon G\to U$ with $f(a)=a\,f(1)$, and $f\mapsto f(1)$ identifies it, with its product, with $U$.  Its local modules in $\mathcal Z(\mathrm{Vec}_G)\boxtimes\mathcal U$ are $\mathcal U$, and they are also the $U$-modules.  So $\mathcal U$ is the category of $U$-modules.
+\item \emph{The group algebra} $\bigoplus_{a\in G}\C a$, with $a$ in degree $a$, with $G$ acting by conjugation and with the product of $G$.  The braiding sends $a\otimes b$ to $aba^{-1}\otimes a$, and $aba^{-1}\cdot a=ab$.  So the group algebra is commutative for the braiding although $G$ need not be abelian.
+\end{itemize}
+
+\emph{The second algebra gives the orbifold.}  It contains the unit object once.  The twist acts on a vector of degree $a$ as the element $a\in G$ does.  Here $a$ acts by conjugation, and it fixes the vector $a$.  So the twist of the algebra is trivial, its weights are integers, and those of the summands other than $U^G$ are positive.  Hence it is a simple, strongly rational vertex operator algebra of CFT type that extends $U^G$ \cite{HuangKirillovLepowsky:2015}.  As a $U^G$-module it is $(\bigoplus_{a\in G}D_a)^G$, so it is $U/\!/G$.  Its category of modules is $\mathcal U$ as well, with the same twists: for $X$ in $\mathcal U$ the modules of $U$ and of $U/\!/G$ that correspond to each other are both induced from the same $U^G$-module $X$, and induction from a module with trivial double braiding keeps the weights modulo $1$.  Both algebras contain $U^G$, whose conformal vector is that of $U$, so they have the central charge of $U$.  This proves (a) and (b).
+
+\emph{The choices.}  For (c), we find all products on $\bigoplus_aD_a$.  In $\mathrm{Vec}_G$ they are products on $\bigoplus_{a\in G}\C u_a$, and in a simple algebra no product of two summands vanishes: $u_au_{a'}=\mu(a,a')\,u_{aa'}$ with $\mu(a,a')\ne0$.  Associativity is an identity for $\mu$, which says that $\mu$ is a \emph{$2$-cocycle}, and rescaling the $u_a$ gives an isomorphic algebra and changes $\mu$ only within its class in $H^2(G,\C^\times)$.  Commutativity for the twisted braiding says that $u_au_{a'}=a(u_{a'})\,u_a$, so the product fixes the action.  Hence the choices are counted by $H^2(G,\C^\times)$, which proves (c).  Step~4 applies to every choice: the algebra $\bigoplus_a\C u_a$ contains the unit object once, it is commutative by construction, and $a$ fixes $u_a$ (put $a'=a$ in the last identity), so its twist is trivial.
+
+\emph{Step 5: unitarity for abelian $G$.}  By Step 1, $U^G$ is a VOA.  All simple objects of $\mathcal Z(\mathrm{Vec}_G)$ are invertible.  The algebra $U/\!/G$ has exactly one simple summand in each degree $a\in G$, because the algebra $\bigoplus_a\C u_a$ of the chosen product has a one-dimensional component in each degree.  This summand is a simple, hence invertible, object $(a,\lambda_a)$ of $\mathcal Z(\mathrm{Vec}_G)$.  So the summands are pairwise different simple currents of $U^G$, and they form a group isomorphic to $G$, because no product of two of them vanishes.  By (a), $U/\!/G$ is simple and of CFT type.  So it is a simple-current extension of a VOA, and Lemma~\ref{lem:extunitary} says that such an extension and all its simple modules are unitary.  (The proof of that lemma, in Section~\ref{sec:identstatus}, uses nothing from the present section.)  This proves (d).
+
+\emph{Step 6: the modules in the cyclic case.}  We find the charges, modulo $1$, on the summands of $U/\!/G$ and on the objects of $\mathcal U$, and add them.  We need two fusion products.  We keep writing $\boxtimes$ for that of twisted $U$-modules, and write $\boxtimes_{U^G}$ for that of $U^G$-modules.  A simple $U$-module $M$ corresponds to a simple object $X$ of $\mathcal U$ by $M=U\boxtimes_{U^G}X$.  Let $E_j\subset\Delta(jx)U$ be the summand of $U/\!/G$ in degree $g^j$.  The module of $U/\!/G$ that corresponds to $M$ is $(U/\!/G)\boxtimes_{U^G}X=\bigoplus_jE_j\boxtimes_{U^G}X$.  By Step 5 the $E_j$ are simple currents of $U^G$, and $E_j=E_1^{\boxtimes_{U^G}j}$.  Since $g$ fixes $x$, the current $x$ lies in $U^G$.  So $x_{(0)}$ and $\Delta(x)$ act on every $U^G$-module.  On an untwisted module the eigenvalue of $x_{(0)}$ is the charge, as on $U$.  On a twisted $U$-module we speak of eigenvalues of $x_{(0)}$, because there they differ from the charge by a shift.
+\begin{itemize}
+\item \emph{$E_1$.}  A state of charge $t$ in $U$ has in $\Delta(x)U$ a weight in $t+\frac\kappa2+\Z$, by \eqref{eq:deltaweight}.  The weights of $E_1$ are integers, so $E_1$ lies in the part with $t\in-\frac\kappa2+\Z$.  That part is $\Delta(x)$ applied to an eigenspace of $g$ in $U$.  The eigenspace is a simple $U^G$-module (I5)(a), and $\Delta(x)$, which can be undone by $\Delta(-x)$, keeps it simple.  So $E_1$ is the whole part.
+\item \emph{$E_j$.}  On the twisted module $\Delta(x)U$ the operator $x_{(0)}$ acts as $t+\kappa$.  So on $E_1$ its eigenvalues lie in $\frac\kappa2+\Z$.  Eigenvalues of $x_{(0)}$ add under fusion, so on $E_j$ they lie in $\frac{j\kappa}2+\Z$.  In $\Delta(jx)U$ the operator $x_{(0)}$ acts as $t+j\kappa$.  Hence $t\in\frac{j\kappa}2-j\kappa+\Z=-\frac{j\kappa}2+\Z$ on $E_j$.
+\item \emph{$X$.}  The charges of the states of $U^G$ are integers.  So the charge $t$ is constant modulo $1$ on the simple $U^G$-module $X$, and we must show that it is an integer.  Let $E'=\Delta(x)(U^G)$, the part of $\Delta(x)U$ with $t\in\Z$.  By \eqref{eq:deltaweight} its weights lie in $\frac\kappa2+\Z$.  Now $E'$ is a $U^G$-submodule of the sector $D_g=\Delta(x)U$, so it belongs to $\mathcal P^G$.  Its degree is $g$, and for a cyclic group all simple objects of $\mathcal P^G$ are invertible, so $E'$ is a simple current.  Li's compatibility with fusion, now applied to the algebra $U^G$, gives $E'\boxtimes_{U^G}X\cong\Delta(x)X$, whose weights are those of $X$ shifted by
+  $t+\frac\kappa2$.  So the monodromy charge of $X$ with respect to $E'$ is $\frac\kappa2+h_X-(h_X+t+\frac\kappa2)=-t$ modulo $1$, with $h_X$ the lowest weight of $X$.  But $X$ lies in $\mathcal U$, so it has trivial double braiding with $E'$, that is, this charge is $0$.  Hence $t\in\Z$.
+\end{itemize}
+It remains to put the two together.  The module $E_j\boxtimes_{U^G}X$ is the summand of $(U/\!/G)\boxtimes_{U^G}X$ in degree $g^j$.  So it lies in the fusion product of twisted modules $D_{g^j}\boxtimes M=\Delta(jx)M$.  By the two bullets on $E_j$ and $X$, and since $x_{(0)}$ on $\Delta(jx)M$ acts as $t+j\kappa$, its states have charge $t$ in $-\frac{j\kappa}2+\Z$.  It fills this whole part, by the argument used for $E_1$: the states of $M$ with charges in one class modulo $1$ form an eigenspace of $g$ on $M$, which is a simple $U^G$-module (I5)(a), and $\Delta(jx)$ keeps it simple.  This is \eqref{eq:orbmodules}.
+\end{proof}
+
+\paragraph{What has been achieved.}  $16$ candidates are identified, \cand{217} and \cand{336} with Hypothesis~\ref{hyp:atlas} and the others without: for the groups that we need, an orbifold by inner automorphisms exists as soon as the sectors multiply like the group and have the right weights, and it has the category of the original algebra.  The next section turns to commutants in holomorphic algebras.

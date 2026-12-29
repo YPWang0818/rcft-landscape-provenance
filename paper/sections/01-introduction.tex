@@ -1,0 +1,150 @@
+\section{The question and the answer}\label{sec:intro}
+
+A vertex operator algebra with a finite, semisimple theory of modules comes with two pieces of data.  The first is a list
+of series in $q=e^{2\pi i\tau}$, the \emph{characters} of its simple modules.  Each is a fractional power of $q$ times a power series, whose coefficients record the dimensions of the weight spaces of that module.  They converge when $\tau$ lies in the upper half-plane.  The
+second is a modular tensor category, the category formed by the modules themselves.  The two are linked.  Under the
+transformations $\tau\mapsto-1/\tau$ and $\tau\mapsto\tau+1$ of the upper half-plane, the characters turn into linear
+combinations of each other, and the coefficients of these combinations are read off from the category \cite{Zhu:1996,Huang:2008}.
+They form a pair of matrices $(S,T)$, one for each transformation, called the \emph{modular datum}.  (In $T$ one leaves out an overall factor that depends only on the central charge.)
+
+So a vertex operator algebra determines a modular datum.  This paper goes the other way:
+\begin{quote}
+\emph{Given a modular datum, which vertex operator algebras have it, and what are they?}
+\end{quote}
+We answer it for the modular data with positive dimensions and at most twelve simple objects in a published list, the Anyon Atlas \cite{AnyonAtlas}.  (The dimensions are those of the simple objects in the sense of category theory, the ratios $S_{0i}/S_{00}$ with $0$ the unit object.  For the algebras that we study they are positive, see Section~\ref{sec:background-datum}.)  A modular datum determines the central charge $c$ of the algebra only modulo $8$.  We take the smallest positive value, and treat the $542$ data with at least two simple objects for which this value is larger than $1$.  So $1<c\le8$; algebras with the same datum and central charge $c+8,c+16,\dots$ are not considered.  (With one simple object there is only one datum, and at $c=8$ only the vertex operator algebra of the lattice $E_8$ has it.)
+
+\paragraph{What the reader needs.}  We assume the definitions of a vertex operator algebra, of its modules, and of a modular tensor
+category, and basic algebra: groups, lattices, representations of $\mathfrak{sl}_2$, and the names of the simple Lie algebras.  Everything else is
+explained when it is needed.  Sections~\ref{sec:background} and~\ref{sec:building} explain the notions that are used all the time, and
+Section~\ref{sec:glance} shows the whole proof on examples; these come before the four parts of the paper and should be read first.  Each part opens with an overview, and each section with the question it answers.
+
+\paragraph{What we mean by a VOA.}  In this paper the abbreviation \emph{VOA} always means a vertex operator algebra with
+these properties: it is simple; its weights are non-negative and only multiples of the vacuum have weight $0$; it has finitely many simple modules and
+every module is a direct sum of them (it is \emph{rational}); it satisfies a finiteness condition called $C_2$-cofiniteness; it is isomorphic to its dual module; and it
+and all its simple modules carry positive-definite invariant inner products.  Section~\ref{sec:background-voa} states each property precisely
+and says what it is good for.  We write ``vertex operator algebra'' in full when some of these properties are not known or not needed.
+
+\subsection{The answer}\label{sec:intro-results}
+
+\paragraph{Candidates.}  The unknown algebras are approached through their characters.  We say that a VOA is \emph{on} a datum if it has this modular datum and the central charge $c$ chosen above.  For each of the $542$ data we list all vectors of
+series, one series for each simple object, that satisfy some necessary conditions for the characters of a VOA on the datum.  Their leading powers of $q$ are those that the datum and $c$ allow, and the series of the unit object starts with the coefficient $1$; they obey the transformation law; their coefficients are non-negative integers; and some Lie algebra passes numerical tests against them (Section~\ref{sec:cand-currents}), because in a VOA the states of weight one form a Lie algebra that acts on all weight spaces.  Vectors that differ only by a relabelling of the simple objects count once.  Four of these vectors are removed at once by separate arguments (Section~\ref{sec:fourmore}).  Each of the others is called a \emph{candidate} on the datum.  There are $608$ candidates, on $435$ of the data.
+
+\paragraph{Names and numbers.}  Each candidate has a number, given in Appendix~\ref{app:candidates}.  An algebra is written as its name followed by the number
+of its candidate, as in \voa{2}.  The name is a formula for the construction; Section~\ref{sec:names} explains how to read
+it, and Appendix~\ref{app:identifications} gives the details.  An excluded candidate has only a number.  Modular data are quoted by their identifier in the Atlas, as in \texttt{B02-00003}.
+
+\paragraph{Three possible verdicts.}  A candidate is \emph{excluded} if we prove that no VOA on its datum has these characters, however its simple modules are labelled.  It is \emph{identified} if a VOA that has them is known, possibly under one of the hypotheses below; in all cases but one we construct it here.  It is \emph{classified} if, in addition, we determine all VOAs that have them, up to isomorphism.
+
+\paragraph{Standard and exotic.}  For $574$ candidates the algebra is assembled from three basic families: affine algebras, built from a simple Lie algebra; lattice algebras, built from a lattice; and Virasoro algebras, generated by the conformal vector alone.  The operations are the tensor product, the passage to a larger algebra (an \emph{extension}), to the states that commute with a given subalgebra (its \emph{commutant}), and to the fixed points of a finite group, which can sometimes be extended again (to an \emph{orbifold}).  Section~\ref{sec:building} explains them.  We call these candidates and constructions \emph{standard}.  For
+twelve others we know no such construction, and we call them \emph{exotic}.  Their module categories are not known to come from Lie algebras or finite groups.  We find eleven of
+the algebras as explicit subalgebras of lattice vertex operator algebras.  The twelfth, \voa{366}, is
+due to other authors.
+
+\paragraph{Five hypotheses.}  Some of our results use statements that we do not prove.  Each is stated precisely where it is first needed.  In short they say:
+\begin{itemize}
+\item \emph{The list of modular data is complete} (Hypothesis~\ref{hyp:atlas}).  With it we recognise the modular datum of a constructed algebra when we can neither compute its full matrix $S$ nor derive its category from algebras whose matrices we can compute.
+\item \emph{Certain commutants are $C_2$-cofinite} (Hypothesis~\ref{hyp:commutant}).  Such a commutant is then rational by a theorem of McRae \cite{McRae:2021rat}.
+\item \emph{One particular modular datum determines its category} up to equivalence (Hypothesis~\ref{hyp:mtc}).  Only the uniqueness of \voa{217} needs it.
+\item \emph{The modules of nine exotic algebras are unitary}, that is, they carry positive-definite invariant inner products (Hypothesis~\ref{hyp:ex-unitary}).  For the other three this is proved.
+\item \emph{A randomised computation is correct} (Hypothesis~\ref{hyp:ex359}).  Only two exotic algebras need it.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Consider the $542$ modular data of the Anyon Atlas that have positive dimensions, $2$ to $12$ simple objects and $1<c\le8$, each together with this value of $c$.
+\begin{enumerate}
+\item[(a)] \emph{The list.}  The characters of a VOA on one of these data are, up to a relabelling of its simple modules, one of the candidates on that datum, of which there are $596$ in all.  In particular, there is no VOA with this value of $c$ on any of the $107$ data without a candidate.
+\item[(b)] \emph{Exclusion.}  For the $10$ candidates of Table~\ref{tab:excluded} there is no VOA on the datum with these characters.
+\item[(c)] \emph{Existence.}  Each of the other $586$ candidates is the vector of characters of at least one VOA on its datum, under the hypotheses that Table~\ref{tab:intro-hyp} counts and that Appendix~\ref{app:identifications} and Table~\ref{tab:exotic} list for each candidate.
+\item[(d)] \emph{Classification.}  Leave out Nos.~\nr{398}, \nr{487} and the twelve exotic candidates, for which we do not prove uniqueness.  Of the remaining $572$ of the $586$ candidates, $570$ belong to exactly one VOA on their datum up to isomorphism, and Nos.~\nr{364} and~\nr{550} to exactly two.  The existence of these VOAs is subject to the hypotheses in (c); the second VOA of Nos.~\nr{364} and~\nr{550} uses Hypothesis~\ref{hyp:commutant}.  That there are no others is proved without a hypothesis for $562$ of the $572$.  It uses Hypothesis~\ref{hyp:mtc} for \cand{217} and Hypothesis~\ref{hyp:commutant} for Nos.~\nr{135}, \nr{198}, \nr{306}, \nr{309}, \nr{328}, \nr{368}, \nr{369}, \nr{454} and~\nr{579}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r l l@{}}\toprule
+candidates & hypotheses used for the existence of a VOA & which candidates \\\midrule
+$467$ & none & standard constructions \\
+$95$ & \ref{hyp:atlas} (list of modular data) & standard constructions \\
+$11$ & \ref{hyp:commutant} (commutants) & standard constructions \\
+$1$ & \ref{hyp:atlas} and~\ref{hyp:commutant} & \cand{570} \\\midrule
+$8$ & \ref{hyp:atlas} and~\ref{hyp:ex-unitary} (unitary modules) & Nos.~\nr{163}, \nr{269}, \nr{297}, \nr{298}, \nr{333}, \nr{399}, \nr{400}, \nr{401} \\
+$1$ & \ref{hyp:atlas} & \cand{341} \\
+$1$ & \ref{hyp:atlas} and~\ref{hyp:ex359} (randomised computation) & \cand{359} \\
+$1$ & \ref{hyp:atlas}, \ref{hyp:commutant} and~\ref{hyp:ex359} & \cand{360} \\
+$1$ & \ref{hyp:ex-unitary}; taken from preprints of other authors & \cand{366} \\\bottomrule
+\end{tabular}
+\caption{The hypotheses in part (c) of Theorem~\ref{thm:main}.  The candidates below the line are the exotic ones.}\label{tab:intro-hyp}
+\end{table}
+
+\paragraph{How to read the theorem.}  Parts (a) and (b) use no hypothesis; they are proved in Part~\ref{part:exclusions}.  Part (c) is proved in Part~\ref{part:identifications} for $574$ candidates and in Part~\ref{part:exotic} for the exotic ones, and part (d) in Part~\ref{part:classification}.  The theorem speaks about a given list of data.  If this list is complete (Hypothesis~\ref{hyp:atlas}), the theorem covers every VOA with $2$ to $12$ simple modules and central charge $1<c\le8$.  Results that we take from preprints are not counted as hypotheses; Section~\ref{sec:intro-rests} lists them.
+
+\paragraph{What remains open.}  For $14$ candidates we do not know whether our list of VOAs is complete.  For Nos.~\nr{398} and~\nr{487} we know at least one VOA but cannot show that our list is complete.  For the twelve exotic candidates we establish existence only; for \cand{366}, preprints give at least two VOAs.  Table~\ref{tab:intro-status} shows all numbers together.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l r l@{}}\toprule
+ & number & where \\\midrule
+data of the Atlas with positive dimensions, at most $12$ simple objects & $614$ & Section~\ref{sec:candidates} \\
+\quad settled by the literature (one simple object, or $c\le1$) & $72$ & Section~\ref{sec:candidates} \\
+\quad treated here ($2$ to $12$ simple objects, $1<c\le8$) & $542$ & \\
+\qquad of which have no candidate, hence no VOA with this $c$ & $107$ & Section~\ref{sec:candidates} \\\midrule
+candidates, on the other $435$ data & $596$ & Appendix~\ref{app:candidates} \\
+\quad excluded & $10$ & Section~\ref{sec:exclusions} \\
+\quad identified by standard constructions & $574$ & Part~\ref{part:identifications} \\
+\qquad classified: exactly one VOA & $570$ & Part~\ref{part:classification} \\
+\qquad classified: exactly two VOAs & $2$ & Section~\ref{sec:cltwo} \\
+\qquad identified, not classified & $2$ & Section~\ref{sec:clopen} \\
+\quad no standard construction known (\emph{exotic}) & $12$ & Part~\ref{part:exotic} \\
+\qquad identified by a new construction & $11$ & Sections~\ref{sec:ex297}--\ref{sec:ex360} \\
+\qquad identified by preprints of other authors & $1$ & Part~\ref{part:exotic} \\\bottomrule
+\end{tabular}
+\caption{The result in numbers.  Table~\ref{tab:intro-hyp} counts the hypotheses under which the VOAs exist.}\label{tab:intro-status}
+\end{table}
+
+\subsection{The strategy}\label{sec:intro-how}
+
+The proof answers four questions in turn, and each is the subject of one part of the paper.
+
+\paragraph{Which characters are possible?  (Part~\ref{part:exclusions}, Sections~\ref{sec:candidates}--\ref{sec:exclusions}.)}  The transformation law under $\tau\mapsto-1/\tau$ is so restrictive that a vector of
+characters is determined by a handful of its coefficients.  The others are linear functions of these few, and the condition that all of them are non-negative integers leaves a finite list for each
+modular datum.  The list is shortened by looking at the states of weight one, which form a Lie algebra; only a few Lie algebras fit the
+characters, and the tests of a companion paper \cite{CompanionBootstrap}, which we have implemented independently, remove twelve more vectors (Section~\ref{sec:stageb}).  This leaves the $596$ candidates, each with a short list of possible Lie algebras.  For $10$ candidates we then rule out every
+Lie algebra on the list, so these candidates have no VOA.  The same arguments also refute the twelve vectors that the tests of the companion paper remove, an independent check of those tests.
+
+\paragraph{Is there an algebra with these characters?  (Part~\ref{part:identifications}, Sections~\ref{sec:identmethods}--\ref{sec:identstatus}.)}  For the $574$ standard candidates we write down an algebra, family by family.  We then prove that its characters
+are those of the candidate.  Because characters are determined by few coefficients, this takes only a finite comparison.  At the end we show that the modules carry positive-definite inner products.
+
+\paragraph{Is it the only one?  (Part~\ref{part:classification}, Sections~\ref{sec:classification}--\ref{sec:clresult}.)}  Different VOAs can have the same characters.  Starting from the characters and
+the modular datum alone, we derive properties that any VOA $V$ with these characters must have, until only finitely many possibilities are left, and we enumerate
+those.  There are six methods.  Each candidate is counted once.
+\begin{itemize}
+\item \emph{The currents} ($387$ candidates).  The states of weight one are called currents.  Here they generate, in some cases together with a Virasoro algebra of central charge less than $1$, a subalgebra with the same conformal vector as $V$.  This subalgebra is known, $V$ is an extension of it, and the few possible extensions can be compared.
+\item \emph{Lattices} ($33$ candidates).  The modular datum itself shows that $V$ is a lattice algebra, or the fixed points of an involution of one.
+\item \emph{Gluing} ($102$ candidates, among them the two with two VOAs).  Here the currents generate too small a subalgebra.  Suppose we know a VOA $W$ whose module category is that of $V$ with the braiding reversed; its modular datum is then the complex conjugate of the given one.  The \emph{gluing principle} says that $V$ and
+$W$ fit together into a larger VOA whose only simple module is itself.  Such large algebras are classified for small
+central charge, and $V$ can be recovered inside them as the commutant of $W$.
+\item \emph{Reduction} ($33$ candidates).  From $V$ one builds a larger or a smaller VOA that is already classified, and from which $V$ can be recovered.
+\item \emph{Undoing an orbifold} ($3$ candidates).  The same is done with an algebra that neither contains $V$ nor lies in it: one takes the fixed points of a finite group acting on $V$ and extends them in a different way.
+\item \emph{The structure of $V$} ($14$ candidates).  We determine directly how $V$, or a part of it, lies in a known VOA, in most cases by solving polynomial equations for a few of its vectors.
+\end{itemize}
+
+\paragraph{What about the exotic candidates?  (Part~\ref{part:exotic}, from Section~\ref{sec:ex-methods} on.)}  Here the category tells us where to look.  In most cases it predicts that the
+unknown algebra sits inside a particular lattice vertex operator algebra.  We find it there by solving equations for its states of weight two.  For the eleven algebras constructed here we then have to establish what general theorems give in most standard cases: that the algebra has finitely many simple modules and that every module is a sum of them.
+
+\subsection{Computations and preprints}\label{sec:intro-rests}
+
+\paragraph{Computations.}  Many steps are done by computer.  Unless we say otherwise, a computation is exact (with integers, rational numbers, elements of a number field or
+of a finite field) or uses \emph{ball arithmetic}, in which every number comes with a rigorous bound on its error.  (A few bounds in Part~\ref{part:exotic} are evaluated in ordinary floating-point arithmetic, with a proved bound for the rounding errors.)  One computation is not rigorous in this sense.  For the exotic
+algebras of Nos.~\nr{359} and~\nr{360}, the kernels of some large matrices are computed by a randomised method that errs with small probability.  Hence Hypothesis~\ref{hyp:ex359}.
+
+\paragraph{Preprints.}  Some cited theorems are not yet published.  The criterion of Dong, Jiao and Xu \cite{DongJiaoXu:2026} for a vertex operator algebra to be rational is used for most exotic
+algebras.  A theorem of McRae \cite{McRae:2026rigidity} is used for \voa{298}; its main proof is described there as generated by an AI system and checked by the author.  The
+classification of modular data \cite{NgRowellWen:2023,AnyonAtlas} is the source of our list and of Hypothesis~\ref{hyp:atlas}.  The classification of VOAs with $c=1$
+\cite{GannonRayhaun:2026,CarpiGaudioGiorgetti:2026} settles $28$ of the $72$ data that we set aside.  The algebras of
+\cand{366} are taken from \cite{Huang:Haagerup,Jiao:Haagerup,Arhancet:Haagerup}.  A classification of the categories with the fusion rules of the affine algebras of type $G_2$ \cite{MartirosyanWenzl:2025} is used to show that some
+data determine their category (Theorem~\ref{thm:category}), and one reference for the gluing principle, \cite{MoellerRayhaun:genus}, is a preprint.
+
+\subsection{Related work}\label{sec:intro-outline}
+
+For $c<1$ the VOAs are classified \cite{DongLin:2015,KawahigashiLongo:2004}.  The VOAs with
+a single simple module are classified for $c=8$ and $16$ \cite{DongMason:holomorphic}, and for $c=24$ when there are states of weight one
+\cite{Schellekens:1993,vanEkerenMoellerScheithauer:2020,vanEkerenLamMoellerShimakura:2021}.  Listing characters with few components by their modular behaviour goes back to
+\cite{MathurMukhiSen:1988}; the classification of algebras with two simple modules \cite{MukhiRayhaun:2023} is the closest predecessor of this paper.

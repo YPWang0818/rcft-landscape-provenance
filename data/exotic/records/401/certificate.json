@@ -1,0 +1,294 @@
+{
+ "source": "computed",
+ "bits": 62,
+ "wmax": 4,
+ "runs": [
+  {
+   "p": 4611686018427387847,
+   "ideal": [
+    1309334561089365911
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 408.6,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387847,
+   "ideal": [
+    3302351457338021936
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 408.6,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387817,
+   "ideal": [
+    2362287143881873140
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 347.2,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387817,
+   "ideal": [
+    2249398874545514677
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 347.2,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387787,
+   "ideal": [
+    2830162723018213924
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 367.5,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387787,
+   "ideal": [
+    1781523295409173863
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 367.5,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387751,
+   "ideal": [
+    723973231799760436
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 748.5,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387751,
+   "ideal": [
+    3887712786627627315
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 748.5,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387733,
+   "ideal": [
+    1580682766226828447
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 788.2,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387733,
+   "ideal": [
+    3031003252200559286
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 788.2,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    3509536985543186417
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 856.0,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "ideal": [
+    1102149032884201292
+   ],
+   "rank_W": [
+    1,
+    3,
+    123,
+    959,
+    5998
+   ],
+   "checked": 1296,
+   "failures": 0,
+   "seconds": 856.0,
+   "Y_orbit": true,
+   "y1_top_failures": 0,
+   "Y0Y_dim": 953,
+   "Y0Y_hw_total": 73,
+   "Y0Y_orbits_span": true,
+   "s2_checked_blocks": 509,
+   "s2_failures": 0
+  }
+ ],
+ "primes": [
+  4611686018427387709,
+  4611686018427387733,
+  4611686018427387751,
+  4611686018427387787,
+  4611686018427387817,
+  4611686018427387847
+ ],
+ "log10_product": 111.983158387001,
+ "comment": "Run of this repository with 62-bit primes (6 primes splitting in Q(sqrt -3), both ideals of each): ranks of W_w (w <= 4), the closure of x_(0), x_(1) (x in s), y_(1), y_(2), y_(3) (highest-weight vectors y of Y), omega_(2); Y and Y_(0) Y spanned by the f_(0)-orbits of their highest-weight vectors (10 and 73); s_(2) W_4 in W_4 (s the 73). checked = the number of (letter, mode, source weight) with a non-zero image, the same at every ideal; s2_checked_blocks = the blocks of W_4 on which s_(2) was applied.",
+ "code_commit": "pre-release"
+}

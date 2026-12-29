@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+
+\usepackage{hyperref}
+\hypersetup{bookmarksnumbered, unicode, colorlinks,
+  citecolor=[rgb]{.6,0,.4}, urlcolor=[rgb]{0,0,.8}, linkcolor=[rgb]{0,.45,0}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Notation of the paper.
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+% a candidate character vector, by its number in the table of Appendix A
+\DeclareRobustCommand{\cand}[1]{\hyperlink{cand:#1}{No.~#1}}
+% the number only, for lists: Nos.~\nr{1}, \nr{2} and~\nr{3}
+\DeclareRobustCommand{\nr}[1]{\hyperlink{cand:#1}{#1}}
+% a range of consecutive candidates
+\DeclareRobustCommand{\cands}[2]{Nos.~\hyperlink{cand:#1}{#1}--\hyperlink{cand:#2}{#2}}
+% the vertex operator algebra identified with a candidate: its name and its number, "name (No. n)"; \voaname: the name only
+\input{voa-names}
+\DeclareRobustCommand{\voaname}[1]{\ifcsname voaname@#1\endcsname$\csname voaname@#1\endcsname$\else\PackageError{paper}{no name for candidate #1}{}\fi}
+\DeclareRobustCommand{\voa}[1]{\voaname{#1}~(\cand{#1})}
+% a modular datum: Atlas identifier, with the Atlas name in parentheses when there is one
+\newcommand{\datum}[2]{\texttt{#1}~($#2$)}
+\newcommand{\vect}[2]{\texttt{#1}/\allowbreak$(#2)$}  % a vector without a number: its datum and its principal coordinates
+\newcommand{\Com}{\operatorname{Com}}
+\newcommand{\Weyl}{\mathcal W}
+\DeclareMathOperator{\Ex}{Ex}
+% CERTPENDING: a statement the draft treats as certified while its certificate is still being computed (remove the
+% marker, and add the certificate's description, once it is done; grep -rn certpending main.tex sections)
+\newcommand{\certpending}{\textsuperscript{\textcolor{red}{[cert.\ pending]}}}
+\setlength{\emergencystretch}{3em}
+
+\title{Classification of VOA for rank $\le 12$ and $1 < c \le 8$}
+\author{\todo{authors}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask which vertex operator algebras have a given modular datum, and answer the question for the modular data of unitary modular tensor categories with at most twelve simple objects, at
+central charge $1<c\le8$.  Of these $542$ data, $107$ carry no algebra.  On the others there are $608$ vectors of characters that pass the necessary conditions we test.  We prove that $22$ of them belong to no algebra and construct an algebra for each of the
+remaining $586$; one of these constructions is due to other authors.  For $572$ of these we determine all algebras: $570$ have exactly one and two have exactly two.  Twelve of the constructed algebras are exotic: they are not obtained from affine, lattice and
+Virasoro algebras by the standard constructions.  The proofs are computer-assisted, with exact or rigorously bounded arithmetic.  The exclusions use no unproved hypothesis, and neither do more than two thirds of the constructions.  Most of the others assume that the published list of modular data is complete, and two depend on a randomised computation; every result states the hypotheses it uses.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/01-introduction}
+
+\input{sections/02-voas-and-modular-data}
+
+\input{sections/03-building-voas}
+
+\input{sections/04-proof-at-a-glance}
+
+\part{Which characters are possible?}\label{part:exclusions}
+
+\input{sections/part1-intro}
+
+\input{sections/05-candidates}
+
+\input{sections/06-exclusions}
+
+\part{Constructing the algebras}\label{part:identifications}
+
+\input{sections/part2-intro}
+
+\input{sections/07-identification-methods}
+
+\input{sections/08-theorems-used}
+
+\input{sections/09-standard-constructions}
+
+\input{sections/10-lattice-orbifolds}
+
+\input{sections/11-inner-orbifolds}
+
+\input{sections/12-commutants}
+
+\input{sections/13-special-constructions}
+
+\input{sections/14-unitarity}
+
+\part{Are they the only ones?}\label{part:classification}
+
+\input{sections/15-classification}
+
+\input{sections/16-current-algebra}
+
+\input{sections/17-lattices}
+
+\input{sections/18-gluing-principle}
+
+\input{sections/19-gluing-classification}
+
+\input{sections/20-gluing-24}
+
+\input{sections/21-reduction}
+
+\input{sections/22-structure}
+
+\input{sections/23-classification-status}
+
+\part{The exotic candidates}\label{part:exotic}
+
+\input{sections/part4-intro}
+
+\input{sections/24-exotic-overview}
+
+\input{sections/25-ambient-lattice}
+
+\input{sections/26-exact-construction}
+
+\input{sections/27-strong-generation}
+
+\input{sections/28-c2-cofiniteness}
+
+\input{sections/29-rationality}
+
+\input{sections/30-modules-characters}
+
+\input{sections/31-no297}
+
+\input{sections/32-no401}
+
+\input{sections/33-no163}
+
+\input{sections/34-no399}
+
+\input{sections/35-no400}
+
+\input{sections/36-no269}
+
+\input{sections/37-no333}
+
+\input{sections/38-no298}
+
+\input{sections/39-no341}
+
+\input{sections/40-two-algebras}
+
+\input{sections/41-no359}
+
+\input{sections/42-no360}
+
+\appendix
+
+\input{sections/A-candidates}
+
+\input{sections/B-identifications}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

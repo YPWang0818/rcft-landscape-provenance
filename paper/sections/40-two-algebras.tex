@@ -1,0 +1,246 @@
+\section{Two algebras that are each other's commutants}\label{sec:ex-pair}
+
+Two exotic candidates are left, \cand{359} and \cand{360}.  Both have $c=8$, and their modular data are complex conjugates of each other.  Where can one look for the algebras?  Not inside a lattice algebra of central charge $8$: the two categories are completely anisotropic (Section~\ref{sec:ex-cat-data}), so Theorem~\ref{thm:ex-ambient} gives no ambient lattice.  The gluing principle suggests another place: a holomorphic VOA of central charge $16$, in which the two algebras are each other's commutants.
+
+This section constructs such a pair of commuting subalgebras $U$ and $P$ in
+\[
+  H=V_{E_8}\otimes V_{E_8} .
+\]
+Section~\ref{sec:ex359} proves that $P$ realises \cand{359}, and Section~\ref{sec:ex360} deduces what this says about $U$ and \cand{360}.  The present section uses no hypothesis.
+
+\paragraph{The two candidates.}  Table~\ref{tab:ex360-pair} compares them.  Both have twelve simple modules, all self-dual.  The quantum dimensions lie in $\Q(\cos\frac{2\pi}7)$, and the spins have denominators $7$ and $9$.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l l l l@{}}\toprule
+candidate & datum & currents & first dimensions & lowest weights other than $0$ & algebra \\\midrule
+\cand{359} & \texttt{B12-00057} & $A_{3,1}\oplus\mathfrak u(1)$ & $1,16,89,640,3549$ & $\frac29,\frac27,\frac37,\frac59,\frac47,\frac57,\frac67,\frac89,1,1,\frac87$ & $P$ \\[2pt]
+\cand{360} & \texttt{B12-00061} & $B_{4,1}\oplus\mathfrak u(1)$ & $1,37,284,1780,8358$ & $\frac19,\frac27,\frac37,\frac49,\frac47,\frac57,\frac79,\frac67,1,1,\frac87$ & $U$ \\\bottomrule
+\end{tabular}
+\caption{The two candidates, both with $c=8$ and rank $12$.  The first dimensions are those of weight $0$ to $4$.}\label{tab:ex360-pair}
+\end{table}
+
+\paragraph{The definition.}  We construct explicit vectors of $H$, of weight one and two, and let $U^\circ$ be the subalgebra that they generate.  Then we put
+\begin{equation}\label{eq:ex360-UP}
+  P=\Com(U^\circ,H),\qquad U=\Com(P,H)\supseteq U^\circ .
+\end{equation}
+By Lemma~\ref{lem:ex-double}, $P=\Com(U,H)$ as well, so $U$ and $P$ are each other's commutants.  We cannot take $U^\circ$ itself for \cand{360}: it is too small (Section~\ref{sec:ex360-dims}).  In the names of both algebras (Section~\ref{sec:names}), $V_{E_8}^{\otimes2}\langle B_{4,1}\otimes V_{\sqrt{12}\Z}\rangle$ stands for $U^\circ$.
+
+\paragraph{Plan.}  Section~\ref{sec:ex360-contain} asks where in $H$ to look (step (1) of Section~\ref{sec:ex-roadmap}).  Section~\ref{sec:ex360-construction} constructs $U^\circ$ (step (2)); only one pair of vectors $\Psi_\pm$ is unknown.  Section~\ref{sec:ex360-unitary} finds a unitary structure of $H$ that preserves $U^\circ$, $P$ and $U$.  Section~\ref{sec:ex360-dims} bounds the first dimensions from below, and Section~\ref{sec:ex360-lattices} splits off lattice algebras.
+
+\subsection{Where to look: what the characters predict}\label{sec:ex360-contain}
+
+\noindent Let $V$ be a hypothetical VOA with the characters of \cand{360}.  Its characters suggest the equations of the next subsection; no proof depends on them.
+
+\paragraph{The currents and their charges.}  The only current algebra left for \cand{360} is $B_{4,1}\oplus\mathfrak u(1)$ (Section~\ref{sec:cand-currents}).  Let $J\in V_1$ span the centre.  We scale it so that $J_{(1)}J=12\cdot\mathbf1$, because then the charges that we find are integers.  The characters determine all second and fourth moments of $J$, the sums of the squares and of the fourth powers of its charges on the space of a given weight in a given module (Sections~\ref{sec:cand-currents} and~\ref{sec:fourth}).  For example, the space of primary vectors of weight $2$ in $V$, of dimension $284-37-1=246$, has the second moment $752$ and the fourth moment $24128$.  These are the moments of $18$, $2$ and $18$ states of charge $\pm2$, $\pm4$ and $\pm6$ (each number counts both signs), and charge $0$ otherwise:
+\[
+  18\cdot4+2\cdot16+18\cdot36=752,\qquad 18\cdot16+2\cdot256+18\cdot1296=24128 .
+\]
+
+\paragraph{The lattice in the direction of $J$.}  A state of charge $t$ has the momentum $\frac t{12}J$ on the line of $J$, of norm $\frac{t^2}{12}$.  Charge $1$ occurs in the modules.  The simplest explanation is that $V$ contains a lattice algebra $V_{\Z\beta}$ with $|\beta|^2=12$ and $J=\beta(-1)\mathbf 1$, whose modules have the momenta $\frac t{12}\beta$, $t\in\Z$.  (We write $|\gamma|^2=(\gamma,\gamma)$ for the norm of a lattice vector.)  Then charge $\pm6$ means momentum $\pm\frac\beta2$.  Since $18=2\cdot9$, we guess that these $18$ states are $\mathbf9\otimes e^{\pm\beta/2}$: the vector representation $\mathbf 9$ of $\mathfrak{so}_9$, of weight $\frac12$, times the lattice states $e^{\pm\beta/2}$ of weight $\frac32$.
+
+\paragraph{What is left after the currents.}  The residue test of Section~\ref{sec:residue} for $B_{4,1}\otimes V_{\Z\beta}$, in double precision, supports this: it leaves one possibility, in which $V$ contains the extension of this subalgebra by the simple current $L(\mathbf9)\otimes V_{\beta/2+\Z\beta}$.  Here $L(\mathbf9)$ is the module of $B_{4,1}$ with lowest space $\mathbf9$.  Let $\mathsf F$ be the vertex superalgebra of one free fermion (Section~\ref{sec:ex341-c2}).  The even part of $\mathsf F^{\otimes n}$ is the affine algebra of $\mathfrak{so}_n$ at level $1$, for $n=9$ this is $B_{4,1}$, and for $n=1$ the even part is the Ising model $\mathcal M(4,3)$.  So
+\begin{equation}\label{eq:ex360-E}
+  E=\bigl(L(0)\otimes V_{\Z\beta}\bigr)\oplus\bigl(L(\mathbf9)\otimes V_{\beta/2+\Z\beta}\bigr)=\bigl(\mathsf F^{\otimes9}\otimes V_{\Z\beta/2}\bigr)^{\rm even},
+\end{equation}
+where $V_{\Z\beta/2}$ is the superalgebra of the odd lattice $\Z\frac\beta2\cong\sqrt3\Z$.  The residue test for $E$ leaves one possibility:
+\begin{equation}\label{eq:ex360-C}
+  V\supseteq E\otimes C,\qquad c_C=\tfrac52,\qquad
+  \operatorname{ch}C=1+q^2+2q^3+4q^4+6q^5+15q^6+\cdots,
+\end{equation}
+where $C$ is the commutant of $E$ in $V$ and the factor $q^{-c_C/24}$ is left out.  The algebra $C$ has no currents.  It is the unknown part of $V$.
+
+\subsection{The construction of \texorpdfstring{$U^\circ$}{U}}\label{sec:ex360-construction}
+
+\noindent We place the currents of both candidates in $H$ and then solve for the missing vectors.
+
+\paragraph{The currents of \cand{360} in $H$.}  In the first factor $\mathfrak e_8\supset\mathfrak{so}_{16}\supset\mathfrak{so}_8\oplus\mathfrak{so}_8$.  The subalgebra $D_{8,1}$ of $V_{E_8}$ is the even part of the algebra of sixteen free fermions.  They split into eight and eight, and $D_4$ and $D_4'$ are the root lattices of the two copies of $\mathfrak{so}_8$.  The weights of the vector representation of the second copy are $\pm e_1,\dots,\pm e_4$ with orthonormal vectors $e_i$, and each direction $e_i$ rotates a pair of fermions:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+fermions & $1$--$8$ & $9$ & $10$ & $11$--$16$ \\\midrule
+Cartan directions & those of $D_4$ & \multicolumn{2}{c}{$e_4$} & $e_1,e_2,e_3$ (two each) \\
+rotated by & \multicolumn{2}{c}{$\mathfrak{so}_9$} & \multicolumn{2}{c}{$\mathfrak{so}_7$} \\\bottomrule
+\end{tabular}
+\end{center}
+The $e_i$ are not in $D_4'$, but the $2e_i$ are.
+\begin{itemize}
+\item \emph{$\mathfrak{so}_9$} rotates the first nine fermions.  The even part of their algebra is $B_{4,1}$.  Its commutant in $V_{E_8}$ is $B_{3,1}$, for the $\mathfrak{so}_7$ of the remaining seven.
+\item \emph{$J$ and $\mathbf9\otimes e^{\pm\beta/2}$.}  Let $\chi_\pm$ be the two fermions of charge $\pm e_1$ among the last seven.  Their products with the first nine fermions are currents $\mathbf9\otimes\chi_\pm$ of $\mathfrak{so}_{16}$.  Let $\alpha$ be a root of the second $E_8$.  Then $\mathbf9\otimes\chi_\pm e^{\pm\alpha}$ has weight $2$ and momentum $\pm(e_1+\alpha)$ in the direction that commutes with $\mathfrak{so}_9$.  So we put
+  \[
+    \beta=2e_1+2\alpha,\qquad |\beta|^2=4+8=12,\qquad J=\beta(-1)\mathbf 1 ,
+  \]
+  and we write $e^{\pm\beta/2}$ for $\chi_\pm e^{\pm\alpha}$, a state of weight $\frac12+1=\frac32$.
+\end{itemize}
+The subalgebra of $H$ generated by $\mathfrak{so}_9$, $J$ and $\mathbf9\otimes e^{\pm\beta/2}$ is the algebra $E$ of \eqref{eq:ex360-E}.  From now on $E$ means this subalgebra.
+
+\paragraph{The currents of \cand{359} in $H$.}  They must commute with $E$.  The centraliser of $J$ in $\mathfrak{so}_7\oplus\mathfrak e_8$ is $\mathfrak{so}_5\oplus\mathfrak e_7\oplus\mathfrak u(1)^2$, and $\Com(E,H)$ contains $B_{2,1}\otimes E_{7,1}\otimes V_{\sqrt6\Z}$ with the same conformal vector, where $\sqrt6\Z$ is generated by $2e_1-\alpha$.  Inside this commutant we choose the currents of \cand{359}.  For $\mathfrak{sl}_4$ we take the subalgebra of $\mathfrak e_7$ that belongs to three consecutive simple roots of the second $E_8$, orthogonal to $\alpha$, and for the abelian current $\beta_2(-1)\mathbf 1$ with
+\[
+  \beta_2=4(e_2+e_3)+\zeta,\qquad |\beta_2|^2=84 .
+\]
+The characters of \cand{359} allow several norms of $\beta_2$, and we took $84$ (Section~\ref{sec:ex359-where}); that this choice works is shown by the solution below.  The vector $\zeta$ has norm $52$, lies in the second $E_8$, and is orthogonal to $\alpha$ and to the $\mathfrak{sl}_4$.  It is unique up to symmetries that preserve these conditions.
+
+\paragraph{The unknown.}  Besides $E$, the algebra $V$ contains states built from $C$.  Let $X$ be the part of $V$ on which $\mathfrak{so}_9$ acts trivially.  It has central charge $\frac72$ and, if $V$ lies in $H$ as above, it is contained in $\Com(B_{4,1},H)=B_{3,1}\otimes V_{E_8}$.  Counting the states of $V$ with \eqref{eq:ex360-C} and the moments in weight $\le3$, we get $\dim X_n=1,1,5,10$ for $n=0,\dots,3$.  So $J$ is the only current in $X$.  In weight two there are $J_{(-2)}\mathbf 1$, $J_{(-1)}J$, the conformal vector $\omega_C$ of $C$, and the two states of charge $\pm4$ that we counted above,
+\[
+  \Psi_\pm=e^{\pm\beta/3}\otimes\psi_\pm ,
+\]
+where $\psi_\pm$ are lowest vectors, of weight $\frac43$, of $C$-modules.  In weight three $J$ and $C$ give six states, and $\Psi_\pm$ give two each.  These are all ten, so $X_3$ has no state of charge $\pm8$.  The unknowns are $\Psi_+$ and $\Psi_-$.  The first is a vector of weight $2$ and charge $4$ in $B_{3,1}\otimes V_{E_8}$ that is annihilated by $J_{(n)}$ for all $n\ge1$.  Moreover it must commute with the currents of \cand{359}, that is, with $\mathfrak{sl}_4$ and $\beta_2(-1)\mathbf 1$, because these are to lie in $P$.  This leaves a space of dimension $28$.  The same holds for $\Psi_-$, with charge $-4$.
+
+\paragraph{The equations.}  We normalise the unknowns by $(\Psi_-)_{(3)}\Psi_+=\mathbf 1$.  Then $\omega_C$ and the conformal vector $\omega_X$ of $X$ can be expressed by $\Psi_\pm$.  Indeed $(\Psi_-)_{(1)}\Psi_+$ is the sum of a lattice part, made from the current $\frac\beta3$, and of the term of weight two in the product of $\psi_-$ and $\psi_+$.  The latter is a multiple $y\,\omega_C$, because $C$ has no other states of weight two.  To find $y$, apply the mode $L_2$ of $\omega_C$.  By the Virasoro relations it maps the product to $h\,\mathbf1$, where $h=\frac43$ is the weight of the lowest vectors $\psi_\pm$, and $y\,\omega_C$ to $\frac{y\,c_C}2\mathbf 1$ with $c_C=\frac52$.  So $y=\frac{2h}{c_C}=\frac{16}{15}$, and we put
+\[
+  \omega_C=\tfrac{15}{16}\Bigl((\Psi_-)_{(1)}\Psi_+-\tfrac12\bigl(\tfrac19\beta(-1)^2-\tfrac13\beta(-2)\bigr)\mathbf 1\Bigr),\qquad
+  \omega_X=\omega_C+\tfrac1{24}\beta(-1)^2\mathbf 1 .
+\]
+From here on these formulas define $\omega_C$ and $\omega_X$.  The equations say that $\omega_X$ is a conformal vector and that no unwanted states appear:
+\begin{align*}
+  &(\Psi_-)_{(2)}\Psi_+=-\tfrac13J &&\text{($X$ has no other currents)},\\
+  &(\Psi_+)_{(0)}\Psi_+=0,\quad(\Psi_-)_{(0)}\Psi_-=0 &&\text{($X_3$ has no state of charge $\pm8$)},\\
+  &(\omega_X)_{(1)}\Psi_\pm=2\Psi_\pm,\quad(\omega_X)_{(2)}\Psi_\pm=0 &&\text{($\Psi_\pm$ are quasi-primary of weight $2$ for $\omega_X$)},\\
+  &(\omega_X)_{(1)}\omega_X=2\omega_X,\quad(\omega_X)_{(3)}\omega_X=\tfrac74\mathbf 1 &&\text{($\omega_X$ is a Virasoro vector of central charge $\tfrac72$)}.
+\end{align*}
+
+\paragraph{The solution.}  A numerical solution with $\Psi_-=\phi(\Psi_+)$ was found, where $\phi$ is the standard involution of $H$ (Section~\ref{sec:ex-construct-unitary}).  It lies in the lattice algebra of $D_4'\oplus E_8$, where $E_8$ is the second one; this algebra contains $B_{3,1}\otimes V_{E_8}$.  It is isolated up to the automorphisms that fix $\mathfrak{so}_9$, $J$, $\mathfrak{sl}_4$ and $\beta_2$, which form a complex Lie group.  We used this group to simplify the coordinates.  Those of $\Psi_\pm$ then lie in the field
+\[
+  K=\Q(\sqrt2,\sqrt7,\sqrt{-3})
+\]
+of degree $8$, and all $360$ polynomial equations of the system, including the normalisation, are verified exactly over $K$.  This has a price: the elements of the complex group do not commute with $\phi$, so for this exact pair $\Psi_-\ne\phi(\Psi_+)$.  Section~\ref{sec:ex360-unitary} repairs this with another involution.
+
+\paragraph{The three algebras.}  Now we define
+\[
+  U^\circ=\langle\mathfrak{so}_9,\ J,\ \mathbf9\otimes e^{\pm\beta/2},\ \Psi_+,\ \Psi_-\rangle\subset H,
+\]
+and $P=\Com(U^\circ,H)$ and $U=\Com(P,H)$ as in \eqref{eq:ex360-UP}.  Let $\omega_{B_4}$ be the conformal vector of $B_{4,1}$.  The vector $\omega_U=\omega_{B_4}+\omega_X$ is a Virasoro vector of central charge $\frac92+\frac72=8$.  It is checked exactly, on all generators, that its modes act on $U^\circ$ as the weight and as the derivative, and that the operator $L_1$ of $H$ annihilates it.  So $\omega_U$ is the conformal vector of $U^\circ$.  With the conformal vector $\omega$ of $H$, that of $P$ is $\omega_P=\omega-\omega_U$, and that of $U$ is $\omega-\omega_P=\omega_U$.  Both $P$ and $U$ have central charge $8$, and $L_1\omega_P=L_1\omega_U=0$.  Their modes are written $L_n^U$ and $L_n^P$.
+
+The field $K$ has eight embeddings in $\C$, and each gives one such triple of algebras.  We fix one of them; all statements below hold for each of the eight.
+
+\paragraph{Weight one.}  The currents are determined at once.
+
+\begin{lemma}\label{lem:ex360-one}
+$U_1=U^\circ_1=\mathfrak{so}_9\oplus\C J$, of dimension $37$, and $P_1=\mathfrak{sl}_4\oplus\C\beta_2(-1)\mathbf 1$, of dimension $16$.  With their levels these are $B_{4,1}\oplus\mathfrak u(1)$ and $A_{3,1}\oplus\mathfrak u(1)$.
+\end{lemma}
+\begin{proof}
+The $37$ currents lie in $U^\circ_1\subseteq U_1$.  The $16$ currents commute with all generators of $U^\circ$ (exact), so they lie in $P_1$.  For the upper bounds, $L_0^U$ is zero on $P$, and on $U$ the operator $L_0^P=L_0-L_0^U$ is zero.  So $P_1$ and $U_1$ lie in the kernels of $L_0^U$ and of $L_0^U-1$ on $H_1$, a space of $496$ states.  The coordinates of $\omega_U$ are integral at the prime ideals above $2097097$.  Modulo each of them these kernels have the dimensions $16$ and $37$, by elimination, and these are upper bounds over $K$ (Lemma~\ref{lem:ex-modp}(b)).
+\end{proof}
+
+\subsection{A unitary structure that preserves \texorpdfstring{$U^\circ$}{U}}\label{sec:ex360-unitary}
+
+\paragraph{Why it is needed.}  With a unitary structure for which $\omega_U$ is Hermitian, the commutants $P$ and $U$ are kernels of operators $L_0$ (Lemma~\ref{lem:ex-L0}(b)).  Proposition~\ref{prop:ex-dualpair} on dual pairs needs it too.  The standard involution $\phi$ does not map $U^\circ$ to itself.  So we look for an automorphism $g$ of $H$ such that $\phi'=g\phi g^{-1}$ does.  In contrast to Lemma~\ref{lem:ex-unitary}, an element of the torus is not enough; $g$ also contains exponentials of root vectors.
+
+\begin{proposition}\label{prop:ex360-unitary}
+There is an explicit automorphism $g$ of $H$, defined below, such that $\phi'=g\phi g^{-1}$ is an antilinear involution of $H$ with $\phi'(U^\circ)=U^\circ$ and $\phi'(\omega_U)=\omega_U$, and $(H,\phi')$ is a unitary structure.  Hence $P$ and $U$ are $\phi'$-stable as well, and
+\begin{equation}\label{eq:ex360-L0}
+  P=\ker L^U_0,\qquad U=\ker L^P_0\qquad\text{on }H .
+\end{equation}
+This holds in all eight embeddings of $K$ in $\C$, and it is verified in exact arithmetic.
+\end{proposition}
+
+\paragraph{The idea.}  It is enough that $\phi'$ exchanges $\Psi_+$ and $\Psi_-$ and preserves the span of the other generators.  With the adjoint $g^*$ of $g$ for the Hermitian form of $\phi$, the first condition becomes $\Psi_-=gg^*\phi(\Psi_+)$.  Such a $g$ should exist, because the exact pair arose from one with $\Psi_-=\phi(\Psi_+)$ by an element of the complex group.  To find it we look for a positive operator that maps $\phi(\Psi_+)$ to $\Psi_-$, and take a square root.
+
+\begin{proof}
+\emph{The group.}  Let $\langle u,v\rangle=(\phi u,v)$ be the positive-definite Hermitian form that belongs to $\phi$, and let $f^*$ be the adjoint of an operator $f$.  Let $\gamma_1,\gamma_2$ be the two positive roots of $D_4'\oplus E_8$ that are orthogonal to $\beta$, to $\beta_2$ and to the $\mathfrak{sl}_4$.  They are orthogonal to each other.  Put
+\[
+  x_i^+=e^{\gamma_i}_{(0)},\qquad x_i^-=(x_i^+)^*=-e^{-\gamma_i}_{(0)}\qquad(i=1,2).
+\]
+Let $\mathcal G$ be the group generated by the exponentials $\exp(zx_i^\pm)$, $z\in\C$, and by $\exp(s_{(0)})$ with $s$ a real vector of the Cartan subalgebra of $H_1$.  For a current $a$ one has $a_{(0)}^*=-(\phi a)_{(0)}$ and $\phi a_{(0)}\phi^{-1}=(\phi a)_{(0)}$.  Therefore
+\[
+  \phi f\phi^{-1}=(f^*)^{-1}\qquad\text{for all }f\in\mathcal G .
+\]
+
+\emph{The relation between $\Psi_-$ and $\phi(\Psi_+)$.}  For explicit $z_1,z_2\in K$ let $\mathsf u=\exp(z_1x_1^+)\exp(z_2x_2^+)$.  There is a torus element $\mathsf t=\exp(s_{(0)})$ (the existence of $s$ is shown below) with
+\begin{equation}\label{eq:ex360-real}
+  \Psi_-=\mathsf u^*\,\mathsf t\,\mathsf u\,\phi(\Psi_+)\qquad\text{exactly over }K .
+\end{equation}
+Both sides lie in the span of $36$ states of weight $2$ and charge $-4$ of the lattice algebra of $D_4'\oplus E_8$, and their coordinates are compared exactly.  A torus element multiplies a state of momentum $\gamma$ by a number that depends multiplicatively on $\gamma$.  We look for $s$ in a fixed subspace of dimension $8$ of the Cartan subalgebra of $D_4'\oplus E_8$: it is orthogonal to the roots of the $\mathfrak{sl}_4$ and satisfies one more linear equation.  Then the action of $\mathsf t$ on a state depends only on the values of eight linear forms on its momentum.  On the $34$ of these states that occur in $\mathsf u\,\phi(\Psi_+)$, the differences of these values span a lattice of rank six.  So there $\mathsf t$ is described by seven numbers: its value on one of the momenta, and its values on a basis of this lattice.  These values lie in $\Q(\sqrt2,\sqrt7)$ and are positive in all four embeddings of this field in $\mathbb R$.
+
+\emph{The automorphism $g$.}  Put $\mathsf t^{1/2}=\exp(\frac12s_{(0)})$, which is self-adjoint, and $g=\mathsf u^*\,\mathsf t^{1/2}\in\mathcal G$.  Then $gg^*=\mathsf u^*\mathsf t\,\mathsf u$, and
+\[
+  \phi'(\Psi_+)=g\,(\phi g^{-1}\phi^{-1})\,\phi(\Psi_+)=gg^*\phi(\Psi_+)=\Psi_- .
+\]
+Since $\phi'$ is an involution, it exchanges $\Psi_+$ and $\Psi_-$.
+
+\emph{The other generators of $U^\circ$} are moved by $g$ only within their spans.
+\begin{itemize}
+\item The $x_i^\pm$ annihilate $\mathfrak{so}_9$, $J$ and a non-zero vector of each of the two spaces $\mathbf9\otimes e^{\pm\beta/2}$; these are exact products in $H$.  Hence they commute with the zero modes of $\mathfrak{so}_9$, and so they annihilate all of $\mathbf9\otimes e^{\pm\beta/2}$.
+\item The vector $s$ can be chosen as a sum $s=s'+s''$ with $s'$ orthogonal to the momenta of these generators and $s''$ in the Cartan subalgebra of $\mathfrak{so}_9\oplus\C J$.  Then $\exp(\frac12s'_{(0)})$ fixes $\mathfrak{so}_9$, $J$ and $\mathbf9\otimes e^{\pm\beta/2}$, and $\exp(\frac12s''_{(0)})$ is an inner automorphism of $U^\circ$ that preserves each of these spaces.
+\end{itemize}
+
+\emph{Existence of $s$.}  We need real vectors $s'$ and $s''$ as just described, with $s=s'+s''$ in the subspace of dimension $8$ chosen above, such that $\exp(s_{(0)})$ takes the seven prescribed values.  Since these values are positive, we can take logarithms.  We get a system of real linear equations for $s'$ and $s''$: seven equations with prescribed values, and equations with right-hand side $0$ for the orthogonality of $s'$.  One finds that no linear relation between the left-hand sides involves any of the seven equations.  So the system is solvable.
+
+\emph{$U^\circ$ is $\phi'$-stable.}  The involution $\phi$ maps $U^\circ_1\oplus(\mathbf9\otimes e^{\pm\beta/2})$, of dimension $37+18=55$ (Lemma~\ref{lem:ex360-one}), to itself, exactly.  So do $g$ and hence $\phi'$, and $\phi'$ exchanges $\Psi_\pm$.  Hence $\phi'(U^\circ)=U^\circ$.
+
+\emph{$\omega_U$ is fixed.}  The vector $\phi'(\omega_U)$ is again a conformal vector of $U^\circ$, and its mode $L_{-1}$ also acts on $U^\circ$ as the derivative.  So the difference $d=\omega_U-\phi'(\omega_U)\in U^\circ$ satisfies $d_{(0)}=0$ on $U^\circ$.  Moreover $L_1d=0$ for the operator $L_1$ of $H$, because $L_1$ annihilates $\omega_U$ and commutes with $\phi'$.  On $U^\circ$ this operator is $L_1^U$, since $\omega_P$ commutes with $U^\circ$.  Skew-symmetry (Section~\ref{sec:ex-strong-lemma}) gives, with the modes $L_n=L_n^U$,
+\[
+  0=d_{(0)}\omega_U=-L_{-1}d+2L_{-1}d-\tfrac12L_{-1}^2L_1d=L_{-1}d ;
+\]
+the next term contains $L_{-1}^3$ applied to a multiple of $\mathbf1$ and vanishes.  Since $L_{-1}$ is injective in positive weight, $d=0$.
+
+\emph{Conclusion.}  The involution $\phi'$ is conjugate to $\phi$, so it defines a unitary structure as well.  Commutants of $\phi'$-stable subalgebras are $\phi'$-stable.  Also $\phi'(\omega_P)=\omega_P$, and Lemma~\ref{lem:ex-L0}(b) gives \eqref{eq:ex360-L0}.  The argument holds in all eight embeddings: $K$ is a \emph{CM field}, that is, complex conjugation acts on $K$ in the same way in every embedding, and the values of $\mathsf t$ are positive in every embedding.
+\end{proof}
+
+\subsection{The first dimensions from below}\label{sec:ex360-dims}
+
+\noindent Are the two commutants as large as predicted?  Explicit vectors give lower bounds.
+
+\begin{proposition}\label{prop:ex360-dims}
+The dimensions in weight $n$ satisfy
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}\toprule
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ \\\midrule
+$\dim P_n\ge$ & $1$ & $16$ & $89$ & $640$ & $3549$ \\
+$\dim U^\circ_n\ge$ & $1$ & $37$ & $284$ & $1780$ & $8292$ \\
+$\dim U_n\ge$ & $1$ & $37$ & $284$ & $1780$ & $8358$ \\\bottomrule
+\end{tabular}
+\end{center}
+with equality for $n\le1$.  The first line is reached by words in explicit vectors of $P$ of weight $1$, $2$ and $3$.  Moreover $\dim U_4/U_4^\circ\ge64$, so $U^\circ\ne U$.
+\end{proposition}
+
+\noindent The first and the last line are the first coefficients of the vacuum characters of \cand{359} and \cand{360}.  Equality holds for $P$ in weights $n\le3$ without hypothesis and in weight $4$ given Hypothesis~\ref{hyp:ex359} (Section~\ref{sec:ex359-kernels}), and for $U$ given Hypotheses~\ref{hyp:ex359} and~\ref{hyp:atlas} (Section~\ref{sec:ex360-cond}).
+
+\begin{proof}
+All computations take place in $H=V_{E_8\oplus E_8}$, in the monomial basis of Section~\ref{sec:ex-construct-arithmetic}.
+
+\emph{Vectors of $P$ in weights $1$, $2$, $3$.}  We use the $16$ currents, $8$ vectors of weight $2$ (highest-weight vectors for $P_1$ that are annihilated by all $x_{(n)}$ with $x\in P_1$, $n\ge1$) and $38$ vectors of weight $3$, with coordinates in $K$.  To prove that they lie in $P$ we show that $w_{(n)}v=0$ for each of these vectors $v$, all $n\ge0$, and each of $41$ generators $w$ of $U^\circ$: a basis of $\mathfrak{so}_9$, $J$, the highest-weight vectors of $\mathbf9\otimes e^{\pm\beta/2}$, and $\Psi_\pm$.  This is proved modulo enough primes (Section~\ref{sec:ex-construct-modp}).  At each of the eight prime ideals above each of five primes just below $2^{62}$, $8776$ products were computed, and all are zero.  After clearing a denominator, the coordinates of $w_{(n)}v$ are algebraic integers.  The geometric mean of the absolute values of such a coordinate over the eight embeddings is at most $10^{77.8}$, by a bound computed in advance from the coordinates of $v$ and the structure constants of the generators.  If the coordinate were not zero, its norm would be divisible by the eighth power of each prime, and the mean would be at least the product of the primes, which exceeds $10^{93.31}$.
+
+\emph{Vectors of $U$ in weight $4$.}  We use six vectors of $H_4$ with coordinates in $K$, highest-weight vectors for $\mathfrak{so}_9$: four of charge $\pm1$ and $\pm3$, and two invariant ones of charge $\pm2$.  For each of them $L_0^Uv=4v$ is verified in exact arithmetic over $K$.  So $L^P_0v=L_0v-L_0^Uv=0$, and $v\in U$ by \eqref{eq:ex360-L0}.
+
+\emph{The bounds.}  Words in these vectors and in the generators of $U^\circ$ are elements of $P$, $U^\circ$ or $U$.  Their ranks modulo a prime ideal above $2097097$ are the numbers in the table, and they are lower bounds over $K$ (Lemma~\ref{lem:ex-modp}(a)).  For $n\le1$ see Lemma~\ref{lem:ex360-one}.
+
+\emph{$U_4\ne U^\circ_4$.}  The generators of $U^\circ$ have the even charges $0$, $\pm4$ and $\pm6$, and charges add in products.  So all charges of $U^\circ$ are even.  On the other hand let $(\lambda_1,\lambda_2)\in E_8\oplus E_8$ be the momentum of a state of odd charge.  The charge is $(\beta,\lambda)=2(e_1,\lambda_1)+2(\alpha,\lambda_2)$, so $(e_1,\lambda_1)\in\frac12+\Z$.  The lattice $E_8$ consists of $D_8$, whose vectors have integral coordinates, and of one more coset, whose vectors have all eight coordinates in $\frac12+\Z$.  So $\lambda_1$ lies in the second coset, and the coordinates of the $\mathfrak{so}_9$-weight of the state lie in $\frac12+\Z$.  So each of the four vectors of charge $\pm1$, $\pm3$ generates an $\mathfrak{so}_9$-module of dimension at least $16$, that of the spinor representation, and the four modules have different charges.  This gives $64$ independent states of odd charge in $U_4$.  (With the two vectors of charge $\pm2$ they account for the difference $8358-8292=66$.)
+\end{proof}
+
+\subsection{Splitting off the lattice algebras}\label{sec:ex360-lattices}
+
+\noindent $P$ contains a lattice algebra of rank $4$, and what remains of $P$ has central charge $4$.  $U$ contains $E$, of central charge $\frac{11}2$, and what remains of $U$ has central charge $\frac52$.  In $E$ there are a lattice algebra of rank $5$ and an Ising model that commute.  So the two remaining algebras and this Ising model lie in a lattice algebra of rank $16-5-4=7$.
+
+\paragraph{The lattices.}  There are four.  An index $4$ or $7$ is the rank.
+\begin{center}\small
+\begin{tabular}{@{}l p{8.6cm} r r@{}}\toprule
+lattice & definition & rank & determinant \\\midrule
+$\Gamma_P$ & the vectors of $D_4'\oplus E_8$ that are orthogonal to $\beta$ & $11$ & $12$ \\
+$\Gamma_U$ & the orthogonal complement of $\Gamma_P$ in $E_8\oplus E_8$; it is generated by $D_4$, by $\beta$ and by $\eta+\frac\beta2$, where $\eta$ is a weight of the vector representation of $D_4$ & $5$ & $12$ \\
+$\Gamma_4$ & the lattice in $\Gamma_P$ generated by the root lattice $A_3$ of the $\mathfrak{sl}_4$, by $\beta_2$ and by $\varpi+\frac{\beta_2}4$, where $\varpi$ is a weight of a four-dimensional representation of the $\mathfrak{sl}_4$; this vector has norm $\frac34+\frac{84}{16}=6$ & $4$ & $21$ \\
+$\Gamma_7$ & the vectors of $\Gamma_P$ orthogonal to $\Gamma_4$ & $7$ & $252$ \\\bottomrule
+\end{tabular}
+\end{center}
+Then
+\[
+  V_{\Gamma_U}\subset E\subseteq U^\circ,\qquad P\subset V_{\Gamma_P},\qquad V_{\Gamma_4}\subseteq P .
+\]
+\begin{itemize}
+\item $V_{\Gamma_U}$ is contained in $E$, because $\mathbf9\otimes e^{\pm\beta/2}$ contains the states $e^{\eta\pm\beta/2}$.
+\item $P$ commutes with $V_{\Gamma_U}$, and the commutant of $V_{\Gamma_U}$ in $H$ is $V_{\Gamma_P}$.
+\item The currents of $\Gamma_4\otimes\C$ lie in $P_1$, so they commute with $U^\circ$.  Hence all states of $U^\circ$ have momenta orthogonal to $\Gamma_4$ and contain no modes of these currents, and $U^\circ$ commutes with all of $V_{\Gamma_4}$.
+\end{itemize}
+
+\paragraph{Three commuting algebras.}  The lattice algebra $V_{\Gamma_7}$ is the commutant of $V_{\Gamma_U}\otimes V_{\Gamma_4}$ in $H$.  It contains the following three algebras; a superscript is a central charge, and $\omega_\Gamma$ denotes the conformal vector of $V_\Gamma$.
+\begin{itemize}
+\item $C^{(4)}=\Com(V_{\Gamma_4},P)$ is what remains of $P$.  It commutes with $V_{\Gamma_U}$ because $P$ does.  Its conformal vector is $\omega_4=\omega_P-\omega_{\Gamma_4}$.
+\item $C^{(5/2)}=\Com(E,U)$ is what remains of $U$.  It is the algebra that was predicted under the name $C$ in \eqref{eq:ex360-C}.  It commutes with $V_{\Gamma_U}\subset E$ and with $V_{\Gamma_4}\subseteq P$.  The conformal vector of $E$ is $\omega_E=\omega_{B_4}+\frac1{24}\beta(-1)^2\mathbf1$, so that of $C^{(5/2)}$ is $\omega_U-\omega_E=\omega_C$, the vector of $U^\circ$ constructed above.
+\item The Ising model $\mathcal M(4,3)$, the even part of the algebra of the ninth fermion.  It commutes with $V_{\Gamma_U}$, whose states involve only the first eight fermions and $\beta$, and with $V_{\Gamma_4}\subseteq P$, because it lies in $B_{4,1}\subset U^\circ$.
+\end{itemize}
+The three algebras commute with each other, because $P$ commutes with $U$, and $C^{(5/2)}$ with $E\supset\mathcal M(4,3)$.  So
+\begin{equation}\label{eq:ex360-K7}
+  C^{(5/2)}\otimes C^{(4)}\otimes\mathcal M(4,3)\subset V_{\Gamma_7},\qquad \tfrac52+4+\tfrac12=7,\qquad
+  \omega_{\Gamma_7}=\omega_C+\omega_4+\omega_{\mathcal M(4,3)} .
+\end{equation}
+For the last equation, $\omega_{\Gamma_7}=\omega-\omega_{\Gamma_U}-\omega_{\Gamma_4}$ and $\omega=\omega_U+\omega_P$.  So we need $\omega_E=\omega_{\Gamma_U}+\omega_{\mathcal M(4,3)}$.  This follows from \eqref{eq:ex360-E}, where $E$ is the even part of $\mathsf F^{\otimes8}\otimes V_{\Z\beta/2}\otimes\mathsf F$: the even part of the first two factors is $V_{\Gamma_U}$, and that of the last, the ninth fermion, is $\mathcal M(4,3)$.
+
+\paragraph{What has been achieved.}  $U$ and $P$ are each other's commutants in $H$.  Both have central charge $8$, they have the currents of the two candidates, and one unitary structure preserves both.  Up to weight $4$ they are at least as large as the candidates predict.  We do not know yet that they are not larger, or what their modules are.  The next section answers this for $P$, inside $V_{\Gamma_P}$.

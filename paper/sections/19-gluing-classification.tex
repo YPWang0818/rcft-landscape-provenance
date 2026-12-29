@@ -1,0 +1,323 @@
+\section{Gluing with hosts of central charge \texorpdfstring{$8$ and $16$}{8 and 16}}\label{sec:clgluing}
+
+A VOA with a known partner is a commutant in a known holomorphic algebra, and for central charge $8$ and $16$ the Cartan data of all embeddings can be listed (Section~\ref{sec:gluing}).  How many VOAs does the list give for each candidate?  This section answers the question for $88$ candidates that have a partner $W$ of central charge $8-c$ or $16-c$.  Section~\ref{sec:clgluing24} treats candidates with partners of central charge $24-c$.
+
+\paragraph{Two questions.}  Section~\ref{sec:gluing} leaves two points open.
+\begin{enumerate}
+\item \emph{Does a Cartan datum determine the subalgebra?}  If two subalgebras that are not conjugate have the same Cartan datum, there may be two VOAs behind one entry of the list.  Sections~\ref{sec:clenumeration} to~\ref{sec:cltwo} treat this question.
+\item \emph{What if several current algebras are possible for $V$?}  Gluing can also decide which of them is $V_1$ (Section~\ref{sec:clalternatives}).
+\end{enumerate}
+
+\begin{theorem}\label{thm:clgluing}
+Each of the $86$ candidates in the first two rows of Table~\ref{tab:clgluing} has exactly one VOA, and each of \cand{364} and \cand{550} has exactly two.
+\end{theorem}
+
+\noindent That there are \emph{no other} VOAs is proved without a hypothesis.  The existence of the second VOA of \cand{364} and of \cand{550} rests on Hypothesis~\ref{hyp:commutant}.  All the other VOAs, the first ones of these two candidates included, exist by their identification, which may use hypotheses of its own (Appendix~\ref{app:identifications}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r l@{}}\toprule
+host & candidates & where a special argument is needed \\\midrule
+$V_{E_8}$ & $19$ & three in Section~\ref{sec:clalternatives} \\
+$V_{E_8}\otimes V_{E_8}$ and $V_{D_{16}^+}$ & $67$ & six in Section~\ref{sec:clalternatives}, two in Section~\ref{sec:clsplitting} \\
+$V_{E_8}\otimes V_{E_8}$ and $V_{D_{16}^+}$, two VOAs & $2$ & \cand{364} and \cand{550}, Section~\ref{sec:cltwo} \\\midrule
+total & $88$ & \\\bottomrule
+\end{tabular}
+\caption{The candidates classified by gluing with hosts of central charge $8$ and $16$.  Appendix~\ref{app:identifications} marks them in its last column.}\label{tab:clgluing}
+\end{table}
+
+\subsection{From an embedding to a count}\label{sec:clgluingexamples}
+
+\paragraph{What we use from Section~\ref{sec:gluing}.}  Let $V$ be any VOA on the candidate.  Then $V=\Com(W,H)$ and $W=\Com(V,H)$ for some host $H$, and this commutant has the characters of the candidate.  They are computed as the series $b_\lambda$ of \eqref{eq:branching}: $b_\lambda$ is the character of the multiplicity space of $L(\lambda)$ in $H$, hence of one module of $V$, or a sum of several if a simple current of the partner fixes $\lambda$.  Two embeddings of $W$ that are related by an automorphism of $H$ have isomorphic commutants.  The Lie algebra $V_1$ is the centraliser of $W_1$ in $H_1$.  All simple ideals of $H_1$ have level $1$ here, so the level of a simple ideal of $V_1$ is the sum of its Dynkin indices in the ideals of $H_1$; in $\mathfrak{so}(32)$ the index is half the Dynkin index of the representation on $\C^{32}$.  An isomorphism of VOAs preserves $V_1$ and its levels (Lemma~\ref{lem:claut}).  So if the centralisers of two embeddings differ as Lie algebras or in their levels, the two commutants are not isomorphic.
+
+\paragraph{Example: \voa{39}.}  The partner is $F_{4,2}$, and the hosts have central charge $16$.
+\begin{itemize}
+\item \emph{$V_{D_{16}^+}$ is impossible.}  A subalgebra $\mathfrak f_4\subset\mathfrak{so}(32)$ is an orthogonal representation of $\mathfrak f_4$ of dimension $32$, and already the smallest non-trivial one, of dimension $26$, has Dynkin index $6$ and gives index $3$ instead of $2$.
+\item \emph{$V_{E_8}\otimes V_{E_8}$.}  Up to the exchange of the two copies, which is an automorphism of $H$, there are six Cartan data.  In five of them $\mathfrak f_4$ has index $2$ in one copy of $\mathfrak e_8$ and is zero in the other.  For these the computation gives negative multiplicities in the decomposition of $H$ under $F_{4,2}$.  Multiplicities are dimensions, so these Cartan data do not come from subalgebras.
+\item \emph{The survivor.}  In the sixth, $\mathfrak f_4$ is a diagonal: it has index $1$ in each copy.  The commutant has the characters of the candidate.
+\end{itemize}
+Is the diagonal unique up to automorphisms of $H$?  The $\mathfrak f_4$ of index $1$ in $\mathfrak e_8$ is unique up to conjugation \cite{Dynkin:1952}, so we may fix its image in each copy.  What remains is the way in which the two images are identified with each other, and two identifications differ by an automorphism of $\mathfrak f_4$.  All automorphisms of $\mathfrak f_4$ are inner, so a conjugation in one copy removes the difference.  Hence there is exactly one VOA.
+
+\subsection{What the enumeration leaves}\label{sec:clenumeration}
+
+\paragraph{The result of the computation.}  Nine of the $86$ candidates are treated differently, in Section~\ref{sec:clalternatives}.  For each of the other $77$ the enumeration of Section~\ref{sec:gluing} leaves \emph{exactly one} Cartan datum, over all hosts of the right central charge together.  Here Cartan data are counted up to the Weyl group and the exchange of the two copies.  Every other Cartan datum is discarded for one of three reasons:
+\begin{itemize}
+\item it is not the Cartan datum of a subalgebra, or the double commutant is not the partner;
+\item the centraliser does not have the dimension $n_1=\dim V_1$ of the candidate;
+\item the commutant has other characters than the candidate.  (Where the Cartan datum gives only the sum of the characters of several modules, the sums are compared; see Section~\ref{sec:gluingstep23}.)
+\end{itemize}
+(For $28$ of the $77$ candidates the commutant of the last Cartan datum is not computed: once all others are discarded, the VOA of the identification must come from it.)
+
+\paragraph{One image, several embeddings.}  We count subalgebras, but the enumeration lists embeddings, and one subalgebra can appear with several Cartan data.  We check that no subalgebra is lost when all but one are discarded.  Let $\mathfrak g=\bigoplus_j\mathfrak g_j$ be the semisimple algebra that we embed, and let $\phi\colon\mathfrak g\to H_1$ be an embedding with image $\mathfrak k$.  The other embeddings with image $\mathfrak k$ are the $\phi\alpha$, with $\alpha$ an automorphism of $\mathfrak g$ (for instance a permutation of isomorphic summands $\mathfrak g_j$, or a diagram automorphism of one of them), and their Cartan data may differ.  The double-commutant test fixes which summand and which highest weight correspond to which module of the partner, so only some of the $\phi\alpha$ pass.  If $\mathfrak k$ comes from a VOA on the candidate, at least one $\phi\alpha$ passes, and its Cartan datum is then the one that is left.  So every such $\mathfrak k$ is the image of an embedding with this Cartan datum.
+
+\paragraph{The two half-spin cosets.}  For the host $H=V_{D_{16}^+}$ both cosets of Section~\ref{sec:gluingstep1} are examined.  A $32$-dimensional representation determines the embedding up to $O(32)$, while only $SO(32)$ acts on $H$.  If $0$ is a weight of the representation, both cosets give the same Cartan datum, and we must show that it belongs to one class.  In all cases of this kind that occur, $\C^{32}$ has an orthogonal direct summand that is irreducible of odd dimension.  Let $g$ be $-1$ on it and $1$ on its orthogonal complement.  It has determinant $-1$ and commutes with the image of the embedding $\phi$.  So for every $r\in O(32)$ of determinant $-1$ we have $r\phi r^{-1}=(rg)\phi(rg)^{-1}$, and $rg$ has determinant $1$.
+
+\paragraph{What remains.}  Nos.~\nr{517} and~\nr{500} are counted by a shorter argument in Section~\ref{sec:clsplitting}.  For each of the other $75$ candidates we must show that the Cartan datum that is left belongs to only one conjugacy class of subalgebras that can give a VOA on the candidate.  In $\mathfrak{so}(32)$ this is the theorem of Malcev quoted in Section~\ref{sec:gluingstep1}: the representation and the coset determine the subalgebra.  The next two subsections treat $\mathfrak e_8$ and $\mathfrak e_8\oplus\mathfrak e_8$.  They also prepare \cand{364} and \cand{550}, which are finished in Section~\ref{sec:cltwo}.
+
+\subsection{Subalgebras of one copy of \texorpdfstring{$\mathfrak e_8$}{e8}}\label{sec:clonecopy}
+
+\paragraph{The question.}  Does a Cartan datum in $\mathfrak e_8$ determine the image, a subalgebra, up to conjugation?  A subalgebra is called \emph{regular} if it is spanned by root spaces and a part of a Cartan subalgebra of $\mathfrak e_8$.  Then its own roots are roots of $\mathfrak e_8$, all of the same length, and each of its simple ideals has index $1$.  We name a regular subalgebra by its root system, for instance $A_5\oplus A_2$.
+
+\paragraph{Where the answer is yes.}
+\begin{itemize}
+\item For $\mathfrak{sl}_2$, by the theorem of Dynkin and Malcev \cite{Dynkin:1952,Malcev:1944}.
+\item For regular subalgebras: the coroot images are then roots, and their root spaces generate the subalgebra.
+\item For $\mathfrak g_2$ and $\mathfrak f_4$ of index $1$ \cite{Dynkin:1952}.
+\item For almost all other semisimple subalgebras, by Minchenko's classification \cite{Minchenko:2006}.  Embeddings with the same Cartan datum restrict every representation of $\mathfrak e_8$ to isomorphic representations, because the images of the coroots determine all weights.  By his theorem the images are then conjugate, unless the subalgebra is of a type in his Table~9, which we call the \emph{exceptional list}.
+\end{itemize}
+The list describes subalgebras by their types and by regular subalgebras that contain them.  We compare only the types of the simple factors, and for $\mathfrak{sl}_3$ alone also its index; so we may flag too many cases, but not too few.  Two types of the list occur among the Cartan data that are left.  All other Cartan data that are left belong to one class each.
+
+\paragraph{First type: $\mathfrak{sl}_3$ of index $6$, alone in one copy.}  ``Alone'' means that no other simple factor of the partner's subalgebra has a non-zero component in that copy.  Here one Cartan datum belongs to \emph{two} conjugacy classes.  Their centralisers in that copy of $\mathfrak e_8$ are an $\mathfrak{sl}_2$ of index $1$ for the first class and an $\mathfrak{sl}_2$ of index $16$ for the second \cite{Minchenko:2006}.  Any further summand of $V_1$ is the centraliser in the other copy.  This type occurs for Nos.~\nr{40}, \nr{446}, \nr{568} and~\nr{572}, and for \cand{364}, where both classes give a VOA (Section~\ref{sec:cltwo}).
+
+\emph{For Nos.~\nr{40}, \nr{446}, \nr{568} and~\nr{572} only the first class gives a VOA on the candidate.}  The characters do not show this directly.  For these four, simple currents of the partner fix a module of its affine algebra, so the Cartan datum gives only the \emph{sum} of the characters of several modules of $V$, and the two classes may split this sum differently.  So suppose that the second class gave a VOA $V$ on the candidate.  Then $V_1$ would be as follows:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+candidate & \cand{40} & \cand{446} & \cand{568} & \cand{572} \\\midrule
+$V_1$ for the second class & $A_{1,16}$ & $A_{1,1}\oplus A_{1,16}$ & $G_{2,1}\oplus A_{1,16}$ & $F_{4,1}\oplus A_{1,16}$ \\\bottomrule
+\end{tabular}
+\end{center}
+In all four cases the affine algebra of $V_1$ already has the central charge $c$ of the candidate.  So every character of the candidate would be a sum of characters of modules of this affine algebra.  An exhaustive search, on the first sixteen coefficients of every character, shows that for some character of the candidate no combination with non-negative integral coefficients agrees with it in these coefficients.
+
+For example, \cand{40} has three modules of weight $\frac19$, each with one state of this weight.  The only module of $A_{1,16}$ with states of weight $\frac19$ is $L(2)$, and it has $3$ of them.  So with $V_1=A_{1,16}$ the number of states of weight $\frac19$ in every module of $V$ would be a multiple of $3$.
+
+\paragraph{Second type: $\mathfrak{so}(5)\oplus\mathfrak{sl}_4$, both of index $1$, in one copy.}  It occurs for \voa{265}.  The exceptional list has an entry for this type (inside the regular subalgebra $D_5\oplus A_3$).  Whether or not it concerns our subalgebra, the Cartan datum belongs to one class:
+\begin{enumerate}
+\item An $\mathfrak{sl}_4$ of index $1$ is a regular subalgebra $A_3$.  It is unique up to $\Weyl(E_8)$, and its centraliser is $\mathfrak{so}(10)$.
+\item So $\mathfrak{so}(5)$ lies in this $\mathfrak{so}(10)$, with index $1$.  There are two ways, described by the action on the vector representation $\C^{10}$, and each is one conjugacy class: $\mathbf5\oplus5\cdot\mathbf1$ and $(\mathbf4\otimes\C^2)\oplus2\cdot\mathbf1$.  (A bold number denotes the irreducible representation of that dimension, and a number in front is a multiplicity.)
+\item The two classes have different Cartan data, because they decompose $\mathfrak e_8$ differently.  The adjoint representation of $\mathfrak e_8$ contains the product of the $\mathbf4$ of $\mathfrak{sl}_4$ with a spinor representation of $\mathfrak{so}(10)$, of dimension $16$.  Under $\mathfrak{so}(5)$ the spinor representation is $4\cdot\mathbf4$ in the first case and $2\cdot\mathbf4\oplus\mathbf5\oplus3\cdot\mathbf1$ in the second.  So only in the second case does $\mathfrak e_8$ contain the product of the $\mathbf4$ of $\mathfrak{sl}_4$ with the $\mathbf5$ of $\mathfrak{so}(5)$.
+\end{enumerate}
+
+\subsection{Diagonal embeddings in two copies}\label{sec:cldiagonal}
+
+\paragraph{The question.}  Let the host be $V_{E_8}\otimes V_{E_8}$.  An embedding of a semisimple Lie algebra $\mathfrak g$ in $\mathfrak e_8\oplus\mathfrak e_8$ is a pair $(\phi_1,\phi_2)$ of homomorphisms $\mathfrak g\to\mathfrak e_8$, and its Cartan datum is the pair of their Cartan data.  Section~\ref{sec:clonecopy} determines each image $\phi_i(\mathfrak g)$ up to conjugation.  But the pair also contains the way in which the two images are identified with each other.  For \cand{39} this made no difference, because $\mathfrak f_4$ has only inner automorphisms.  In general $\mathfrak g$ has \emph{outer} automorphisms, which come from the symmetries of the Dynkin diagrams of its simple factors and from the exchange of isomorphic factors.  When do they do no harm?
+
+\paragraph{Three groups.}  We call two \emph{homomorphisms} $\phi,\phi'\colon\mathfrak g\to\mathfrak e_8$ conjugate if $\phi'=\theta\phi$ for an automorphism $\theta$ of $\mathfrak e_8$.  This says more than that their images are conjugate: $\phi$ and $\phi\alpha$ have the same image for every automorphism $\alpha$ of $\mathfrak g$, but they need not be conjugate.  For $i=1,2$ let
+\begin{itemize}
+\item $O_i$ be the group of the automorphisms $\alpha$ of $\mathfrak g$ for which $\phi_i\alpha$ has the same Cartan datum as $\phi_i$, up to $\Weyl(E_8)$;
+\item $R_i\subset O_i$ the subgroup of those for which $\phi_i\alpha$ is even conjugate to $\phi_i$;
+\item $K$ the group of the automorphisms that act only on factors that are zero in copy $2$, exchanges of such factors included.
+\end{itemize}
+An element of $O_i$ that is not in $R_i$ is an ambiguity that the Cartan datum in copy $i$ does not see.  $R_i$ contains all inner automorphisms, and also the automorphisms and permutations of the factors on which $\phi_i$ is zero, since for them $\phi_i\alpha=\phi_i$.
+
+\begin{lemma}[diagonal criterion]\label{lem:criterion}
+Suppose that in each copy the Cartan datum determines the image $\phi_i(\mathfrak g)$ up to conjugation, or that one class of images is fixed in each copy.  If, for one numbering of the copies,
+\begin{equation}\label{eq:diagonal}
+  O_1\subset R_1K\qquad\text{and}\qquad O_2=R_2\,(O_1\cap O_2) ,
+\end{equation}
+then the images of the embeddings with the Cartan datum of $(\phi_1,\phi_2)$ (and with images in the fixed classes) form one conjugacy class of subalgebras of $\mathfrak e_8\oplus\mathfrak e_8$.
+\end{lemma}
+
+\noindent The first condition says that in copy $1$ the only ambiguity comes from factors that are zero in copy $2$.  The second says that every ambiguity in copy $2$ can be moved to copy $1$.
+
+\begin{proof}
+Let $(\psi_1,\psi_2)$ be one of the embeddings in question.  By assumption we may conjugate in each copy so that $\psi_i$ and $\phi_i$ have the same image.  They vanish on the same factors, because their Cartan data agree.  So $\psi_i=\phi_i\alpha_i$ for an automorphism $\alpha_i$ of $\mathfrak g$, and $\alpha_i\in O_i$.  Write $\alpha_2=\sigma\beta$ with $\sigma\in R_2$ and $\beta\in O_1\cap O_2$.  If we compose both components with $\beta^{-1}$, the image in $\mathfrak e_8\oplus\mathfrak e_8$ does not change, and the pair becomes $(\phi_1\alpha_1\beta^{-1},\phi_2\sigma)$.  Now $\alpha_1\beta^{-1}\in O_1$, so $\alpha_1\beta^{-1}=\rho b$ with $\rho\in R_1$ and $b\in K$.  Compose both components with $b^{-1}$.  This does not change the second one, because $\phi_2\sigma$ is conjugate to $\phi_2$, so it vanishes on the same factors, and $b^{-1}$ maps every element of $\mathfrak g$ to one with the same components on the other factors.  The pair is now $(\phi_1\rho,\phi_2\sigma)$.  The first component is conjugate to $\phi_1$ and the second to $\phi_2$, and the two conjugations can be made independently, one in each copy.
+\end{proof}
+
+\paragraph{Outer automorphisms that are conjugations.}  To apply the criterion we must show that certain outer automorphisms $\alpha$ belong to $R_i$, that is, that $\phi_i\alpha$ is conjugate to $\phi_i$.  The next lemma does this for all types that occur.
+
+\begin{lemma}\label{lem:diagonal}
+Let $\phi\colon\mathfrak g\to\mathfrak e_8$ be a homomorphism.
+\begin{enumerate}
+\item[(a)] \emph{Duality.}  If the image of $\phi$ lies in a regular subalgebra that is a sum of algebras $\mathfrak{sl}_N$, then $\phi\iota$ is conjugate to $\phi$ for the automorphism $\iota$ of $\mathfrak g$ that sends every module to its dual.
+\item[(b)] \emph{Regular factors.}  If $\phi$ maps every factor on which it is not zero onto a regular subalgebra, then $\phi$ is determined up to conjugacy by its Cartan datum.
+\item[(c)] \emph{Two $\mathfrak{sl}_2$ of index $2$.}  Let $\mathfrak g=\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak d$, both $\mathfrak{sl}_2$ of index $2$, and let $\mathfrak d$ be $0$, a regular $D_4$ or a regular $D_5$.  Then $\phi$ is conjugate to its composite with the exchange of the two $\mathfrak{sl}_2$.
+\item[(d)] \emph{Two further exchanges.}  The same holds for the exchange of the two $\mathfrak{sl}_2$ of index $1$ in $\mathfrak g=\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus D_4$ with indices $1,1,2$ and $D_4$ regular, and for the exchange of the two factors of $\mathfrak g=\mathfrak g_2\oplus\mathfrak g_2$, both of index $1$.
+\end{enumerate}
+\end{lemma}
+
+\noindent\emph{Idea of the proof.}  In each case we look for an element of the Weyl group $\Weyl(E_8)$, or of an orthogonal group inside the group of $\mathfrak e_8$, that carries out the automorphism.  All these elements act on $\mathfrak e_8$ by inner automorphisms, that is, by conjugations.  Readers who are willing to believe the lemma can go on to the paragraph ``Where the ambiguities are''.
+
+\begin{proof}
+\emph{(a)}  The element $-1$ belongs to $\Weyl(E_8)$.  A lift of it is an inner automorphism of $\mathfrak e_8$.  It maps each of the subalgebras $\mathfrak{sl}_N$ to itself and acts on it, up to conjugation, as $X\mapsto-X^T$.  So it replaces the representation of $\mathfrak g$ on each $\C^N$ by its dual, and the dual is equivalent to the composite of the representation with $\iota$.
+
+\emph{(b)}  The Cartan datum gives the images of the coroots.  Since the index is $1$, the image $h$ of a simple coroot has norm $2$, so it is itself a root of $\mathfrak e_8$.  It is the only root whose inner product with $h$ is $2$.  So the simple root vector is mapped into the root space of $h$, and two homomorphisms with the same images of the coroots map it into the same root space.  So they differ by an element of the torus, the group of the automorphisms $e^{\operatorname{ad}x}$ with $x$ in the Cartan subalgebra.  (A factor on which one of them is zero has the coroot images $0$, so the other is zero on it as well.)
+
+\emph{(c), the position of the two $\mathfrak{sl}_2$.}  The subalgebras $\mathfrak{sl}_2\subset\mathfrak e_8$ of index $2$ form one class.  Such an $\mathfrak{sl}_2$ acts on the vector representation of $\mathfrak{so}(16)\subset\mathfrak e_8$ as $\mathbf3\oplus13\cdot\mathbf1$, and its centraliser is $\mathfrak{so}(13)$.  The second $\mathfrak{sl}_2$ has index $2$ in $\mathfrak{so}(13)$, so
+it acts on $\C^{13}$ as $\mathbf3\oplus10\cdot\mathbf1$ or as $(\mathbf2\otimes\C^4)\oplus5\cdot\mathbf1$.  In both cases there are four orthogonal roots $r_1,r_2,r_3,r_4$ of $\mathfrak e_8$ such that one $\mathfrak{sl}_2$ is the diagonal of the $\mathfrak{sl}_2$ of $r_1$ and $r_2$, and the other is the diagonal of those of $r_3$ and $r_4$.  To see this, note that the two summands of $\mathfrak{so}(4)=\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ are the $\mathfrak{sl}_2$ of two orthogonal roots.  Now cut blocks of four coordinates out of $\C^{16}$.
+\begin{itemize}
+\item The first block is the $\mathbf3$ of the first $\mathfrak{sl}_2$ together with one vector that both $\mathfrak{sl}_2$ annihilate.  On it the first $\mathfrak{sl}_2$ is the diagonal in $\mathfrak{so}(4)$, with roots $r_1,r_2$.
+\item If the second $\mathfrak{sl}_2$ acts as $\mathbf3\oplus10\cdot\mathbf1$, take its $\mathbf3$ with another such vector as the second block.  It is again the diagonal, with roots $r_3,r_4$.
+\item If it acts as $(\mathbf2\otimes\C^4)\oplus5\cdot\mathbf1$, the space $\mathbf2\otimes\C^4$ is two blocks $\mathbf2\otimes\C^2=\C^4$.  On each of them the $\mathfrak{sl}_2$ is one of the two summands of $\mathfrak{so}(4)$, so it belongs to one root: $r_3$ in one block and $r_4$ in the other.
+\end{itemize}
+So we need an inner automorphism that
+exchanges $r_1$ with $r_3$ and $r_2$ with $r_4$.  It is enough to find such an element that fixes $\mathfrak d$.  Signs of the roots are then corrected by reflections in the $\mathfrak{sl}_2$ of the root, and scalar factors on the root vectors by an element of the torus that acts trivially on $\mathfrak d$: the $r_i$ are independent and orthogonal to the roots of $\mathfrak d$.
+
+\emph{(c), $\mathfrak d=0$.}  Complete the four roots to eight orthogonal roots.  The stabiliser of these eight roots (up to sign) in $\Weyl(E_8)$ permutes them as the group of affine maps permutes the eight points of $\mathbb F_2^3$.  If our four points form a plane, a translation makes the required exchange.  If not, they are an affine frame: an affine map is determined by the images of these four points, which can be any four points that do not form a plane.  So an affine map can permute them
+arbitrarily.
+
+\emph{(c), $\mathfrak d$ a regular $D_4$.}  Its centraliser is $\mathfrak{so}(8)$, and the four roots can be chosen there.  Indeed, an $\mathfrak{sl}_2$ of index $2$ in $\mathfrak{so}(8)$ acts on $\C^8$, up to triality (the automorphisms of $\mathfrak{so}(8)$ that permute its three representations of dimension $8$), as $\mathbf3\oplus5\cdot\mathbf1$.  The second $\mathfrak{sl}_2$ then lies in $\mathfrak{so}(5)$ and acts as $\mathbf3\oplus2\cdot\mathbf1$.  So two blocks of four coordinates give four orthogonal roots as above, and triality maps roots to roots.  These four roots are a maximal set of orthogonal roots of $\mathfrak{so}(8)$.  The Weyl group $\Weyl(D_4)$ of this $\mathfrak{so}(8)$ contains a group of order $4$ that acts on the four roots by the double transpositions, and the required exchange is one of them.  It commutes with $\mathfrak d$.
+
+\emph{(c), $\mathfrak d$ a regular $D_5$.}  Its centraliser is $\mathfrak{so}(6)$, and in it the two $\mathfrak{sl}_2$ are $\mathfrak{so}(3)\oplus\mathfrak{so}(3)$.  The matrix $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\in SO(6)$, written in blocks of size $3$, exchanges them.
+
+\emph{(d), first case.}  The three $\mathfrak{sl}_2$ lie in the centraliser $\mathfrak{so}(8)$ of $D_4$.  Those of index $1$ belong to orthogonal roots $r_3$, $r_4$.  Their centraliser in $\mathfrak{so}(8)$ is the sum of the $\mathfrak{sl}_2$ of two further orthogonal roots $r_1$, $r_2$, and the third $\mathfrak{sl}_2$ is the diagonal of these two.  The group of order $4$ in
+$\Weyl(D_4)$ contains the element that exchanges $r_1$ with $r_2$ and $r_3$ with $r_4$.  It commutes with $D_4$, and signs and scalar factors are removed as in (c).
+
+\emph{(d), second case.}  The image is one class \cite{Dynkin:1952}.  It is represented by the two $\mathfrak g_2$ in $\mathfrak{so}(8)\oplus\mathfrak{so}(8)\subset\mathfrak{so}(16)$, each acting on its $\C^8$ as $\mathbf7\oplus\mathbf1$.  The exchange of the two blocks of size $8$ has determinant $1$ and exchanges them.
+\end{proof}
+
+\paragraph{Where the ambiguities are.}  For each candidate all diagram automorphisms and all permutations of isomorphic factors are tried on the Cartan data that are left.  Three kinds of automorphisms never violate \eqref{eq:diagonal}:
+\begin{itemize}
+\item inner automorphisms, which lie in $R_1$ and in $R_2$;
+\item automorphisms of factors that are zero in copy $1$, which lie in $R_1$, hence in $O_1$;
+\item automorphisms of factors that are zero in copy $2$, which lie in $K$ and in $R_2$.
+\end{itemize}
+We call products of them \emph{harmless}.  If $O_1$ and $O_2$ contain only harmless elements, \eqref{eq:diagonal} holds for either numbering of the copies.
+
+This settles all candidates with the host $V_{E_8}\otimes V_{E_8}$ except those of Table~\ref{tab:diagonal}, for which some $O_i$ contains an outer automorphism that is not harmless.  For them \eqref{eq:diagonal} follows from Lemma~\ref{lem:diagonal}, as the next three paragraphs show.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm} p{8.3cm} l@{}}\toprule
+candidates & outer automorphism and position of the factors & Lemma~\ref{lem:diagonal} \\\midrule
+\multicolumn{3}{@{}l}{\emph{symmetry of a Dynkin diagram}} \\
+\cand{364} & $\mathfrak{sl}_3$ with indices $(1,6)$ in the two copies & (a) \\
+\cand{570} & $\mathfrak{sl}_3$ with indices $(3,3)$ & (a) \\
+\cand{185} & $\mathfrak{sl}_5\oplus\mathfrak{sl}_5$, all factors regular in each copy & (b) \\\midrule
+\multicolumn{3}{@{}l}{\emph{exchange of two isomorphic factors}} \\
+\cand{96}, \cand{225}, \cand{227}, \cand{261}, \cand{268}, \cand{456}, \cand{528}, \cand{539} & two $\mathfrak{sl}_2$, both of index $2$ in one copy, alone or beside a $D_4$ or $D_5$ & (c) \\
+\cand{47}, \cand{108}, \cand{184} & two $\mathfrak{sl}_2$ of index $1$, together with the diagram automorphism of a factor $D_6$, in a copy where all non-zero factors are regular & (b) \\
+\cand{229} & two $\mathfrak{sl}_2$ of index $1$, in one copy beside one of index $2$ and $D_4$ & (d) \\
+\cand{550}, in $V_{E_8}\otimes V_{E_8}$ & two $\mathfrak g_2$ of index $1$, both non-zero in one copy & (d) \\\bottomrule
+\end{tabular}
+\caption{The candidates for which an outer automorphism that is not harmless preserves the Cartan datum in one of the copies.  Under the second heading, both exchanged factors are non-zero in the copy described, and at least one of them is also non-zero in the other copy.  For \cand{456} both are also non-zero in the other copy, with the indices $1$ and $3$; for Nos.~\nr{528} and~\nr{539} both have index $1$ there, and for \cand{184} both have index $4$.  For the other nine exactly one of the two is non-zero in the other copy.}\label{tab:diagonal}
+\end{table}
+
+\paragraph{The factor $\mathfrak{sl}_3$: \cand{570} and \cand{364}.}  Part (a) of the lemma applies when the image lies in a regular sum of algebras $\mathfrak{sl}_N$.  Every $\mathfrak{sl}_3$ that occurs here does.  One of index $1$ is itself regular.  The others are realised in one of the following four ways, one for each conjugacy class.  The two classes of index $3$ have different Cartan data: only for the second does $\mathfrak e_8$ contain modules, such as $\mathbf3$, on which the centre of $SL_3$ acts non-trivially.  Here $\C^N$ is the vector representation of a regular $A_{N-1}$, $\mathbf3$ is the representation of the $\mathfrak{sl}_3$ itself, and the vector representations of $A_5\oplus A_2\oplus A_1\subset\mathfrak e_8$ are chosen such that $\mathfrak e_8$ contains $\C^6\otimes\C^3\otimes\C^2$.
+\begin{center}\small
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{7.2cm}@{}}\toprule
+index & lies in the regular subalgebra & action \\\midrule
+$6$ & $A_5\oplus A_2$ & $S^2\mathbf3$ on $\C^6$ and $\mathbf3$ on $\C^3$ (the class with centraliser of index $1$) \\
+$6$ & $A_7$, of the class not contained in a regular $E_7$ & the adjoint representation on $\C^8$ (the class with centraliser of index $16$) \\
+$3$ & $A_8$ & $3\cdot\mathbf3$ on $\C^9$ \\
+$3$ & $A_5\oplus A_2$ & $\mathbf3\otimes\C^2$ on $\C^6$ and $\mathbf3$ on $\C^3$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+The partner of \cand{570} is $\Ex_{\Z_2}(A_{1,1}\otimes A_{1,3})\otimes\Ex_{\Z_3}(A_{2,6})$.  Its two $\mathfrak{sl}_2$ are zero in the copy where $\mathfrak{sl}_3$ lies in $A_8$.  In the other copy $\mathfrak{sl}_3$ has the same Cartan datum, so it is again of the class of $A_8$.  This class is also realised in $A_5\oplus A_2$, by $\mathbf3\otimes\C^2$ on $\C^6$ and $\bar{\mathbf3}$ on $\C^3$, and there the whole image lies in the regular subalgebra $A_5\oplus A_2\oplus A_1$: the $\mathfrak{sl}_2$ of index $3$ acts on the factor $\C^2$ of $\mathbf3\otimes\C^2$, and the one of index $1$ is the $A_1$.  So part (a) applies in both copies.  All automorphisms of $\mathfrak{sl}_2$ are inner, and its modules are self-dual.  The exchange of the two $\mathfrak{sl}_2$ does not belong to $O_i$ for the copy that contains them, since their indices there are $1$ and $3$; in the other copy it belongs to $R_i$.  So the only other possible ambiguity is the automorphism $\iota$ of part (a), which belongs to $R_1$ and to $R_2$.  Hence $R_1=O_1$ and $R_2=O_2$, and \eqref{eq:diagonal} holds.  For \cand{364} the criterion is applied in Section~\ref{sec:cltwo}.
+
+\paragraph{The two factors $\mathfrak{sl}_5$: \cand{185}.}  All factors are regular in both copies, so $R_1=O_1$ and $R_2=O_2$ by part (b).
+
+\paragraph{The exchange of two isomorphic factors.}  Let $s$ be the automorphism named in the table: the exchange, for Nos.~\nr{47}, \nr{108} and~\nr{184} composed with the diagram automorphism of $D_6$.  (For these three the exchange alone changes the Cartan datum: $\mathfrak e_8$ contains the product of one $\mathfrak{sl}_2$ with one half-spin representation of $D_6$, and of the other $\mathfrak{sl}_2$ with the other.)  Let copy $1$ be the copy that the table describes.  There $s\in R_1$ by the lemma.  Up to harmless automorphisms $s$ is the only non-trivial element that can lie in $O_1$ or in $O_2$.
+\begin{itemize}
+\item \emph{Copy $1$.}  Every element of $O_1$ is harmless or $s$ times a harmless element.  A harmless element is a product $\rho b$ with $\rho\in R_1$ and $b\in K$, and $s\in R_1$; so $O_1\subset R_1K$.  (The group $K$ is needed: for Nos.~\nr{96}, \nr{225}, \nr{227}, \nr{229}, \nr{261} and~\nr{268}, $s$ composed with a diagram automorphism of the factor $D_4$ or $D_5$, which is zero in copy $2$, also lies in $O_1$.)
+\item \emph{Copy $2$.}  If the two factors have different Cartan data in copy $2$, for example because one of them is zero there, then $s\notin O_2$.  Otherwise $s$ may belong to $O_2$, but it also belongs to $O_1$.  In both cases $O_2=R_2(O_1\cap O_2)$, since harmless elements of $O_2$ lie in $R_2$ or in $O_1$.
+\end{itemize}
+
+\paragraph{Conclusion.}  For each of the $75$ candidates the Cartan datum that is left belongs to one conjugacy class of subalgebras that can give a VOA on the candidate.  So each of them has exactly one VOA.
+
+\subsection{Two candidates with two VOAs}\label{sec:cltwo}
+
+For \cand{364} and \cand{550} two embeddings remain, and their commutants have different currents.  So the characters of all modules together do not always determine the algebra.
+
+\subsubsection*{\texorpdfstring{\cand{364}}{No. 364}: currents of level \texorpdfstring{$1$ or $16$}{1 or 16}}
+
+\paragraph{The candidate and its partner.}  \cand{364} has $c=\frac{22}5$ and $n_1=3$, on the datum \texttt{B12-00066}.  The admissible current algebras are $\mathfrak u(1)^3$, $A_{1,1}$ and $A_{1,16}$.  The partner is
+\[
+  W=\Ex_{\Z_6}(A_{1,1}\otimes A_{5,1}\otimes A_{2,7}),\qquad c(W)=\tfrac{58}5,
+\]
+where the group $\Z_6$ is generated by the simple current $J$ with the highest weights $(1,\omega_5,7\omega_1)$; the $\omega_i$ are the fundamental weights.  Let $A=A_{1,1}\otimes A_{5,1}\otimes A_{2,7}$.
+
+\paragraph{No embedding in $\mathfrak{so}(32)$.}  We need an orthogonal representation of $\mathfrak{sl}_2\oplus\mathfrak{sl}_6\oplus\mathfrak{sl}_3$ on $\C^{32}$ with the indices $1$, $1$ and $7$.  For index $1$, $\mathfrak{sl}_2$ acts on $\C^2\otimes\C^2$, where the second factor only counts copies, and $\mathfrak{sl}_6$ on $\C^6$ and its dual.  This needs $4+12$ dimensions, and no other factor can act on them, since that would multiply the index.  For index $7$, $\mathfrak{sl}_3$ needs an orthogonal representation of Dynkin index $14$.  The representations $\mathbf3$, $\mathbf6$ and $\mathbf8$ have the Dynkin indices $1$, $5$ and $6$, so the smallest choice is $\mathbf8\oplus\mathbf8\oplus\mathbf3\oplus\bar{\mathbf3}$, of dimension $22$.  But $16+22>32$.
+
+\paragraph{One Cartan datum in $\mathfrak e_8\oplus\mathfrak e_8$.}  The enumeration of Section~\ref{sec:gluing} gives ten Cartan data.  For nine of them $L(J)$, of lowest weight $3$, does not occur in the host in weight $3$.  So $L(J)$ is not in the double commutant, which is therefore not $W$ (Step~3 of Section~\ref{sec:gluingstep23}).
+
+For the tenth Cartan datum the double commutant is $W$, and the $b_\lambda$ are the characters of the candidate.  Its embeddings have the following description.
+\begin{itemize}
+\item In the first copy of $\mathfrak e_8$ lie $A_{1,1}$, $A_{5,1}$ and an $\mathfrak{sl}_3$ of index $1$.  Together they form the regular subalgebra $A_1\oplus A_5\oplus A_2$ of rank $8$, and nothing commutes with it.
+\item In the second copy lies an $\mathfrak{sl}_3$ of index $6$.  The $\mathfrak{sl}_3$ of $W$ is the diagonal of the two, of level $1+6=7$.
+\end{itemize}
+
+\paragraph{Two classes, both on the candidate.}  The $\mathfrak{sl}_3$ of index $6$ is alone in the second copy, so its Cartan datum belongs to the two classes of Section~\ref{sec:clonecopy}.  There, for \cand{40}, a simple current of the partner fixes a module.  So the Cartan datum gave only sums of characters, the two classes could have different characters, and a separate argument excluded the second.  Here no element of $\Z_6$ except $0$ fixes a module of $A$, since it already moves every module of $A_{5,1}$.  So each $b_\lambda$ is the character of a single module of the commutant.  It depends only on the Cartan datum, and both classes give the characters of the candidate.
+The centraliser is an $\mathfrak{sl}_2$ of index $1$ for the first class, which lies in the regular subalgebra $A_5\oplus A_2$, and of index $16$ for the second, which lies in $A_7$ (the table in Section~\ref{sec:cldiagonal}).
+
+\paragraph{One embedding for each class.}  Fix one of the two classes.  In copy $1$ all three factors are regular of index $1$, so $R_1=O_1$ by Lemma~\ref{lem:diagonal}(b).  In copy $2$ only $\mathfrak{sl}_3$ is non-zero, and its outer automorphism is a conjugation by Lemma~\ref{lem:diagonal}(a), so $R_2=O_2$.  By Lemma~\ref{lem:criterion} the class gives one conjugacy class of subalgebras of $\mathfrak e_8\oplus\mathfrak e_8$.  The currents of its commutant form the centraliser above.
+
+\paragraph{Conclusion.}  \cand{364} has exactly two VOAs, both commutants in $V_{E_8}\otimes V_{E_8}$, with $V_1=A_{1,1}$ and $V_1=A_{1,16}$.  The third admissible current algebra, $\mathfrak u(1)^3$, belongs to no VOA.  The VOA with $V_1=A_{1,1}$ is the identification of the candidate, constructed in Theorem~\ref{thm:cosetchain}.  The strong rationality of the one with $V_1=A_{1,16}$ rests on Hypothesis~\ref{hyp:commutant}.
+
+\subsubsection*{\texorpdfstring{\cand{550}}{No. 550}: one VOA in each host}
+
+\paragraph{The candidate and its partner.}  \cand{550} has $c=\frac{36}5$ and $n_1=9$, on the datum \texttt{B12-01020}.  The partner is $W=G_{2,3}\otimes G_{2,1}$, of central charge $\frac{44}5$.  So we look for two commuting subalgebras $\mathfrak g_2$, of levels $3$ and $1$.  The enumeration gives three Cartan data.
+\begin{center}\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.4cm} l l@{}}\toprule
+host & position of the two $\mathfrak g_2$ & currents of $\Com(W,H)$ & double commutant \\\midrule
+$V_{E_8}\otimes V_{E_8}$ & one in each copy, of index $3$ and $1$ & $A_{2,1}\oplus F_{4,1}$ & $E_{6,1}\otimes G_{2,1}$ \\
+$V_{E_8}\otimes V_{E_8}$ & the first is a diagonal, with the indices $2$ and $1$ & $A_{1,1}\oplus A_{1,7}\oplus A_{1,8}$ & $W$ \\
+$V_{D_{16}^+}$ & $(\mathbf7\otimes\C^3)\oplus\mathbf7\oplus\C^4$ on $\C^{32}$ & $A_{1,1}\oplus A_{1,1}\oplus A_{1,14}$ & $W$ \\\bottomrule
+\end{tabular}
+\end{center}
+The first does not give the candidate: its double commutant is larger than $W$, and its commutant has $8+52=60$ currents instead of $9$.  For the other two the $b_\lambda$ are the characters of the candidate.  We explain their currents and show that each is one conjugacy class.
+
+\paragraph{The diagonal embedding.}  The $\mathfrak g_2$ of level $3$ has index $2$ in the first copy and index $1$ in the second; the $\mathfrak g_2$ of level $1$ lies in the second copy.
+\begin{itemize}
+\item \emph{One class.}  The only outer automorphism that could matter exchanges the two $\mathfrak g_2$ of index $1$ in the second copy, and by Lemma~\ref{lem:diagonal}(d) it does no harm.
+\item \emph{Currents from the first copy.}  The centraliser of a $\mathfrak g_2$ of index $2$ is $\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, of indices $1$ and $7$.  (These are the currents of $\Com(G_{2,2},V_{E_8})$, which is \voa{14}; Section~\ref{sec:clalternatives} shows this independently of the present subsection.)
+\item \emph{Currents from the second copy.}  One of the two commuting $\mathfrak g_2$ of index $1$ has the centraliser $\mathfrak f_4$.  The other lies in this $\mathfrak f_4$, and its centraliser there is an $\mathfrak{sl}_2$ of index $8$.
+\end{itemize}
+\paragraph{The orthogonal embedding.}  The first $\mathfrak g_2$ acts on $\mathbf7\otimes\C^3$ and the second one on $\mathbf7$, so their indices are $3$ and $1$.
+\begin{itemize}
+\item \emph{One class.}  The summand $\C^4$ admits an element of determinant $-1$ that commutes with the embedded algebra.  So, as in Section~\ref{sec:clenumeration}, the representation determines one class.
+\item \emph{Currents.}  All currents of the host lie in $\mathfrak{so}(32)$, since the other coset of $D_{16}$ in $D_{16}^+$ starts at weight $2$.  The centraliser is $\mathfrak{so}(3)\oplus\mathfrak{so}(4)$, acting on $\C^3$ and $\C^4$.  The $3$-dimensional representation of $\mathfrak{sl}_2$ has Dynkin index $4$ and occurs $7$ times, so $\mathfrak{so}(3)$ has the index $7\cdot4/2=14$.  The two $\mathfrak{sl}_2$ of $\mathfrak{so}(4)$ have the index $1$.
+\end{itemize}
+
+\paragraph{Conclusion.}  The two Lie algebras, both of dimension $9$, are admissible current algebras of the candidate, and they differ in their levels.  So \cand{550} has exactly two VOAs, one in each host.  The one in $V_{E_8}\otimes V_{E_8}$ is the identification of the candidate.  For both, the strong rationality rests on Hypothesis~\ref{hyp:commutant}.
+
+\paragraph{Why these commutants are VOAs on the candidate.}  Their double commutant is $W$ and their characters are those of the candidate.  Given strong rationality, they are on the datum by (I6)(c) (``The converse'' in Section~\ref{sec:gluingstep23}), and their simple modules are unitary because all of them occur in the unitary algebra $H$ (Lemma~\ref{lem:dualpairs}).
+
+\paragraph{What the two examples mean.}  In both cases the two VOAs have the same characters and the same modular datum, and by Theorem~\ref{thm:category} even braided equivalent categories of modules.  Only the levels of their currents distinguish them, and the characters of the modules do not see these levels.
+
+\paragraph{How the currents were computed.}  The levels above are confirmed by an exact computation.  For each realisation we construct an explicit subalgebra with the given Cartan datum, in the lattice construction of $\mathfrak e_8$ or as matrices in $\mathfrak{so}(32)$; for \cand{364} from the two descriptions in $A_5\oplus A_2$ and in $A_7$, since the Cartan datum does not tell them apart.  Its centraliser is a kernel, computed in rational arithmetic.  With $B_{\mathrm K}$ its Killing form and $B$ the normalised invariant form of the host, the operator $B_{\mathrm K}^{-1}B$ is the number $k/(2h^\vee)$ on an ideal of level $k$ and dual Coxeter number $h^\vee$; this gives the ideals and their levels.  (Ideals with the same number are separated by the linear maps that commute with the adjoint action.)
+
+\subsection{Several possible current algebras}\label{sec:clalternatives}
+
+\paragraph{The question.}  Section~\ref{sec:admissible} attached to each candidate its admissible current algebras: the Lie algebras with levels, of dimension $n_1$, that pass all tests against the characters, so that $V_1$ must be one of them.  Suppose that there is one, $\mathfrak g'$, besides the current algebra of the VOA that we know, and that no theorem of Section~\ref{sec:clcurrent} decides it.  Can a VOA $V$ on the candidate have $V_1=\mathfrak g'$?  Gluing only has to answer this; once $V_1$ is known, a theorem of Section~\ref{sec:clcurrent} counts the VOAs, and no question about conjugacy classes comes up.
+
+\paragraph{How gluing decides.}  If $V_1=\mathfrak g'$, then $H_1$ contains the subalgebra $\mathfrak g'\oplus W_1$, and the levels are its Dynkin indices.  We can list the Cartan data of this larger algebra, which we call \emph{joint} Cartan data.  Each of them restricts to a Cartan datum of $W_1$, and for the embedding that produces $V$ the commutant of $W$ must have the characters of the candidate.  So $\mathfrak g'$ is excluded when no joint Cartan datum restricts to one that reproduces the candidate.
+
+\paragraph{Example: \voa{14}.}  Here $c=\frac{10}3$, and there are two admissible current algebras: $A_{1,1}\oplus A_{1,7}$, that of the known VOA, and $\mathfrak g'=A_{1,1}\oplus A_{1,1}$.  With the second one, the commutant of the currents has central charge $\frac43$, and no theorem covers it.  The partner is $G_{2,2}$, of central charge $\frac{14}3$, and the host is $V_{E_8}$.
+\begin{itemize}
+\item \emph{The partner.}  A subalgebra $\mathfrak g_2$ of index $2$ has one Cartan datum in $\mathfrak e_8$, and it reproduces the candidate.
+\item \emph{The alternative.}  Suppose that $\mathfrak e_8$ contains $\mathfrak g'\oplus\mathfrak g_2$, with indices $1$, $1$ and $2$.  The centraliser of two commuting $\mathfrak{sl}_2$ of index $1$ is $\mathfrak{so}(12)$, so $\mathfrak g_2$ would lie in $\mathfrak{so}(12)$ with index $2$.  The only orthogonal representation of $\mathfrak g_2$ that gives this index is $\mathbf7\oplus\mathbf7$, apart from trivial summands, and its dimension is $14>12$.  So there is no joint Cartan datum.
+\item \emph{The known algebra} has one joint Cartan datum, as it must.
+\end{itemize}
+So $V_1=A_{1,1}\oplus A_{1,7}$, and Theorem~\ref{thm:clA} gives exactly one VOA.
+
+\paragraph{The result.}  For each of the nine candidates of Table~\ref{tab:alternatives} the alternative current algebras are excluded in this way, so $V_1$ is the current algebra of the known VOA.  For most, the alternative has no joint Cartan datum at all.  For \cand{144} and \cand{514} there are such data, but none restricts to an embedding of $W$ that reproduces the candidate.
+
+\paragraph{The count.}  In all nine cases the affine algebra of $V_1$ has the full central charge $c$, and in every decomposition of the vacuum character into characters of its modules only simple currents occur.  So by Theorem~\ref{thm:clA} $V$ is the extension of this affine algebra by a group of its simple currents.  Up to the outer automorphisms of the Lie algebra, exactly one group gives the characters of the candidate.  Hence there is exactly one VOA.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l l l l@{}}\toprule
+candidate & partner $W$ & $V_1$ & excluded alternative \\\midrule
+\cand{14} & $G_{2,2}$ & $A_{1,1}\oplus A_{1,7}$ & $A_{1,1}^{\oplus2}$ \\
+\cand{107} & $\Ex_{\Z_2}(A_{1,6}\otimes A_{1,2})$ & $A_{1,1}^{\oplus2}\oplus A_{1,6}$ & $A_{1,1}^{\oplus3}$ \\
+\cand{155} & $A_{1,3}\otimes G_{2,1}$ & $A_{1,1}\oplus A_{1,8}$ & $A_{1,1}^{\oplus2}$ \\\midrule
+\cand{144} & $F_{4,1}\otimes G_{2,2}$ & $A_{1,1}\oplus A_{1,7}\oplus G_{2,1}$ & $A_{1,1}^{\oplus2}\oplus G_{2,1}$ \\
+\cand{149} & $E_{7,1}\otimes G_{2,2}$ & $A_{1,1}^{\oplus2}\oplus A_{1,7}$ & $A_{1,1}^{\oplus3}$ \\
+\cand{403} & $E_{6,1}\otimes G_{2,2}$ & $A_{1,1}\oplus A_{1,7}\oplus A_{2,1}$ & $A_{1,1}^{\oplus2}\oplus A_{2,1}$ \\
+\cand{502} & $B_{3,1}\otimes G_{2,2}$ & $A_{1,1}\oplus A_{1,7}\oplus B_{4,1}$ & $A_{1,1}^{\oplus2}\oplus B_{4,1}$ \\
+\cand{508} & $B_{4,1}\otimes G_{2,2}$ & $A_{1,1}\oplus A_{1,7}\oplus B_{3,1}$ & $A_{1,1}^{\oplus2}\oplus B_{3,1}$ \\
+\cand{514} & $B_{5,1}\otimes G_{2,2}$ & $A_{1,1}\oplus A_{1,7}\oplus B_{2,1}$ & $A_{1,1}^{\oplus2}\oplus B_{2,1}$ \\\bottomrule
+\end{tabular}
+\caption{The candidates for which gluing excludes an alternative current algebra.  The first three have the host $V_{E_8}$, the others hosts of central charge $16$.  (\cand{278}, with the partner $E_{7,1}\otimes C_{4,1}$ and a host of central charge $16$, could be treated in the same way; it is already classified in Section~\ref{sec:cllattice}.)}\label{tab:alternatives}
+\end{table}
+
+\subsection{Two tensor products}\label{sec:clsplitting}
+
+\paragraph{The idea.}  Suppose that the host is $V_{E_8}\otimes V_{E_8}$, that $W=W'\otimes W''$, and that $W'$ lies in one copy and $W''$ in the other.  Then $V=\Com(W',V_{E_8})\otimes\Com(W'',V_{E_8})$ is a tensor product too, and its factors are smaller algebras that we already know.  For Nos.~\nr{517} and~\nr{500} this replaces the search for conjugacy classes.  In both cases $W''=G_{2,2}$, and the second factor $V''$ is the VOA on \cand{14}, for the following reasons.
+\begin{itemize}
+\item $V''$ is strongly rational, as a tensor factor of $V$.
+\item The commutant of $V''$ in $V_{E_8}$ is $G_{2,2}$, because the commutant of $V$ in $V_{E_8}\otimes V_{E_8}$ is $W'\otimes G_{2,2}$.  So $V''$ is on the datum of \cand{14} (item (I6)(c) in Section~\ref{sec:toolkit-commutants}).
+\item The only Cartan datum of $\mathfrak g_2$ of index $2$ in $\mathfrak e_8$ reproduces \cand{14}, which has exactly one VOA (Section~\ref{sec:clalternatives}).
+\end{itemize}
+
+\paragraph{\voa{517}.}  The partner is $B_{6,1}\otimes G_{2,2}$.  The enumeration gives two Cartan data and discards one of them by the dimension of $V_1$.
+\begin{itemize}
+\item The discarded one is in $V_{D_{16}^+}$: its centraliser has dimension $11$, but the candidate has $n_1=9$.
+\item The one that is left is in $V_{E_8}\otimes V_{E_8}$, with $\mathfrak{so}(13)$ in one copy and $\mathfrak g_2$ in the other.
+\end{itemize}
+So $V=\Com(B_{6,1},V_{E_8})\otimes\Com(G_{2,2},V_{E_8})$.  The first factor is $A_{1,2}$: here $\mathfrak{so}(13)$ lies in $\mathfrak{so}(16)\subset\mathfrak e_8$ with centraliser $\mathfrak{so}(3)$, which is $\mathfrak{sl}_2$ at level $2$, and in the decomposition of $V_{E_8}$ under these two algebras only the vacuum module of $A_{1,2}$ is paired with the vacuum module of $B_{6,1}$.  So there is exactly one VOA.
+
+\paragraph{\voa{500}.}  The partner is $B_{7,1}\otimes G_{2,2}$.
+\begin{itemize}
+\item In $V_{D_{16}^+}$, the only orthogonal representation of dimension $32$ with the right indices is $\mathbf{15}\oplus\mathbf7\oplus\mathbf7\oplus3\cdot\mathbf1$.  Its centraliser has dimension $4$, but the candidate has $n_1=6$.
+\item In $V_{E_8}\otimes V_{E_8}$, the algebras $\mathfrak{so}(15)$ and $\mathfrak g_2$ cannot both project non-trivially to the same copy, because their ranks add up to $7+2>8$.  So $\mathfrak{so}(15)$, of level $1$, lies in one copy and $\mathfrak g_2$ lies entirely in the other.
+\end{itemize}
+So $V=\Com(B_{7,1},V_{E_8})\otimes\Com(G_{2,2},V_{E_8})$.  The first factor is a unitary vertex operator algebra of central charge $\frac12$, hence $\mathcal M(4,3)$.  So there is exactly one VOA.

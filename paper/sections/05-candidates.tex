@@ -1,0 +1,186 @@
+\section{The list of candidates}\label{sec:candidates}
+
+This section makes the list of candidates, in four stages and a last step.  The transformation law leaves a
+family of vectors with finitely many parameters.  Integrality and positivity leave finitely many members of this family.  Tests on the weight-one Lie algebra remove some of these.  Four more vectors are removed by separate arguments, which are given in Section~\ref{sec:fourmore}.  Last, the tests of the companion paper remove twelve vectors (Section~\ref{sec:stageb}).  The numbers of vectors, counted up to a relabelling of the modules, are
+\begin{equation}\label{eq:roadmap}
+\begin{array}{rcl}
+  614 \text{ modular data} &\xrightarrow{\ 72\text{ settled by the literature}\ }& 542 \text{ data with } 2\le r\le12,\ 1<c\le8\\[2pt]
+  &\xrightarrow{\ \text{integrality and positivity}\ }& 734 \text{ vectors on } 446 \text{ data (none on } 96)\\[2pt]
+  &\xrightarrow{\ \text{tests on } V_1\ }& 612 \text{ vectors}\\[2pt]
+  &\xrightarrow{\ \text{four exclusions}\ }& 608 \text{ vectors}\\[2pt]
+  &\xrightarrow{\ \text{tests of the companion paper}\ }& 596 \text{ candidates on } 435 \text{ data.}
+\end{array}
+\end{equation}
+On the other $542-435=107$ data nothing survives, so no VOA exists on them.
+
+\subsection{The modular data}\label{sec:cand-data}
+
+\paragraph{The source.}  We take the modular data from the Anyon Atlas \cite{AnyonAtlas}, which lists modular tensor categories with up to $22$ simple objects.  An entry has an identifier of the form \texttt{B$rr$-$nnnnn$}, where $rr$ is the rank (the number of simple objects).  Many
+entries also have a name, such as $\mathrm G_{2,3}$ for the datum of the affine algebra of $\mathfrak g_2$ at level $3$; a bar denotes the complex conjugate datum.  Some names use the groups instead: $SU(2)_k$ and $Sp(2n)_k$ are the data of $A_{1,k}$ and $C_{n,k}$.  The name $SO(3)_k$ has two cases: for odd $k$ it is the part of $SU(2)_k$ with even highest weights; for $k$ divisible by $4$ it is the datum of the extension $\Ex_{\Z_2}(A_{1,k})$.  The sign $\times$ is the product of data.  We quote such a name in parentheses, as in \datum{B06-00157}{\mathrm G_{2,3}}.  It is a label of the modular datum.  It does not
+say which algebra we are looking for.
+
+\paragraph{Which data are treated.}  All quantum dimensions of a VOA are positive (Section~\ref{sec:background-datum}).  The Atlas contains $614$ data with positive quantum dimensions and rank at most $12$.  To each we attach the central charge in the range $0<c\le8$.  VOAs
+with the same datum and central charge $c+8$, $c+16$, \dots\ are not treated.
+
+\paragraph{Two families are known.}
+\begin{itemize}
+\item \emph{Rank $1$.}  There is one such datum, with $c=8$.  A VOA on it is holomorphic, and the only holomorphic VOA with $c=8$ is $V_{E_8}$ \cite{DongMason:holomorphic}.
+\item \emph{$c\le1$.}  There are $71$ such data, $43$ with $c<1$ and $28$ with $c=1$.  The unitary VOAs with $c<1$ are the minimal models and their extensions \cite{DongLin:2015,KawahigashiLongo:2004}.  The strongly rational VOAs with $c=1$ are, by a preprint \cite{GannonRayhaun:2026}, the lattice algebras
+  of rank one and their fixed-point algebras under finite groups; see also \cite{CarpiGaudioGiorgetti:2026}, where this is shown assuming that one of these fixed-point algebras is strongly rational.
+\end{itemize}
+The remaining $542$ data have $2\le r\le12$ and $1<c\le8$.  From now on, ``the data'' are these.
+
+\subsection{Few coefficients determine a character vector}\label{sec:cand-space}
+
+\paragraph{The free parameters of a character vector.}  By Lemma~\ref{lem:principal} a vector of characters is determined by its principal part, the terms $q^e$ with exponent $e\le0$.  How many of these coefficients are free?  The $i$-th character has the exponents $h_i-\frac c{24}+n$, so a term lies in the principal part when $h_i+n\le\frac c{24}\le\frac13$.  The datum gives $h_i$ modulo $1$.  For $i\ne0$ let $h_i^\circ$ be the representative of $h_i$ in the interval
+$(0,1]$; the true lowest weight, which is positive, is $h_i^\circ$ plus a non-negative integer.  So the principal part consists of
+\begin{itemize}
+\item the term $q^{-c/24}$ of the vacuum character, with coefficient $1$, and
+\item for each $i\ne0$ with $h_i^\circ\le\frac c{24}$, one term $q^{h_i^\circ-c/24}$ in $\chi_i$.  Its coefficient is the dimension of the space of weight $h_i^\circ$ in $M_i$, which is $0$ if the lowest weight of $M_i$ is larger.
+\end{itemize}
+We call the coefficients of the second kind the \emph{principal coefficients}.  They are the only possible free parameters: by the lemma, they determine the whole vector.  In the examples of Sections~\ref{sec:glance-first} and~\ref{sec:glance-identification} there were none.  On the datum of \cand{200} and of the vector \vect{B09-00082}{3,4} there are two, because $\frac c{24}=\frac7{24}$ and two simple objects have $h_i^\circ=\frac14$.  Their values are $3,4$ for \cand{201} and $7,0$ for \cand{200}.  The vacuum character is the same for both choices.
+
+\paragraph{From principal coefficients to the whole vector.}  To list the vectors we need the converse: which principal parts occur, and what are the other coefficients?  Consider all vector-valued modular functions for the representation $\rho_V$ whose $i$-th component has no exponent below $h_i^\circ-\frac c{24}$, with $h_0^\circ=0$.  (The datum and $c$ determine $\rho_V$ even when no VOA is known; see Section~\ref{sec:background-datum}.)  They form a vector space.  The further condition that the vacuum character begins with $1\cdot q^{-c/24}$ is a linear equation, so the solutions form an affine space.  By Lemma~\ref{lem:principal} its dimension is at most the number of principal coefficients.  (It can be smaller, because the principal coefficients may satisfy linear relations.)  On $75$ of the $542$ data there is no solution at all.
+
+\paragraph{Computing this space.}  Bantay and Gannon show that all vector-valued modular functions for $\rho_V$ are combinations of finitely many basic ones, with polynomials in the modular invariant $j(\tau)=q^{-1}+744+196884\,q+\cdots$ as coefficients \cite{BantayGannon:2007}.  For each datum we computed such basic vectors numerically, from the transformation law for truncated series, and recognised their coefficients as rational numbers.  They satisfy the law, tested with $60$ terms, up to a relative error below $10^{-72}$.  This gives a basis of the space above, but it is not a proof, because the error of truncation is not bounded.  Section~\ref{sec:cand-complete} explains why the list of candidates does not depend on it.
+
+\subsection{Integrality and positivity leave finitely many vectors}\label{sec:cand-integral}
+
+\paragraph{Counting Virasoro modules.}  The coefficients of characters are non-negative integers, but a stronger condition holds.  A unitary module with $c>1$ is a direct sum of irreducible modules of the Virasoro algebra, whose characters are
+\[
+  \frac{q^{h-c/24}}{\prod_{n\ge1}(1-q^n)}\ \ (h>0),\qquad\frac{q^{-c/24}(1-q)}{\prod_{n\ge1}(1-q^n)}\ \ (h=0).
+\]
+The factor $1-q$ in the second case is there because $L_{-1}\mathbf1=0$.  Let $m_{i,n}$ be the number of Virasoro modules of lowest weight $h_i^\circ+n$ in $M_i$.  (We count from $h_i^\circ$, because the true lowest weight is not known until the vector is found.)  These \emph{Virasoro multiplicities} are the coefficients of $\chi_i(\tau)\prod_{n\ge1}(1-q^n)$, up to a shift of the exponent, with $1$ added to the coefficient of
+$q^{1-c/24}$ for the vacuum.  They must be non-negative integers.  For \voa{2} they begin with $1,14,27,84$ for the vacuum character.
+
+\paragraph{A bounded region.}  On the affine space of Section~\ref{sec:cand-space} each $m_{i,n}$ is an affine function of the principal coefficients, with rational coefficients.  So the inequalities $m_{i,n}\ge0$ for $n\le30$ cut out a polyhedron.  We bound each principal coefficient on it by linear programming, that is, by maximising a linear function under linear inequalities.  The numerical optimum is not
+trusted: given the affine functions $m_{i,n}$ (Section~\ref{sec:cand-complete} deals with possible errors in them), each bound is proved by a \emph{dual vector}, that is, by an explicit combination of the inequalities with non-negative rational coefficients that gives the bound, and this is checked exactly.  All bounds turn out to be finite.
+
+\paragraph{The enumeration.}  We list all integer points in the resulting box and keep those for which all $m_{i,n}$ with $n\le30$ are non-negative integers.  There are $971$ such vectors, on $446$ of the data, and none on the other $96$, which include the $75$ of Section~\ref{sec:cand-space}.
+
+\paragraph{Relabelling.}  Some of these vectors differ only by a renaming of the modules.  An \emph{automorphism of the datum} is a permutation of the simple objects that fixes the unit and preserves $S$ and $T$.  It turns the characters of a VOA into those of the same VOA with its modules listed in another order.  Up to automorphisms there are
+$734$ vectors.
+
+\paragraph{Notation.}  For a vector on the list we return to the notation \eqref{eq:characters} of characters, although we do not know yet whether a VOA exists: the true lowest weight $h_i$ is read off from the first non-zero coefficient of the $i$-th component, $a_{i,n}$ are its coefficients from there on, and $n_1=a_{0,1}$.
+
+\subsection{Which Lie algebras can be the weight-one space?}\label{sec:cand-currents}
+
+If a VOA $V$ has the characters of a given vector, then $V_1$ is a Lie algebra of the known dimension $n_1$.  We now test all possible Lie algebras.  A vector for which none is possible is removed.
+
+\paragraph{Current algebras.}  By Section~\ref{sec:background-affine}, $V_1=\bigoplus_j\mathfrak g_j\oplus\mathfrak u(1)^\ell$ with simple Lie algebras $\mathfrak g_j$ of positive integral levels $k_j$, and its rank is at most $c$.  We call the list of the pairs $(\mathfrak g_j,k_j)$ together with $\ell$ a \emph{current algebra} and write it, for example, as
+$A_{1,8}\oplus\mathfrak u(1)^4$.  Three conditions connect it with the characters.
+
+\paragraph{First condition: the commutant.}  Let $c_{\mathfrak g}=\sum_jk_j\dim\mathfrak g_j/(k_j+h_j^\vee)$ be the central charge of the affine algebras, with $h_j^\vee$ the dual Coxeter number of $\mathfrak g_j$.  By Section~\ref{sec:background-commutant}, the commutant of the currents has a conformal vector of central charge
+\begin{equation}\label{eq:cprime}
+  c'=c-c_{\mathfrak g}-\ell ,
+\end{equation}
+which acts unitarily, so that \cite{FriedanQiuShenker:1984}
+\begin{equation}\label{eq:fqs}
+  c'=0,\qquad c'\ge1\qquad\text{or}\qquad c'=1-\frac6{m(m+1)},\quad m=3,4,5,\dots
+\end{equation}
+
+\paragraph{Second condition: room in weight two.}  The currents and the conformal vector of the commutant generate states of weight two, and these must fit into $V_2$.  Let $\operatorname{need}_2$ be the number of these states.  It is the dimension of the weight-two space of
+$\bigotimes_jL_{\mathfrak g_j}(k_j)\otimes(\text{Heisenberg algebra of rank }\ell)\otimes(\text{Virasoro algebra of central charge }c')$, which is contained in $V$.  So $\operatorname{need}_2\le n_2$, where $n_2=\dim V_2$ is the coefficient $a_{0,2}$.  The contributions to $\operatorname{need}_2$ are:
+\begin{itemize}
+\item $\dim\mathfrak g_j+\dim S^2\mathfrak g_j$ for each $j$, with $S^2$ the symmetric square (the derivatives of the currents and the products of two currents); at level $1$ this is reduced by the dimension of the irreducible representation of highest weight $2\theta$, because there the product of the current of the highest root $\theta$ with itself is $0$;
+\item $\ell+\binom{\ell+1}2$ for the Heisenberg algebra;
+\item the product of the dimensions of the weight-one spaces for each pair of different factors;
+\item $1$ for the conformal vector of the commutant, if $c'\ne0$.
+\end{itemize}
+
+\paragraph{Third condition: second moments.}  The characters determine the sums of the squares of the eigenvalues of a current up to a few unknowns, while representation theory allows only certain values.  In this discussion $J$ is a current, a vector of $V_1$, and not a simple current.  Let $J\ne0$ be an element of a Cartan subalgebra of $V_1$.  Its \emph{zero mode} $J_0=J_{(0)}$ commutes with $L_0$, so it acts on every space of given weight.  Its eigenvalues there are called \emph{charges}.  We take $J$ such that all charges are real.  (In a unitary VOA such elements span the Cartan subalgebra.)  Let $\kappa>0$ be the number with $J_{(1)}J=\kappa\mathbf1$, the norm of $J$ in the form that $V$ gives (for a simple summand of level $k$, this is $k$ times the normalised form).  The sum of the squares
+of the charges on a space is called the \emph{second moment} of $J$ there.  Weighted by $q$, it is nearly a modular form.  Precisely, let $E_2=1-24\sum_{n\ge1}\sigma_1(n)q^n$ be the Eisenstein series of weight $2$, with $\sigma_1(n)$ the sum of the divisors of $n$.  Then
+\begin{equation}\label{eq:F2}
+  F_2=\Bigl(\operatorname{Tr}_{M_i}J_0^2\,q^{L_0-c/24}-\frac{\kappa}{12}E_2(\tau)\chi_i(\tau)\Bigr)_i
+\end{equation}
+is a vector-valued modular form of weight $2$ for $\rho_V$: it satisfies $F_2(\gamma\tau)=(u\tau+v)^2\rho_V(\gamma)F_2(\tau)$ for $\gamma$ with lower row $(u,v)$ \cite{Zhu:1996,KrauelMason:2015}.  The reason is given in Section~\ref{sec:fourth}, where fourth powers are used as well.  The forms of weight $2$ whose $i$-th component has no exponent below $h_i^\circ-\frac c{24}$ form a
+finite-dimensional space.  The unknowns of the test are the coordinates of $F_2$ in a basis of this space.  Since $\kappa$ and $\chi_i$ are known, each of the numbers $s_{i,n}=\operatorname{Tr}J_0^2$ on the spaces of weight $h_i+n$ in $M_i$ is an affine function of these few unknowns.
+
+On the other hand, unitarity and representation theory restrict them.
+\begin{itemize}
+\item A state of weight $\Delta$ with charge $t$ satisfies $t^2\le2\kappa\Delta$.  Indeed, the Heisenberg algebra generated by $J$ contributes the energy $\frac{t^2}{2\kappa}$ to such a state, and in a unitary module the remaining energy is not negative.  So $0\le s_{i,n}\le2\kappa(h_i+n)a_{i,n}$.
+\item Let $J$ be the coroot of a long root of $\mathfrak g_j$ (Section~\ref{sec:background-affine}).  It is the element $\operatorname{diag}(1,-1)$ of the subalgebra $\mathfrak{sl}_2\subset\mathfrak g_j$ that belongs to the root, and $\kappa=2k_j$, twice the level.  So $s_{i,n}$ is the sum of the squares of the weights of an $\mathfrak{sl}_2$-representation of the
+  known dimension $a_{i,n}$, and only certain integers are possible.  On $V_1$ its value is $s_{0,1}=4h_j^\vee$: under this $\mathfrak{sl}_2$, $\mathfrak g_j$ is the sum of one $3$-dimensional representation, with weights $2,0,-2$, of $2h_j^\vee-4$ representations of dimension $2$, with weights $\pm1$, and of trivial ones, so $s_{0,1}=8+2(2h_j^\vee-4)$.
+\item Let $J$ belong to the abelian part.  Then $s_{0,1}=0$, because $J$ commutes with all currents.
+\end{itemize}
+So the third condition says the following.  \emph{For a simple summand $\mathfrak g_j$ of level $k_j$:} there is a form $F_2$ of weight $2$, with $\kappa=2k_j$, for which all numbers $s_{i,n}$ have the properties in the first two items.  \emph{For the abelian part:} here $J$ can be multiplied by a number, so we may take $\kappa=1$; there is a form for which the $s_{i,n}$ have the properties in the first and the third item.
+
+\paragraph{The three tests.}  A vector with $n_1=0$ has no currents and is kept without a test.  For the others we test, in this order:
+\begin{enumerate}
+\item Is there a current algebra of dimension $n_1$ and rank at most $c$ that satisfies the first two conditions?
+\item Is there a current algebra of dimension $n_1$, rank at most $c$ and $c'\ge0$ that satisfies the third condition for each of its simple parts and for its abelian part?
+\item Is there one current algebra that satisfies all three conditions?
+\end{enumerate}
+The third test is the one that counts; the first two only remove most of the bad vectors sooner.  The current algebras that pass the third test are called the \emph{current algebras left} for the vector.  If a VOA has these characters, its current algebra is one of them.
+
+\paragraph{How the tests are carried out, and why finitely many levels suffice.}  The linear inequalities of the third condition are decided by linear programming.  If they have no solution, this is proved by a rational dual vector as in Section~\ref{sec:cand-integral}, now a combination that gives a contradiction such as $0\ge1$.  The condition that the $s_{i,n}$ come from $\mathfrak{sl}_2$-representations is imposed as follows.  We choose as many of the $s_{i,n}$ as there are unknowns, so that they determine $F_2$.  Each has only finitely many possible values, because $a_{i,n}$ is known.  We list all combinations of values, and for each we compute finitely many other $s_{i,n}$ and test them.
+
+A simple Lie algebra of small dimension could a priori have any level, and the levels are bounded as follows.
+\begin{itemize}
+\item In the first test, $c_{\mathfrak g}$ and $\operatorname{need}_2$ do not decrease when the level grows.  (Only the last contribution to $\operatorname{need}_2$, the conformal vector of the commutant, can disappear; it is therefore left out in this argument.)  So all levels above $64$ are treated at once: they are dismissed if already $c'<0$ or $\operatorname{need}_2>n_2$ at level $65$, and otherwise the vector passes, which can only keep too many vectors.
+\item In the second test, we divide the conditions for $\mathfrak g_j$ by $k_j$ and treat $\varepsilon=1/k_j$ as a variable.  The squares of the weights of an $\mathfrak{sl}_2$-representation of dimension $a$ add up to at most $\frac13a(a^2-1)$, the value for the irreducible one.  So $0\le s_{i,n}/k_j\le\frac13\varepsilon\,a(a^2-1)$ with $a=a_{i,n}$, and $s_{0,1}/k_j=4h_j^\vee\varepsilon$.
+  These conditions are linear in $\varepsilon$ and the other unknowns.  Linear programming gives a positive lower bound for $\varepsilon$, proved in the same way as before, and this bounds the level.
+\end{itemize}
+In every list of current algebras used below, the levels are bounded by one of these two arguments.
+
+\subsection{The result}\label{sec:cand-result}
+
+\paragraph{The effect of the tests.}  Of the $734$ vectors, $28$ fail the first test, $88$ of the others fail the second, and six of the rest fail the third.  This leaves $612$.  For each of the six, the second moments allow one current algebra, and Table~\ref{tab:joint} shows which condition it violates.
+
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l c c l c l@{}}\toprule
+datum & $c$ & $n_1$ & current algebra & $c'$ & fails \\\midrule
+\datum{B09-00272}{\mathrm{Sp}(16)_1} & $\frac{28}5$ & $22$ & $C_{3,1}\oplus\mathfrak u(1)$ & $\frac25$ & \eqref{eq:fqs} \\
+\datum{B10-00038}{\mathrm{Sp}(18)_1} & $\frac{83}{11}$ & $37$ & $C_{4,1}\oplus\mathfrak u(1)$ & $\frac6{11}$ & \eqref{eq:fqs} \\
+\texttt{B12-00057} & $8$ & $23$ & $C_{3,1}\oplus\mathfrak u(1)^2$ & $\frac95$ & $\operatorname{need}_2=174>173=n_2$ \\
+\texttt{B12-00061} & $8$ & $10$ & $A_{1,5}^{\oplus3}\oplus\mathfrak u(1)$ & $\frac47$ & \eqref{eq:fqs} \\
+\texttt{B12-00084} & $\frac{106}{25}$ & $4$ & $\mathfrak u(1)^4$ & $\frac6{25}$ & \eqref{eq:fqs} \\
+\datum{B12-00200}{\mathrm G_{2,5}} & $\frac{70}9$ & $19$ & $A_{3,1}\oplus\mathfrak u(1)^4$ & $\frac79$ & \eqref{eq:fqs} \\\bottomrule
+\end{tabular}
+\caption{The six vectors that pass the first two tests but not the third: the only current algebra with $c'\ge0$ that the second moments allow.}
+\label{tab:joint}
+\end{table}
+
+\paragraph{The candidates.}  Four of the $612$ vectors are excluded in Section~\ref{sec:fourmore}, by arguments that do not use the list of candidates, and the tests of Section~\ref{sec:stageb} remove twelve more.  The remaining $596$ vectors are the candidates.  Appendix~\ref{app:candidates} lists them, ordered by the rank of the datum, its identifier, $n_1$ and the further coefficients, and numbered from $1$ to $596$ in this order, as in the companion paper. The repository that accompanies this paper contains the first sixteen coefficients of every character, in the order of the simple objects in the Atlas, and the current algebras left.  Where the classification needs further coefficients, they are enclosed in intervals computed from the known ones by the method of Section~\ref{sec:cand-complete}, and each interval contains exactly one integer.
+
+\subsection{The tests of the companion paper}\label{sec:stageb}
+
+\paragraph{The tests.}  The companion paper \cite{CompanionBootstrap} studies the same modular data with a different list of tests.  They are all necessary conditions on a unitary, strongly rational VOA, and they look only at the states of weight one and at the first weight spaces of the modules.  A character vector passes them when some reductive Lie algebra $V_1$ of dimension $n_1$, with positive integer levels, fits it in six ways:
+\begin{enumerate}\itemsep0pt
+\item the commutant of the affine algebra of $V_1$ has central charge $0$, a value $1-\frac6{m(m+1)}$ of the unitary series, or at least $1$;
+\item the vacuum row dominates the vacuum character of the affine algebra times that of the commutant, through weight $8$;
+\item the lowest space of every module is a sum of lowest spaces of integrable modules, with a weight left for the commutant that it allows;
+\item the first excited spaces are large enough: $a_{i,1}\ge a_{i,0}\max(0,n_1-a_{i,0}^2+1)$ for every module with $h_i>0$, and more when a summand of $V_1$ acts trivially on the lowest space;
+\item the second moments of the charges of each summand form a modular form of weight two, as in Section~\ref{sec:cand-currents}, through weight $8$;
+\item for the coroot $H$ of a long root, the numbers $\frac12\operatorname{Tr}H_0^2$ on the first three weight spaces of every module are integers compatible with the decomposition into $\mathfrak{sl}_2$-multiplets, for levels up to $60$ one by one and for all higher levels together.
+\end{enumerate}
+A vector that passes is a \emph{candidate} in the sense of \cite{CompanionBootstrap}.  It is \emph{viable} if it also glues with every known partner (Section~\ref{sec:glance-gluing}) and passes a commutant test: a partner whose currents form a semisimple Lie algebra $\tilde{\mathfrak g}$, with no further currents, sits in a holomorphic VOA of central charge $24$, so $\tilde{\mathfrak g}$ embeds into one of the $69$ semisimple Lie algebras of Schellekens' list with its levels as Dynkin indices, and the singlets of the embedding must be $n_1$ in number.
+
+\paragraph{Our implementation.}  The repository that accompanies this paper contains an implementation of these tests of its own.  The weight-two conditions use the exact forms of Section~\ref{sec:cand-space}.  Every exclusion is proved in exact arithmetic, by a dual vector of a linear program or by a finite search, and a second program checks every certificate again.  The embeddings into the exceptional Lie algebras $E_6$, $E_7$, $E_8$ are tested against the classification of their nilpotent orbits.  On the data of central charge between $8$ and $16$ the implementation reproduces the exclusions of the companion paper, including those of its commutant test.
+
+\paragraph{The result.}  We apply the tests to all $734$ admissible vectors of Section~\ref{sec:cand-integral}, counted up to automorphisms.  A vector without a number is written \vect{datum}{a}, with its principal coordinates $a$.
+\begin{itemize}\itemsep0pt
+\item $597$ pass the six tests.  Among the $608$ vectors that the earlier stages leave, they exclude exactly twelve: \vect{B08-00290}{0,1,2}, \vect{B09-00082}{3,4}, \vect{B12-00200}{3,0,0}, \vect{B12-00200}{4,0,0}, \vect{B12-00200}{3,0,1}, \vect{B12-00200}{0,1,0}, \vect{B12-00200}{1,1,0}, \vect{B12-00282}{0,1}, \vect{B12-00547}{1,2,0}, \vect{B12-01183}{1,1,0,1}, \vect{B12-01183}{2,0,0,1} and \vect{B12-01183}{1,2,0,0}.  Section~\ref{sec:exclusions} refutes each of them again by an argument of its own, independently of these tests.
+\item Gluing removes one more vector, the vector on \texttt{B10-00303} of Section~\ref{sec:fourmore}, with the same partner.  The other three vectors of Section~\ref{sec:fourmore} fail the six tests.
+\item The commutant test removes nothing.
+\end{itemize}
+So $596$ vectors are viable.  They are the candidates.  As a further check, the commutant test with holomorphic VOAs of central charge $8$ and $16$ in place of $24$ also excludes \cand{220}, which Section~\ref{sec:exclusions} excludes by other means: its partner is the VOA of \cand{219} on the complex conjugate datum, and its currents $A_{1,28}$ fit into $E_8$ in no way that leaves $n_1=10$ singlets.
+
+\subsection{Why the list is complete}\label{sec:cand-complete}
+
+All conditions that we imposed are necessary, and the enumeration was exhaustive.  So the character vector of a VOA is one of the $612$ vectors, by Section~\ref{sec:fourmore} it is not one of the four excluded there, and by Section~\ref{sec:stageb} not one of the twelve removed there.  Hence
+\begin{equation}\label{eq:completeness}
+  \parbox{0.86\textwidth}{\emph{the character vector of a VOA on one of the $542$ data is, up to an automorphism of the datum, one of the candidates on that datum.}}
+\end{equation}
+
+\paragraph{The numerical bases need not be trusted.}  The bases of Section~\ref{sec:cand-space} were checked numerically but without a proof.  The proof of \eqref{eq:completeness} takes from them only proposals, which are then checked: the number and choice of the free coefficients, approximate relations, and dual vectors.  Every conclusion is derived again from the transformation law of the unknown character vector itself, as follows.
+\begin{enumerate}
+\item \emph{A linear system with a proved error.}  Let $F$ be any function in the vector space of Section~\ref{sec:cand-space}; the vacuum component need not begin with coefficient $1$.  We cut every series after a fixed order, and call the coefficients up to there the \emph{first} ones and the other terms \emph{neglected}.  At points of the line $\operatorname{Im}\tau=\frac12$, the transformation law gives linear equations for the first coefficients of $F$, up to the neglected terms.  These can be bounded although $F$ is unknown.  Let $B$ be the maximum of $|F|$ on the line $\operatorname{Im}\tau=\frac14$.  Every coefficient of $q^e$ in $F$ is at most $Be^{\pi e/2}$ in absolute value.  The map $\tau\mapsto-1/\tau$ sends the points with $\operatorname{Im}\tau=\frac14$, $|\operatorname{Re}\tau|\le\frac12$ (these suffice, because $\tau\mapsto\tau+1$ only changes phases) to points with $\operatorname{Im}\tau\ge\frac45$, where by this bound the neglected terms add up to at most $\delta B$ with a small explicit $\delta$.  So the transformation law gives $B\le(\text{contribution of the first coefficients})+\delta'B$ with an explicit $\delta'<1$.  This bounds $B$, and with it the neglected terms, by the first coefficients.
+\item \emph{Few coefficients determine the others.}  The numerical basis suggests the dimension $d$ of this vector space.  We choose $d$ coefficients in the principal part (that of $q^{-c/24}$ is now allowed too), and solve the system for the others in ball arithmetic (Section~\ref{sec:intro-rests}).  That this succeeds proves that the $d$ coefficients suffice: every coefficient through order $32$ is a linear function of them, up to an error of at most a small explicit constant times their size.  The same method applies to the forms $F_2$ of weight $2$, with a suitable choice of coefficients (the additional factor $\tau^2$ is bounded at the points used), and gives relations for the numbers $s_{i,n}$.  From here on these relations replace the numerical basis.
+\item \emph{The bounds.}  The dual vectors in the linear programs are chosen so that they still prove the bounds when these errors are taken into account.  On $74$ of the $75$ data for which Section~\ref{sec:cand-space} found no solution, step 2 succeeds with $d=0$, which proves that the space itself is $0$.  On the last one, \texttt{B11-00125}, and on $18$ further data, a dual vector proves that the relations and the inequalities contradict the condition that the vacuum character begins with $1\cdot q^{-c/24}$.
+\item \emph{The enumeration.}  Every quantity that must be a non-negative integer is now known to lie in an interval.  The enumeration runs over integer values of the chosen coefficients, and such a point is rejected only if one of these intervals contains no non-negative integer.  So no true vector is lost.  For every point that is not rejected, the intervals have radius below $\frac12$, so each contains only one integer and the vector is known
+  exactly.  (The largest radius is $2.5\cdot10^{-10}$.)  The points that are not rejected are exactly the $971$ vectors of Section~\ref{sec:cand-integral}.
+\item \emph{The second moments.}  Every inequality is loosened by the proved error.  A level is rejected only if the inequalities have no solution, or if for every combination of values in the list of Section~\ref{sec:cand-currents} some other $s_{i,n}$ lies in an interval that contains no possible value.  (The largest error here is below $2\cdot10^{-10}$.)
+\end{enumerate}
+These tests again leave exactly the $612$ vectors.  Of the four exclusions in Section~\ref{sec:fourmore}, only that on \texttt{B12-00579} needs a computation with modular forms, and it is certified in the same way (Section~\ref{sec:residue}).

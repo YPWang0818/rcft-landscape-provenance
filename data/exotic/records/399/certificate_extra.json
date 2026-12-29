@@ -1,0 +1,4 @@
+{
+ "source": "not needed: the 6 primes of 62 bits of the certificate give a product 10^111.98 > 2B = 10^107.26 (record bound.json)",
+ "ideals": []
+}

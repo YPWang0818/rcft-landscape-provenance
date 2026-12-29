@@ -1,0 +1,217 @@
+{
+ "source": "computed",
+ "wmax": 5,
+ "primes": [
+  4611686018427387847,
+  4611686018427387787,
+  4611686018427387737,
+  4611686018427387709,
+  4611686018427387631,
+  4611686018427387409
+ ],
+ "ideals": [
+  {
+   "p": 4611686018427387847,
+   "sqrtD": 370203104789181860,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387847,
+   "sqrtD": 4241482913638205987,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387787,
+   "sqrtD": 2906958187914533849,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387787,
+   "sqrtD": 1704727830512853938,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387737,
+   "sqrtD": 2013447136611865066,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387737,
+   "sqrtD": 2598238881815522671,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "sqrtD": 2312035608598286626,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387709,
+   "sqrtD": 2299650409829101083,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387631,
+   "sqrtD": 4574282873881875754,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387631,
+   "sqrtD": 37403144545511877,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387409,
+   "sqrtD": 2080557900909343192,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  },
+  {
+   "p": 4611686018427387409,
+   "sqrtD": 2531128117518044217,
+   "rank_W": [
+    1,
+    9,
+    144,
+    1007,
+    6157,
+    29878
+   ],
+   "nonzero_images": 1793,
+   "failures": 0
+  }
+ ],
+ "log10_product": 111.983158387001,
+ "p0": {
+  "p": 2097133,
+  "sqrtD": 921358,
+  "rank_W": [
+   1,
+   9,
+   144,
+   1007,
+   6157,
+   29878
+  ],
+  "rank_R_without_lowered": [
+   83,
+   1273,
+   10681,
+   65189,
+   323334
+  ],
+  "dim_V": [
+   92,
+   1418,
+   11688,
+   71346,
+   353212
+  ],
+  "rank_Dprime": {
+   "3": 860,
+   "4": 6147,
+   "5": 29878
+  },
+  "pairing_full_rank": true
+ },
+ "comment": "Run of this repository with 62-bit primes (6 primes, both ideals of each): every non-raising mode of every letter (the 9 vectors of h and all 95 vectors of the reduced integral basis of Y) is applied to W_w, w <= 5 (the weight-preserving modes of Y excepted at w = 5); this replaces the highest-weight letters and the spanning condition (Y spanned by lowering words) of the earlier 21-bit run. nonzero_images = the number of (letter, mode, source weight) with a non-zero image, the same at every ideal. p0: the complement R_w without the lowered vector (that one is the light stage extra_source).",
+ "code_commit": "pre-release"
+}

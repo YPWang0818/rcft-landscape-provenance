@@ -1,0 +1,67 @@
+\section{Open cases and the result}\label{sec:clresult}
+
+For $572$ candidates the preceding sections found all VOAs.  Two candidates are left, \voa{398} and \voa{487}.  For each of them we know at least one VOA, but we cannot prove that our list is complete.  Neither datum has a simple current except the unit, so the reductions of Section~\ref{sec:clreduction} that start from one do not apply; and a structure computation as in Section~\ref{sec:clexplicit} was made for neither, so we do not know whether it would succeed.  At the end we sum up what Part~\ref{part:classification} has proved and what is open.
+
+\subsection{Identified, not classified}\label{sec:clopen}
+
+\subsubsection*{\texorpdfstring{\voa{398}}{No. 398}: a mirror extension}
+
+This candidate has $c=\frac{70}9$, on the datum \texttt{B12-00200} of \voa{396}.  The only admissible current algebra (Section~\ref{sec:admissible}) is $A_{5,1}$, and the currents leave the central charge $c'=\frac{25}9$ for their commutant.  The identified VOA is constructed in Section~\ref{sec:mirror}: $G_{2,5}$ contains $A_{2,5}$, whose extension $A_{5,1}$ has a \emph{mirror}, an extension of the commutant of $A_{2,5}$, and \voaname{398} is glued from the two.  Its existence rests on Hypothesis~\ref{hyp:commutant}.
+
+\paragraph{What is known.}  Let $V$ be any VOA on the candidate, and let $C'=\Com(A_{5,1},V)$.  It is strongly rational by (I6)(e), as $A_{5,1}$ is a lattice algebra; its central charge is $\frac{25}9$, and it has no currents.
+\begin{itemize}
+\item \emph{All six modules of $A_{5,1}$ occur in $V$,} so that
+\[
+  V=\bigoplus_{a\in\Z_6}V_{A_5+a}\otimes C'_a ,
+\]
+where $V_{A_5+a}$ are the modules of $A_{5,1}=V_{A_5}$, labelled by the cosets of $A_5$ in its dual lattice.  Otherwise some module of $A_{5,1}$ other than $A_{5,1}$ itself would have trivial double braiding with all those that occur.  Its product with $C'$ would then induce an invertible module of $V$ other than $V$, as in the proof of Theorem~\ref{thm:clA1}, and the datum has none.
+\item \emph{$C'$ determines $V$.}  Lemma~\ref{lem:dualpairs} applies to $A_{5,1}\subset V$: $A_{5,1}$ is a unitary lattice algebra, $C'$ is strongly rational, $A_{5,1}=\Com(C',V)$ because no other module of $A_{5,1}$ has integral lowest weight, and all modules of $A_{5,1}$ occur in $V$ by the previous item.  So the category of $C'$ is the product of the category of $V$ and the reverse of the category of $A_{5,1}$ (part (a)), and its simple modules are the $(X,M)$ of part (b), with $C'_a=(V_{A_5+a},V)$.  The datum shows that the category of $V$ has no invertible object except the unit.  So the $C'_a$ are the only simple currents of $C'$.  The pairing $a\mapsto C'_a$ respects fusion, and the weights fix it up to the exchange of all $a$ with $-a$, which the outer automorphism of $\mathfrak{sl}_6$ undoes.  As a simple-current extension of $A_{5,1}\otimes C'$ with given modules is unique, $C'$ determines $V$.
+\item \emph{The characters of $C'$ are known.}  The residue test of Section~\ref{sec:residue} leaves a single vector of characters for $C'$; its vacuum character has the coefficients $1,0,1,3,6,14,32,\dots$.
+\end{itemize}
+
+\paragraph{What is missing} is the uniqueness of $C'$: that there is only one VOA with central charge $\frac{25}9$, with these characters, and with a category of this form.  Even its category is not certain: one factor is the category of $V$, which has the modular datum of $G_{2,5}$, and we have not proved that this datum determines the category.
+
+\paragraph{Where our methods stop.}
+\begin{itemize}
+\item \emph{Inverse orbifolds.}  The inner automorphisms that fix all currents come from the centre of $SU(6)$.  Its only subgroup of prime order whose elements have type $0$ (Section~\ref{sec:invcharacters}), so that the orbifold exists, is $\Z_3$.  But the orbifold by it is $V$ again.  It consists of the fixed points, the terms with $a=0,3$, and of the parts of the two twisted modules with integral weights.  By (I5)(c) an element of order $3$ of the centre shifts the coset of $A_5$ by $2$ or $-2$, so in these modules $C'_a$ is paired with $V_{A_5+a\pm2}$.  In $V$ it is paired with $V_{A_5+a}$, and the only other module of $A_{5,1}$ with the same weights modulo $1$ is $V_{A_5-a}$.  So the weights are integral only if $a\pm2=-a$, that is, for $a=2,5$ with the sign $+$ and $a=1,4$ with the sign $-$.  So $C'_a$ is always paired with $V_{A_5-a}$, and after the outer automorphism of $\mathfrak{sl}_6$, which exchanges $a$ and $-a$, the orbifold is a simple-current extension of $A_{5,1}\otimes C'$ by the same modules $V_{A_5+a}\otimes C'_a$ as $V$; such an extension is unique, so the orbifold is isomorphic to $V$.  We do not know whether other automorphisms, which move some of the currents or act on $C'$ in another way, would lead further.
+\item \emph{Gluing.}  This needs that the datum determines the category, which we have not proved for this datum.  Even if we assume it, we lack a suitable partner.  The partners that we know on the conjugate datum are commutants of diagonal subalgebras $\mathfrak g_2$ of level $5$ in $V_{E_8}\otimes V_{E_8}$.  They are not extensions of affine algebras, so their embeddings cannot be listed by the methods of Section~\ref{sec:gluing}.  We searched the extensions of affine algebras with at most five factors at central charge $16-c$, and with at most four at $24-c$: none of them is a partner.
+\end{itemize}
+
+\subsubsection*{\texorpdfstring{\voa{487}}{No. 487}: no currents}
+
+This candidate has $c=\frac{20}7$ and $n_1=0$, on the datum \texttt{B12-00772} of \voa{490}.  The identified VOA is an orbifold of \voaname{490}$\,=\Ex_{\Z_2}(A_{1,40})$ by a Klein four-group $\mathcal K\cong\Z_2\times\Z_2$ (Section~\ref{sec:klein}); the identification uses no hypothesis.
+
+\paragraph{What is known.}  The sum of the sectors of $\mathcal K$ has two possible products (Section~\ref{sec:klein}); each determines an action of $\mathcal K$, and the two fixed-point algebras are VOAs on the candidate.  We do not know whether they are isomorphic.
+
+\paragraph{What is missing} is a proof that every VOA on \cand{487} is an orbifold of $\Ex_{\Z_2}(A_{1,40})$ by $\mathcal K$, and a comparison of the two orbifolds.
+
+\paragraph{Where our methods stop.}
+\begin{itemize}
+\item Without currents the theorems of Section~\ref{sec:clcurrent} do not apply, and there is no inner automorphism with which the inverse orbifold of Section~\ref{sec:clorbifold} could start.
+\item The only candidate on the conjugate datum is \voa{491}, so its VOA is the only partner that our list offers.  It has no currents either, so its embeddings into a host are not described by Lie subalgebras.  We know no partner with a larger central charge that has enough currents.
+\end{itemize}
+
+\subsection{The result of Part~\ref{part:classification}}\label{sec:clstatus}
+
+Of the $574$ identified candidates, $572$ are classified: $570$ have exactly one VOA, and two, \cand{364} and \cand{550}, have exactly two.  The currents alone settle $387$ of them; the others need a lattice, a partner, a reduction, the inverse of an orbifold or a structure computation.  \cand{398} and \cand{487} are identified but not classified.  The statement that there are \emph{no other} VOAs uses no hypothesis for $562$ candidates.  Table~\ref{tab:clhyp} shows where Hypothesis~\ref{hyp:commutant} (certain commutants are strongly rational) or Hypothesis~\ref{hyp:mtc} (one datum determines its category) is needed.  The hypotheses for the existence of the VOAs are listed in Appendix~\ref{app:identifications}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r l p{8.2cm}@{}}\toprule
+number & hypothesis & candidates and use \\\midrule
+\multicolumn{3}{@{}l}{\emph{there are no other VOAs}} \\
+$562$ & none & \\
+$1$ & \ref{hyp:mtc} & \cand{217} \\
+$4$ & \ref{hyp:commutant} & \cand{306}, \cand{309}, \cand{454}, \cand{579}; a commutant inside the unknown VOA $V$ is assumed to be strongly rational \\
+$5$ & \ref{hyp:commutant} & \cand{135}, \cand{198}, \cand{328}, \cand{368}, \cand{369}; the partner is itself a commutant, which is assumed to be strongly rational \\\midrule
+\multicolumn{3}{@{}l}{\emph{the second VOA exists}} \\
+$2$ & \ref{hyp:commutant} & \cand{364}, \cand{550}; the VOA with $V_1=A_{1,16}$, respectively the commutant in the host $V_{D_{16}^+}$ \\\bottomrule
+\end{tabular}
+\caption{The hypotheses used to show that the $572$ classified candidates have no other VOAs, and that two of them have a second one.}\label{tab:clhyp}
+\end{table}
+
+\paragraph{What is open.}  Uniqueness is open for two groups of candidates.
+\begin{itemize}
+\item For \cand{398}: is the known VOA the only one?  For \cand{487}: are the two known orbifolds isomorphic, and are there other VOAs?
+\item For the twelve exotic candidates: is there only one VOA?  We do not prove it.  For one of them, \cand{366}, it fails if preprints of other authors are right: they construct two VOAs with different currents (Part~\ref{part:exotic}).
+\end{itemize}
+For the exotic candidates even existence is hard, because none of the constructions of Part~\ref{part:identifications} is known to give them.  Part~\ref{part:exotic} is about that problem; Theorem~\ref{thm:main}(c) states its result with the hypotheses.

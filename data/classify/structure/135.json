@@ -1,0 +1,55 @@
+{
+ "index": 135,
+ "argument": "e7_twin",
+ "description": "No. 135: the quasi-primary Virasoro vectors b of central charge 350/221 with b_(1) x = 0 in the x-neutral part of U_2, U = Com_{E7,1}(A1,24) inside V_E7.  The basis of U_2 is the reduced echelon kernel basis of voaclass.classify.weight2.neutral_commutant (states in the order of Lattice.keys); t_i are the coordinates of b in it.",
+ "lattice": "E7 (Cartan matrix, Bourbaki order)",
+ "labels_index_15": [
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0
+ ],
+ "c_b": "350/221",
+ "neutral_states": 367,
+ "groebner": [
+  "t0",
+  "t1 - 14/221",
+  "t2 - 3729153*t3/3048898 - 10631861520/2793264671639",
+  "t3**2 + 2475060*t3/20155421 - 1557203328926176/3656168961185169",
+  "t4 + 49784/10670517"
+ ],
+ "solutions": [
+  {
+   "b": [
+    "0",
+    "14/221",
+    "-17596588/20155421",
+    "-43348264/60466263",
+    "-49784/10670517"
+   ],
+   "rational": true,
+   "kernel": 1,
+   "spectrum": {
+    "0": 1,
+    "14/17": 2
+   }
+  },
+  {
+   "b": [
+    "0",
+    "14/221",
+    "14722738/20155421",
+    "35923084/60466263",
+    "-49784/10670517"
+   ],
+   "rational": true,
+   "kernel": 3,
+   "spectrum": {
+    "0": 3
+   }
+  }
+ ]
+}

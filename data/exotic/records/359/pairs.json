@@ -1,0 +1,207 @@
+{
+ "source": "computed",
+ "p": 2097097,
+ "lmax": 2,
+ "sectors": 252,
+ "gammas": 12,
+ "not_split": 0,
+ "lowest_spaces": 276,
+ "pairs": [
+  {
+   "beta": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 0,
+   "x_rational": "0",
+   "h": "0",
+   "N_min": "0",
+   "occurrences": 15,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 233011,
+   "x_rational": "2/9",
+   "h": "2/9",
+   "N_min": "1/3",
+   "occurrences": 34,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "4/21",
+    "-29/21",
+    "-22/21",
+    "-5/7"
+   ],
+   "x": 199724,
+   "x_rational": "10/21",
+   "h": "4/7",
+   "N_min": "5/6",
+   "occurrences": 27,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "4/21",
+    "-29/21",
+    "-22/21",
+    "-5/7"
+   ],
+   "x": 499309,
+   "x_rational": "4/21",
+   "h": "2/7",
+   "N_min": "11/24",
+   "occurrences": 33,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "4/21",
+    "-29/21",
+    "-22/21",
+    "-5/7"
+   ],
+   "x": 1398065,
+   "x_rational": "1/3",
+   "h": "3/7",
+   "N_min": "1/2",
+   "occurrences": 27,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 199724,
+   "x_rational": "10/21",
+   "h": "6/7",
+   "N_min": "9/8",
+   "occurrences": 24,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 632458,
+   "x_rational": "11/63",
+   "h": "5/9",
+   "N_min": "1",
+   "occurrences": 26,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 1098480,
+   "x_rational": "13/21",
+   "h": "1",
+   "N_min": "35/24",
+   "occurrences": 1,
+   "hidden": true
+  },
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 1398065,
+   "x_rational": "1/3",
+   "h": "5/7",
+   "N_min": "5/6",
+   "occurrences": 28,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 2030523,
+   "x_rational": "32/63",
+   "h": "8/9",
+   "N_min": "1",
+   "occurrences": 26,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "4/7",
+    "-29/7",
+    "-22/7",
+    "-15/7"
+   ],
+   "x": 898756,
+   "x_rational": "1/7",
+   "h": "1",
+   "N_min": "9/8",
+   "occurrences": 17,
+   "hidden": false
+  },
+  {
+   "beta": [
+    "4/7",
+    "-29/7",
+    "-22/7",
+    "-15/7"
+   ],
+   "x": 1797512,
+   "x_rational": "2/7",
+   "h": "8/7",
+   "N_min": "4/3",
+   "occurrences": 19,
+   "hidden": false
+  }
+ ],
+ "hidden": [
+  {
+   "beta": [
+    "8/21",
+    "-58/21",
+    "-44/21",
+    "-10/7"
+   ],
+   "x": 1098480,
+   "x_rational": "13/21",
+   "under": [
+    "4/7",
+    "-29/7",
+    "-22/7",
+    "-15/7"
+   ],
+   "N": "35/24",
+   "reference_d_lo": 1,
+   "witness_d_lo": 2,
+   "witnesses": 7
+  }
+ ],
+ "level_sizes_max": 1617,
+ "seconds": 589.8,
+ "all_pairs_are_roots_from_above": true,
+ "roots_from_above": 12,
+ "roots_from_above_realized": 12,
+ "largest_weight_of_a_realizing_space": "35/24"
+}

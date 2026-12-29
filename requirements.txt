@@ -1,0 +1,6 @@
+numpy
+scipy
+mpmath
+python-flint
+pytest
+sympy

@@ -1,0 +1,142 @@
+{
+ "weights": {
+  "2": {
+   "rank_W": 2,
+   "rank_decomposable": 0,
+   "generators": 2,
+   "rank_N": 2,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  },
+  "3": {
+   "rank_W": 5,
+   "rank_decomposable": 2,
+   "generators": 3,
+   "rank_N": 5,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  },
+  "4": {
+   "rank_W": 16,
+   "rank_decomposable": 8,
+   "generators": 8,
+   "rank_N": 16,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": [
+    "row of W"
+   ]
+  },
+  "5": {
+   "rank_W": 35,
+   "rank_decomposable": 23,
+   "generators": 12,
+   "rank_N": 35,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": [
+    "row of W"
+   ]
+  },
+  "6": {
+   "rank_W": 87,
+   "rank_decomposable": 70,
+   "generators": 17,
+   "rank_N": 87,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": [
+    "t_(0) s"
+   ]
+  },
+  "7": {
+   "rank_W": 177,
+   "rank_decomposable": 172,
+   "generators": 5,
+   "rank_N": 177,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": [
+    "t_(0) s"
+   ]
+  },
+  "8": {
+   "rank_W": 374,
+   "rank_decomposable": 374,
+   "generators": 0,
+   "rank_N": 374,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  },
+  "9": {
+   "rank_W": 725,
+   "rank_decomposable": 725,
+   "generators": 0,
+   "rank_N": 725,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  },
+  "10": {
+   "rank_W": 1405,
+   "rank_decomposable": 1405,
+   "generators": 0,
+   "rank_N": 1405,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  },
+  "11": {
+   "rank_W": 2580,
+   "rank_decomposable": 2580,
+   "generators": 0,
+   "rank_N": 2580,
+   "N_in_W": true,
+   "equal": true,
+   "generator_kinds": []
+  }
+ },
+ "letter_weights": [
+  2,
+  2,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "generators_by_weight": {
+  "2": 2,
+  "3": 3,
+  "4": 8,
+  "5": 12,
+  "6": 17,
+  "7": 5
+ },
+ "source": "computed",
+ "p": 2097143,
+ "wmax": 11,
+ "letters_upto": 5,
+ "code_commit": "pre-release"
+}

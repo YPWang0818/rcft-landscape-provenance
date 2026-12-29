@@ -1,0 +1,859 @@
+{
+ "description": "Stage B on the admissible vectors of stage A at 1 < c <= 8 (orbits under the automorphisms of the datum).  'candidates', 'viable' follow the companion paper's definitions (gluing and the commutant test with holomorphic hosts of central charge 24 only); 'beyond_definition' is the commutant test with hosts of central charge 8 and 16, a separate extra that does not change 'viable'.",
+ "orbits": 734,
+ "arrangements": 971,
+ "candidates": 597,
+ "candidates_arrangements": 633,
+ "after_gluing": 596,
+ "viable": 596,
+ "viable_numbers_missing": [],
+ "excluded_by_currents_among_608": [
+  "B08-00290/0,1,2",
+  "B09-00082/3,4",
+  "B12-00200/3,0,0",
+  "B12-00200/4,0,0",
+  "B12-00200/3,0,1",
+  "B12-00200/0,1,0",
+  "B12-00200/1,1,0",
+  "B12-00282/0,1",
+  "B12-00547/1,2,0",
+  "B12-01183/1,1,0,1",
+  "B12-01183/2,0,0,1",
+  "B12-01183/1,2,0,0"
+ ],
+ "excluded_by_gluing": [
+  {
+   "key": "B10-00303/0,1,2",
+   "number": null,
+   "partners": [
+    "D8,3/<(0, 0, 0, 0, 0, 0, 0, 3)>"
+   ],
+   "premise": "proved (voaclass.gluing.category)"
+  }
+ ],
+ "excluded_by_commutant": [],
+ "commutant_tested": 336,
+ "commutant_lattice_only": [
+  {
+   "key": "B04-00023/",
+   "number": 20
+  },
+  {
+   "key": "B04-00026/",
+   "number": 21
+  },
+  {
+   "key": "B06-00074/",
+   "number": 57
+  },
+  {
+   "key": "B06-00078/",
+   "number": 59
+  },
+  {
+   "key": "B06-00081/1,0",
+   "number": 61
+  },
+  {
+   "key": "B06-00094/1",
+   "number": 62
+  },
+  {
+   "key": "B06-00102/",
+   "number": 64
+  },
+  {
+   "key": "B06-00117/2,0",
+   "number": 66
+  },
+  {
+   "key": "B06-00121/4,0",
+   "number": 68
+  },
+  {
+   "key": "B06-00130/",
+   "number": 70
+  },
+  {
+   "key": "B06-00165/",
+   "number": 81
+  },
+  {
+   "key": "B06-00166/1",
+   "number": 82
+  },
+  {
+   "key": "B06-00184/",
+   "number": 83
+  },
+  {
+   "key": "B06-00191/",
+   "number": 86
+  },
+  {
+   "key": "B08-00016/",
+   "number": 109
+  },
+  {
+   "key": "B08-00019/2,2,0",
+   "number": 110
+  },
+  {
+   "key": "B08-00023/1",
+   "number": 112
+  },
+  {
+   "key": "B08-00036/",
+   "number": 113
+  },
+  {
+   "key": "B08-00059/",
+   "number": 117
+  },
+  {
+   "key": "B08-00080/0",
+   "number": 119
+  },
+  {
+   "key": "B08-00084/",
+   "number": 121
+  },
+  {
+   "key": "B08-00088/1",
+   "number": 122
+  },
+  {
+   "key": "B08-00091/0,1",
+   "number": 123
+  },
+  {
+   "key": "B08-00223/2",
+   "number": 151
+  },
+  {
+   "key": "B08-00248/2,0",
+   "number": 156
+  },
+  {
+   "key": "B08-00265/0",
+   "number": 157
+  },
+  {
+   "key": "B08-00265/2",
+   "number": 158
+  },
+  {
+   "key": "B08-00286/3",
+   "number": 165
+  },
+  {
+   "key": "B08-00290/0,0,3",
+   "number": 166
+  },
+  {
+   "key": "B09-00034/1,1",
+   "number": 184
+  },
+  {
+   "key": "B09-00069/0",
+   "number": 192
+  },
+  {
+   "key": "B09-00069/1",
+   "number": 193
+  },
+  {
+   "key": "B09-00076/2",
+   "number": 194
+  },
+  {
+   "key": "B09-00079/1",
+   "number": 195
+  },
+  {
+   "key": "B09-00089/1",
+   "number": 201
+  },
+  {
+   "key": "B09-00090/",
+   "number": 202
+  },
+  {
+   "key": "B09-00100/0,2",
+   "number": 203
+  },
+  {
+   "key": "B09-00100/1,0",
+   "number": 204
+  },
+  {
+   "key": "B09-00123/",
+   "number": 206
+  },
+  {
+   "key": "B09-00128/1",
+   "number": 207
+  },
+  {
+   "key": "B09-00131/0,4",
+   "number": 208
+  },
+  {
+   "key": "B09-00131/2,0",
+   "number": 209
+  },
+  {
+   "key": "B09-00136/0",
+   "number": 210
+  },
+  {
+   "key": "B09-00136/1",
+   "number": 211
+  },
+  {
+   "key": "B09-00189/1,1,0,1",
+   "number": 229
+  },
+  {
+   "key": "B09-00288/",
+   "number": 242
+  },
+  {
+   "key": "B09-00289/",
+   "number": 243
+  },
+  {
+   "key": "B09-00298/",
+   "number": 244
+  },
+  {
+   "key": "B10-00038/2,1,0,0",
+   "number": 248
+  },
+  {
+   "key": "B10-00050/2,0",
+   "number": 255
+  },
+  {
+   "key": "B10-00056/2,0",
+   "number": 256
+  },
+  {
+   "key": "B10-00064/",
+   "number": 257
+  },
+  {
+   "key": "B10-00074/",
+   "number": 258
+  },
+  {
+   "key": "B10-00138/2,0,1",
+   "number": 277
+  },
+  {
+   "key": "B10-00172/1,1",
+   "number": 285
+  },
+  {
+   "key": "B10-00175/2,0,1",
+   "number": 286
+  },
+  {
+   "key": "B10-00191/0,0",
+   "number": 287
+  },
+  {
+   "key": "B10-00191/1,0",
+   "number": 288
+  },
+  {
+   "key": "B10-00191/3,0",
+   "number": 289
+  },
+  {
+   "key": "B10-00210/0",
+   "number": 291
+  },
+  {
+   "key": "B10-00210/1",
+   "number": 292
+  },
+  {
+   "key": "B10-00210/3",
+   "number": 293
+  },
+  {
+   "key": "B10-00266/1,2,0",
+   "number": 306
+  },
+  {
+   "key": "B10-00266/3,0,0",
+   "number": 304
+  },
+  {
+   "key": "B10-00281/0",
+   "number": 308
+  },
+  {
+   "key": "B10-00281/2",
+   "number": 309
+  },
+  {
+   "key": "B12-00047/0,1",
+   "number": 351
+  },
+  {
+   "key": "B12-00047/2,0",
+   "number": 350
+  },
+  {
+   "key": "B12-00050/0",
+   "number": 353
+  },
+  {
+   "key": "B12-00050/1",
+   "number": 354
+  },
+  {
+   "key": "B12-00053/0,0",
+   "number": 355
+  },
+  {
+   "key": "B12-00053/2,0",
+   "number": 356
+  },
+  {
+   "key": "B12-00055/",
+   "number": 358
+  },
+  {
+   "key": "B12-00147/",
+   "number": 387
+  },
+  {
+   "key": "B12-00148/2",
+   "number": 388
+  },
+  {
+   "key": "B12-00170/",
+   "number": 389
+  },
+  {
+   "key": "B12-00173/1",
+   "number": 390
+  },
+  {
+   "key": "B12-00329/",
+   "number": 408
+  },
+  {
+   "key": "B12-00330/0,1",
+   "number": 410
+  },
+  {
+   "key": "B12-00330/2,0",
+   "number": 409
+  },
+  {
+   "key": "B12-00334/",
+   "number": 411
+  },
+  {
+   "key": "B12-00336/1",
+   "number": 412
+  },
+  {
+   "key": "B12-00339/0",
+   "number": 413
+  },
+  {
+   "key": "B12-00339/1",
+   "number": 414
+  },
+  {
+   "key": "B12-00343/1",
+   "number": 415
+  },
+  {
+   "key": "B12-00362/2,1,0",
+   "number": 417
+  },
+  {
+   "key": "B12-00440/1",
+   "number": 421
+  },
+  {
+   "key": "B12-00443/0,2",
+   "number": 422
+  },
+  {
+   "key": "B12-00443/1,0",
+   "number": 423
+  },
+  {
+   "key": "B12-00444/0,0,0,0",
+   "number": 424
+  },
+  {
+   "key": "B12-00444/0,0,1,1",
+   "number": 427
+  },
+  {
+   "key": "B12-00444/2,2,0,0",
+   "number": 425
+  },
+  {
+   "key": "B12-00456/0,0,0",
+   "number": 428
+  },
+  {
+   "key": "B12-00456/2,0,1",
+   "number": 429
+  },
+  {
+   "key": "B12-00456/2,1,0",
+   "number": 430
+  },
+  {
+   "key": "B12-00460/1",
+   "number": 431
+  },
+  {
+   "key": "B12-00463/0,2",
+   "number": 433
+  },
+  {
+   "key": "B12-00463/2,0",
+   "number": 432
+  },
+  {
+   "key": "B12-00500/1",
+   "number": 434
+  },
+  {
+   "key": "B12-00503/",
+   "number": 435
+  },
+  {
+   "key": "B12-00515/1",
+   "number": 436
+  },
+  {
+   "key": "B12-00516/0,1",
+   "number": 438
+  },
+  {
+   "key": "B12-00516/2,0",
+   "number": 437
+  },
+  {
+   "key": "B12-00519/0,2,0",
+   "number": 440
+  },
+  {
+   "key": "B12-00519/2,0,0",
+   "number": 439
+  },
+  {
+   "key": "B12-00528/0,1",
+   "number": 441
+  },
+  {
+   "key": "B12-00528/1,0",
+   "number": 442
+  },
+  {
+   "key": "B12-00531/0,2",
+   "number": 444
+  },
+  {
+   "key": "B12-00531/2,0",
+   "number": 443
+  },
+  {
+   "key": "B12-00553/",
+   "number": 448
+  },
+  {
+   "key": "B12-00579/1,0,2",
+   "number": 452
+  },
+  {
+   "key": "B12-00583/0,4,0",
+   "number": 453
+  },
+  {
+   "key": "B12-00584/0,1,1",
+   "number": 456
+  },
+  {
+   "key": "B12-00584/1,0,0",
+   "number": 455
+  },
+  {
+   "key": "B12-00584/1,2,0",
+   "number": 457
+  },
+  {
+   "key": "B12-00632/1",
+   "number": 461
+  },
+  {
+   "key": "B12-00646/",
+   "number": 463
+  },
+  {
+   "key": "B12-00649/",
+   "number": 464
+  },
+  {
+   "key": "B12-00650/0,0,2",
+   "number": 466
+  },
+  {
+   "key": "B12-00650/2,2,0",
+   "number": 465
+  },
+  {
+   "key": "B12-00684/",
+   "number": 467
+  },
+  {
+   "key": "B12-00687/0,0,1",
+   "number": 469
+  },
+  {
+   "key": "B12-00687/2,2,0",
+   "number": 468
+  },
+  {
+   "key": "B12-00691/1",
+   "number": 470
+  },
+  {
+   "key": "B12-00845/1",
+   "number": 500
+  },
+  {
+   "key": "B12-00869/0,1,2",
+   "number": 504
+  },
+  {
+   "key": "B12-00869/3,0,0",
+   "number": 502
+  },
+  {
+   "key": "B12-00872/1,0",
+   "number": 507
+  },
+  {
+   "key": "B12-00887/0,1,1",
+   "number": 510
+  },
+  {
+   "key": "B12-00887/3,0,0",
+   "number": 508
+  },
+  {
+   "key": "B12-00902/2,0",
+   "number": 512
+  },
+  {
+   "key": "B12-00905/3,0",
+   "number": 514
+  },
+  {
+   "key": "B12-00923/2,0",
+   "number": 517
+  },
+  {
+   "key": "B12-00932/0,0,0",
+   "number": 519
+  },
+  {
+   "key": "B12-00951/0,0",
+   "number": 521
+  },
+  {
+   "key": "B12-00960/",
+   "number": 523
+  },
+  {
+   "key": "B12-00963/0,0,3",
+   "number": 524
+  },
+  {
+   "key": "B12-00964/0",
+   "number": 526
+  },
+  {
+   "key": "B12-00964/2",
+   "number": 527
+  },
+  {
+   "key": "B12-00967/0,0,0,0,3",
+   "number": 529
+  },
+  {
+   "key": "B12-00967/0,0,2,2,1",
+   "number": 528
+  },
+  {
+   "key": "B12-00967/0,1,0,4,0",
+   "number": 530
+  },
+  {
+   "key": "B12-00972/",
+   "number": 532
+  },
+  {
+   "key": "B12-00975/0,0,0,0,3",
+   "number": 533
+  },
+  {
+   "key": "B12-00975/0,1,0,1,0",
+   "number": 535
+  },
+  {
+   "key": "B12-00984/0",
+   "number": 536
+  },
+  {
+   "key": "B12-00984/1",
+   "number": 537
+  },
+  {
+   "key": "B12-00987/0,0,0,0,3",
+   "number": 538
+  },
+  {
+   "key": "B12-00987/0,0,1,1,1",
+   "number": 539
+  },
+  {
+   "key": "B12-00987/0,1,0,2,0",
+   "number": 540
+  },
+  {
+   "key": "B12-01003/1,0,0",
+   "number": 544
+  },
+  {
+   "key": "B12-01005/0,1",
+   "number": 545
+  },
+  {
+   "key": "B12-01007/0",
+   "number": 546
+  },
+  {
+   "key": "B12-01007/1",
+   "number": 547
+  },
+  {
+   "key": "B12-01029/0",
+   "number": 552
+  },
+  {
+   "key": "B12-01029/1",
+   "number": 553
+  },
+  {
+   "key": "B12-01039/0,2",
+   "number": 554
+  },
+  {
+   "key": "B12-01039/1,0",
+   "number": 555
+  },
+  {
+   "key": "B12-01040/1,0",
+   "number": 556
+  },
+  {
+   "key": "B12-01048/0",
+   "number": 557
+  },
+  {
+   "key": "B12-01048/1",
+   "number": 558
+  },
+  {
+   "key": "B12-01051/1,1",
+   "number": 559
+  },
+  {
+   "key": "B12-01061/1,2",
+   "number": 560
+  },
+  {
+   "key": "B12-01068/1",
+   "number": 561
+  },
+  {
+   "key": "B12-01083/0",
+   "number": 563
+  },
+  {
+   "key": "B12-01083/2",
+   "number": 564
+  },
+  {
+   "key": "B12-01096/",
+   "number": 565
+  },
+  {
+   "key": "B12-01103/0,2,3,0",
+   "number": 567
+  },
+  {
+   "key": "B12-01103/2,0,3,0",
+   "number": 566
+  },
+  {
+   "key": "B12-01173/0,0,3,0",
+   "number": 569
+  },
+  {
+   "key": "B12-01173/1,1,1,0",
+   "number": 568
+  },
+  {
+   "key": "B12-01183/0,0,3,0",
+   "number": 573
+  },
+  {
+   "key": "B12-01183/1,1,1,0",
+   "number": 572
+  },
+  {
+   "key": "B12-01272/1",
+   "number": 585
+  },
+  {
+   "key": "B12-01275/",
+   "number": 586
+  },
+  {
+   "key": "B12-01276/0,1",
+   "number": 587
+  },
+  {
+   "key": "B12-01276/1,0",
+   "number": 588
+  },
+  {
+   "key": "B12-01286/1",
+   "number": 589
+  },
+  {
+   "key": "B12-01290/4,0",
+   "number": 590
+  },
+  {
+   "key": "B12-01293/2",
+   "number": 592
+  }
+ ],
+ "the 12": {
+  "B08-00290/0,1,2": "currents",
+  "B09-00082/3,4": "currents",
+  "B12-00200/3,0,0": "currents",
+  "B12-00200/4,0,0": "currents",
+  "B12-00200/3,0,1": "currents",
+  "B12-00200/0,1,0": "currents",
+  "B12-00200/1,1,0": "currents",
+  "B12-00282/0,1": "currents",
+  "B12-00547/1,2,0": "currents",
+  "B12-01183/1,1,0,1": "currents",
+  "B12-01183/2,0,0,1": "currents",
+  "B12-01183/1,2,0,0": "currents"
+ },
+ "the 10": {
+  "196": "viable",
+  "199": "viable",
+  "220": "viable; beyond the definition excluded by the commutant test with A1,28 (host c = 8; identified candidate No. 219; proved)",
+  "367": "viable",
+  "373": "viable",
+  "393": "viable",
+  "395": "viable",
+  "397": "viable",
+  "402": "viable",
+  "489": "viable"
+ },
+ "B10-00303/0,1,2": "gluing (D8,3/<(0, 0, 0, 0, 0, 0, 0, 3)>)",
+ "beyond_definition": {
+  "what": "the commutant test with holomorphic hosts of central charge 8 (V_E8) and 16 (V_E8^2, V_D16+) and the partners of voaclass.viable.smallhosts; NOT part of the companion paper's definition",
+  "excluded_among_viable": [
+   {
+    "key": "B09-00150/1",
+    "number": 220,
+    "partners": [
+     "A1,28 (host c = 8; identified candidate No. 219; proved)"
+    ],
+    "premise": "proved (voaclass.gluing.category)"
+   }
+  ],
+  "tested_among_viable": 172,
+  "viable_after_it": 595
+ },
+ "lp_unproved": 1896,
+ "resources": [
+  {
+   "run": "python -m voaclass.viable --stage currents --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 2010.7,
+   "seconds": 685.4,
+   "peak_rss_mb": 301.8
+  },
+  {
+   "run": "python -m voaclass.viable --stage gluing --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 558.4,
+   "seconds": 190.7,
+   "peak_rss_mb": 281.6
+  },
+  {
+   "run": "python -m voaclass.viable --stage commutant --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 4661.1,
+   "seconds": 1573.1,
+   "peak_rss_mb": 332.3
+  },
+  {
+   "run": "python -m voaclass.viable --stage summary",
+   "processes": 1,
+   "cpu_seconds": 1.1,
+   "seconds": 0.8,
+   "peak_rss_mb": 117.9
+  },
+  {
+   "run": "python -m voaclass.viable --check --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 7249.7,
+   "seconds": 2526.4,
+   "peak_rss_mb": 334.2
+  },
+  {
+   "run": "pytest tests/test_viable.py",
+   "processes": 1,
+   "cpu_seconds": 65.6,
+   "seconds": 109.6,
+   "peak_rss_mb": 330.0
+  },
+  {
+   "run": "validation at 8 < c < 16: the companion paper's 845 'no commutant' exclusions (not shipped)",
+   "processes": 3,
+   "cpu_seconds": 345.6,
+   "seconds": 170.5,
+   "peak_rss_mb": 173.8
+  },
+  {
+   "run": "validation at 8 < c < 16: 1099 (candidate, partner) pairs of the companion paper's survivors (not shipped)",
+   "processes": 3,
+   "cpu_seconds": 404.9,
+   "seconds": 189.7,
+   "peak_rss_mb": 131.4
+  }
+ ]
+}

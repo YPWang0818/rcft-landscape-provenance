@@ -1,0 +1,62 @@
+{
+ "description": "Resources of the stage-B runs, measured with /usr/bin/time -v on a shared 6-core host with 15 GB of RAM (2026-12-28). cpu_seconds = user + system of all processes, seconds = wall clock, peak_rss_mb = the largest single process.",
+ "machine": "6-core x86_64, 15 GB RAM, shared",
+ "runs": [
+  {
+   "run": "python -m voaclass.viable --stage currents --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 2010.7,
+   "seconds": 685.4,
+   "peak_rss_mb": 301.8
+  },
+  {
+   "run": "python -m voaclass.viable --stage gluing --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 558.4,
+   "seconds": 190.7,
+   "peak_rss_mb": 281.6
+  },
+  {
+   "run": "python -m voaclass.viable --stage commutant --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 4661.1,
+   "seconds": 1573.1,
+   "peak_rss_mb": 332.3
+  },
+  {
+   "run": "python -m voaclass.viable --stage summary",
+   "processes": 1,
+   "cpu_seconds": 1.1,
+   "seconds": 0.8,
+   "peak_rss_mb": 117.9
+  },
+  {
+   "run": "python -m voaclass.viable --check --jobs 3",
+   "processes": 3,
+   "cpu_seconds": 7249.7,
+   "seconds": 2526.4,
+   "peak_rss_mb": 334.2
+  },
+  {
+   "run": "pytest tests/test_viable.py",
+   "processes": 1,
+   "cpu_seconds": 65.6,
+   "seconds": 109.6,
+   "peak_rss_mb": 330.0
+  },
+  {
+   "run": "validation at 8 < c < 16: the companion paper's 845 'no commutant' exclusions (not shipped)",
+   "processes": 3,
+   "cpu_seconds": 345.6,
+   "seconds": 170.5,
+   "peak_rss_mb": 173.8
+  },
+  {
+   "run": "validation at 8 < c < 16: 1099 (candidate, partner) pairs of the companion paper's survivors (not shipped)",
+   "processes": 3,
+   "cpu_seconds": 404.9,
+   "seconds": 189.7,
+   "peak_rss_mb": 131.4
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+Part~\ref{part:exclusions} ended with $586$ candidates that are not excluded.  This part asks for each of them: is there an algebra with these characters?  For all but twelve the answer is an explicitly constructed VOA together with a proof that its vector of characters is the candidate.
+
+\paragraph{What this part achieves.}  It identifies $574$ of the $586$ candidates, and so proves part (c) of Theorem~\ref{thm:main} for them.  The algebras are assembled from affine, lattice and Virasoro algebras by the operations of
+Section~\ref{sec:building}: tensor products, extensions, commutants, fixed points and orbifolds.  Of these identifications, $467$ need no hypothesis, $96$ use the completeness of the list of modular data (one of them, \cand{570}, also a hypothesis on commutants), and $11$ only the hypothesis on commutants (Section~\ref{sec:identhyp}).
+Whether a second, non-isomorphic VOA has the same characters is a different question.  It is the subject of Part~\ref{part:classification}.
+
+\paragraph{How the part is organised.}  The proofs have a common pattern, so we treat the common part first.
+\begin{itemize}
+\item Section~\ref{sec:identmethods} explains how one proves that a constructed algebra has the characters of a candidate.  It also states the two hypotheses (Hypotheses~\ref{hyp:atlas} and~\ref{hyp:commutant}).
+\item Section~\ref{sec:identtheorems} collects the theorems of the literature on which the constructions rest.  It is a toolkit, to be consulted when one of its numbered statements (I1)--(I7) is cited.
+\item Sections~\ref{sec:standard}--\ref{sec:special} go through the constructions, one family at a time (Table~\ref{tab:families}).
+\item Section~\ref{sec:identstatus} proves that the modules of the constructed algebras are unitary, as our definition of a VOA requires (for the algebras themselves this comes with the construction, except for \cand{374}), and summarises what the identifications depend on.
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{2.6cm} p{7.8cm} r l@{}}\toprule
+family & kinds of construction & candidates & section \\\midrule
+products, extensions, gluings & tensor products of building blocks; simple-current extensions; gluings (Section~\ref{sec:background-commutant}) & $464$ & \ref{sec:standard}, \ref{sec:commutantextensions} \\
+lattices & fixed-point subalgebras of lattice algebras: $V_L^+$, fixed points of other involutions and of groups $S_3$ & $36$ & \ref{sec:lattices} \\
+commutants & in $V_{E_8}$, $V_{E_8}\otimes V_{E_8}$, $V_{D_{16}^+}$ and the lattice algebra of a Niemeier lattice (an even unimodular lattice of rank $24$) & $45$ & \ref{sec:commutants} \\
+orbifolds and special constructions & inner orbifolds (Section~\ref{sec:orbifolds}), the fixed points of a permutation of two factors, other fixed-point subalgebras, commutants in an orbifold and in an extension of affine algebras, a mirror extension, three special simple-current extensions & $26$ & \ref{sec:orbifolds}, \ref{sec:special} \\
+mixed products & tensor products of algebras from different rows above: \cand{248}, \cand{375}, \cand{583} & $3$ & \ref{sec:commutants}, \ref{sec:orbifolds} \\\midrule
+total & & $574$ & \\\bottomrule
+\end{tabular}
+\caption{The families of constructions of the $574$ candidates identified in this part.  The terms are explained in the sections named in the last column.}\label{tab:families}
+\end{table}
+
+\paragraph{The twelve candidates that are missing.}  For twelve candidates we know no construction of this kind.  They are the exotic candidates of Part~\ref{part:exotic}, where the ingredients include vectors found by computation.

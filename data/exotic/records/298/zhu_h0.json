@@ -1,0 +1,189 @@
+{
+ "source": "computed",
+ "p": 2097143,
+ "ideal": [
+  579400
+ ],
+ "top": 6,
+ "dim_E": 1846,
+ "rank_I": 1824,
+ "rank_I_closed": 1828,
+ "nu0": [
+  0,
+  0
+ ],
+ "quotient_dim": 3,
+ "complement_weights": [
+  0,
+  2,
+  4
+ ],
+ "one_in_ideal": false,
+ "roots": [
+  {
+   "h": 0,
+   "h_rational": "0",
+   "multiplicity": 1,
+   "kernel": 1,
+   "chi_one_nonzero": true
+  },
+  {
+   "h": 419429,
+   "h_rational": "2/5",
+   "multiplicity": 1,
+   "kernel": 1,
+   "chi_one_nonzero": true
+  },
+  {
+   "h": 1525195,
+   "h_rational": "1/11",
+   "multiplicity": 1,
+   "kernel": 1,
+   "chi_one_nonzero": true
+  }
+ ],
+ "dim_U0": [
+  1,
+  2,
+  12,
+  39,
+  138,
+  418,
+  1236
+ ],
+ "other_nu": [
+  {
+   "nu0": [
+    1,
+    0
+   ],
+   "dim": 7,
+   "weights_of_the_complement": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    5,
+    6
+   ],
+   "h": null
+  },
+  {
+   "nu0": [
+    0,
+    1
+   ],
+   "dim": 3,
+   "weights_of_the_complement": [
+    0,
+    2,
+    4
+   ],
+   "h": [
+    {
+     "h": 1448936,
+     "h_rational": "46/55",
+     "multiplicity": 1,
+     "kernel": 1,
+     "chi_one_nonzero": true
+    },
+    {
+     "h": 1497960,
+     "h_rational": "5/7",
+     "multiplicity": 1,
+     "kernel": 1,
+     "chi_one_nonzero": true
+    },
+    {
+     "h": 1525196,
+     "h_rational": "12/11",
+     "multiplicity": 1,
+     "kernel": 1,
+     "chi_one_nonzero": true
+    }
+   ]
+  },
+  {
+   "nu0": [
+    2,
+    0
+   ],
+   "dim": 6,
+   "weights_of_the_complement": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "h": null
+  }
+ ],
+ "top5": {
+  "source": "converted: the same computation at TOP = 5 (original run): E = U[0]_{<=5}, h not determined for any nu",
+  "dim_E": 610,
+  "quotients": [
+   {
+    "nu0": [
+     0,
+     0
+    ],
+    "dim": 3,
+    "weights_of_the_complement": [
+     0,
+     2,
+     4
+    ],
+    "h": null
+   },
+   {
+    "nu0": [
+     1,
+     0
+    ],
+    "dim": 6,
+    "weights_of_the_complement": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     5
+    ],
+    "h": null
+   },
+   {
+    "nu0": [
+     0,
+     1
+    ],
+    "dim": 4,
+    "weights_of_the_complement": [
+     0,
+     2,
+     4,
+     5
+    ],
+    "h": null
+   },
+   {
+    "nu0": [
+     2,
+     0
+    ],
+    "dim": 6,
+    "weights_of_the_complement": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     5
+    ],
+    "h": null
+   }
+  ]
+ }
+}

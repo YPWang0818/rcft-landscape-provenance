@@ -1,0 +1,608 @@
+\section{\texorpdfstring{\voa{269}: a lattice part and its commutant}{No. 269: a lattice part and its commutant}}\label{sec:ex269}
+
+Is there a vertex operator algebra with the characters of candidate \cand{269}?  Yes: we construct one inside the lattice algebra of $E_7\oplus A_1$.  The beginning is as for \voa{297} in Section~\ref{sec:ex297}, but two things are new.
+\begin{itemize}\itemsep0pt
+\item \emph{The generators of weight two do not give enough vectors for the certificate of Section~\ref{sec:ex-strong}.}  One vector of weight three has to be added, and this needs a proof of its own (Section~\ref{sec:ex269-strong}).
+\item \emph{We know no positive formula for the conformal vector}, so the quick proof of rationality is not available.  Instead we use that the algebra contains a lattice algebra $V_{\Lambda_A}$ of rank $4$, half of the central charge.  Everything that is not understood sits in the commutant $C$ of $V_{\Lambda_A}$, which is small enough for explicit computations (Sections~\ref{sec:ex269-c2} and~\ref{sec:ex269-rational}).
+\end{itemize}
+
+\subsection{The candidate and the result}\label{sec:ex269-result}
+
+\paragraph{The candidate.}  \cand{269} has $c=8$ and $n_1=10$.  It lies on the datum \texttt{B10-00112}, with ten simple objects.  Table~\ref{tab:ex269-modules} lists them; three objects besides $\mathbf 1$ have lowest weight $1$, and we call them $N$, $Z_1$ and $Z_2$.  A unitary modular category with this datum is known, the Drinfeld centre of the even part of the $2D2$ subfactor \cite{EdieMichellIzumiPenneys:2021} (Section~\ref{sec:ex-cat-data}).  No vertex operator algebra with this datum was known.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l c c c l@{}}\toprule
+object & lowest weight & dimension of the lowest space & quantum dimension & occurs in \\\midrule
+$\mathbf 1$ & $0$ & $1$ & $1$ & $V_\Lambda$ \\
+$N$ & $1$ & $126$ & $9+4\sqrt5$ & $V_\Lambda$ \\
+$Z_1$, $Z_2$ & $1$ & $56$ each & $5+2\sqrt5$ & $V_{\Lambda+(\mathbf{56},\mathbf2)}$ \\
+two objects & $\frac14$ & $1$ each & $5+2\sqrt5$ & $V_{\Lambda+(\mathbf1,\mathbf2)}$ \\
+two objects & $\frac34$ & $28$ each & $5+2\sqrt5$ & $V_{\Lambda+(\mathbf{56},\mathbf1)}$ \\
+one object & $\frac25$ & $7$ & $8+4\sqrt5$ & no module of $V_\Lambda$ \\
+one object & $\frac35$ & $26$ & $8+4\sqrt5$ & no module of $V_\Lambda$ \\\bottomrule
+\end{tabular}
+\caption{The ten simple objects of the datum \texttt{B10-00112}, with the data of candidate \cand{269}.  The last column says in which module of $V_\Lambda$, $\Lambda=E_7\oplus A_1$, the object will be found; $V_{\Lambda+(R,R')}$ is the module whose lowest space is the representation $R\otimes R'$ of $\mathfrak e_7\oplus\mathfrak{sl}_2$.}\label{tab:ex269-modules}
+\end{table}
+
+\paragraph{Where to look: step (1).}  The first coefficients of the characters $\chi_0$ of the vacuum module and $\chi_N$ of $N$ are
+\[
+  \chi_0=q^{-1/3}(1+10q+123q^2+938q^3+\dots),\qquad \chi_N=q^{-1/3}(126q+1953q^2+16534q^3+\dots).
+\]
+Their sum begins with $q^{-1/3}(1+136q+2076q^2+\dots)$, and it is the character of $V_\Lambda$ for the lattice
+\[
+  \Lambda=E_7\oplus A_1 .
+\]
+In weight one this is the count $10+126=136=133+3=\dim(\mathfrak e_7\oplus\mathfrak{sl}_2)$.  This suggests that $\mathbf 1\oplus N$ is a condensable algebra.  The dimensions agree too: the square root of the global dimension is $D=20+8\sqrt5$, and $D/(1+d_N)=2$, so the category of local modules of $\mathbf 1\oplus N$ would have global dimension $4$, as the category of $V_\Lambda$-modules does.  This is a guess that guides the search (Section~\ref{sec:ex-cat-data}); that $\mathrm{Rep}(U)$ contains this condensable algebra, for the $U$ that we construct, is part of the theorem below.  Moreover $\chi_0+\chi_N+\chi_{Z_1}+\chi_{Z_2}=j^{1/3}$, where $j$ is the elliptic modular invariant, and this is the character of $V_{E_8}$.  Indeed $E_7\oplus A_1$ is a sublattice of index two in $E_8$.
+
+\paragraph{The modules of $V_\Lambda$.}  The group $\Lambda^*/\Lambda$ is $\Z_2^2$, so $V_\Lambda$ has three simple modules besides itself.  We label each of them by its lowest space, which is a representation of $\mathfrak e_7\oplus\mathfrak{sl}_2$:
+\begin{center}\small
+\begin{tabular}{@{}l c c c@{}}\toprule
+module & $V_{\Lambda+(\mathbf1,\mathbf2)}$ & $V_{\Lambda+(\mathbf{56},\mathbf1)}$ & $V_{\Lambda+(\mathbf{56},\mathbf2)}$ \\\midrule
+lowest weight & $\frac14$ & $\frac34$ & $1$ \\
+dimension of the lowest space & $2$ & $56$ & $112$ \\\bottomrule
+\end{tabular}
+\end{center}
+Here $\mathbf{56}$ and $\mathbf2$ are the irreducible representations of $\mathfrak e_7$ and $\mathfrak{sl}_2$ of these dimensions, and $\mathbf 1$ is the trivial one.  Each of these three modules will split into two simple $U$-modules whose lowest spaces have half the dimension.
+
+\paragraph{The currents.}  Let $\alpha_1,\dots,\alpha_7$ be the simple roots of $E_7$ in the numbering of Bourbaki ($\alpha_1,\alpha_3,\alpha_4,\alpha_5,\alpha_6,\alpha_7$ form a chain in this order, and $\alpha_2$ is joined to $\alpha_4$), $\alpha_8$ the simple root of $A_1$, and $\theta$ the highest root of $E_7$.  Coordinates of vectors of $\Lambda$ always refer to the basis $\alpha_1,\dots,\alpha_7;\alpha_8$.  The ten currents of $U$ will form the Lie algebra
+\[
+  \mathfrak h=\mathfrak{sl}_3\oplus\mathfrak u(1)^2\subset(V_\Lambda)_1,\qquad\text{where }\mathfrak{sl}_3\text{ has level }1 .
+\]
+The $\mathfrak{sl}_3$ has the roots $\pm\alpha_1$, $\pm\theta$, $\pm(\theta-\alpha_1)$.  The abelian part, the centre of $\mathfrak h$, is spanned by
+\begin{equation}\label{eq:ex269-centre}
+  \beta_1=(0,2,0,2,3,3,2;0),\qquad\beta_2=(0,2,0,3,3,1,0;0).
+\end{equation}
+How these currents were found is explained in Section~\ref{sec:ex269-obs}; the proof needs only that the construction below works.
+
+\begin{theorem}[uses {\cite[Proposition~3.4]{DongJiaoXu:2026}} (a preprint) and Hypothesis~\ref{hyp:atlas}]\label{thm:ex269}
+Let $U=\langle\mathfrak h,Y\rangle\subset V_\Lambda$ be the vertex subalgebra generated by the Lie algebra $\mathfrak h=A_{2,1}\oplus\mathfrak u(1)^2$ just described and the
+$85$-dimensional space $Y\subset(V_\Lambda)_2$ of Section~\ref{sec:ex269-construction}, which is defined over the field $K=\Q(\sqrt5,\sqrt{-3})$.  Then:
+\begin{enumerate}\itemsep0pt
+\item[(a)] $U$ is a simple unitary vertex operator algebra.  It contains the conformal vector $\omega$ of $V_\Lambda$, so it is a conformal subalgebra of $V_\Lambda$, of central charge $8$.  It contains the lattice algebra $V_{\Lambda_A}$ of the rank-$4$ lattice $\Lambda_A$ of Section~\ref{sec:ex269-lattice}.  Moreover $U_1=\mathfrak h$, $\dim U_n=1,10,123,938,5732,27984$ for $n=0,\dots,5$, and $U\ne V_\Lambda$.  The algebra $U$ is strongly generated by
+  bases of $\mathfrak h$ and $Y$, at most $251$ vectors of weight $3$ and at most $180$ vectors of weight $4$.
+\item[(b)] $U$ is $C_2$-cofinite and strongly rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\item[(c)] $V_\Lambda=U\oplus N$ and $V_{E_8}=U\oplus N\oplus Z_1\oplus Z_2$, where $N$, $Z_1$ and $Z_2$ are simple $U$-modules of lowest weight $1$.  Each of the three other modules of $V_\Lambda$ is the sum of two simple $U$-modules, as in Table~\ref{tab:ex269-modules}.
+\item[(d)] $\mathrm{Rep}(U)$ has the modular datum \texttt{B10-00112}.
+\item[(e)] The characters of the ten simple $U$-modules are those of \cand{269}.  In particular
+  $\operatorname{ch}U=q^{-1/3}(1+10q+123q^2+938q^3+5732q^4+27984q^5+\dots)$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Status.}  \cand{269} is identified, not classified.  The theorem rests on the preprint \cite[Proposition~3.4]{DongJiaoXu:2026} and on Hypothesis~\ref{hyp:atlas}.  Hypothesis~\ref{hyp:ex-unitary} is needed only for the word ``VOA''.
+
+\paragraph{Plan.}  The possible lowest weights of the modules are needed for the proof of rationality, so step (5) is carried out inside step (4).
+\begin{center}\small
+\begin{tabular}{@{}l p{4.4cm} l p{6.3cm}@{}}\toprule
+step & question & where & what is special here \\\midrule
+(2) & Which states of weight two? & \S\ref{sec:ex269-construction} & \\
+ & What is the known part of $U$? & \S\ref{sec:ex269-lattice} & $V_{\Lambda_A}\subset U$, and the commutant $C$, of central charge $4$ \\
+(3) & How large are $U$ and $C$? & \S\ref{sec:ex269-strong} & one more generator $\xi$, of weight three \\
+(4) & Is $U$ $C_2$-cofinite? & \S\ref{sec:ex269-c2} & a computation in $C$ (Corollary~\ref{cor:ex-charged}) \\
+(4), (5) & Is $U$ rational?  Which lowest weights are possible? & \S\ref{sec:ex269-rational} & Zhu's algebra, seen in $C$; then $U$ splits off from every module with quotient $U$ (Proposition~\ref{prop:ex-djx34}) \\
+(6), (7) & What are the datum and the characters?  How do the $V_\Lambda$-modules decompose? & \S\ref{sec:ex269-datum} & the list of lowest weights leaves one datum \\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Step (2): the construction}\label{sec:ex269-construction}
+
+We look for a space $U_2=L(\mathfrak h)_2\oplus Y$ that is closed in weight two, as in Section~\ref{sec:ex-construct-equations}.  The space $L(\mathfrak h)_2$ of the states made from currents has dimension $38$ (at level $1$ many products of two currents of $\mathfrak{sl}_3$ are linearly dependent), so the candidate asks for $\dim Y=123-38=85$.
+
+\paragraph{The shape of $Y$.}  Under $\mathfrak h$ the space $(V_\Lambda)_2$ is a sum of irreducible representations.  Each has a \emph{type}: an irreducible representation of $\mathfrak{sl}_3$ together with a \emph{centre charge}, the pair of eigenvalues of the two central currents.  There are $37$ types in $Y$, each with multiplicity one:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+representation of $\mathfrak{sl}_3$ & trivial & $\mathbf3$ & $\overline{\mathbf3}$ & total \\\midrule
+number of types & $13$ & $12$ & $12$ & $37$ \\
+dimension in $Y$ & $13$ & $36$ & $36$ & $85$ \\\bottomrule
+\end{tabular}
+\end{center}
+The centre charges that occur are listed in Section~\ref{sec:ex269-obs}; the proof does not use them.
+
+\paragraph{The equations and their solution.}  A type can occur many times in $(V_\Lambda)_2$.  So for each type the unknown is a line in the space of its highest-weight vectors there.  The closure equations \eqref{eq:ex-closure} become a system of $2011$ polynomial equations for these $37$ lines.  A numerical search with the unitarity condition of Section~\ref{sec:ex-construct-equations} (the line of the dual of a type is the image of the line of the type under the standard involution $\phi$) finds a solution, which is isolated up to the $6$-dimensional group of the automorphisms that commute with $\phi$ and are generated by currents orthogonal to $\mathfrak h$ and commuting with it.  After an automorphism that makes the coordinates simple, every coordinate is a number
+\[
+  a_1+a_2\sqrt5+\sqrt{-3}\,(a_3+a_4\sqrt5)\qquad\text{with rational }a_i.
+\]
+  All $2011$ equations were verified exactly in $K$, and this is the proof.  The $37$ highest-weight vectors and their images under the zero modes of $\mathfrak{sl}_3$ give $13+36+36=85$ vectors, a basis of $Y$.
+
+\paragraph{The conformal vector lies in $U_2$.}  Let $\mathfrak t$ be the Cartan subalgebra of $\mathfrak h$.  It is spanned by $t_1=\alpha_1$, $t_2=\theta$, $t_3=\beta_1$ and $t_4=\beta_2$.  Let $G$ be the Gram matrix of $\alpha_1,\dots,\alpha_8$ and $G_{\mathfrak t}$ that of $t_1,\dots,t_4$.  The conformal vectors of $V_\Lambda$ and of the Heisenberg algebra generated by $\mathfrak t$ are
+\[
+  \omega=\tfrac12\sum_{i,j}(G^{-1})_{ij}\,\alpha_i(-1)\alpha_j(-1)\mathbf 1,\qquad
+  \omega_{\mathfrak t}=\tfrac12\sum_{a,b}(G_{\mathfrak t}^{-1})_{ab}\,t_a(-1)t_b(-1)\mathbf 1 .
+\]
+Among the $85$ vectors there is one with the trivial representation of $\mathfrak{sl}_3$ and centre charge $0$.  It has momentum zero and is a quadratic polynomial in the $\alpha_i(-1)$.  In rational arithmetic it is equal to $\omega-\omega_{\mathfrak t}$, coefficient by coefficient.  Since $\omega_{\mathfrak t}\in L(\mathfrak h)_2$, it follows that $\omega\in U_2$.  So $U$ is a conformal subalgebra of $V_\Lambda$, of central charge $8$.
+
+\paragraph{Unitarity.}  We apply Lemma~\ref{lem:ex-unitary}.  Let $g$ be the automorphism in the positive part of the torus that multiplies $e^{\alpha_8}$ by $\frac43$ and the $e^{\alpha_i}$ with $i\le7$ by $1$, and let $\phi'=g\phi g^{-1}$.
+\begin{itemize}\itemsep0pt
+\item $\phi'(Y)=Y$: in exact arithmetic $\phi'$ maps each of the $85$ vectors to a multiple of one of the others or of itself.
+\item $\phi'(\mathfrak h)=\mathfrak h$: the Lie algebra $\mathfrak h$ lies in $\mathfrak e_7$, where $g$ is the identity, and $\phi$ exchanges the root vectors of $\pm\alpha$ up to sign and maps $\beta_1,\beta_2$ to their negatives.
+\end{itemize}
+So $\phi'(U_2)=U_2$.  By the lemma $U$ is unitary, simple and self-contragredient, and every $V_\Lambda$-module is a direct sum of simple unitary $U$-modules.
+
+\subsection{Step (2), continued: the lattice algebra inside the algebra}\label{sec:ex269-lattice}
+
+We now show that $U$ contains a lattice algebra of rank $4$.  This splits every later problem into a lattice part, which is known, and a commutant of central charge $4$.
+
+\paragraph{The lattice $\Lambda_A$.}  Let $\Lambda_A=\Lambda\cap\mathfrak t$.  This is a lattice of rank $4$.  It contains the root lattice $A_2$ of $\mathfrak{sl}_3$ and the lattice $\Z\beta_1\oplus\Z\beta_2$ of the centre.  The Gram matrix of the latter is
+\[
+  \begin{pmatrix}10&5\\5&10\end{pmatrix},
+\]
+five times that of $A_2$.  We write $A_2(5)$ for this lattice.  The only roots of $\Lambda$ in $\mathfrak t$ are the six roots of $\mathfrak{sl}_3$.  Of the $1008$ vectors of norm $4$ in $\Lambda$, $18$ lie in $\mathfrak t$.  The six roots and these $18$ vectors generate a lattice of rank $4$ and determinant $25$, and this is $\Lambda_A$.  It is larger than $A_2\oplus A_2(5)$, by index three: the additional generator is
+\[
+  \varpi+\tfrac13(\beta_1+\beta_2)\qquad\text{with }\varpi\text{ a fundamental weight of }A_2 ,
+\]
+a vector of norm $\frac23+\frac{10}3=4$.  The group $\Lambda_A^*/\Lambda_A$ is $\Z_5^2$.
+
+\paragraph{$V_{\Lambda_A}\subset U$.}  Let $\lambda$ be one of the $18$ vectors of norm $4$ in $\Lambda_A$.  Among the exact coordinate vectors that span $Y$ there are $18$ that are single basis
+vectors $\pm e^\lambda$, one for each $\lambda$.  So $e^{\lambda}\in U_2$ for all $18$ vectors.
+
+The $e^\alpha$ for the six roots $\alpha$ of $\mathfrak{sl}_3$ and the currents in $\mathfrak t$ lie in $U_1$.  Since $e^\lambda_{(-(\lambda,\mu)-1)}e^\mu=\pm e^{\lambda+\mu}$, these states generate $V_{\Lambda_A}$, and $V_{\Lambda_A}\subseteq U$.
+
+\paragraph{The commutant.}  Let $\Lambda_C=\{\mu\in\Lambda:(\mu,\Lambda_A)=0\}$ be the orthogonal complement.  It is the orthogonal sum of $A_1$ and a lattice of rank three whose Gram matrix has the diagonal entries $4$ and all other entries $-1$.  So $\Lambda_C$ has determinant $2\cdot50=100$.  The ambient algebra decomposes as
+\[
+  V_\Lambda=\bigoplus_{a\in\Lambda_A^*/\Lambda_A}V_{\Lambda_A+a}\otimes V_{\Lambda_C+\mu_a},
+\]
+where $\mu_a\in\Lambda_C^*/\Lambda_C$ is the class that belongs to $a$ in $\Lambda$: the sum of a vector of $\Lambda_A+a$ and a vector of $\Lambda_C+\mu_a$ lies in $\Lambda$.  Since $V_{\Lambda_A}$ is regular and $U$ is a $V_{\Lambda_A}$-submodule of $V_\Lambda$,
+\begin{equation}\label{eq:ex269-dec}
+  U=\bigoplus_aV_{\Lambda_A+a}\otimes C_a,\qquad C_a\subseteq V_{\Lambda_C+\mu_a},\qquad C:=C_0=\Com(V_{\Lambda_A},U)=U\cap V_{\Lambda_C}.
+\end{equation}
+The commutant $C$ is a conformal subalgebra of $V_{\Lambda_C}$, of central charge $4$.  Its conformal vector is $\omega_C=\omega-\omega_{\mathfrak t}$, the vector of $Y$ found in Section~\ref{sec:ex269-construction}.  We write $C_{[n]}$ for the space of vectors of weight $n$ in $C$.  The algebra $C$ is the unknown part of $U$.  It is not a lattice algebra, because it will turn out to have no currents, and we do not recognise it as any other algebra.
+
+\subsection{Step (3): strong generation and the dimensions}\label{sec:ex269-strong}
+
+How large is $U$?  We need the dimensions of $U_n$ for $n\le5$ with a finite set of strong generators, and the dimensions of the commutant $C$ up to weight $8$.  The method and the notation are those of Section~\ref{sec:ex-strong-certificate}.  A letter is a mode of a basis vector of $\mathfrak h$ or $Y$, it is raising if it raises the weight, and a raising word is a product of raising letters.  The space $\mathcal W_w$ is spanned by the raising words of weight $w$ applied to $\mathbf 1$, $\mathcal R_w$ by those applied to vectors $\mathsf n\in\mathfrak h^\perp$, and $\mathcal D'_w\subseteq\mathcal W_w$ is the part that needs no new strong generator.  Here $\mathfrak h^\perp$ has dimension $126$.
+
+\paragraph{One more letter.}  For the modes of $\mathfrak h$ and $Y$ alone the certificate fails: the spaces $\mathcal R_w$ are too small.  Already in weight two the ranks are $123+1951<2076$.  The spaces $\mathcal W_w$ are too small as well.  Their ranks for $w=1,\dots,4$ are $10,123,937,5732$, but when letters that do not raise the weight are applied to raising words, one more vector of weight $3$ appears.  It is
+\[
+  \xi=y_{(1)}(y'_{(0)}y'')\qquad\text{for certain }y,y',y''\in Y ,
+\]
+with coordinates in the ring of integers $\mathcal O_K$.  It lies in $U$, but it is not a raising word, because $y_{(1)}$ preserves the weight.  We add the modes of $\xi$ to the letters.  From now on $\mathcal W_w$ and $\mathcal R_w$ are formed with the raising letters of $\mathfrak h$, $Y$ and $\xi$; those of $\xi$ are the $\xi_{(m)}$ with $m\le1$.  Still $\mathcal W_w\subseteq U_w$.  The missing two vectors in $\mathcal R_2$ are now supplied by $\xi_{(1)}\mathfrak h^\perp$.
+
+Two complications must be kept in mind.  They are the reason why the argument is given in full.
+\begin{itemize}
+\item \emph{$\xi$ is not quasi-primary.}  In exact arithmetic $L_1\xi\ne0$, while $L_1y=0$ for the $85$ vectors spanning $Y$ (and $L_1\omega=0$).  So the adjoint of a mode of $\xi$ also contains modes of $L_1\xi$ and $L_1^2\xi$.
+\item \emph{$\xi$ is a new strong generator.}  It is not a combination of vectors $y_{(0)}y'$ and of vectors made with negative modes from smaller weights.  So we must use Lemma~\ref{lem:ex-recursive-letters}, which asks for products with $\xi$ up to weight $6$.
+\end{itemize}
+
+\paragraph{The ranks.}  The following ranks were computed modulo a prime ideal above $2^{62}-153$.  Here $\mathcal D'_w$ is formed with the negative modes of $\mathfrak h$ and $Y$ and with $L_{-1}$, without modes of $\xi$.
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}\toprule
+weight $w$ & $1$ & $2$ & $3$ & $4$ & $5$ \\\midrule
+rank of $\mathcal W_w$ & $10$ & $123$ & $938$ & $5732$ & $27984$ \\
+rank of $\mathcal R_w$ & $126$ & $1953$ & $16534$ & $100898$ & $501200$ \\\midrule
+$\dim(V_\Lambda)_w$ & $136$ & $2076$ & $17472$ & $106630$ & $529184$ \\\midrule
+rank of $\mathcal D'_w$ & & & $687$ & $5552$ & $27984$ \\\bottomrule
+\end{tabular}
+\end{center}
+In every column the first two ranks add up to the third number, and this holds separately in each block, the space of the states with a given eigenvalue of $\mathfrak t$.  The last row shows that at most $938-687=251$ strong generators of weight $3$ and $5732-5552=180$ of weight $4$ are needed, and none of weight $5$.  The ranks of $\mathcal W_w$ and $\mathcal D'_w$ are the same modulo a prime ideal $\mathfrak p_0$ above the smaller prime $p=2097091$, which we use for all later computations of this section.  The next statement makes the dimensions exact.
+
+\paragraph{The notation of the proposition.}  Let $\mathsf S_1$ and $\mathsf S_2$ be bases of $\mathfrak h$ and $Y$.  Let $\mathsf S_3\subset\mathcal W_3$ and $\mathsf S_4\subset\mathcal W_4$ be sets of $251$ and $180$ vectors that complement $\mathcal D'_3$ and $\mathcal D'_4$ and have the following form:
+\begin{itemize}
+\item $\mathsf S_3$ consists of $\xi$ and vectors $y_{(0)}y'$ with $y,y'\in Y$;
+\item $\mathsf S_4$ consists of vectors $y_{(0)}s$ with $y\in Y$, $s\in\mathsf S_3$, and vectors $\xi_{(0)}y$ with $y\in Y$; the first kind alone would do, because the raising words in the letters of $\mathfrak h$ and $Y$ already span $\mathcal W_4$.
+\end{itemize}
+All these elements are chosen as eigenvectors of $\mathfrak t$, so that each lies in one block.  Let $\mathsf S$ be the union of the four sets, and let $\mathcal N(\mathsf S)$ be the span of all monomials in negative modes of elements of $\mathsf S$, applied to $\mathbf 1$ (Section~\ref{sec:ex-strong-notion}).  We want to show that $U=\mathcal N(\mathsf S)$.  The \emph{charge} of a state is its eigenvalue $\gamma$ under $\mathfrak t$; in Section~\ref{sec:ex-modules-zhu} it is called the torus weight.  We keep the word ``weight'' for the eigenvalue of $L_0$.  For a space of states $X$, we write $X^\gamma$ for its block of charge $\gamma$.  The vector $\xi$ has charge $0$.
+
+\begin{proposition}[certified computation]\label{prop:ex269-cert}
+\begin{enumerate}\itemsep2pt
+\item[(i)] \emph{The size of $U$.}  $U=\mathcal N(\mathsf S)$.  For $w\le5$ one has $U_w=\mathcal W_w=\mathcal R_w^\perp$, and $\dim U_w=10,123,938,5732,27984$ for $w=1,\dots,5$.
+\item[(ii)] \emph{The size of $C$.}  $\dim C_{[n]}=1,0,1,6,21,56,151,364,857$ for $n=0,\dots,8$.
+\end{enumerate}
+\end{proposition}
+
+\noindent In particular $U_1=\mathfrak h$ and $U\ne V_\Lambda$.  This proves part (a) of Theorem~\ref{thm:ex269}.  Part (ii) is needed because the quotients of $C$ in the next two subsections are bounded by $\dim C_{[n]}$ minus the rank of a set of relations.  The rank is computed modulo a prime, which is safe, but $\dim C_{[n]}$ must be exact.
+
+\paragraph{Plan of the proof.}  For (i) we first check modulo many primes that the spaces $\mathcal W_w$ are stable under the letters, and turn this into exact statements by a bound (Steps 1 to 3).  This leaves out the letters $y_{(1)}$ and $\xi_{(2)}$ on the largest space $\mathcal W_5$.  Lemma~\ref{lem:ex269-preserving} obtains them from the others (Step 4).  Then we treat the products of weight $6$ (Steps 5 and 6) and apply Lemma~\ref{lem:ex-recursive-letters} (Step 7).  Part (ii) is proved separately.  A reader who trusts the certificate can go directly to Section~\ref{sec:ex269-c2}.
+
+\paragraph{Step 1: stability modulo prime ideals.}  We use the five primes
+\[
+  2^{62}-153,\quad2^{62}-195,\quad2^{62}-273,\quad2^{62}-483,\quad2^{62}-495 .
+\]
+All of them split completely in $K$, which has degree $4$.  So there are four prime ideals above each, one for each choice of the square roots of $5$ and $-3$ modulo $p$, and $20$ in all.  Modulo each of them the ranks of the $\mathcal W_w$ are those of the table, and the following was checked, with letters from a basis of $\mathfrak h$, a basis of $Y$ and $\xi$.
+\begin{enumerate}
+\item[(C1)] \emph{Letters of $\mathfrak h$ and $Y$.}  All letters of $\mathfrak h$ and $Y$ that do not raise the weight map the spaces $\mathcal W_w$, $w\le4$, into $\bigoplus_{w'}\mathcal W_{w'}$.  The letters $x_{(j)}$, $j\ge0$, and $y_{(j)}$, $j\ge2$, do the same on $\mathcal W_5$.
+\item[(C2)] \emph{Letters of $\xi$.}  The $\xi_{(j)}$, $j\ge2$, map the $\mathcal W_w$, $w\le5$, into $\bigoplus_{w'}\mathcal W_{w'}$, except that $\xi_{(2)}$ on $\mathcal W_5$ is not checked.
+\end{enumerate}
+There was no failure.  The letters $y_{(1)}$ and $\xi_{(2)}$ on $\mathcal W_5$ were left out, because including them would make the bound of Step 2 much larger.
+(C1) covers the operator $L_1=\omega_{(2)}$ too.  Indeed $\omega=\omega_C+\omega_{\mathfrak t}$, where $\omega_C$ is $\frac1{20}$ times one of the basis vectors of $Y$, and $\omega_{\mathfrak t}$ is a combination of products $t_a(-1)t_b$ of currents with integral coordinates in the basis of $\mathfrak h$.  All denominators divide $900$, so they are prime to $p$.  The mode $(2)$ of such a product is a sum of products of two letters of $\mathfrak h$, which can be ordered so that the first one to act does not raise the weight.
+
+\paragraph{Step 2: from the primes to exact statements.}  We show that certain numbers vanish; this gives that $\mathcal W_w$ is orthogonal to $\mathcal R_w$, and that the letters in question preserve the spaces $\mathcal W_w$.  Consider the numbers
+\[
+  J=(\mathsf r'\mathsf n,\zeta\,\mathsf r\mathbf 1)=(\mathsf n,\mathsf l\,\zeta\,\mathsf r\mathbf 1).
+\]
+Here $\mathsf r$ and $\mathsf r'$ are raising words in the letters of $\mathfrak h$, $Y$ and $\xi$, $\mathsf n$ runs over an integral basis of $\mathfrak h^\perp$, and $\zeta$ is absent or one of the following letters: $y_{(1)}$ on $\mathcal W_w$ with $w\le4$; $x_{(0)}$ on $\mathcal W_w$ with $w\le5$; a letter $\xi_{(j)}$ covered by (C2).  The operator $\mathsf l$ is the adjoint of $\mathsf r'$.
+
+\emph{They vanish modulo each ideal.}  The adjoint of a raising letter of $\mathfrak h$ or $Y$ is a lowering letter, up to sign.  The adjoint of a raising letter of $\xi$ is a combination of lowering modes of $\xi$, of $L_1\xi$ and of $L_1^2\xi$.  Now $\xi$ lies in $\mathcal W_3$, and (C1) covers $L_1$.  So modulo the ideal $L_1\xi$ lies in $\mathcal W_2=L(\mathfrak h)_2\oplus Y$, and $L_1^2\xi$ in $\mathcal W_1=\mathfrak h$.  The modes of such vectors are letters, or combinations of products of two letters of $\mathfrak h$.  By (C1) and (C2) all these operators preserve the spaces $\mathcal W_w$ modulo the ideal.  So $\mathsf l\,\zeta\,\mathsf r\mathbf 1$ lies in $\mathcal W_1=\mathfrak h$, which is orthogonal to $\mathsf n$.
+
+\emph{They are not large.}  We multiply $J$ by the common denominators of the letters in its words, so that the result lies in $\Z[\sqrt5,\sqrt{-3}]$.  It is a number $a_1+a_2\sqrt5+a_3\sqrt{-3}+a_4\sqrt{-15}$ with integers $a_i$.  All its conjugates are bounded by a number $B<10^{73.51}$.  The bound is computed as in Step 2 of the proof of Proposition~\ref{prop:ex-strong}, from the two words $\mathsf r'\mathsf n$ and $\zeta\,\mathsf r\mathbf 1$ themselves, with the raising letters of $\xi$ among the letters of both; so the complicated adjoints do not enter it.  The largest contribution comes from weight $5$, and the basis vectors $\mathsf n$ have coordinates with sum of absolute values at most $3$.
+
+\emph{So they are zero.}  If such a number vanishes modulo all four ideals above $p$, then all $a_i\equiv0$ modulo $p$.  So each $a_i$ is divisible by the product of the five primes, which is larger than $10^{93.31}>B$.  But each is at most $B$ in absolute value, because $a_1$, $a_2\sqrt5$, $a_3\sqrt{-3}$ and $a_4\sqrt{-15}$ are averages of the four conjugates with signs.  Hence $J=0$.
+
+\paragraph{Step 3: the dimensions.}  The numbers without $\zeta$ show that $\mathcal W_w\perp\mathcal R_w$ for $w\le5$.  Together with the ranks of the table, which are lower bounds, this gives exactly
+\[
+  \mathcal W_w=\mathcal R_w^\perp,\qquad\dim\mathcal W_w=10,123,938,5732,27984\qquad(w=1,\dots,5).
+\]
+The numbers with $\zeta$ then show that the letters $\zeta$ map the $\mathcal W_w$ into each other, now over $K$.  For the lowering letters of $\mathfrak h$ and $Y$ no such numbers are needed: their adjoints are raising letters, which map the spaces $\mathcal R_w$ into each other by definition.  (For the $x_{(0)}$ the numbers are needed, because the span of the letters of $\xi$ need not be stable under them.)  So (C1) and (C2) hold exactly.  Finally $\mathcal D'_5\subseteq\mathcal W_5$, and the ranks give $\mathcal D'_5=\mathcal W_5$.
+
+\paragraph{Step 4: the two missing letters.}  Two letters have not been tested on $\mathcal W_5$, the weight-preserving $y_{(1)}$ and $\xi_{(2)}$.  They can be deduced, because every vector of $\mathcal W_5=\mathcal D'_5$ is made by a negative mode from a vector of smaller weight.
+
+\begin{lemma}[weight-preserving modes on $\mathcal W_5$]\label{lem:ex269-preserving}
+Suppose that (C1) and (C2) hold over $K$ and that $\mathcal D'_5=\mathcal W_5$.  Then $y_{(1)}\mathcal W_5\subseteq\mathcal W_5$ for $y\in Y$, and $\xi_{(2)}\mathcal W_5\subseteq\mathcal W_5$.
+\end{lemma}
+\begin{proof}
+The space $\mathcal W_5=\mathcal D'_5$ is spanned by three kinds of vectors:
+\[
+  x_{(-k)}v\ (x\in\mathfrak h,\ v\in\mathcal W_{5-k}),\qquad y'_{(-k)}v\ (y'\in Y,\ v\in\mathcal W_{4-k}),\qquad L_{-1}v\ (v\in\mathcal W_4),
+\]
+with $k\ge1$.  We move $y_{(1)}$ to the right with the commutator formula.  In every term that arises, a letter that does not raise the weight will act on a vector of weight at most $4$, where (C1) applies, and be followed by raising letters, which preserve the spaces $\mathcal W_w$ by definition.
+
+\emph{First kind.}  We have
+\[
+  y_{(1)}x_{(-k)}v=x_{(-k)}y_{(1)}v+(y_{(0)}x)_{(1-k)}v+(y_{(1)}x)_{(-k)}v .
+\]
+In the first term $y_{(1)}$ acts on $\mathcal W_{5-k}$ with $5-k\le4$.  By skew-symmetry $y_{(0)}x=-x_{(0)}y+L_{-1}(x_{(1)}y)$, where $x_{(0)}y\in Y$.  Here $x_{(1)}y=0$ and $y_{(1)}x=0$, because the elements of $Y$ are affine primaries.  So the last term vanishes, and the second is a raising mode of an element of $Y$, applied to $v$.
+
+\emph{Second kind.}  Here
+\[
+  y_{(1)}y'_{(-k)}v=y'_{(-k)}y_{(1)}v+(y_{(0)}y')_{(1-k)}v+(y_{(1)}y')_{(-k)}v .
+\]
+The first term is treated as before.  In the second, $(y_{(0)}y')_{(1-k)}=[y_{(0)},y'_{(1-k)}]$ is a commutator of raising letters.  In the third, $y_{(1)}y'\in\mathcal W_2=L(\mathfrak h)_2\oplus Y$.  The part in $Y$ gives a raising letter.  The part in $L(\mathfrak h)_2$ gives products of two modes of currents.  They are ordered so that a non-raising mode acts first, on $v$, which has weight at most $3$, and raising modes follow.
+
+\emph{Third kind.}  $y_{(1)}L_{-1}v=L_{-1}y_{(1)}v+y_{(0)}v$, and $y_{(1)}$ acts on $\mathcal W_4$.
+
+This proves the statement for $y_{(1)}$.
+
+For $\xi_{(2)}$ the same three computations apply.  In the third, $\xi_{(2)}L_{-1}v=L_{-1}\xi_{(2)}v+2\xi_{(1)}v$, where $\xi_{(1)}$ is a raising letter.  In the first two, let $z$ be the element of $\mathfrak h$ or $Y$ whose mode $z_{(-k)}$ the mode $\xi_{(2)}$ has to pass, so $k\ge1$ and
+\[
+  [\xi_{(2)},z_{(-k)}]=\sum_{j=0}^2\tbinom2j(\xi_{(j)}z)_{(2-j-k)} .
+\]
+The vectors $\xi_{(j)}z$ lie in the spaces $\mathcal W_w$, by (C1), (C2) and skew-symmetry.  For $j=2$ the vector has weight at most $2$, so its modes are letters or products of two letters of $\mathfrak h$.  For $j=0$ and $j=1$ we write the modes as commutators, using the identities
+\[
+  (\xi_{(0)}z)_{(m)}=[\xi_{(0)},z_{(m)}],\qquad(\xi_{(1)}z)_{(m)}=[\xi_{(1)},z_{(m)}]-[\xi_{(0)},z_{(m+1)}],
+\]
+valid for every $m$.  The commutators apply $\xi_{(0)}$, $\xi_{(1)}$, which are raising, and the letters $z_{(2-k)}$, $z_{(1-k)}$.  Each of these letters is raising, or covered by (C1), or is $z_{(1)}$ with $z\in Y$ on $\mathcal W_5$, which was treated first.
+
+There is one exception: the first kind with $k=1$, where $z=x\in\mathfrak h$ and $v\in\mathcal W_4$.  Here $\xi_{(0)}v$ has weight $6$, outside our range, so we do not use the commutator for $\xi_{(0)}x$.  The vector $\xi_{(1)}x$ has weight $2$, and its modes are again letters or products of two letters of $\mathfrak h$.  The vector $\xi_{(0)}x$ lies in $\mathcal W_3$, and we expand it in a spanning set that avoids $\xi_{(0)}$: the vector $\xi$ and the raising words of weight $3$ in the letters of $\mathfrak h$ and $Y$.  These span $\mathcal W_3$, because the words alone have rank $937$ modulo a prime ideal above $2^{62}-153$, with $\xi$ the rank is $938$, and $\dim\mathcal W_3=938$.  (A word such as $\xi_{(0)}x'$ would not do: its mode $(1)$ applies $\xi_{(0)}$ to $v$, which leads to weight $6$ again.)  The mode $(1)$ of $\xi$ is the raising letter $\xi_{(1)}$.  A word is $a_{(m)}b$ with $a\in\mathfrak h\cup Y$ and $b$ a raising word of weight at most $2$, and the iterate formula writes $(a_{(m)}b)_{(1)}v$ with the operators $a_{(m-i)}b_{(1+i)}$ and $b_{(m+1-i)}a_{(i)}$, $i\ge0$.  In these the first operator acts on $v\in\mathcal W_4$ and lands in weight at most $5$.  On $\mathcal W_5$ the second operator preserves the weight, so it is $x'_{(0)}$ with $x'\in\mathfrak h$, covered by (C1), or $y'_{(1)}$, treated first, or a combination of products of two letters of $\mathfrak h$ covered by (C1).
+\end{proof}
+
+\paragraph{Step 5: everything up to weight five.}  We now know the following.
+\begin{enumerate}
+\item[(a)] \emph{Every} letter maps $\mathcal W_k$, $k\le5$, into the space $\mathcal W_{k'}$ of the resulting weight $k'$, whenever $k'\le5$: the raising letters by definition, the others by (C1), (C2) and Lemma~\ref{lem:ex269-preserving}.  The same holds for all modes of elements of $\mathcal W_1=\mathfrak h$ and $\mathcal W_2=L(\mathfrak h)_2\oplus Y$, for instance of $L_1^2\xi$ and $L_1\xi$, since these are letters or combinations of products of two letters of $\mathfrak h$.
+\item[(b)] $\mathcal N_w(\mathsf S)=\mathcal W_w$ for $w\le5$.  For the inclusion $\subseteq$ we expand the modes of $\mathsf S$ in letters.  The elements of $\mathsf S$ are elements of $\mathfrak h$ and $Y$, the vector $\xi$, or products $a_{(0)}b$, and $(a_{(0)}b)_{(m)}=[a_{(0)},b_{(m)}]$.  So a mode of $s\in\mathsf S$ of weight $d$ that leads from weight $k$ to weight $k'$ is a sum of products of letters that act on, and lead to, vectors of weight at most $\max(k+d-1,k')$.  The same holds for a homogeneous element $u$ of $\mathcal N(\mathsf S)$ in place of $s$, with $d=\operatorname{wt}u$: for a monomial $u=s_{(-m)}b$ with $s\in\mathsf S$ and $m\ge1$, the iterate formula writes $u_{(p)}$ with the operators $s_{(-m-i)}b_{(p+i)}$ and $b_{(-m+p-i)}s_{(i)}$, $i\ge0$, and induction on the length of the monomial bounds all intermediate weights by $\max(k+\operatorname{wt}u-1,k')$.  For a negative mode $k+d-1<k'\le5$, and (a) applies.  The ranks modulo $\mathfrak p_0$ agree, in every block: in weights $3$ and $4$ with the help of the $251+180$ generators, and in weight $5$ because $\operatorname{rank}\mathcal D'_5=27984$.
+\end{enumerate}
+So for $v$ in $\mathfrak h$ or $Y$ or $v=\xi$, for $s\in\mathsf S$ and $i\ge0$, the product $v_{(i)}s$ lies in $\mathcal N(\mathsf S)$ whenever its weight is at most $5$.  The only products of weight $6$ are the $180$ vectors $\xi_{(0)}s$ with $s\in\mathsf S_4$.
+
+\paragraph{Step 6: the products of weight six.}  We show that $\xi_{(0)}s$ lies in $\mathcal N_6(\mathsf S)$ for $s\in\mathsf S_4$.  The space $(V_\Lambda)_6$ is too large to repeat the certificate there.  Instead we compare $\mathcal N_6(\mathsf S)$ with the space
+\[
+  \mathcal K_6^\gamma=\{v\in(V_\Lambda)_6^\gamma:\ x_{(1)}v\in\mathcal W_5\text{ and }y_{(2)}v\in\mathcal W_5\text{ for all }x\in\mathfrak h,\ y\in Y\}
+\]
+of the vectors that look like vectors of $U$ when the generators lower them by one step.  The products $\xi_{(0)}s$ lie in $127$ blocks.  For each such block $\gamma$ we prove three things:
+\[
+  \xi_{(0)}s\in\mathcal K_6^\gamma,\qquad\mathcal N_6(\mathsf S)^\gamma\subseteq\mathcal K_6^\gamma,\qquad\dim\mathcal K_6^\gamma\le\dim\mathcal N_6(\mathsf S)^\gamma .
+\]
+Then the two spaces are equal, and they contain $\xi_{(0)}s$.
+
+Throughout let $\mathsf z$ be one of the two kinds of modes in the definition of $\mathcal K_6^\gamma$.  We write it as $\mathsf z=z_{(n)}$, where $n$ is the weight of $z$: either $z\in\mathfrak h$ and $n=1$, or $z\in Y$ and $n=2$.
+
+\emph{First claim: $\mathsf z\,\xi_{(0)}s\in\mathcal W_5$.}  By the commutator formula
+\[
+  \mathsf z\,\xi_{(0)}s=\xi_{(0)}(\mathsf zs)+\sum_{j\ge0}\tbinom nj(z_{(j)}\xi)_{(n-j)}s .
+\]
+By (a), $\mathsf zs\in\mathcal W_3$, and $\xi_{(0)}$ raises it into $\mathcal W_5$.  The vectors $z_{(j)}\xi$ in the sum have weight $n+2-j$, and we go through the cases.
+\begin{itemize}
+\item \emph{Weight at most $2$.}  Then $z_{(j)}\xi$ lies in $\mathcal W_2$ or $\mathcal W_1$, whose modes are covered by (a).
+\item \emph{Weight $4$.}  This is $(y_{(0)}\xi)_{(2)}s=[y_{(0)},\xi_{(2)}]s$.  It needs $\xi_{(2)}$ on $\mathcal W_4$, by (C2), and on $\mathcal W_5$, by Lemma~\ref{lem:ex269-preserving}.
+\item \emph{Weight $3$.}  These are the terms with $x_{(0)}\xi$ and $y_{(1)}\xi$, which lie in $\mathcal W_3$ by (a).  So they are combinations of $\xi$ and of raising words of weight $3$ in the letters of $\mathfrak h$ and $Y$, which span $\mathcal W_3$ (proof of Lemma~\ref{lem:ex269-preserving}), and we need their modes $(1)$ on $s\in\mathcal W_4$.  For $\xi$ this is the raising letter $\xi_{(1)}$.  For a word it is a commutator, as in $(y_{(0)}y')_{(1)}=[y_{(0)},y'_{(1)}]$, or else is expanded by the iterate formula.  In both cases only letters applied to vectors of $\mathcal W_4$ and $\mathcal W_5$ occur, among them $y'_{(1)}$ on $\mathcal W_5$.  All this is covered by (a).
+\end{itemize}
+
+\emph{Second claim: $\mathsf z$ maps $\mathcal N_6(\mathsf S)$ into $\mathcal W_5$.}  A monomial of weight $6$ is $s'_{(-k)}v$ with $s'\in\mathsf S$ of some weight $d$, $v\in\mathcal N(\mathsf S)$ and $k\ge1$.  Now
+\[
+  \mathsf z\,s'_{(-k)}v=s'_{(-k)}(\mathsf zv)+\sum_{j\ge0}\tbinom nj(z_{(j)}s')_{(n-k-j)}v .
+\]
+The vector $v$ has weight at most $5$, and $\mathsf z$ lowers the weight by one.  So by (a) and (b) $\mathsf zv$ lies in one of the spaces $\mathcal W_w=\mathcal N_w(\mathsf S)$ with $w\le4$, and the first term lies in $\mathcal N_5(\mathsf S)=\mathcal W_5$.  In the sum, $z_{(j)}s'$ lies in some $\mathcal N_w(\mathsf S)$ with $w\le5$.  Its mode on $v$ is a combination of products of letters in which every letter acts on a vector of weight at most $5$ or $\operatorname{wt}v+\operatorname{wt}(z_{(j)}s')-1$, by the rule in (b), applied to the element $z_{(j)}s'$ of $\mathcal N(\mathsf S)$.  Here $\operatorname{wt}v=7-d-k$ and $\operatorname{wt}(z_{(j)}s')=d+n-j-1$, so the last number is $5+n-k-j$.  It is at most $5$, and (a) applies, except when $n=2$, $k=1$ and $j=0$.  So there is one exception: for $\mathsf z=y_{(2)}$ and $k=1$, the term $(y_{(0)}s')_{(1)}v$.  If $s'\in\mathfrak h$, then $y_{(0)}s'=-s'_{(0)}y$ lies in $Y$.  So the term is a letter $y'_{(1)}$ applied to $v\in\mathcal W_5$, and Lemma~\ref{lem:ex269-preserving} applies.  If $s'$ has weight $d\ge2$, then $(y_{(0)}s')_{(1)}v=[y_{(0)},s'_{(1)}]v$ with $\operatorname{wt}v=6-d$.  In $y_{(0)}s'_{(1)}v$ the rule in (b) gives only weights $\le5$.  In $s'_{(1)}y_{(0)}v$ the vector $y_{(0)}v$ has weight $7-d$, and we go through the forms of $s'$.
+\begin{itemize}\itemsep0pt
+\item $d=2$: the letter $s'_{(1)}$ acts on $\mathcal W_5$, and Lemma~\ref{lem:ex269-preserving} applies.
+\item $d=3$: $y_{(0)}v$ has weight $4$.  For $s'=\xi$ the letter $\xi_{(1)}$ leads to weight $5$.  For $s'=y'_{(0)}y''$ we have $s'_{(1)}=[y'_{(0)},y''_{(1)}]$, where $y'_{(0)}$ leads from weight $4$ to $5$ and $y''_{(1)}$ preserves the weight, on $\mathcal W_4$ by (C1) and on $\mathcal W_5$ by the lemma.
+\item $d=4$: $y_{(0)}v$ has weight $3$.  For $s'=y'_{(0)}s$ with $s\in\mathsf S_3$, and for $s'=\xi_{(0)}y'$, the same commutator formula leads to weights $\le5$ and to the modes $s_{(1)}$ on $\mathcal W_4$ and $y'_{(1)}$ on $\mathcal W_5$, which have just been treated.
+\end{itemize}
+
+\emph{Third claim: the dimensions.}  The space $\mathcal K_6^\gamma$ is the kernel of the linear map $v\mapsto(x_{(1)}v,y_{(2)}v)$ modulo $\mathcal W_5$.  So its dimension is at most the dimension of the kernel modulo $\mathfrak p_0$ (Lemma~\ref{lem:ex-modp}(b); this uses that the raising words of weight $5$ have rank $27984=\dim\mathcal W_5$ modulo $\mathfrak p_0$, so that in every block they span the reduction of $\mathcal W_5$), while $\dim\mathcal N_6(\mathsf S)^\gamma$ is at least the rank modulo $\mathfrak p_0$.  In all $127$ blocks the two numbers are equal.
+
+\paragraph{Step 7: conclusion of (i).}  We apply Lemma~\ref{lem:ex-recursive-letters} to $\mathsf S$, with $\mathsf S_1\cup\mathsf S_2\cup\{\xi\}$ as the subset called $T$ there.  Condition (b) of the lemma holds by the form of the vectors in $\mathsf S_3$ and $\mathsf S_4$.  Condition (a) of the lemma is what Steps 5 and 6 prove.  So $U=\mathcal N(\mathsf S)$.  By (b) of Step 5, $U_w=\mathcal N_w(\mathsf S)=\mathcal W_w=\mathcal R_w^\perp$ for $w\le5$.  This proves part (i).  \hfill$\square$
+
+\paragraph{Proof of (ii).}  \emph{Weights $n\le5$.}  The states of $U$ on which $\mathfrak t$ acts by zero are $U^0=F\otimes C$, where $F$ is the Heisenberg algebra generated by $\mathfrak t$.  So $\dim U_n^0=\sum_k\dim F_k\,\dim C_{[n-k]}$, where $U_n^0$ is the part of charge $0$ and weight $n$.  The left side is known for $n\le5$ by part (i), because the spaces $\mathcal W_n$ and $\mathcal R_n$ are complementary in every block, so also in charge $0$.  This gives $1,0,1,6,21,56$.
+
+\emph{Explicit vectors of $C$.}  The rest of the proof, and Sections~\ref{sec:ex269-c2} and~\ref{sec:ex269-rational}, work with an explicit basis of $C_{[3]}$ and four explicit vectors of $C_{[4]}$ that the raising words of $C_{[2]}=\C\omega_C$ and $C_{[3]}$ do not reach.  We prove in exact arithmetic over $K$ that they lie in $C$.  Write a state of charge $0$ of $V_\Lambda$ as a sum of products $f\otimes v$ with $f\in F$ and $v\in V_{\Lambda_C}$, and let $\pi$ keep the terms with $f=\mathbf 1$; it replaces each oscillator $\alpha_i(-m)$ by the oscillator of the orthogonal projection of $\alpha_i$ to $\Lambda_C\otimes\Q$.  Since $U^0=F\otimes C$, the map $\pi$ sends $U^0$ into $C$.  In weight $3$ the images under $\pi$ of $\xi$, of $(\omega_C)_{(0)}\omega_C$ and of the products $y_{(0)}y'$ of basis vectors of $Y$ of opposite charges span a space of dimension $6=\dim C_{[3]}$, and it contains the chosen basis.  In weight $4$ the raising words of $C_{[2]}$ and $C_{[3]}$ (products of raising modes of their elements, applied to $\mathbf 1$), the images of the products $y_{(-1)}y'$ and the images of two products $y_{(0)}(y'_{(0)}y'')$ of charge $0$ span a space of dimension $21=\dim C_{[4]}$, and it contains the four vectors.
+
+\emph{Weights $n=6,7,8$.}  We use Lemma~\ref{lem:ex-coset-squeeze} with $C'=C$.  Its hypotheses hold: $C$ lies in $V_{\Lambda_C}$, $C_{[1]}=0$ by the dimensions just found, and $\omega_C\in C$ is the conformal vector of $V_{\Lambda_C}$.  The lower bounds are the ranks of raising words made from $C_{[2]}$, $C_{[3]}$ and the four vectors of $C_{[4]}$.  For the upper bounds the lemma uses the $C$-submodule $\mathcal P$ of $V_{\Lambda_C}$ generated by $(V_{\Lambda_C})_1$, which is orthogonal to $C$, and its quasi-primary parts $\mathcal P_n^{\rm qp}=\mathcal P_n\cap\ker L_1$.  The recursion starts with $\dim\mathcal P_1=\dim(V_{\Lambda_C})_1=6$, and it gives $\dim\mathcal P_5\ge1004$, the largest possible value, since $\dim(V_{\Lambda_C})_5-\dim C_{[5]}=1060-56$.  All ranks are computed modulo $\mathfrak p_0$, and no bound on the size of numbers is needed.
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}\toprule
+$n$ & $6$ & $7$ & $8$ \\\midrule
+rank of the quasi-primary vectors found in $\mathcal P_n$ & $1653$ & $3907$ & $8743$ \\
+lower bound for $\dim\mathcal P_n$ & $2657$ & $6564$ & $15307$ \\
+$\dim(V_{\Lambda_C})_n$ & $2808$ & $6928$ & $16164$ \\\midrule
+upper bound for $\dim C_{[n]}$ & $151$ & $364$ & $857$ \\
+rank of the raising words in $C_{[n]}$ & $151$ & $364$ & $857$ \\\bottomrule
+\end{tabular}
+\end{center}
+The bounds agree.  This completes the proof of Proposition~\ref{prop:ex269-cert}.  \hfill$\square$
+
+\subsection{Step (4): \texorpdfstring{$C_2$}{C2}-cofiniteness}\label{sec:ex269-c2}
+
+Is $U$ $C_2$-cofinite?  By Section~\ref{sec:ex-c2-charged} only a quotient of $C$ has to be examined, and it becomes small because of the products of states on which the currents of $\mathfrak t$ act non-trivially.  First we need to know these charged states.
+
+\paragraph{The multiplicity spaces.}  We call the $C$-modules $C_a$ in \eqref{eq:ex269-dec} the multiplicity spaces.  There are $24$ classes $a\ne0$.  Let $\nu_a$ be the smallest norm of a vector in $\Lambda_A+a$, and $h_a$ the lowest weight of $C_a$.  A vector of $C_a$ of weight $h$ gives vectors of $U$ of the weights $h+\frac12(\alpha,\alpha)$ with $\alpha\in\Lambda_A+a$.  So the smallest weight in the summand $a$ of $U$ is $h_a+\frac{\nu_a}2$.  The classes fall into four families of six:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c@{}}\toprule
+$h_a$ & $\frac65$ & $\frac85$ & $\frac95$ & $\frac{12}5$ \\
+$\nu_a$ & $\frac85$ & $\frac45$ & $\frac25$ & $\frac65$ \\\midrule
+$h_a+\frac{\nu_a}2$ & $2$ & $2$ & $2$ & $3$ \\\bottomrule
+\end{tabular}
+\end{center}
+These numbers are read off from the exact spaces $U_2$ and $U_3$.  The eighteen classes of the first three families carry states of $U_2$.  The six classes of the last family do not occur in $U_2$, but they occur in $U_3$.  We also note that $C_{[1]}=0$ and $C_{[2]}=\C\omega_C$, by Proposition~\ref{prop:ex269-cert}(ii).
+
+\paragraph{The modules generated by lowest vectors.}  Take one of the eighteen classes, and look in $V_{\Lambda_C+\mu_a}$ for the vectors of weight $h_a$ that are annihilated by the lowering modes of $C_{[2]}$, $C_{[3]}$ and $C_{[4]}$.  Modulo $p=2097091$ they form a line, so over $K$ at most a line (Lemma~\ref{lem:ex-modp}(b)).  The lowest vectors of $C_a$ are among them, and $(C_a)_{h_a}\ne0$.  So the line is $(C_a)_{h_a}=\C\psi_a$.  Let $C\!\cdot\psi_a\subseteq C_a$ be the $C$-submodule generated by $\psi_a$.
+
+\paragraph{The products.}  The products of $U$ map the summands $a$ and $b$ of \eqref{eq:ex269-dec} to the summand $a+b$.  The fusion rules of lattice algebras are $0$ or $1$.  So this product is the product of the lattice algebra of $\Lambda_A$ times an intertwining operator between modules of $V_{\Lambda_C}$, up to a scalar that depends only on $a$ and $b$.  The scalar is not zero, because in the simple algebra $V_\Lambda$ the product of two non-zero summands is not zero.  Every relation below uses products of one pair $\pm a$ only.  So the scalars rescale the relations and change no rank.  The intertwining operators
+$C_a\times C_{-a}\to C$ are computed as explained at the end of Section~\ref{sec:ex-c2-charged}.
+
+\paragraph{The computation.}  We apply Corollary~\ref{cor:ex-charged} with $\mathcal B=V_{\Lambda_A}$ and our $\mathfrak t$.  Its hypotheses hold: $U$ is strongly generated by finitely many vectors, of weights $\le4$, the lattice algebra $V_{\Lambda_A}$ is $C_2$-cofinite, and $\mathfrak t=\Lambda_A\otimes\C$ acts semisimply.  So $U$ is $C_2$-cofinite if the commutative algebra $C/I$ is finite-dimensional, where $I$ is spanned by $C_2(C)$ and the vectors
+\[
+  c_{(m)}c'\qquad\text{with }c\in C_a,\ c'\in C_{-a},\ a\ne0,\ m\le-1-\nu_a .
+\]
+By part (c) of the corollary $C/I$ is then generated in the weights $2,3,4$, because the strong generators of $U$ have weight at most $4$ and $C_{[1]}=0$.
+
+We compute $C/I$ modulo $p=2097091$.  We use only some of the vectors that span $I$, those from the eighteen classes.  This gives a smaller space than $I$, hence still an upper bound for $\dim(C/I)_n$.  For $c$ and $c'$ we take vectors of the modules $C\!\cdot\psi_{\pm a}$.  These are generated by raising words of $C_{[2]},\dots,C_{[6]}$, up to five steps above $\psi_a$.  The result is
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r r@{}}\toprule
+weight $n$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\\midrule
+$\dim(C/C_2(C))_n\le$ & $1$ & $5$ & $15$ & $35$ & $89$ & $184$ & $355$ \\
+$\dim(C/I)_n\le$ & $1$ & $5$ & $6$ & $0$ & $0$ & $0$ & $0$ \\\bottomrule
+\end{tabular}
+\end{center}
+These are proved upper bounds by Lemma~\ref{lem:ex-modp}(b), because $\dim C_{[n]}$ is known exactly for $n\le8$ (Proposition~\ref{prop:ex269-cert}(ii)).  The first row shows no sign of ending.  The products of charged states cut it down.
+
+\paragraph{Conclusion.}  The algebra $C/I$ is generated in weights at most $4$, and it is zero in the four consecutive weights $5,6,7,8$.  By the window argument of Section~\ref{sec:ex-c2-algebra} it is zero in all higher weights too.  So it is finite-dimensional, and $U$ is $C_2$-cofinite by Corollary~\ref{cor:ex-charged} and Lemma~\ref{lem:ex-charged}(c).
+
+\subsection{Steps (4) and (5): rationality and the lowest weights}\label{sec:ex269-rational}
+
+By Section~\ref{sec:ex-rat-vacuum} we have to show that $\operatorname{Ext}^1(U,M)=0$ for every simple $U$-module $M$: every module with quotient $U$ and submodule $M$ is a direct sum.  The lowest weight of $M$ decides how difficult this is.  So we proceed in two stages.  First we determine the possible lowest weights of all simple $U$-modules, also of those that we have never seen.  This is the longer part.  Then we split the extensions.
+
+\subsubsection*{The lowest spaces, seen in the commutant}
+
+\paragraph{The setting.}  Let $M$ be a simple $U$-module with lowest space $T$ and lowest weight $h_M$.  Since $V_{\Lambda_A}$ is regular, $M=\bigoplus_bV_{\Lambda_A+b}\otimes M^b$ with $C$-modules $M^b$.  So $T$ is the sum of its blocks $T^\gamma$, and the vectors of $T^\gamma$ have the form $e^\gamma\otimes\bar t$ with $\gamma\in\Lambda_A^*$.  In this subsection $\gamma$ always denotes a charge of a lowest space (called $\nu$ in Proposition~\ref{prop:ex-tops}).  If $\gamma$ were not a shortest vector of its coset of $\Lambda_A$, a shorter one would give a vector of smaller weight in $M$.  So $\gamma$ is one of the \emph{minimal} vectors, the shortest vectors of the cosets in $\Lambda_A^*/\Lambda_A$.  There are $91$ of them:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c@{}}\toprule
+norm $(\gamma,\gamma)$ & $0$ & $\frac25$ & $\frac45$ & $\frac65$ & $\frac85$ \\
+number of minimal vectors & $1$ & $6$ & $18$ & $24$ & $42$ \\\bottomrule
+\end{tabular}
+\end{center}
+The weight of $e^\gamma\otimes\bar t$ is $\frac12(\gamma,\gamma)$ plus the weight of $\bar t$.  Hence the zero mode $o(\omega_C)$ acts on $T^\gamma$ as the number
+\begin{equation}\label{eq:ex269-eps}
+  \varepsilon=h_M-\tfrac12(\gamma,\gamma) .
+\end{equation}
+We want to find the possible values of $\varepsilon$ for each $\gamma$.
+
+\paragraph{Operators from the commutant.}  A state of $U$ of charge zero is a sum of states $m\otimes c$ with $m$ in the Heisenberg algebra of $\mathfrak t$ and $c\in C$.  The zero mode of $m\otimes c$ acts on $e^\gamma\otimes\bar t$ as a number, which depends on $m$ and $\gamma$, times $o(c)$ on $\bar t$.  The reason is that every other term of this zero mode contains a lowering mode of $m$ or of $c$, which annihilates the vector.  (This is Proposition~\ref{prop:ex-zhu-coset}(i), whose proof uses neither the rationality of $U$ nor any special choice of $\gamma$.)  So only the operators $o(c)$ with $c\in C$ matter.  A pair of charged states gives such an operator too.  If the intermediate charge does not occur in $T$, the operator is zero, and we get a relation.  The following lemma computes it.
+
+\begin{lemma}\label{lem:ex269-charged}
+Let $\Phi=e^\alpha\otimes u$ and $\Phi'=e^{-\alpha}\otimes v$ with $\alpha\in\Lambda_A+a$, $u\in C_a$ and $v\in C_{-a}$.  On $T^\gamma$ the product $o(\Phi)o(\Phi')$ acts as the zero mode of the element
+\begin{equation}\label{eq:ex269-charged}
+\pm\sum_{m\ge0}\binom{\operatorname{wt}u+\frac12(\alpha,\alpha)+(\alpha,\gamma)}{m}\,u_{(m-1-(\alpha,\alpha))}v\ \in C .
+\end{equation}
+This zero mode vanishes on $T^\gamma$ whenever $\gamma-\alpha$ is not a charge of $T$.
+\end{lemma}
+\begin{proof}
+On the lowest space $o(\Phi)o(\Phi')=o(\Phi*\Phi')$, where $*$ is Zhu's product (Section~\ref{sec:ex-modules-zhu}):
+\[
+  \Phi*\Phi'=\sum_{m\ge0}\tbinom{\operatorname{wt}\Phi}m\,\Phi_{(m-1)}\Phi',\qquad\operatorname{wt}\Phi=\operatorname{wt}u+\tfrac12(\alpha,\alpha).
+\]
+Each product $\Phi_{(m-1)}\Phi'$ is a sum of products of a lattice part and a part in $C$.  The lattice part $e^\alpha_{(j)}e^{-\alpha}$ is, up to a common sign, the polynomial $\mathsf s_i(\alpha)\mathbf 1$ with $i=(\alpha,\alpha)-1-j$, where $\mathsf s_i(\alpha)$ is the coefficient of $z^i$ in $\exp\bigl(\sum_{n\ge1}\alpha(-n)z^n/n\bigr)$.  The zero mode of $\mathsf s_i(\alpha)\mathbf 1$ acts on $e^\gamma$ as the binomial coefficient $\binom{(\alpha,\gamma)}i$.  So the coefficient of $u_{(m-1-(\alpha,\alpha))}v$ is
+\[
+  \sum_i\tbinom{\operatorname{wt}\Phi}{m-i}\tbinom{(\alpha,\gamma)}i=\tbinom{\operatorname{wt}\Phi+(\alpha,\gamma)}m ,
+\]
+by Vandermonde's identity.  This is \eqref{eq:ex269-charged}.  For the last statement, $o(\Phi')$ maps $T^\gamma$ to the block $T^{\gamma-\alpha}$, which is zero.
+\end{proof}
+
+\paragraph{States of charge zero are enough.}  To limit the possible $T^\gamma$ we want to regard it as a simple module of a small quotient of $C$.  For this the operators from $C$ alone must act irreducibly on it.  They do so for a well-chosen $\gamma$.  To find the lowest weights we choose a charge of maximal norm, because the relations will then depend only on the norm of $\gamma$; to count the modules, in the proof of Proposition~\ref{prop:ex269-list}, we shall choose the highest charge in an order, because each module has only one.
+
+So let $\gamma$ be a charge of $T$ of \emph{maximal norm} among the charges of $T$.  We claim that $T^\gamma$ is a simple module for the algebra generated by the operators $o(c)$ with $c\in C$ of weight at most $4$.
+
+By Proposition~\ref{prop:ex-tops}, whose part (b) shows this for the highest charge in an order, $T^\gamma$ is a simple module for the part $A(U)[0]$ of charge zero of Zhu's algebra.  (The argument uses only that $T$ is simple, so it holds for every block of $T$.)  Since $U$ is strongly generated in weights $\le4$, and exchanging two factors in Zhu's algebra produces only terms of smaller weight, $A(U)$ is spanned by ordered products of classes of strong generators of weight $\le4$, for any chosen order.  We may take the generators to be eigenvectors of $\mathfrak t$.  Let $\eta$ denote the charge of a generator.  We put the generators in this order, from left to right:
+\[
+  (\eta,\gamma)<0,\qquad\eta=0,\qquad(\eta,\gamma)=0\text{ but }\eta\ne0,\qquad(\eta,\gamma)>0 .
+\]
+Now take an ordered product of total charge $0$ in which some $\eta\ne0$ occurs.  If a factor with $(\eta,\gamma)>0$ occurs, the rightmost factor is of this kind.  It maps $T^\gamma$ to the charge $\gamma+\eta$, whose inner product with $\gamma$ is larger than $(\gamma,\gamma)$.  If no such factor occurs, there is none with $(\eta,\gamma)<0$ either, because the total charge is $0$.  Then the rightmost factor has $\eta\ne0$ and $(\eta,\gamma)=0$, and it maps $T^\gamma$ to the charge $\gamma+\eta\ne\gamma$, whose inner product with $\gamma$ is $(\gamma,\gamma)$.  But every charge $\gamma'\ne\gamma$ of $T$ has norm at most $(\gamma,\gamma)$, so $(\gamma',\gamma)<(\gamma,\gamma)$.  In both cases the product is zero on $T^\gamma$.  Only products of generators of charge zero remain, and they act through the $o(c)$ with $c$ of weight $\le4$.
+
+\subsubsection*{The list of lowest weights}
+
+\paragraph{The quotients.}  For each of the $91$ vectors $\gamma$ we collect the relations that hold on $T^\gamma$ if $\gamma$ has maximal norm in $T$.  Let $C_{[\le6]}$ be the space of the vectors of weight at most $6$ in $C$, and
+\[
+  Q_\gamma=C_{[\le6]}\big/\bigl(O(C)_{\le6}+I_\gamma\bigr),
+\]
+where the index $\le6$ means that only relations of weight at most $6$ are used.  In the terms of Proposition~\ref{prop:ex-tops}, $C_{[\le6]}$ is the supply $E$ of operators, and $O(C)_{\le6}+I_\gamma$ is the space of relations.
+\begin{itemize}\itemsep0pt
+\item $O(C)$ is the space of Zhu's relations $c\circ c'$ in $C$, whose zero modes vanish on lowest spaces.
+\item $I_\gamma$ is spanned by the elements \eqref{eq:ex269-charged} for all $\alpha$ such that $\gamma-\alpha$ is not a minimal vector of norm at most $(\gamma,\gamma)$; by Lemma~\ref{lem:ex269-charged} their zero modes vanish on $T^\gamma$.  We use $u$ and $v$ in the modules $C\!\cdot\psi_{\pm a}$ of the eighteen classes and all $\alpha\in\Lambda_A+a$ of norm at most $\nu_a+4$.
+\end{itemize}
+The computation is done modulo $\mathfrak p_0$.  It uses $\dim C_{[6]}$ from Proposition~\ref{prop:ex269-cert}(ii), and the vectors that are multiplied have weight at most $5$ in $U$, where all dimensions are exact.  The result depends only on the norm of $\gamma$.  The classes in $Q_\gamma$ have representatives $c$ of weight at most $3$.  Reducing the products $\omega_C*c$ in $Q_\gamma$ gives a matrix, and since $\omega_C$ acts on $T^\gamma$ as the number $\varepsilon$, its eigenvalues are the candidates for $\varepsilon$.  At this stage they are only a guide; the exact values are proved below.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l c c c c c@{}}\toprule
+norm $(\gamma,\gamma)$ & $0$ & $\frac25$ & $\frac45$ & $\frac65$ & $\frac85$ \\\midrule
+$\dim Q_\gamma\le$ & $3$ & $1$ & $1$ & $3$ & $1$ \\
+eigenvalues $\varepsilon$ of $\omega_C$ & $0,\frac14,\frac14$ & $\frac15$ & $\frac15$ & $\frac3{20},\frac25,\frac25$ & $\frac15$ \\
+$h_M$ & $0,\frac14,\frac14$ & $\frac25$ & $\frac35$ & $\frac34,1,1$ & $1$ \\\midrule
+modules & $U$ and $V_{\Lambda+(\mathbf1,\mathbf2)}$ & new & new & $V_{\Lambda+(\mathbf{56},\mathbf1)}$, $V_{\Lambda+(\mathbf{56},\mathbf2)}$ & $U^\perp$ \\\bottomrule
+\end{tabular}
+\caption{The possible lowest spaces with a charge $\gamma$ of maximal norm.  The last row says in which known modules they occur; ``new'' means in none, and $U^\perp$ is the orthogonal complement of $U$ in $V_\Lambda$.}\label{tab:ex269-quotients}
+\end{table}
+
+\noindent When $Q_\gamma$ has dimension $3$, its classes are represented by vectors of $C$ of weights $0$, $2$ and $3$.
+
+\paragraph{What still has to be proved.}  The bounds for $\dim Q_\gamma$ are proved, but the eigenvalues are known only modulo $p$.  At the norms $0,\frac65,\frac85$ we obtain the exact values from modules that we know.  At the norms $\frac25$ and $\frac45$, where no module is known, we solve linear equations exactly.
+
+\paragraph{The norms $0$, $\frac65$ and $\frac85$: known modules.}  By Lemma~\ref{lem:ex-unitary}(b) the algebra $V_\Lambda$ and its three other modules are direct sums of simple unitary $U$-modules.  Write $V_\Lambda=U\oplus U^\perp$ with $U^\perp$ the orthogonal complement; we do not know yet that $U^\perp$ is simple.  We let the operators $o(c)$ act on the block of charge $\gamma$ of the lowest space of each of the three other modules, and of $(U^\perp)_1$ for $V_\Lambda$; at $\gamma=0$ we also use the vacuum of $U$.  Each of these blocks is spanned by vectors $e^\gamma\otimes e^\mu$ with $\mu\in\Lambda_C^*$, where $\frac12(\gamma,\gamma)+\frac12(\mu,\mu)$ is the lowest weight in question.
+
+The largest norm of a charge is $0$ on the lowest space of $V_{\Lambda+(\mathbf1,\mathbf2)}$, $\frac65$ on those of $V_{\Lambda+(\mathbf{56},\mathbf1)}$ and $V_{\Lambda+(\mathbf{56},\mathbf2)}$, and $\frac85$ on $(U^\perp)_1$.  We use each module only for $\gamma$ of its largest norm.  Then the relations of $Q_\gamma$ hold there, so the operators $o(c)$ on our vectors depend only on the class of $c$ in $Q_\gamma$, and the dimension of the space of these operators is a lower bound for $\dim Q_\gamma$.  With $c\in C_{[\le3]}$ we find a space of dimension
+\begin{itemize}\itemsep0pt
+\item $3$ at $\gamma=0$: $1$ from $U$ and $2$ from $V_{\Lambda+(\mathbf1,\mathbf2)}$;
+\item $3$ at each of the $24$ vectors of norm $\frac65$: $1$ from $V_{\Lambda+(\mathbf{56},\mathbf1)}$ and $2$ from $V_{\Lambda+(\mathbf{56},\mathbf2)}$, whose blocks of charge $\gamma$ have these dimensions;
+\item $1$ at each of the $42$ vectors of norm $\frac85$, from $U^\perp$.
+\end{itemize}
+
+\emph{$Q_\gamma$ is known exactly.}  These lower bounds are equal to the upper bounds of the table.  So at these norms $Q_\gamma$ is exactly the algebra of operators seen on the known modules.  (It is closed under products: for $c,c'\in C_{[\le3]}$ the product is the class of $c*c'\in C_{[\le6]}$.)
+
+\emph{It is commutative.}  $Q_\gamma$ is semisimple, because the known modules are unitary and the adjoint of a zero mode of $C$ is a combination of zero modes of $C$.  Its dimension is at most $3$, so no matrix algebra of size $2$ or more fits into it.  Hence it has as many simple modules as its dimension, and all of them occur on the known modules.
+
+\emph{$T^\gamma$ determines $M$.}  Let $M$ be any simple $U$-module whose lowest space has this maximal norm, with $\gamma$ as above.  The relations that define $Q_\gamma$ hold on $T^\gamma$, and $o(c)\,o(c')=o(c*c')$.  So $T^\gamma$ is a module of the algebra $Q_\gamma$.  It is simple, because it is simple under the $o(c)$ with $c$ of weight at most $4$.  So it is one of the simple modules just described.  Moreover $T^\gamma$ determines $M$, and conversely (proof of Proposition~\ref{prop:ex-tops}(b)), so different simple modules of $Q_\gamma$ belong to non-isomorphic $U$-modules.
+
+\emph{The result.}  A simple $U$-module whose lowest space has maximal norm
+\begin{itemize}\itemsep0pt
+\item $0$ is $U$ or one of the two non-isomorphic simple constituents of $V_{\Lambda+(\mathbf1,\mathbf2)}$;
+\item $\frac65$ is a constituent of $V_{\Lambda+(\mathbf{56},\mathbf1)}$ or one of two non-isomorphic constituents of $V_{\Lambda+(\mathbf{56},\mathbf2)}$;
+\item $\frac85$ is a constituent of $U^\perp$.
+\end{itemize}
+These statements concern one block $T^\gamma$ at a time.  There are $24$ vectors $\gamma$ of norm $\frac65$.  At each single $\gamma$ only one module of lowest weight $\frac34$ occurs, but different $\gamma$ may belong to different constituents of $V_{\Lambda+(\mathbf{56},\mathbf1)}$.  The datum will show in Section~\ref{sec:ex269-datum} that there are two such constituents.
+
+\paragraph{The norms $\frac25$ and $\frac45$: linear equations.}  The first coefficients of the product of $\psi_a$ and $\psi_{-a}$ are almost determined by the Virasoro algebra of $C$.  So the relations \eqref{eq:ex269-charged} become equations with very few unknowns, one of which is $\varepsilon$.
+
+\begin{lemma}\label{lem:ex269-pairs}
+A simple $U$-module whose lowest space has maximal norm $\frac25$ or $\frac45$ has lowest weight $\frac25$ or $\frac35$, respectively.
+\end{lemma}
+\begin{proof}
+\emph{The product of two lowest vectors.}  Take a pair of classes $\pm a$ with $h_a=\frac65$ and $\nu_a=\frac85$.  For $n\ge0$ let $\Psi_n=(\psi_a)_{(7/5-n)}\psi_{-a}\in C_{[n]}$, normalised by $\Psi_0=\mathbf 1$; this is possible because the invariant form of $U$ is non-degenerate and pairs the lines $\C\psi_a$ and $\C\psi_{-a}$.  Let $\Psi'_n$ be the products in the other order, normalised in the same way.  Since $C_{[1]}=0$ and $C_{[2]}=\C\omega_C$, $\Psi_1=0$ and $\Psi_2$ is a multiple of $\omega_C$.  From $L_2\Psi_2=h_a\mathbf 1=\frac65\mathbf 1$ and $L_2\omega_C=\frac42\mathbf 1$ (the central charge of $C$ is $4$) we get $\Psi_2=\frac35\,\omega_C$, and $\Psi_2'$ is the same.  Skew-symmetry gives $\Psi_3+\Psi_3'=L_{-1}\Psi_2$.  So with $\Pi_3=\frac12(\Psi_3-\Psi_3')$ it also gives $\Psi_4-\Psi_4'=L_{-1}\Pi_3$, and with $\Pi_4=\frac12(\Psi_4+\Psi_4')$ we have
+\[
+  \Psi_3=\Pi_3+\tfrac3{10}L_{-1}\omega_C,\qquad\Psi_4=\Pi_4+\tfrac12L_{-1}\Pi_3 .
+\]
+For $\Psi'_3$ and $\Psi'_4$ only the sign of $\Pi_3$ changes.
+
+\emph{The unknowns.}  Let $e^\gamma\otimes\bar t$ be a non-zero vector of $T^\gamma$ and $\bar t^*$ a linear form with $\bar t^*(\bar t)=1$.  Put $\varphi(c)=\bar t^*(o(c)\bar t)$ for $c\in C$.  Then $\varphi(\mathbf 1)=1$, $\varphi(\omega_C)=\varepsilon$, and $\varphi(L_{-1}x)=-\operatorname{wt}x\,\varphi(x)$.  The unknowns are $x_3=\varphi(\Pi_3)$, $x_4=\varphi(\Pi_4)$ and $\varepsilon$.
+
+\emph{The equations.}  Let $\alpha\in\Lambda_A\pm a$ be a shortest vector of its coset such that $\gamma-\alpha$ is not a minimal vector of norm at most $(\gamma,\gamma)$.  Then $\gamma-\alpha$ is not a charge of $T$, because $\gamma$ has maximal norm.  Moreover $\operatorname{wt}\psi_a+\frac12(\alpha,\alpha)=\frac65+\frac45=2$.  With the rational number ${\mathsf b}=2+(\alpha,\gamma)$ the relation \eqref{eq:ex269-charged} is $\sum_m\binom{\mathsf b} m\varphi(\Psi_{4-m})=0$ (with $\Psi'$ for the class $-a$).  Inserting the formulas above gives
+\[
+  x_4\pm\bigl({\mathsf b}-\tfrac32\bigr)x_3+\tfrac3{10}\,\varepsilon\,{\mathsf b}({\mathsf b}-3)+\tbinom{\mathsf b}4=0 ,
+\]
+with the sign $+$ for $\alpha\in\Lambda_A+a$ and $-$ for $\alpha\in\Lambda_A-a$.  These are linear equations for $x_3$, $x_4$ and $\varepsilon$.  Their coefficients depend only on the inner products $(\alpha,\gamma)$.
+
+\emph{The solution.}  For every $\gamma$ of norm $\frac25$ or $\frac45$ some pair $\pm a$ with $h_a=\frac65$ gives four such equations, one for each sign and value of ${\mathsf b}$ that occur.  Two of them coincide, because the equation for the sign $+$ and ${\mathsf b}$ is the one for the sign $-$ and $3-{\mathsf b}$; three are independent.  In rational arithmetic their unique solution has $\varepsilon=\frac15$.  So $h_M=\frac15+\frac12(\gamma,\gamma)$ by \eqref{eq:ex269-eps}.
+\end{proof}
+
+\begin{proposition}[the simple modules]\label{prop:ex269-list}
+\begin{enumerate}\itemsep0pt
+\item[(a)] Every simple $U$-module has its lowest weight in $\{0,\frac14,\frac25,\frac35,\frac34,1\}$.  The weight $0$ occurs only for $U$ itself.  The weight $1$ occurs only for constituents of $U^\perp$ and of $V_{\Lambda+(\mathbf{56},\mathbf2)}$.
+\item[(b)] $U$ has at most ten simple modules.
+\item[(c)] Exactly two simple modules have lowest weight $\frac14$, the two constituents of $V_{\Lambda+(\mathbf1,\mathbf2)}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Parts (a) and (c) collect what we have shown: every lowest space has a charge of maximal norm, and each of the five norms has been treated.  The weight $\frac14$ occurs only at the norm $0$.
+
+For (b) we count with Proposition~\ref{prop:ex-tops}(b).  We call a charge larger than another if, in the first of the inner products with $t_1,\dots,t_4$ in which they differ, it has the larger value.  This is the lexicographic order.  Now let $\gamma$ be the highest charge of $T$ in this order.  The statement on states of charge zero above holds for $T^\gamma$ too, by the same argument, with the generators ordered as $\eta<0$, $\eta=0$, $\eta>0$ from left to right.
+
+We compute quotients like $Q_\gamma$, with the relations that hold for this meaning of $\gamma$: now $\gamma-\alpha$ is higher than $\gamma$ in the order, or it is not a minimal vector.  For $86$ of the $91$ vectors the quotient is zero, so they are not highest charges.  The five others are one vector of each of the norms $0,\frac25,\frac45,\frac65,\frac85$, and their quotients have dimensions at most $3,1,2,3,1$.  (They differ from those of Table~\ref{tab:ex269-quotients}, because the highest charge need not have maximal norm.)  Their classes are represented in weights at most $3$, so products of two representatives have weight at most $6$ and stay in the space where we compute.  So the operators that $C_{[\le6]}$ gives on $T^\gamma$ account for all of $A(U)[0]$ there.  This is the
+condition of Proposition~\ref{prop:ex-tops}(b), and the number of simple modules is at most $3+1+2+3+1=10$.
+\end{proof}
+
+\subsubsection*{Extensions of the vacuum}
+
+\paragraph{The question.}  Let $0\to M\to\mathcal E\to U\to0$ be an extension with $M$ simple.  We have to show that it splits.  By Proposition~\ref{prop:ex269-list} there are three cases.
+\begin{itemize}
+\item \emph{$h_M$ is not an integer.}  Then $\mathcal E$ splits, because the generalized eigenvalues of $L_0$ on $M$ and on $U$ differ modulo $1$.
+\item \emph{$M=U$.}
+\item \emph{$h_M=1$.}  Then $M$ is a constituent of $U^\perp$ or of $V_{\Lambda+(\mathbf{56},\mathbf2)}$.
+\end{itemize}
+In the last case Lemma~\ref{lem:ex-vacext} is not enough.  It asks that the lowest space of $M$ contain no vectors that are invariant under the currents.  But the vectors of $(U^\perp)_1$ annihilated by the zero modes of all currents of $U$ form the $6$-dimensional space $(V_{\Lambda_C})_1$, and the lowest space of $V_{\Lambda+(\mathbf{56},\mathbf2)}$ contains a $4$-dimensional space of such vectors.
+
+\paragraph{The vector that must vanish.}  Let $v_0\in\mathcal E$ be a preimage of $\mathbf 1$ of generalized weight $0$.  If $L_{-1}v_0=0$, then $v_0$ is vacuum-like and the extension splits \cite{Li:1994} (Section~\ref{sec:ex-rat-vacuum}).  Since $V_{\Lambda_A}$ is regular, $\mathcal E$ is a direct sum of modules $V_{\Lambda_A+b}\otimes\mathcal E^b$.  We first collect what we know about $v_0$.
+\begin{itemize}\itemsep0pt
+\item All lowering modes of $U$ annihilate $v_0$, because $\mathcal E$ has no negative weights.
+\item The currents in $\mathfrak t$ annihilate $v_0$ with their zero modes: the vector $x_{(0)}v_0$ is mapped to $x_{(0)}\mathbf 1=0$ in $U$, so it lies in the space of weight $0$ of $M$.  On that space, which is $\C\mathbf 1$ if $M=U$ and zero if $h_M=1$, the operator $x_{(0)}$ vanishes.  Hence $x_{(0)}^2v_0=0$.  The zero modes of $\mathfrak t$ are diagonalisable on $\mathcal E$, so $x_{(0)}v_0=0$.
+\item If $h_M=1$, then $M$ has no vector of weight $0$.  So $o(v)v_0=0$ for every $v\in U$ of positive weight, by the same argument.
+\end{itemize}
+By the first two points $v_0$ is in the vacuum part of this decomposition: $v_0=\mathbf 1\otimes\bar v_0$ with $\bar v_0$ in the module $\mathcal E^0$ of $C$.  For a homogeneous $v\in U$, extended linearly, let
+\[
+  \tilde o(v)=v_{(\operatorname{wt}v-2)}
+\]
+be the mode that raises the weight by one; so $\tilde o(\omega_C)$ is the operator $L_{-1}$ of $C$.  Then
+\[
+  s:=L_{-1}v_0=\mathbf 1\otimes\tilde o(\omega_C)\bar v_0
+\]
+is a vector of weight one and charge zero.  It is mapped to $L_{-1}\mathbf 1=0$ in $U$, so it lies in $M$.  We show that $s=0$.
+
+If $M=U$, then $s$ lies in $C_{[1]}$, which is $0$.  This settles the second case.
+
+\paragraph{Conditions on $s$ when $h_M=1$.}  We derive linear equations for $s$ from the products of $U$.  They are a variant of Zhu's relations, for modes that raise the weight by one.  Let $v,v'\in U$ be homogeneous, let $n\ge2$, and let $\Omega$ be a homogeneous vector annihilated by all lowering modes.  Let $\Omega'$ be a vector of the dual module, of weight one more than $\Omega$.  In this paragraph we write $v(z)$ for the field of $v$.  Consider the matrix element $f(z)=\langle\Omega',v(1+z)\,v'(1)\,\Omega\rangle$.  It is a rational function of $z$ with poles only at $z=0$, $-1$ and $\infty$.  So the three residues of
+\[
+  (1+z)^{\operatorname{wt}v-1}z^{-n}f(z)
+\]
+add up to zero.  We compute them one by one.
+\begin{itemize}\itemsep0pt
+\item Near $z=0$ one has $f(z)=\langle\Omega',(v(z)v')(1)\,\Omega\rangle$, where $v(z)v'=\sum_kz^{-k-1}v_{(k)}v'$.  So the residue is $\langle\Omega',\tilde o\bigl(\sum_{j\ge0}\binom{\operatorname{wt}v-1}j\,v_{(j-n)}v'\bigr)\Omega\rangle$.
+\item Near $\infty$ the field $v'(1)$ acts on $\Omega$ first.  If $v'$ raises the weight by $r\ge0$, the integrand decays like $z^{-r-n}$ with $n\ge2$ and has no residue; the modes of $v'$ that lower the weight annihilate $\Omega$.  So this residue vanishes.
+\item Near $z=-1$ the field $v(1+z)$ acts on $\Omega$ first.  A mode of $v$ that raises the weight by $r$ comes with $(1+z)^{r-1}$, so for $r\ge1$ there is no pole, and the lowering modes annihilate $\Omega$.  The only term left is $o(v)$, followed by $\tilde o(v')$.  The residue is $(-1)^n\langle\Omega',\tilde o(v')\,o(v)\,\Omega\rangle$.
+\end{itemize}
+Hence
+\[
+  \tilde o\Bigl(\sum_{j\ge0}\tbinom{\operatorname{wt}v-1}j\,v_{(j-n)}v'\Bigr)\Omega=-(-1)^n\,\tilde o(v')\,o(v)\,\Omega .
+\]
+For $\Omega=v_0$ the right side vanishes, because $o(v)v_0=0$ for $v$ of positive weight, as noted above.  So, if $v$ has positive weight, the bracket on the left is an element of $U$ whose mode $\tilde o$ annihilates $v_0$.  We use this for two kinds of pairs: $v,v'\in C$, and $v=e^\alpha\otimes u$, $v'=e^{-\alpha}\otimes u'$ as in Lemma~\ref{lem:ex269-charged} (now also with $a=0$, $\alpha\ne0$).  In the second case the bracket is a sum of products of a lattice part $e^\alpha_{(i)}e^{-\alpha}$ and a part in $C$.  We take the component of the equation in $\mathbf 1\otimes\mathcal E^0$.  The zero mode of a state of positive weight in the Heisenberg algebra is zero on $\mathbf 1$, and its raising modes lead out of this space.  So only the lattice part that is a multiple of $\mathbf 1$ contributes, the one with $i=(\alpha,\alpha)-1$.  In both cases we obtain the elements
+\[
+  r=\sum_{j\ge0}\binom{\operatorname{wt}u+\frac12(\alpha,\alpha)-1}{j}\,u_{(j-n-(\alpha,\alpha))}u'\ \in C ,
+\]
+with $\alpha=0$ for the first kind.  Let $r_l$ be the component of $r$ of weight $l$.  Then $\sum_l\tilde o(r_l)\bar v_0=0$.
+
+We use all such elements $r$, with $n\ge2$, whose components have weight at most $6$.  They come in three families: $u,u'\in C$ with $\alpha=0$ and $\operatorname{wt}u>0$; $u,u'\in C$ with $\alpha\in\Lambda_A$, $\alpha\ne0$, and again $\operatorname{wt}u>0$; and $u\in C\!\cdot\psi_a$, $u'\in C\!\cdot\psi_{-a}$ with $\alpha\in\Lambda_A+a$, for the eighteen classes $a$.
+
+This is a condition on $\bar v_0$, and we turn it into one on $s$.  By the commutator with $L_{-1}$, and since $o(c)\bar v_0=0$, we have $o(c)\,\tilde o(\omega_C)\bar v_0=(\operatorname{wt}c-1)\,\tilde o(c)\bar v_0$ for $c\in C$ of positive weight.  In $C$ there is no weight $1$, and $\tilde o(\mathbf 1)=0$.  So
+\begin{equation}\label{eq:ex269-ext}
+  \sum_{l\ge2}\frac1{l-1}\,o(r_l)\,s=0\qquad\text{for every such }r ,
+\end{equation}
+where $o(r_l)$ acts on the $C$-part of $s$.
+
+\paragraph{The computation.}  The vector $s$ lies in the space of vectors of weight one and charge zero of $U^\perp$, of dimension $6$, or of $V_{\Lambda+(\mathbf{56},\mathbf2)}$, of dimension $4$.  On these two spaces the linear conditions \eqref{eq:ex269-ext} have rank $6$ and $4$ modulo $\mathfrak p_0$.  So they have full rank over $K$ (Lemma~\ref{lem:ex-modp}(a); the elements $r$ are exact elements of $C$).  Hence $s=0$, and the extension splits.
+
+\paragraph{Conclusion.}  So $\operatorname{Ext}^1(U,M)=0$ for every simple $U$-module $M$.  The algebra $U$ is simple, self-contragredient, of CFT type and $C_2$-cofinite.  So its grading-restricted generalized modules have finite length.  Together with the vanishing of all these $\operatorname{Ext}^1$ groups, this shows that $U$ is projective among these modules.  By Proposition~\ref{prop:ex-djx34}, which is \cite[Proposition~3.4]{DongJiaoXu:2026} (a preprint), $U$ is strongly rational.  With Proposition~\ref{prop:ex269-list}(a) this proves part (b) of Theorem~\ref{thm:ex269}.
+
+\subsection{Steps (6) and (7): the modular datum and the characters}\label{sec:ex269-datum}
+
+\paragraph{The datum.}  The list of lowest weights is enough to recognise the datum.  $U$ is strongly rational, and all lowest weights except that of $U$ are positive.  So by Proposition~\ref{prop:ex-identify}(a) $\mathrm{Rep}(U)$ is a modular category of central charge $0$ modulo $8$ with positive quantum dimensions.  By Proposition~\ref{prop:ex269-list}
+\begin{itemize}\itemsep0pt
+\item its rank is at most $10$;
+\item its twists are $e^{2\pi ih}$ with $h\in\{0,\frac14,\frac25,\frac35,\frac34\}$;
+\item exactly two of its simple objects have the twist $e^{2\pi i/4}$.
+\end{itemize}
+The list of the Anyon Atlas \cite{AnyonAtlas}, which is complete by Hypothesis~\ref{hyp:atlas}, contains $343$ modular data of rank at most $10$ with positive quantum dimensions.  Exactly one of them has these properties: \texttt{B10-00112}.  So $\mathrm{Rep}(U)$ has this datum, which is part (d) of the theorem.
+
+\paragraph{The ten modules.}  The datum has ten objects, with lowest weights modulo $1$ equal to $0$ (four times), $\frac14$ and $\frac34$ (twice each), $\frac25$ and $\frac35$.  Proposition~\ref{prop:ex269-list} says which lowest weight each simple module can have, and Table~\ref{tab:ex269-quotients} where it occurs.
+\begin{itemize}\itemsep0pt
+\item \emph{Lowest weight $\frac14$.}  The two modules are the two constituents of $V_{\Lambda+(\mathbf1,\mathbf2)}$.
+\item \emph{Lowest weight $\frac34$.}  It occurs only for a lowest space of maximal norm $\frac65$, hence for constituents of $V_{\Lambda+(\mathbf{56},\mathbf1)}$.  So this module of $V_\Lambda$ has two non-isomorphic constituents.
+\item \emph{Lowest weights $\frac25$ and $\frac35$.}  There is one module of each, with lowest spaces of maximal norm $\frac25$ and $\frac45$.  They occur in no module of $V_\Lambda$.
+\item \emph{Integral lowest weight.}  One module is $U$.  The other three have lowest weight $1$.  At least two of them, the non-isomorphic constituents of $V_{\Lambda+(\mathbf{56},\mathbf2)}$ found above, have maximal norm $\frac65$.  At least one has maximal norm $\frac85$, because $(U^\perp)_1$ has charges of this norm.  So there are exactly two of the first kind, which we call $Z_1$ and $Z_2$, and one of the second, a constituent of $U^\perp$, which we call $N$.
+\end{itemize}
+
+\paragraph{The characters.}  By Proposition~\ref{prop:ex-identify}(b) the characters of the simple $U$-modules lie in the space of vector-valued modular functions for this datum whose exponents are at least those given by the lowest weights just listed.  Lemma~\ref{lem:ex-enclosure}, applied with $n_0=20$ and $256$ bits and with one chosen coefficient, that of $q^{-1/3}$ in the vacuum component, with $\vartheta<10^{-28}$, shows that this space has dimension at most $1$, and it encloses the coefficients of the element where the chosen coefficient is $1$.  The characters of $U$ are this element, and each coefficient of \cand{269} listed in Appendix~\ref{app:candidates} is the only integer in its ball.  So the characters of the simple $U$-modules are those of \cand{269}, which is part (e).
+
+In particular the dimensions of the lowest spaces are those of Table~\ref{tab:ex269-modules}.  Since $V_{\Lambda+(\mathbf{56},\mathbf2)}$ has only $112$ states of weight one, neither $Z_1$ nor $Z_2$ can have a lowest space of dimension $126$.  So theirs have dimension $56$, and that of $N$ has dimension $126$.
+
+\paragraph{The decompositions: part (c).}  We show that $U^\perp$ is simple, so that it is the module $N$.  It is a sum of simple $U$-modules of integral lowest weight, and it contains no copy of $U$, because it has no vector of weight $0$.  So only the three modules of lowest weight $1$ can occur, with lowest spaces of the dimensions $126$, $56$ and $56$.  The space of weight one in $U^\perp$ has dimension $136-10=126$, which is not a multiple of $56$.  So $U^\perp=N$, and $V_\Lambda=U\oplus N$.
+
+In the same way, $V_{\Lambda+(\mathbf{56},\mathbf2)}$ has $112=56+56$ states of weight one and at least two non-isomorphic simple constituents.  So it is $Z_1\oplus Z_2$, and $V_{E_8}=V_\Lambda\oplus V_{\Lambda+(\mathbf{56},\mathbf2)}=U\oplus N\oplus Z_1\oplus Z_2$.  The simple constituents of $V_{\Lambda+(\mathbf1,\mathbf2)}$ have lowest weights in $\frac14+\Z$.  There are only two such modules, both occur, and each has one of the $2$ states of weight $\frac14$.  So $V_{\Lambda+(\mathbf1,\mathbf2)}$ is their direct sum.  Likewise $V_{\Lambda+(\mathbf{56},\mathbf1)}$ is the direct sum of the two modules of lowest weight $\frac34$, with $56=28+28$ states of weight $\frac34$.  This completes the proof of Theorem~\ref{thm:ex269}. \qed
+
+\paragraph{What has been achieved.}  \voa{269} is constructed, and its rationality is reduced to finite computations in a commutant of central charge $4$.  The next section treats an algebra without any currents, \voa{333}, for which a positive formula for the conformal vector exists.
+
+\subsection{Remarks}\label{sec:ex269-obs}
+
+The following is not used in the proof.
+
+\paragraph{How the currents and the shape of $Y$ were found.}  The tests of Section~\ref{sec:cand-currents} leave the current algebras $A_{2,1}\oplus\mathfrak u(1)^2$, $B_{2,1}$ and $B_{2,6}$, and the commutant residue test (Section~\ref{sec:residue}) leaves only the first.  The datum has no invertible object besides $\mathbf 1$, so by Li's operator $\Delta$ the centre of the currents is spanned by a lattice whose vertex operators lie in the algebra.  The second moments \eqref{eq:F2} and the residue test, in double precision, single out $A_2(5)$ and the further generator of $\Lambda_A$.  The residue test for $V_{\Lambda_A}$ then gives, numerically, the number of states of weight two of each type, which is the shape of $Y$.
+
+The centre charges in $Y$ are the following.  Write $(b_1,b_2)$ for the eigenvalues of the zero modes of $\beta_1$ and $\beta_2$, and let $\mathbf3$ be the one of the two representations of dimension $3$ that has a weight $\mu$ with $(\mu,\alpha_1)=(\mu,\theta)=1$.
+\begin{itemize}\itemsep0pt
+\item Trivial representation: $(0,0)$ and $\pm(1,-1)$, $\pm(2,1)$, $\pm(1,2)$, $\pm(2,-2)$, $\pm(4,2)$, $\pm(2,4)$.
+\item $\mathbf3$: $(1,0)$, $(0,1)$, $(-1,-1)$, $(3,1)$, $(1,3)$, $(-3,-2)$, $(-2,-3)$, $(2,-1)$, $(-1,2)$, $(5,5)$, $(-5,0)$, $(0,-5)$.
+\item $\overline{\mathbf3}$: the negatives of those for $\mathbf3$.
+\end{itemize}
+
+\paragraph{The datum in the literature.}  Ng, Rowell and Wen list the datum among the condensation reductions (categories of local modules of a condensable algebra) of the centre of the near-group category $\Z_4\times\Z_4+16$ \cite{NgRowellWen:2023,YuZhang:2024}.  We have not proved such a relation for $\mathrm{Rep}(U)$.
+
+\paragraph{No positive formula was found.}  A numerical search in the real form of $U_2$ gives seven Hermitian Virasoro vectors of central charge below $1$.  All of them lie in $V_{\Lambda_A}$, and $\omega$ is not a positive combination of their averages and the conformal vectors of the currents.

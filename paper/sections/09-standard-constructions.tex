@@ -1,0 +1,503 @@
+\section{Tensor products, simple-current extensions and gluings}\label{sec:standard}
+
+Which VOAs do we get from the most familiar algebras by the simplest operations?  This section realises $464$ of the $574$ candidates of this part in this way.  It is the largest family, and it comes first because the later sections use its algebras as starting material.
+
+\paragraph{The idea.}  We start from algebras whose modules and characters are known by explicit formulas, the \emph{building blocks}.  Three operations combine them.
+\begin{itemize}
+\item A \emph{tensor product} puts blocks side by side.
+\item A \emph{simple-current extension} adds to a tensor product some of its simple currents.
+\item A \emph{gluing} joins two algebras along parts of their module categories that match.
+\end{itemize}
+After each operation the modules and their lowest weights can still be computed from those of the blocks.  So for the first two the work is to write down the right ingredients and to do this computation.  For a gluing one must also prove that the two parts match.
+
+\paragraph{The count.}  Table~\ref{tab:standard} shows how the $464$ candidates are distributed over the two routes of Section~\ref{sec:identroutes}.  In the first route the whole matrix $S$ of the constructed VOA is computed; in the second its modular datum is recognised from the number of modules, their weights modulo $1$ and the central charge.  All $413$ identifications by the first route belong to this section, except that of \cand{369}, which is in Section~\ref{sec:specialext}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{10.2cm} r l@{}}\toprule
+construction & candidates & route \\\midrule
+tensor products of blocks, and simple-current extensions in which no module of trivial monodromy is fixed by a simple current, or exactly one module is fixed and the group has order $2$ & $412$ & first \\
+the other simple-current extensions (Table~\ref{tab:fixedext}) & $41$ & second \\
+gluings (Table~\ref{tab:gluings}) & $7$ & second \\
+simple-current extensions with a commutant as a factor, constructed at the end of Section~\ref{sec:commutants} & $4$ & second \\\midrule
+total & $464$ & \\\bottomrule
+\end{tabular}
+\caption{The $464$ standard constructions.}\label{tab:standard}
+\end{table}
+
+\paragraph{Plan.}  Section~\ref{sec:blocks} describes the building blocks and their tensor products, Section~\ref{sec:sce} the simple-current extensions, Section~\ref{sec:fixedpointmatrix} the $S$-matrices that the first route needs and that are not classical, and Section~\ref{sec:explicit} the gluings.  The algebra of every single candidate is listed in Appendix~\ref{app:identifications}, where the letter S marks the $464$ candidates of Table~\ref{tab:standard}.  Theorems are cited by their numbers (I1)--(I7) in the toolkit of Section~\ref{sec:identtheorems}.
+
+\subsection{Building blocks and their tensor products}\label{sec:blocks}
+
+\paragraph{Example: \voa{18}.}  Section~\ref{sec:background-affine} described $A_{1,1}$, with two modules of lowest weights $0$ and $\frac14$, and $G_{2,1}$, with two modules of lowest weights $0$ and $\frac25$.  Their lowest spaces have dimensions $1,2$ and $1,7$.  The tensor product $A_{1,1}\otimes G_{2,1}$ has central charge
+$1+\frac{14}5=\frac{19}5$ and four modules, of lowest weights $0,\frac14,\frac25,\frac{13}{20}$, with lowest spaces of dimensions $1,2,7,14$.  It has $3+14=17$ currents.  These are the data of \cand{18}.
+
+\paragraph{The rule.}  The simple modules of a tensor product are the tensor products of simple modules, their lowest weights add and their characters multiply (I2)(a).  So the characters of a product of blocks are always known.  Its $S$-matrix is known when that of each factor is.  This is the case for affine and lattice algebras and minimal models (I1), and for the algebras $\mathrm{PF}_k$, $\mathcal M(6,5)_D$, $\mathcal M(7,6)_D$ and $\Ex_{\Z_2}(A_{1,k})$ (Section~\ref{sec:fixedpointmatrix}).  Products of these are compared with the candidates by the first route.  This identifies $218$ candidates with products in which no factor $\Ex_{\Z_2}(A_{1,k})$ occurs, and $25$ more with such a factor; the latter are counted among the simple-current extensions.  The other blocks are used in extensions of the second route, in gluings and in later sections.  A single block can be enough: \cand{4} is realised by \voaname{4}.
+
+The blocks are the following six kinds of algebra.  That they are VOAs, with the modules, weights and characters stated here, is (I1).  The first three were introduced in Section~\ref{sec:building}; here we add what the constructions need: names of modules, simple currents, and how the characters are computed.
+
+\paragraph{Affine algebras.}  The modules $L(\lambda)$ of $L_{\mathfrak g}(k)$ \cite{FrenkelZhu:1992} and their weights are given in Section~\ref{sec:background-affine}.  The characters are given by the Weyl--Kac formula \cite{Kac:1990}.  We use its form as a sum over a lattice \cite{KacPeterson:1984}, which gives the coefficients as exact integers.
+
+We write $\omega_i$ for the $i$-th fundamental weight of $\mathfrak g$, in the usual numbering \cite{Humphreys:1972}.  For $\mathfrak{sl}_3$ we also write $L(a,b)$ for $L(a\omega_1+b\omega_2)$.  The simple currents of $A_{2,k}$ are $L(0,0)$, $L(k,0)$ and $L(0,k)$.  They form a
+group $\Z_3$, and the last two have weight $\frac k3$.
+
+\paragraph{Minimal models.}  We refer to a module of $\mathcal M(m+1,m)$ \cite{Wang:1993} by its label $(r,s)$ from Section~\ref{sec:background-minimal}; recall that $(r,s)$ and $(m-r,m+1-s)$ mean the same module.  The module $(m-1,1)$ is a simple current of order $2$.  Fusion with it sends $(r,s)$ to $(m-r,s)$, which is the same module as $(r,m+1-s)$.  This and all other fusion rules follow from Cardy's matrix, the $S$-matrix of the minimal model (I1), by the Verlinde formula.  The characters are those of Rocha-Caridi \cite{RochaCaridi:1985}.  Two of these models return in the examples.
+\begin{itemize}
+\item The \emph{Ising model} $\mathcal M(4,3)$, $c=\frac12$, has the modules $\mathbf1,\psi,\sigma$ of weights $0,\frac12,\frac1{16}$.
+\item The \emph{tricritical Ising model} $\mathcal M(5,4)$, $c=\frac7{10}$, has the modules $\mathbf1,\varepsilon,\varepsilon',\varepsilon'',\sigma,\sigma'$ of weights $0,\frac1{10},\frac35,\frac32,\frac3{80},\frac7{16}$.
+\end{itemize}
+
+\paragraph{Lattice algebras.}  The modules $V_{\lambda+L}$ of $V_L$ \cite{Dong:1993} and their characters, theta series divided by a power of the Dedekind function $\eta$, are given in Section~\ref{sec:background-lattice}.
+
+\paragraph{Parafermion algebras: what is left of an affine algebra without its Cartan subalgebra.}  The parafermion algebra $\mathrm{PF}(\mathfrak g_k)$ is the commutant in $L_{\mathfrak g}(k)$ of the Heisenberg algebra generated by a Cartan subalgebra of $\mathfrak g$.  It is strongly rational \cite{DongRen:2017,ArakawaLamYamada:2014}.  For
+$\mathfrak g=\mathfrak{sl}_2$ we write $\mathrm{PF}_k$.
+
+To describe its modules we decompose those of the affine algebra.  Let $Q$ be the root lattice of $\mathfrak g$, $Q_{\rm long}$ the lattice spanned by the long roots, and $P$ the \emph{weight lattice}, which is spanned by the fundamental weights.  The Heisenberg algebra extends to a lattice algebra inside $L_{\mathfrak g}(k)$, so that $L_{\mathfrak g}(k)$ contains
+$V_{\sqrt k\,Q_{\rm long}}\otimes\mathrm{PF}(\mathfrak g_k)$, and
+\begin{equation}\label{eq:pfdecomposition}
+  L(\lambda)=\bigoplus_\mu V_{\mu/\sqrt k+\sqrt k\,Q_{\rm long}}\otimes M^{\lambda,\mu} .
+\end{equation}
+The sum is over the classes $\mu\in P/kQ_{\rm long}$ with $\lambda-\mu\in Q$.  The lattice factor carries the charge $\mu$ of a state under the Cartan subalgebra, and $M^{\lambda,\mu}$ is what remains.
+\begin{itemize}
+\item \emph{The modules.}  The $M^{\lambda,\mu}$ are the simple modules of $\mathrm{PF}(\mathfrak g_k)$.  Different labels can give the same module; the coincidences come from the simple currents of $L_{\mathfrak g}(k)$ \cite{DongRen:2017}.
+\item \emph{Weights and characters.}  By \eqref{eq:pfdecomposition} the weight of $M^{\lambda,\mu}$ is $h_\lambda-(\mu,\mu)/2k$ modulo $1$.  Its character is $\eta^{\operatorname{rk}\mathfrak g}$ times a \emph{string function} $c^\lambda_\mu$, the series that counts the states of $L(\lambda)$ with the fixed charge $\mu$, with the energy $\frac{(\mu,\mu)}{2k}$ of the charge removed \cite{KacPeterson:1984}.
+\item \emph{Simple currents.}  The $M^{0,\beta}$ with $\beta\in Q/kQ_{\rm long}$ are simple currents of weight $-(\beta,\beta)/2k$ modulo $1$.
+\end{itemize}
+
+\paragraph{Parafermions of $\mathfrak{sl}_2$.}  This is the case we need most.  Here $\lambda$ is an integer with $0\le\lambda\le k$, and $\mu$ is an integer modulo $2k$ with the parity of $\lambda$; it stands for a weight of norm $\frac{\mu^2}2$.  So \eqref{eq:pfdecomposition} becomes
+\begin{equation}\label{eq:pfsl2}
+  L(\lambda)=\bigoplus_\mu V_{\mu/\sqrt{2k}+\sqrt{2k}\Z}\otimes M^{\lambda,\mu},\qquad M^{\lambda,\mu}\cong M^{k-\lambda,\mu+k}.
+\end{equation}
+The simple currents act by $M^{0,\beta}\boxtimes M^{\lambda,\mu}=M^{\lambda,\mu+\beta}$ \cite{AiDongJiaoRen:2018}, and $\mathrm{PF}_k$ has central charge $\frac{3k}{k+2}-1=\frac{2(k-1)}{k+2}$.  It has no currents: a current of $\mathrm{PF}_k$ would be an element of $\mathfrak{sl}_2$ that commutes with the Heisenberg algebra, so a multiple of the Cartan current $x$, but $x_{(1)}x\ne0$.
+
+We also need the exact lowest weights, not only their classes modulo $1$.  If $|\mu|\le\lambda$, the charge $\mu$ occurs already in the lowest space of $L(\lambda)$.  So
+\begin{equation}\label{eq:pfweight}
+  \text{the lowest weight of }M^{\lambda,\mu}\text{ is }\ \frac{\lambda(\lambda+2)}{4(k+2)}-\frac{\mu^2}{4k}\qquad\text{if }|\mu|\le\lambda ,
+\end{equation}
+where $|\mu|$ is the absolute value of the integer $\mu$.
+Every other label is reduced to this case by $M^{\lambda,\mu}\cong M^{k-\lambda,\mu+k}$ and $M^{\lambda,\mu}=M^{\lambda,\mu+2k}$.  In particular $M^{0,2j}\cong M^{k,2j-k}$ has lowest weight $\frac{j(k-j)}k$ for $0\le j\le k$.
+
+The first two parafermion algebras are familiar: $\mathrm{PF}_2$ is the Ising model $\mathcal M(4,3)$, and $\mathrm{PF}_3$ is the algebra $\mathcal M(6,5)_D$ of the next
+paragraph.  Indeed the unitary VOAs with $c<1$ are classified \cite{DongLin:2015}, and the characters agree.
+
+\paragraph{$D$-type extensions: adding a simple current of order $2$.}  Some affine algebras and minimal models have a simple current of order $2$ and integral weight \cite{DongLiMason:1996,Yamauchi:2004,KirillovOstrik:2002}.  Adding it gives two series of blocks.
+\begin{itemize}
+\item $\Ex_{\Z_2}(A_{1,k})=A_{1,k}\oplus L(k)$ for $k$ divisible by $4$.  The simple current $L(k)$ has weight $\frac k4$.
+\item $\mathcal M(m+1,m)_D=\mathcal M(m+1,m)\oplus L(c,h_{m-1,1})$ for $m\ge5$ with $m\equiv1,2$ modulo $4$.  The simple current has weight $h_{m-1,1}=\frac{(m-1)(m-2)}4$.  The first two are
+  \[
+    \mathcal M(6,5)_D=L(\tfrac45,0)\oplus L(\tfrac45,3),\qquad \mathcal M(7,6)_D=L(\tfrac67,0)\oplus L(\tfrac67,5)
+  \]
+  \cite{KitazumeMiyamotoYamada:2000,Miyamoto:2001,DongLin:2015}, of central charges $\frac45$ and $\frac67$.  The first is known as the algebra of the three-state Potts model.
+\end{itemize}
+Their modules follow the rule (I2)(b): there is one for each pair of modules of trivial monodromy charge that the simple current exchanges, and there are two over a module that it fixes.  In each case the character is the sum over the orbit.
+
+\paragraph{$E$-type extensions.}  The last two blocks are $\mathcal M(12,11)_{E_6}$ and $\mathcal M(13,12)_{E_6}$, which add a module that is not a simple current.  Of our constructions only the gluings for Nos.~\nr{305} and~\nr{584} use them, and we describe them there (Section~\ref{sec:explicit}).
+
+\subsection{Simple-current extensions}\label{sec:sce}
+
+Many blocks and products of blocks have simple currents of integral weight, and each group of them gives a new algebra.  Section~\ref{sec:background-extension} stated the rule and worked out \voa{14}, in which no module is fixed by a simple current.  Here we treat an example with fixed modules, and then describe the computation and its results.
+
+\paragraph{The rule.}  Let $\Ex_G(A)=\bigoplus_{J\in G}J$ be the extension of a VOA $A$ by a finite group $G$ of simple currents of integral lowest weight.  By (I2)(b) its simple modules come from the simple $A$-modules $M$ whose monodromy charge $Q_J(M)=h_J+h_M-h_{J\boxtimes M}$ is $0$ modulo $1$ for all $J\in G$; for brevity we call these the modules \emph{of trivial monodromy}.  A module is \emph{fixed} if $J\boxtimes M\cong M$ for some $J\ne A$ in $G$.  Each orbit of modules of trivial monodromy gives as many modules as the stabiliser of its members has elements, provided that the stabiliser is cyclic; it is checked that this is so in all cases below.  The character of each module is the sum over its orbit.
+
+\paragraph{Example with fixed modules: \voa{116}.}  Let $A=\mathcal M(4,3)\otimes\mathcal M(5,4)$, of central charge $\frac12+\frac7{10}=\frac65$.  We use the names of the modules from Section~\ref{sec:blocks}.  The simple current $J=\psi\otimes\varepsilon''$ has order $2$ and weight $\frac12+\frac32=2$, so we can add it to $A$.
+
+\emph{Step 1: the monodromy charges.}  Fusion with the two factors of $J$ is given by
+\[
+  \psi\boxtimes\sigma=\sigma,\qquad \varepsilon''\boxtimes\varepsilon=\varepsilon',\qquad \varepsilon''\boxtimes\sigma=\sigma,\qquad \varepsilon''\boxtimes\sigma'=\sigma' .
+\]
+Here the first $\sigma$ is the module of the Ising model, and the others belong to the tricritical model.  Consider the charge of each factor by itself, with respect to $\psi$ and to $\varepsilon''$.  The Ising module $\sigma$ has charge $\frac12+\frac1{16}-\frac1{16}=\frac12$.  In the same way the tricritical modules $\sigma$ and $\sigma'$ have charge
+$\frac32\equiv\frac12$.  All other modules have charge $0$.  So a product has trivial monodromy if both of its factors have charge $\frac12$ or both have charge $0$.
+
+\emph{Step 2: the orbits.}  The modules of trivial monodromy fall into the following orbits; $h$ is the lowest weight in the orbit.
+\begin{center}\small
+\begin{tabular}{@{}l c c@{}}\toprule
+orbit & $h$ & number of modules \\\midrule
+$\{\mathbf1\otimes\mathbf1,\ \psi\otimes\varepsilon''\}$ & $0$ & $1$ \\
+$\{\mathbf1\otimes\varepsilon,\ \psi\otimes\varepsilon'\}$ & $\frac1{10}$ & $1$ \\
+$\{\mathbf1\otimes\varepsilon',\ \psi\otimes\varepsilon\}$ & $\frac35$ & $1$ \\
+$\{\mathbf1\otimes\varepsilon'',\ \psi\otimes\mathbf1\}$ & $\frac12$ & $1$ \\
+$\{\sigma\otimes\sigma\}$ (fixed) & $\frac1{10}$ & $2$ \\
+$\{\sigma\otimes\sigma'\}$ (fixed) & $\frac12$ & $2$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The result.}  Each of the two fixed modules gives two modules of the extension.  So $\Ex_{\Z_2}(A)$ has eight simple modules: one of weight $0$, three of weight $\frac1{10}$, three of weight $\frac12$, and one of weight $\frac35$.  The last has a two-dimensional lowest space, because both members of its orbit have weight $\frac35$.  The three
+modules of weight $\frac1{10}$ have equal characters, as one sees by computing them, and so do the three of weight $\frac12$.  These are the characters of \cand{116}, on the datum \datum{B08-00056}{\mathrm F_{4,1}\times\mathrm{Spin}(8)_1}, which is recognised by the second route.  The expression in parentheses is the Atlas's name for the datum: it is the datum of $F_{4,1}\otimes D_{4,1}$.  That algebra has central charge $\frac{26}5+4=\frac{46}5$, which agrees with ours modulo $8$, as it must.
+
+\paragraph{What is computed in general.}  An extension is specified by a list of blocks and generators of the group $G$.  From these data the following are computed exactly: the group $G$, the integrality of the weights of its elements, the monodromy charges, the orbits, their stabilisers and the characters.
+\begin{itemize}
+\item If no module of trivial monodromy is fixed, or if $G$ has order $2$ and exactly one of them is fixed, then the matrix $S$ of the extension is known ((I2)(b) and Section~\ref{sec:fixedpointmatrix}), and we follow the first route of Section~\ref{sec:identroutes}.  For a tensor product of such extensions and blocks we do this factor by factor.
+\item Otherwise there is more than one fixed module, or there is a non-trivial stabiliser in a group of order larger than $2$.  Then we follow the second route.  The rule tells us how many modules lie over a fixed module, and that each has the orbit sum as its character, and this is all that the route needs.  The modules themselves are not constructed.
+\end{itemize}
+Table~\ref{tab:fixedext} lists the $41$ candidates of the second kind.  The algebra \voa{116} is among them, because it has two fixed modules.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{6.2cm} p{8.4cm}@{}}\toprule
+extended algebra & candidates \\\midrule
+two factors, one of them $\mathcal M(5,4)$ & \cand{111}, \cand{112}, \cand{115}, \cand{116}, \cand{118}, \cand{120}, \cand{124} \\
+$B_{2,4}$, or a product of two factors, one of them $B_{2,2}$, $B_{2,3}$ or $C_{3,2}$ & \cand{183}, \cand{322}, \cand{324}, \cand{335}, \cand{338}, \cand{345} \\
+$A_{2,6}$ or $A_{2,9}$ & \cand{42}, \cand{218}, \cand{445} \\
+a product that contains a parafermion algebra $\mathrm{PF}_k$ with $k\ge6$, or $\mathrm{PF}_{16}$ alone & \cand{40}, \cand{106}, \cand{161}, \cand{265}, \cand{271}, \cand{280}, \cand{285}, \cand{288}, \cand{292}, \cand{311}, \cand{328}, \cand{446}, \cand{448}, \cand{488}, \cand{522}, \cand{525}, \cand{528}, \cand{531}, \cand{534}, \cand{539}, \cand{541}, \cand{542}, \cand{543}, \cand{568}, \cand{572} \\\bottomrule
+\end{tabular}
+\caption{The $41$ simple-current extensions that take the second route.  For \cand{445} the algebra is the tensor product of a block and the extension that realises \cand{42}.  For \cand{446}, \cand{568} and \cand{572} it is the tensor product of a block and the one that realises \cand{40}.}\label{tab:fixedext}
+\end{table}
+
+\paragraph{Two algebras with the same vacuum character: \voa{41} and \voa{40}.}  The datum \datum{B06-00001}{\mathrm{SO}(3)_{16}}, at $c=\frac83$, carries two candidates.  (The name refers to the modules $L(\lambda)$ of $A_{1,16}$ with $\lambda$ even, on which the group $SO(3)$ acts.)  Their vacuum characters are equal and begin with $1+3q+9q^2+22q^3+\cdots$ (up to the factor $q^{-c/24}$), but their other modules differ.  The example shows how a parafermion algebra is used to build
+a new algebra from an old one.
+
+\emph{The old algebra.}  \voa{41} is the $D$-type extension $A_{1,16}\oplus L(16)$.  The simple current $L(16)$ has weight $16\cdot18/72=4$.  The monodromy charge of $L(\lambda)$ is $\frac\lambda2$ modulo $1$, so only even $\lambda$ remain, and the orbits are $\{\lambda,16-\lambda\}$.
+\begin{itemize}
+\item The orbits of $\lambda=0,2,4,6$ give one module each, of lowest weights $0,\frac19,\frac13,\frac23$.
+\item $\lambda=8$ is fixed and gives two modules, of lowest weight $\frac{10}9$.
+\end{itemize}
+The weight-one states form $\mathfrak{sl}_2$ at level $16$.
+
+\emph{The new algebra: the idea.}  By \eqref{eq:pfsl2} the algebra $A_{1,16}$ is made of the lattice algebra $V_{\sqrt{32}\Z}$ and the parafermion algebra $\mathrm{PF}_{16}$.  To obtain \voa{40} we replace the lattice factor by a different lattice algebra of the same central charge, $V_{\sqrt2\Z}=A_{1,1}$.
+
+\emph{The group.}  Let $A=A_{1,1}\otimes\mathrm{PF}_{16}$ and $J=L(1)\otimes M^{0,4}$.  The powers of $J$ are $J^j=L(j\bmod2)\otimes M^{0,4j}$.  By the last formula after \eqref{eq:pfweight}, $M^{0,4j}$ has weight $\frac{2j(16-2j)}{16}$, and $L(1)$ has weight $\frac14$.  So $J$ has weight $\frac14+\frac74=2$, and the weights of $J,J^2,\dots,J^7$ are $2,3,4,4,4,3,2$.  Hence $J$
+generates a group $\Z_8$ of simple currents of integral weight.
+
+\emph{The modules.}  The monodromy charge of $L(a)\otimes M^{\lambda,\mu}$ with respect to $J$ is $\frac a2+\frac\mu8$ modulo $1$; the second term arises because $J$ shifts $\mu$ by $4$, and the weight of $M^{\lambda,\mu}$ is $h_\lambda-\frac{\mu^2}{64}$ modulo $1$.  So we need $\mu\equiv4a$ modulo $8$.  Applying powers of $J$ we can reach $a=0$ and $\mu=0$, so each orbit contains some $L(0)\otimes M^{\lambda,0}$ with $\lambda$ even.  Now $J^4=L(0)\otimes M^{0,16}$, and
+$M^{\lambda,16}\cong M^{16-\lambda,0}$ by \eqref{eq:pfsl2}.  So $\lambda$ and $16-\lambda$ give the same orbit.  The lowest weight of an orbit is the smallest among its members, which \eqref{eq:pfweight} gives.
+\begin{itemize}
+\item $\lambda=0,2,4,6$ have trivial stabiliser and give one module each.  Here no member lies lower than $L(0)\otimes M^{\lambda,0}$, so the lowest weights are $\frac{\lambda(\lambda+2)}{72}=0,\frac19,\frac13,\frac23$.
+\item $\lambda=8$ is fixed by $J^4$ and gives two modules.  Their lowest weight is $\frac19$.  It is attained by the member $L(0)\otimes M^{8,8}$ of the orbit, since $M^{8,8}$ has lowest weight $\frac{80}{72}-\frac{64}{64}$ by \eqref{eq:pfweight}.
+\end{itemize}
+The only weight-one states are the three of $A_{1,1}$: the powers of $J$ start at weight $2$ or higher, and $\mathrm{PF}_{16}$ has no currents.
+
+\emph{The comparison.}  Both algebras have six modules, and their weights agree modulo $1$.  So both are on the datum \texttt{B06-00001} (Section~\ref{sec:identroutes}).  What tells them apart are the dimensions of the spaces of weight $\frac19$ in the three modules with the twist $e^{2\pi i/9}$.  They are $3,0,0$ in \cand{41}, where the two modules over $\lambda=8$ start at $\frac{10}9$, and $1,1,1$ in \cand{40}.
+
+\paragraph{An extension by a group of order $3$.}  \voa{93} is the extension of $A_{2,5}\otimes A_{2,1}$ by the group $\Z_3$ generated by $L(5,0)\otimes L(1,0)$, of weight $\frac53+\frac13=2$.  No module of trivial monodromy is fixed, so the first route applies.  There are seven orbits, and they give the characters of the candidate.
+
+\paragraph{An extension with a large group: \cand{579}.}  The method is the same when there are many factors.  Take
+\[
+  A=A_{1,3}\otimes V_{\sqrt{66}\Z}\otimes\mathrm{PF}_{11}\otimes A_{2,1},\qquad c=\tfrac95+1+\tfrac{20}{13}+2=\tfrac{412}{65},
+\]
+and the simple current
+\[
+  L(3)\otimes V_{13/\sqrt{66}+\sqrt{66}\Z}\otimes M^{0,18}\otimes L(1,0),\qquad\text{of weight }\ \tfrac34+\tfrac{169}{132}+\tfrac{18}{11}+\tfrac13=4 .
+\]
+It generates a cyclic group of order $66$.  No module of trivial monodromy is fixed, so the first route applies.  The extension has twelve modules.  The number of weight-one states is $n_1=3+1+8=12$, from $A_{1,3}$, the lattice algebra and $A_{2,1}$; $\mathrm{PF}_{11}$ and the added summands have none.  Already $n_1$ distinguishes it from \cand{578} on the same datum, which has $n_1=8$ and is constructed below.
+
+\subsection{The \texorpdfstring{$S$}{S}-matrices that are not classical}\label{sec:fixedpointmatrix}
+
+\paragraph{The question.}  The first route of Section~\ref{sec:identroutes} needs the whole matrix $\rho_V(S)$ of the constructed VOA $V$.  The formulas of (I1) and (I2)(b) do not give it in three cases: for the parafermion algebras; for an extension by a simple current that fixes one module; and for the two blocks $\mathcal M(6,5)_D$ and $\mathcal M(7,6)_D$, where a simple current fixes several modules.  We treat them in this order.
+
+\subsubsection*{The parafermion algebras}\label{sec:pfmatrix}
+
+We derive the matrix of $\mathrm{PF}_k$ from that of $A_{1,k}$, with the help of the decomposition \eqref{eq:pfsl2} of each module $L(\lambda)$ of $A_{1,k}$ into products of a lattice module, labelled by $\mu$ modulo $2k$, and a module $M^{\lambda,\mu}$ of $\mathrm{PF}_k$.
+
+We know how $L(\lambda)$ and the lattice modules transform under $\tau\mapsto-1/\tau$, so we can solve for the remaining factor.  For this the functions attached to different lattice modules must be linearly independent.  The characters are not, since $V_{\mu/\sqrt{2k}+\sqrt{2k}\Z}$ and its dual have the same
+character.  But Zhu's theorem \cite{Zhu:1996} covers more than characters.  A \emph{trace function} is a series $\operatorname{Tr}_Mo(v)q^{L_0-c/24}$, where $v$ is a vector of the algebra and $o(v)$ is the mode of $v$ that preserves weights.  The character is the case $v=\mathbf1$.  For suitable $v$, which span the algebra, the trace functions
+transform with the same matrix as the characters, up to a power of $\tau$ that depends on $v$ but not on the module.  As functions of $v$ and $\tau$ together, the trace functions of different simple modules are linearly independent.
+
+Now compare the two sides.  The matrix of the lattice algebra has the entries $\frac1{\sqrt{2k}}e^{-2\pi i\mu\nu/2k}$ (I1).  Write $M^{\lambda,\mu}(\tau)$ for the trace functions of $\mathrm{PF}_k$, and leave out the powers of $\tau$, which are the same on both sides.  The coefficient of the $\nu$-th lattice function in the transformation of $L(\lambda)$ is
+\[
+  \frac1{\sqrt{2k}}\sum_\mu e^{-2\pi i\mu\nu/2k}M^{\lambda,\mu}(-1/\tau)=\sum_{\lambda'}\rho_{A_{1,k}}(S)_{\lambda\lambda'}\,M^{\lambda',\nu}(\tau),
+\]
+where $\lambda'$ has the parity of $\nu$.  This is a finite Fourier sum over $\mu$.  To isolate the term of one label $\mu_0$, we multiply by $e^{2\pi i\mu_0\nu/2k}$ and sum over $\nu$ modulo $2k$.  This expresses $M^{\lambda,\mu_0}(-1/\tau)$ as a sum over all labels $(\lambda',\mu')$.  With $\mu$ for $\mu_0$ the result is
+\[
+  \rho_{\mathrm{PF}_k}(S)_{(\lambda,\mu),(\lambda',\mu')}=\frac2{\sqrt{2k}}\;\rho_{A_{1,k}}(S)_{\lambda\lambda'}\;e^{2\pi i\mu\mu'/2k}.
+\]
+The factor $2$ appears because each module occurs in that sum under two labels.
+
+\subsubsection*{One fixed module}
+
+\paragraph{The setting.}  If a current fixes a module $M_f$ of $A$, several modules of the extension lie over $M_f$.  They are equal as $A$-modules, so $A$ alone does not tell how to divide the entry of $M_f$ among them.  The relations of $SL_2(\Z)$ supply the missing information.
+
+Let $V=A\oplus J$ be an extension by a simple current of order $2$.  Suppose that exactly one simple $A$-module $M_f$ that occurs in a $V$-module satisfies $J\boxtimes M_f\cong M_f$.  Let $h_f$ be its lowest weight, and let $f_+$ and $f_-$ be the two $V$-modules over it.  As an index of the known matrix $\rho_A(S)$ we write $f$ for $M_f$ and $0$ for $A$.  The other modules of $V$ are sums $M\oplus(J\boxtimes M)$; we call them orbits without fixed point.
+
+\paragraph{The entries that $A$ determines.}  As above we work with trace functions.  Those of the simple $A$-modules are linearly independent, and those of $f_+$ and $f_-$ on $A$ are the same.  Write $\chi_M$ for the trace functions on $A$, and let $S$ act.  The modules $N$ that occur in $V$-modules are exactly those of monodromy charge $Q_J(N)=0$; the others have the charge $\frac12$, because $J$ has order $2$.  By (I7)
+\[
+  \rho_A(S)_{J\boxtimes M,N}=e^{2\pi iQ_J(N)}\rho_A(S)_{MN} .
+\]
+So the coefficients of $M$ and $J\boxtimes M$ are equal if the charge of $N$ is $0$, and opposite otherwise.
+\begin{itemize}
+\item An orbit has the trace function $\chi_M+\chi_{J\boxtimes M}$.  In its image the modules $N$ of charge $\frac12$ cancel, and those of charge $0$ have the coefficient $2\rho_A(S)_{MN}$.
+\item The trace function $\chi_{M_f}$ of $f_+$ or $f_-$ goes to $\sum_N\rho_A(S)_{fN}\chi_N$.  Since $J\boxtimes M_f\cong M_f$, only the $N$ of charge $0$ occur in this sum.
+\end{itemize}
+Since $M$ has charge $0$ and $\rho_A(S)$ is symmetric, the same relation shows that $N$ and $J\boxtimes N$ have equal coefficients.  So the images can be written with the trace functions $\chi_N+\chi_{J\boxtimes N}$ and $\chi_{M_f}$ of the $V$-modules.
+
+We compare this with the transformation law of $V$, in which the coefficients are the entries of $\rho_V(S)$.  The matrix $\rho_V(S)$ is symmetric, so the entry between an orbit and $f_\pm$ can be read off from the second line.  The result is:
+\begin{itemize}
+\item between two orbits without fixed point, the entry of $\rho_V(S)$ is $2\rho_A(S)_{MN}$, for any members $M$ and $N$ of the orbits;
+\item between such an orbit and $f_+$ or $f_-$, it is $\rho_A(S)_{Mf}$;
+\item for the last block, only the sum $\rho_V(S)_{f_\pm f_+}+\rho_V(S)_{f_\pm f_-}=\rho_A(S)_{ff}$ is determined.
+\end{itemize}
+
+\paragraph{The missing number.}  By the symmetry the block of $\rho_V(S)$ on $f_+,f_-$ is
+\[
+  \tfrac12\begin{pmatrix}\rho_A(S)_{ff}+y&\rho_A(S)_{ff}-y\\\rho_A(S)_{ff}-y&\rho_A(S)_{ff}+y\end{pmatrix}
+\]
+with one unknown number $y$.  The vector $f_+-f_-$ is an eigenvector of $\rho_V(S)$ with the eigenvalue $y$, because $f_+$ and $f_-$ have the same entries with all orbits.  It is also an eigenvector of $\rho_V(T)$, with the eigenvalue $t=e^{2\pi i(h_f-c/24)}$.  The relation $(ST)^3=S^2$ of $SL_2(\Z)$ becomes $(yt)^3=y^2$ on this vector, and $y\ne0$ because $\rho_V(S)$ is invertible.  Hence
+\[
+  y=t^{-3} .
+\]
+This determines $\rho_V(S)$.  It agrees with the formula of Fuchs, Schellekens and Schweigert \cite{FuchsSchellekensSchweigert:1996}.
+
+\paragraph{Example.}  Let $V=\Ex_{\Z_2}(A_{1,8})$, in which $L(8)$ fixes $L(4)$.  Here $h_f=\frac35$ and $c=\frac{12}5$, so $h_f-\frac c{24}=\frac12$ and $t=-1$.  This gives $y=-1$, and with $\rho_A(S)_{ff}=\frac1{\sqrt5}$ the block is known.  This $V$ is a factor in the construction of \cand{259} (Section~\ref{sec:explicit}), which uses its fusion rules.
+
+\subsubsection*{\texorpdfstring{The extensions $\mathcal M(6,5)_D$ and $\mathcal M(7,6)_D$}{The extensions M(6,5)D and M(7,6)D}}
+
+\paragraph{What is needed.}  These two algebras are building blocks (Section~\ref{sec:blocks}), so the first route needs their matrices; examples are \voa{349} and \voa{55}.  Several extensions, for example those of \cand{6}, \cand{55} and \cand{578}, also use that they have simple currents of order $3$.  Each is an extension $V$ of a minimal model $A$ by a simple current of order $2$, but now with more than one fixed module, so the block of the fixed modules contains more unknown numbers.  Instead of computing them, we find the simple currents of order $3$ and show that they split the category into a product of two smaller ones.
+
+The first two entries of the result above did not use that there is only one fixed module, so they still hold: the entry of $\rho_V(S)$ is $2\rho_A(S)_{MN}$ between two orbits without fixed point, and $\rho_A(S)_{Mf}$ between such an orbit and a module over the fixed module $M_f$.
+
+\paragraph{Quantum dimensions of a minimal model.}  A quantum dimension is a quotient of two entries in the row of the vacuum.  By Cardy's matrix (I1) the module of $\mathcal M(m+1,m)$ with the label $(r,s)$ has the quantum dimension
+\[
+  \frac{\sin(\pi r/m)}{\sin(\pi/m)}\cdot\frac{\sin(\pi s/(m+1))}{\sin(\pi/(m+1))} .
+\]
+
+\paragraph{The modules of the two extensions.}  In $\mathcal M(6,5)$ the simple current sends $(r,s)$ to $(r,6-s)$.  The modules of charge $0$ are those with odd $s$, and those with $s=3$ are fixed.  In $\mathcal M(7,6)$ it sends $(r,s)$ to $(6-r,s)$.  The modules of charge $0$ are those with odd $r$, and those with $r=3$ are fixed.  By the entries above, an orbit without fixed point has the quantum dimension of $M$.  Each of the two modules
+over a fixed module $M_f$ has the dimension $\rho_A(S)_{0f}/(2\rho_A(S)_{00})$, half the quantum dimension of $M_f$.  This gives the following list.  Each row belongs to one quantum dimension, and lists all modules of this dimension: one from an orbit without fixed point, and the two over a fixed module.
+\begin{center}\small
+\begin{tabular}{@{}l c l l@{}}\toprule
+algebra & dimension & orbit: label, weight & two modules over: label, weight \\\midrule
+$\mathcal M(6,5)_D$ & $1$ & $(1,1)$, $0$ & $(1,3)$, $\frac23$ \\
+ & $\frac{1+\sqrt5}2$ & $(2,1)$, $\frac25$ & $(2,3)$, $\frac1{15}$ \\\midrule
+$\mathcal M(7,6)_D$ & $1$ & $(1,1)$, $0$ & $(3,1)$, $\frac43$ \\
+ & $\sin\frac{2\pi}7/\sin\frac\pi7$ & $(1,2)$, $\frac17$ & $(3,2)$, $\frac{10}{21}$ \\
+ & $\sin\frac{3\pi}7/\sin\frac\pi7$ & $(1,3)$, $\frac57$ & $(3,3)$, $\frac1{21}$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The simple currents of order $3$.}  The simple currents are the modules of dimension $1$.  By the first row for each algebra there are three of them: $\mathbf1$ and the two modules of weight $\frac23$, respectively $\frac43$.  So they form a group with three elements.  Let $J$ be one of the two currents other than $\mathbf1$; its order is $3$.
+
+\paragraph{The category splits.}  The monodromy charge of $J$ with respect to itself is $2h_J-h_{J^2}=h_J$ modulo $1$, because $J^2$ has the same weight as $J$.  This weight, $\frac23$ or $\frac43$, is a non-zero multiple of $\frac13$ modulo $1$.  So by (I7) the $S$-matrix of the three objects $J^a$, $a\in\Z_3$, is up to a common factor $\bigl(e^{2\pi iabh_J}\bigr)_{a,b}$, the matrix of the Fourier transform on $\Z_3$.  It is invertible, so the pointed category $\mathcal Z$ with these three objects is modular.  Hence the category of $V$ is $\mathcal Z\boxtimes\mathcal Z'$, where $\mathcal Z'$ is the centraliser of $\mathcal Z$ \cite{Mueger:2003}: every simple module is $J^a\boxtimes X$ for exactly one $a\in\Z_3$ and one simple $X$ in $\mathcal Z'$.
+
+It remains to find the objects of $\mathcal Z'$.  By the splitting, the three modules $X$, $J\boxtimes X$ and $J^2\boxtimes X$ are different.  They have the same quantum dimension, and in the list each dimension occurs exactly three times, so they form a row.  Thus each row contains exactly one object $X$ of $\mathcal Z'$.  The other two both have the weight $h_J+h_X$ modulo $1$, because $X$ has charge $0$ and $J^2$ has the same weight as $J$.  So $X$ is the member of the row whose weight modulo $1$ differs from the other two, the one in the third column.  Hence the objects of $\mathcal Z'$ are exactly the modules from the orbits without fixed point; their weights are $0,\frac25$ for $\mathcal M(6,5)_D$ and $0,\frac17,\frac57$ for $\mathcal M(7,6)_D$.
+
+\paragraph{The result.}  $\rho_V(S)$ is the tensor product of the matrix of $\mathcal Z$ and that of $\mathcal Z'$.  The matrix of $\mathcal Z$ is known from the twists of its three objects (all its quantum dimensions are $1$), and its entry for two unit objects is $\frac1{\sqrt3}$.  So the matrix of $\mathcal Z'$ is $\sqrt3$ times the block of $\rho_V(S)$ on the orbits without fixed point.  This block is $2\rho_A(S)$, so the matrix of $\mathcal Z'$ is $2\sqrt3\,\rho_A(S)$, restricted to one member of each of these orbits.  Both factors are now known, and the first route can be applied to the two blocks.
+
+\paragraph{Example: \cand{6}.}  This candidate is realised by an extension of $E_{6,1}\otimes\mathcal M(7,6)_D$.  (Its name \voaname{6} records another construction.)  Let $J$ be one of the two simple currents of order $3$ found above; as a module of $\mathcal M(7,6)$ it is $L(\frac67,\frac43)$.  The group $\Z_3$ is generated by $L(\omega_1)\otimes J$, of weight $\frac23+\frac43=2$, where $L(\omega_1)$ is the module of $E_{6,1}$ whose lowest space is the $27$-dimensional representation; its dual is $L(\omega_6)$.  The extension has three modules, of weights $0,\frac17,\frac57$, and its weight-one states form $\mathfrak e_6$.  As a module of
+  $E_{6,1}\otimes\mathcal M(7,6)$ it is
+  \[
+    E_{6,1}\otimes\bigl(L(\tfrac67,0)\oplus L(\tfrac67,5)\bigr)\ \oplus\ \bigl(L(\omega_1)\oplus L(\omega_6)\bigr)\otimes L(\tfrac67,\tfrac43) .
+  \]
+  No module of trivial monodromy is fixed, and the first route applies.
+
+\subsection{Gluings}\label{sec:explicit}
+
+A simple-current extension adds only modules of quantum dimension $1$.  Gluing also adds larger modules: it joins two algebras $A$ and $B$ along matching parts of their categories.  Seven candidates are obtained in this way (Table~\ref{tab:gluings}).
+
+\paragraph{The principle.}  Suppose that a modular subcategory of the modules of $A$ and one of the modules of $B$ are the same up to reversing the braiding.  Then the weights of corresponding modules add up to integers, and the sum of the products of corresponding modules is a VOA (I4)(a).  To construct such an algebra we need the two subcategories and a proof that they match.
+
+\paragraph{Example: \voa{254}.}  Let $A=A_{1,4}\otimes B_{4,1}$, of central charge $2+\frac92$, and let $B$ be the tricritical Ising model $\mathcal M(5,4)$, of central charge $\frac7{10}$.  The modules of the two factors of $A$ are:
+\begin{itemize}
+\item for $A_{1,4}$, the $L(\lambda)$ with $\lambda=0,\dots,4$, of weights $\frac{\lambda(\lambda+2)}{24}$; $L(4)$ is a simple current of weight $1$;
+\item for $B_{4,1}$, the algebra $L(0)$, the \emph{vector module} $L(\omega_1)$ of weight $\frac12$, whose lowest space is the $9$-dimensional representation of $\mathfrak{so}(9)$, and the \emph{spinor module} $L(\omega_4)$ of weight $\frac9{16}$, whose lowest space is an irreducible representation of dimension $16$, with $L(\omega_4)\boxtimes L(\omega_4)=L(0)\oplus L(\omega_1)$.
+\end{itemize}
+
+\emph{Step 1: the matching parts.}  Each of our two algebras contains a subcategory of \emph{Ising type}, that is, with the fusion rules of the Ising model (I4)(b).
+\begin{itemize}
+\item In $A$, take $\mathbf1_A=L(0)\otimes L(0)$, $\psi_A=L(0)\otimes L(\omega_1)$ and $\sigma_A=L(4)\otimes L(\omega_4)$.  Then $\sigma_A\boxtimes\sigma_A=\mathbf1_A\oplus\psi_A$.  The twist of $\psi_A$ is $-1$, and that of $\sigma_A$ is $e^{2\pi i\cdot9/16}$.
+\item In $B$, take $\mathbf1,\varepsilon'',\sigma'$.  Then $\sigma'\boxtimes\sigma'=\mathbf1\oplus\varepsilon''$.  The twist of $\varepsilon''$ is $-1$, and that of $\sigma'$ is $e^{2\pi i\cdot7/16}$.
+\end{itemize}
+Since $\frac9{16}+\frac7{16}=1$, the twists are complex conjugates of each other.  For categories of Ising type this is enough: the two are braid-reversed equivalent, by $\psi_A\mapsto\varepsilon''$ and $\sigma_A\mapsto\sigma'$ (I4)(b).
+
+\emph{Step 2: the algebra.}  The glued algebra is the sum of the products of corresponding modules,
+\[
+  V=L(0)\otimes L(0)\otimes\mathbf1\ \oplus\ L(0)\otimes L(\omega_1)\otimes\varepsilon''\ \oplus\ L(4)\otimes L(\omega_4)\otimes\sigma' .
+\]
+The two added summands have weights $\frac12+\frac32=2$ and $1+\frac9{16}+\frac7{16}=2$.  So the weight-one states of $V$ are those of $A$.  They form $\mathfrak{sl}_2\oplus\mathfrak{so}(9)$, of dimension $39$.
+
+The choice of $\sigma_A$ matters here.  The simpler module $L(0)\otimes L(\omega_4)$ has the same twist, so it could be used as well.  But then the last summand would have weight $\frac9{16}+\frac7{16}=1$ and would add $16$ states of weight one.  The result would be a different algebra on the same datum, with $39+16=55$ such states: \voa{255}.
+
+\emph{Step 3: the modules.}  The glued parts disappear, and the modules of $V$ correspond to pairs of modules from the two centralisers.  (The centraliser consists of the modules that have trivial double braiding with the glued part.)
+\begin{itemize}
+\item The modules of $B$ are the products of the Ising part and the centraliser $\{\mathbf1,\varepsilon'\}$, a Fibonacci category.  For example $\varepsilon'\boxtimes\varepsilon''=\varepsilon$ and $\varepsilon'\boxtimes\sigma'=\sigma$.
+\item The modules of $A$ are the products of the Ising part and its centraliser.  $A$ has $5\cdot3=15$ modules, so the centraliser has $15/3=5$, one for each $\lambda$: it is $L(\lambda)\otimes L(0)$ for even $\lambda$ and $L(\lambda)\otimes L(\omega_1)$ for odd $\lambda$.  Indeed the module must have trivial double braiding with $\sigma_A=L(4)\otimes L(\omega_4)$; this suffices, because $\psi_A$ occurs in $\sigma_A\boxtimes\sigma_A$.  The double braiding of $L(\lambda)$ with the simple current $L(4)$ is $e^{2\pi iQ}$, where $Q=\frac\lambda2$ is the monodromy charge, so it is the sign $(-1)^\lambda$.  The double braiding of $L(\omega_1)$ with $L(\omega_4)$ is $-1$, since $L(\omega_1)$ fixes $L(\omega_4)$ and has weight $\frac12$.  So for odd $\lambda$ the factor $L(\omega_1)$ is needed to cancel the sign.
+\end{itemize}
+So $V$ has $5\cdot2=10$ modules, one for each $\lambda\in\{0,\dots,4\}$ and each $Y\in\{\mathbf1,\varepsilon'\}$.  To write them down, multiply the three summands of $V$ by the pair.  For $B$ this gives the three modules
+\[
+  (Y_1,Y_2,Y_3)=(\mathbf1,\varepsilon'',\sigma')\ \text{ if }Y=\mathbf1,\qquad (Y_1,Y_2,Y_3)=(\varepsilon',\varepsilon,\sigma)\ \text{ if }Y=\varepsilon' .
+\]
+Here $\sigma$ is the module of $\mathcal M(5,4)$ of weight $\frac3{80}$; it is not the object of Ising type, which in $B$ is $\sigma'$.  The module of $V$ is
+\begin{align*}
+  L(\lambda)\otimes L(0)\otimes Y_1\ \oplus\ L(\lambda)\otimes L(\omega_1)\otimes Y_2\ \oplus\ L(4-\lambda)\otimes L(\omega_4)\otimes Y_3 &\qquad\text{for even }\lambda,\\
+  L(\lambda)\otimes L(\omega_1)\otimes Y_1\ \oplus\ L(\lambda)\otimes L(0)\otimes Y_2\ \oplus\ L(4-\lambda)\otimes L(\omega_4)\otimes Y_3 &\qquad\text{for odd }\lambda .
+\end{align*}
+The lowest weights are:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c@{}}\toprule
+$\lambda$ & $0$ & $1$ & $2$ & $3$ & $4$ \\\midrule
+$Y=\mathbf1$ & $0$ & $\frac58$ & $\frac13$ & $\frac98$ & $1$ \\
+$Y=\varepsilon'$ & $\frac35$ & $\frac9{40}$ & $\frac{14}{15}$ & $\frac{29}{40}$ & $\frac35$ \\\bottomrule
+\end{tabular}
+\end{center}
+The ten characters are those of \cand{254}, on the datum \texttt{B10-00050}.
+
+\paragraph{The seven candidates.}  All need a braid-reversed equivalence.  In each case a theorem provides it, but not always the same one.  Table~\ref{tab:gluings} shows which.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{3.9cm} p{4.2cm} p{6.2cm}@{}}\toprule
+candidates & what is glued & why the parts match \\\midrule
+\cand{254}, \cand{305}, \cand{562}, \cand{584} & Ising type, three objects & determined by fusion rules and twists (I4)(b) \\
+\cand{259} & Fibonacci type, two objects & determined by fusion rules and twists (I4)(b) \\
+\cand{134} & the whole category of one factor, six objects & a known dual pair, changed by an autoequivalence (Lemma~\ref{lem:autd10}) \\
+\cand{578} & five objects & two known equivalences ((I6)(d), Lemma~\ref{lem:levelrank}); then a simple-current extension \\\bottomrule
+\end{tabular}
+\caption{The seven gluings.}\label{tab:gluings}
+\end{table}
+
+\subsubsection*{Gluings along Ising and Fibonacci parts}
+
+\paragraph{What is computed.}  For the five candidates \cand{254}, \cand{259}, \cand{305}, \cand{562} and \cand{584} the computation follows the example.
+\begin{enumerate}
+\item It computes the fusion rules of $A$ and of $B$ from their $S$-matrices by the Verlinde formula, in ball arithmetic as in the first route of Section~\ref{sec:identroutes}.  For an $E$-type extension the matrix consists of sums over label pairs, as described below.
+\item It checks that the chosen modules of $A$ and of $B$ are closed under fusion, are of Ising or Fibonacci type, and have opposite twists.
+\item It checks that the category of $A$ splits as a product.  Every product $X\boxtimes M$, with $X$ a glued module and $M$ a simple module in the centraliser of the glued part, must be simple.  And every simple module of $A$ must be such a product in exactly one way.  The same is checked for $B$.
+\item The modules of the glued algebra are then given by the pairs from the two centralisers (I4)(a).  Their characters are computed from those of $A$ and $B$.  For all five candidates they are the characters of the candidate.
+\end{enumerate}
+The matrix $S$ of the glued algebra is not computed, so the proof takes the second route.  It uses the central charge, the number of modules, their weights modulo $1$ and, where the datum carries several candidates, $n_1$.  For \cand{584} the datum is computed as well: by (I4)(a) the category of the glued algebra is the product of the two centralisers, whose fusion rules (item~1) and twists match those of \texttt{B12-01261}, so Hypothesis~\ref{hyp:atlas} is not used.
+
+\paragraph{Two further gluings of building blocks: \cand{562} and \cand{259}.}  \voa{562} is the same construction as the example, with $A=A_{1,5}\otimes B_{2,1}$.  \voa{259} is the Fibonacci gluing.  Its first factor is $A=\Ex_{\Z_2}(A_{1,8})$, in which the simple current $L(8)$ fixes $L(4)$.  So there are two modules over $L(4)$, both of weight $\frac35$.  One of them, together with the unit $A$, forms a subcategory of Fibonacci type; their fusion rules are read off from the matrix $S$ of $A$, which is computed in Section~\ref{sec:fixedpointmatrix}.  The second factor is $B=\mathcal M(6,5)$, in which $L(\frac45,0)$ and $L(\frac45,\frac75)$ form a subcategory of Fibonacci type.  The weights match: $\frac35+\frac75=2$.  The centralisers have $2$ and $5$ simple objects, so the glued algebra has ten modules.  Their weights modulo $1$ are $0,0,\frac18,\frac9{40},\frac4{15},\frac35,\frac35,\frac58,\frac23,\frac{29}{40}$.
+
+\paragraph{The $E$-type extensions.}  The next two gluings use an $E$-type extension of a minimal model.  The algebra $A_{1,10}$ has an extension by the module $L(6)$, which has weight $1$ but is not a simple current \cite{KirillovOstrik:2002}.  Its modules, restricted to $A_{1,10}$, are sums of two modules.  If $L(j)$ is given the label $j+1$, these are the sums over the three \emph{label pairs}
+\[
+  \{1,7\},\qquad\{4,8\},\qquad\{5,11\} .
+\]
+It is called the $E_6$ invariant of $\mathfrak{su}(2)$ at level $10$; hence the subscript below.  The minimal models $\mathcal M(12,11)$ and $\mathcal M(13,12)$ have labels $s$, respectively $r$, that run from $1$ to $11$, and the same three label pairs give an extension of each
+\cite{KawahigashiLongo:2004,DongLin:2015,KirillovOstrik:2002,HuangKirillovLepowsky:2015}:
+\begin{align*}
+  \mathcal M(12,11)_{E_6}&=L(\tfrac{21}{22},0)\oplus L(\tfrac{21}{22},h_{1,7}), & h_{1,7}&=8,\\
+  \mathcal M(13,12)_{E_6}&=L(\tfrac{25}{26},0)\oplus L(\tfrac{25}{26},h_{7,1}), & h_{7,1}&=10 .
+\end{align*}
+A simple module is given by a label pair and a value of the other label, up to the symmetry $(r,s)\sim(m-r,m+1-s)$.  We write $(1,\{4,8\})$ for the module of $\mathcal M(12,11)_{E_6}$ with $r=1$ and the label pair $\{4,8\}$, and $(\{4,8\},1)$ for that of $\mathcal M(13,12)_{E_6}$ with $s=1$.  There are $15$ modules for $\mathcal M(12,11)_{E_6}$ and $18$ for
+$\mathcal M(13,12)_{E_6}$.  The character of a module is the sum over its label pair.  Hence the matrix $S$ is obtained from Cardy's matrix as follows.  The entry for two modules $a$ and $b$ of the extension is $\sum_{i\in a}S_{ij}$, where $i$ runs over the two members of $a$, and $j$ is any one member of $b$; the sum does not depend on the choice of $j$.
+
+\paragraph{Two gluings with an $E$-type extension: \cand{305} and \cand{584}.}  For \voa{305} the first factor is $A=\Ex_{\Z_2}(D_{5,1}\otimes\mathcal M(5,4))$, the extension by the simple current $L(\omega_1)\otimes\varepsilon''$ of weight $\frac12+\frac32=2$.  Here $L(\omega_1)$ is the vector module of $D_{5,1}$, of weight $\frac12$, and $L(\omega_5)$ below is a spinor module, of weight $\frac58$.  The algebra $A$ has six modules, of weights $0,\frac1{10},\frac12,\frac35,\frac{53}{80},\frac{17}{16}$.  We write $[M]$ for the module of $A$ that contains $M$.  For \cand{584} the factors are $\mathcal M(5,4)$ and $\mathcal M(13,12)_{E_6}$.
+
+Table~\ref{tab:isinggluings} lists the glued modules of these two and of \cand{562}.  In each case the weights of the two members of a pair add up to an integer, so the twists are opposite.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l l l l@{}}\toprule
+ & \cand{562} & \cand{305} & \cand{584} \\\midrule
+$A$ & $A_{1,5}\otimes B_{2,1}$ & $\Ex_{\Z_2}(D_{5,1}\otimes\mathcal M(5,4))$ & $\mathcal M(5,4)$ \\
+$B$ & $\mathcal M(5,4)$ & $\mathcal M(12,11)_{E_6}$ & $\mathcal M(13,12)_{E_6}$ \\
+$\psi_A$, weight & $L(0)\otimes L(\omega_1)$, $\frac12$ & $[L(\omega_1)\otimes\mathbf1]$, $\frac12$ & $\varepsilon''$, $\frac32$ \\
+$\psi_B$, weight & $\varepsilon''$, $\frac32$ & $(1,\{5,11\})$, $\frac72$ & $(\{5,11\},1)$, $\frac92$ \\
+$\sigma_A$, weight & $L(5)\otimes L(\omega_2)$, $\frac54+\frac5{16}=\frac{25}{16}$ & $[L(\omega_5)\otimes\sigma']$, $\frac58+\frac7{16}=\frac{17}{16}$ & $\sigma'$, $\frac7{16}$ \\
+$\sigma_B$, weight & $\sigma'$, $\frac7{16}$ & $(1,\{4,8\})$, $\frac{31}{16}$ & $(\{4,8\},1)$, $\frac{41}{16}$ \\\midrule
+central charge & $\frac{15}7+\frac52+\frac7{10}=\frac{187}{35}$ & $5+\frac7{10}+\frac{21}{22}=\frac{366}{55}$ & $\frac7{10}+\frac{25}{26}=\frac{108}{65}$ \\
+modules & $12$ & $2\cdot5=10$ & $2\cdot6=12$ \\
+currents & those of $A$ & $\mathfrak{so}(10)$, dimension $45$ & none \\\bottomrule
+\end{tabular}
+\caption{Three gluings along parts of Ising type.  The unit of $A$ is glued to the unit of $B$, which is $(1,\{1,7\})$ for $\mathcal M(12,11)_{E_6}$ and $(\{1,7\},1)$ for $\mathcal M(13,12)_{E_6}$.  The number of modules is the product of the numbers of simple objects of the two centralisers.}\label{tab:isinggluings}
+\end{table}
+
+\subsubsection*{Two gluings along larger parts}
+
+For larger categories, fusion rules and twists alone do not prove that a braid-reversed equivalence exists.  In the next two cases we take it from known dual pairs.  Recall that the members of a dual pair are each other's commutants in a larger algebra, and that corresponding modules define a braid-reversed equivalence.
+
+As in (I4)(a), let $\widetilde X$ be the $B$-module that is glued to the $A$-module $X$: the image, under the braid-reversed equivalence, of the dual of $X$.  For a self-dual $X$, as in all the gluings so far, it is simply the image of $X$.
+
+\paragraph{\voa{134}: the idea.}  The factors are $A=\Ex_{\Z_2}(A_{1,16})$, which is \voa{41}, and the $D$-type extension
+\[
+  B=\mathcal M(18,17)_D=L(\tfrac{50}{51},0)\oplus L(\tfrac{50}{51},60) .
+\]
+They already form a dual pair in a known algebra, and gluing them in the obvious way gives this algebra back.  But the category of $A$ has a symmetry that exchanges two of its modules.  If we apply this symmetry before gluing, we obtain a different algebra.
+
+\emph{Step 1: the known dual pair.}  By (I6)(d) with $k=15$, the diagonal $A_{1,16}$ and the minimal model $\mathcal M(18,17)$ form a dual pair in $A_{1,15}\otimes A_{1,1}$.  Under this pair the modules decompose as \cite{GoddardKentOlive:1986}
+\begin{equation}\label{eq:gkodecomposition}
+  L(a)\otimes L(b)=\bigoplus_sL(s-1)\otimes L(\tfrac{50}{51},h_{a+1,s}),\qquad 1\le s\le17,\quad s\equiv a+b+1\ (\mathrm{mod}\ 2) .
+\end{equation}
+Extend $A_{1,15}\otimes A_{1,1}$ by $L(15)\otimes L(1)$, of weight $\frac{15}4+\frac14=4$, and call the result $E$.  In $E$ both members of the dual pair become larger.
+\begin{itemize}
+\item In \eqref{eq:gkodecomposition} for $L(15)\otimes L(1)$, the summand with $s=17$ is $L(16)\otimes L(\frac{50}{51},h_{16,17})$, and $(16,17)$ is a label of the vacuum module.  So the states of $E$ that commute with $\mathcal M(18,17)$ form $L(0)\oplus L(16)=A$.
+\item The summand with $s=1$ is $L(0)\otimes L(\frac{50}{51},h_{16,1})$, and $h_{16,1}=60$.  So the states of $E$ that commute with $A_{1,16}$ form $L(\frac{50}{51},0)\oplus L(\frac{50}{51},60)=B$.
+\end{itemize}
+A commutant depends only on the conformal vector of the subalgebra, and $A$ has the same one as $A_{1,16}$, and $B$ the same one as $\mathcal M(18,17)$.  Hence $A$ and $B$ are each other's commutants: they form a dual pair in $E$.  By (I6)(c) this gives a braid-reversed equivalence $F_0$ from the
+six modules of $A$ to six modules of $B$.  We name them as follows.
+\begin{itemize}
+\item $[\lambda]$, for $\lambda=0,2,4,6$, is the module of $A$ over the orbit $\{\lambda,16-\lambda\}$, and $8_+$, $8_-$ are the two modules over the fixed module $L(8)$.
+\item $(1,s)$ is the module of $B$ that contains $L(\frac{50}{51},h_{1,s})$.  For $s=9$ there are two, $(1,9)_+$ and $(1,9)_-$.
+\end{itemize}
+With the signs chosen suitably, $F_0$ maps $[0],[2],[4],[6],8_\pm$ to $(1,1),(1,3),(1,5),(1,7),(1,9)_\pm$.
+
+\emph{Step 2: the symmetry.}  The equivalence that we glue along need not be unique.  Composing it with a braided autoequivalence of the category of $A$ gives another one, which pairs the modules differently and can give a different algebra.  So we want to know which permutations of the modules come from an autoequivalence.
+
+Three of the six modules of $A=\,$\voaname{41} have the same twist $e^{2\pi i/9}$: $[2]$, of weight $\frac19$, and $8_\pm$, of weight $\frac{10}9$.
+
+\begin{lemma}\label{lem:autd10}
+The group of braided autoequivalences of the category of \voaname{41} is $S_3$, and it acts by all permutations of the three modules with the twist $e^{2\pi i/9}$ \cite[Thm.~4.3]{MorrisonPetersSnyder:2011}, \cite[Lemmas~4.3, 4.7]{EdieMichell:2018}.
+\end{lemma}
+
+\noindent These papers call the category $\tfrac12D_{10}$ and construct it differently.  They take the modules $L(\lambda)$ of $A_{1,16}$ with $\lambda$ even, and make $L(16)$ isomorphic to the unit object.  The result is the category of modules of \voaname{41} \cite{KirillovOstrik:2002,HuangKirillovLepowsky:2015,Finkelberg:1996}, \cite[Prop.~2.4]{MorrisonPetersSnyder:2011}.
+
+In particular there is a braided autoequivalence of the category of $A$ that exchanges $[2]$ and $8_+$ and fixes the other four modules.  We call it $\Phi$.
+
+\emph{Step 3: the new algebra.}  We glue along the whole category of $A$, using $\Phi$ followed by $F_0$:
+\[
+  V=\bigoplus_XX\otimes\widetilde X,\qquad \widetilde X=F_0(\Phi(X)),\qquad X\in\{[0],[2],[4],[6],8_+,8_-\} .
+\]
+Here no dual is needed, because all six modules are self-dual.  (Every $L(\lambda)$ is self-dual, hence so is $[\lambda]$, the only module over its orbit; and by Lemma~\ref{lem:autd10} there are autoequivalences that take $[2]$ to $8_+$ and to $8_-$.)  The summands and their lowest weights are:
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c c@{}}\toprule
+$X$ & $[0]$ & $[2]$ & $[4]$ & $[6]$ & $8_+$ & $8_-$ \\
+weight of $X$ & $0$ & $\frac19$ & $\frac13$ & $\frac23$ & $\frac{10}9$ & $\frac{10}9$ \\\midrule
+$\widetilde X$ & $(1,1)$ & $(1,9)_+$ & $(1,5)$ & $(1,7)$ & $(1,3)$ & $(1,9)_-$ \\
+weight of $\widetilde X$ & $0$ & $\frac{134}9$ & $\frac{11}3$ & $\frac{25}3$ & $\frac89$ & $\frac{134}9$ \\\midrule
+sum & $0$ & $15$ & $4$ & $9$ & $2$ & $16$ \\\bottomrule
+\end{tabular}
+\end{center}
+No added summand has states of weight one.  So the only weight-one states are the three of $A_{1,16}$, and the vacuum character begins with $1+3q$.  Without $\Phi$ the summand $[2]\otimes(1,3)$ would occur, of weight $\frac19+\frac89=1$.  It has three more states of weight one, and the result would be the algebra $E$ of Step 1, \voa{136}.
+
+\emph{The modules.}  The central charge is $\frac{16\cdot3}{18}+\frac{50}{51}=\frac{62}{17}$.  The whole category of $A$ is used up, so the modules of $V$ are labelled by the centraliser on the side of $B$.  The algebra $B$ has $48$ modules: $72$ modules of $\mathcal M(18,17)$ have trivial monodromy, $8$ of them are fixed, and $\frac{64}2+2\cdot8=48$.  So the centraliser of the six modules $(1,s)$ has $48/6=8$ simple objects.  They are the modules of $B$ that contain $L(\frac{50}{51},h_{r,1})$, $r=1,\dots,8$, because $(r,1)$ has trivial double braiding with every $(1,s)$ with $s$ odd: their product is the single module $(r,s)$, and $h_{r,1}+h_{1,s}-h_{r,s}=\frac{(r-1)(s-1)}2$.  The weights of the modules of $V$ are the $h_{r,1}$ modulo $1$.  These are the numbers of the datum of \cand{134}.  It carries three candidates, with $n_1=3,4,6$, and $n_1=3$ singles out \cand{134}.  So the second route applies.
+
+\paragraph{\voa{578}.}  This algebra is built in two stages: a gluing, and then a simple-current extension.
+
+\emph{The equivalence.}  We glue $A_{2,4}$ to an extension of a minimal model, along subcategories with five simple objects.  Such categories are not covered by (I4)(b), so we have to find the braid-reversed equivalence elsewhere.  The idea is to go through $A_{1,12}$.  It is related to the minimal model $\mathcal M(14,13)$ by the diagonal coset (I6)(d) with $k=11$, and to $A_{2,4}$ by the following lemma.
+
+\begin{lemma}\label{lem:levelrank}
+The modules of $A_{2,4}$ with the highest weights $(0,0)$, $(1,1)$, $(2,2)$, $(3,0)$, $(0,3)$ form a subcategory that is braided equivalent to the category of modules of $\Ex_{\Z_2}(A_{1,12})$, the $D$-type extension of $A_{1,12}$ by $L(12)$.
+\end{lemma}
+
+\noindent The proof is at the end of this section.
+
+\emph{Stage 1: the gluing.}  The factors are $A_{2,4}$ and $\mathcal M(14,13)_D=L(\frac{88}{91},0)\oplus L(\frac{88}{91},33)$.  Two facts are combined.
+\begin{itemize}
+\item By Lemma~\ref{lem:levelrank} five modules of $A_{2,4}$ form a subcategory that is equivalent to the category of $\Ex_{\Z_2}(A_{1,12})$.
+\item $\Ex_{\Z_2}(A_{1,12})$ and $\mathcal M(14,13)_D$ form a dual pair.  The argument is that of Step 1 for \cand{134}, with $k=11$: the pair lies in the extension of $A_{1,11}\otimes A_{1,1}$ by $L(11)\otimes L(1)$, of weight $\frac{11}4+\frac14=3$.
+\end{itemize}
+Together they give a braid-reversed equivalence.  The weights decide which module corresponds to which.  The modules $L(2,2)$, $L(1,1)$, $L(3,0)$ and $L(0,3)$ of $A_{2,4}$ have the weights $\frac87,\frac37,\frac67,\frac67$.  Those of $\Ex_{\Z_2}(A_{1,12})$ that contain $L(2)$, $L(4)$ and (twice) $L(6)$ have the weights $\frac17,\frac37,\frac67,\frac67$.  This gives the following table.  For $s=7$ there are two modules of $\mathcal M(14,13)_D$, which we write $(1,7)_1$ and $(1,7)_2$.
+\begin{center}\small
+\begin{tabular}{@{}l c c c c c@{}}\toprule
+module of $A_{2,4}$ & $L(0,0)$ & $L(2,2)$ & $L(1,1)$ & $L(3,0)$ & $L(0,3)$ \\
+module of $\mathcal M(14,13)_D$ & $(1,1)$ & $(1,3)$ & $(1,5)$ & $(1,7)_1$ & $(1,7)_2$ \\\midrule
+sum of the lowest weights & $0$ & $2$ & $4$ & $9$ & $9$ \\\bottomrule
+\end{tabular}
+\end{center}
+The modules $L(3,0)$ and $L(0,3)$ are dual to each other.  So in the glued algebra $\bigoplus_XX\otimes\widetilde X$ the module $L(3,0)$ is multiplied by the image of $L(0,3)$, which is $(1,7)_2$, and $L(0,3)$ by $(1,7)_1$.  Both $(1,7)_1$ and $(1,7)_2$ have the same lowest weight, so the sums in the last row are not affected.  Let $K$ be this algebra (I4)(a).  Its central charge is $\frac{32}7+\frac{88}{91}=\frac{72}{13}$.  The centraliser in the category of $A_{2,4}$ consists of the three simple currents $L(0,0),L(4,0),L(0,4)$, and the one in the category of $\mathcal M(14,13)_D$ has six simple modules, since this algebra has $30=5\cdot6$ modules.  So $K$ has $3\cdot6=18$ modules, one for each pair.
+
+\emph{Stage 2: the extension.}  Consider the block $\mathcal M(6,5)_D$ of central charge $\frac45$.  It has two modules over the fixed module $L(\frac45,\frac23)$ of $\mathcal M(6,5)$.  Let $J$ be one of them.  It is a simple current of order $3$ and weight $\frac23$; its fusion is determined in Section~\ref{sec:fixedpointmatrix}.  On the other side, let $K_1$ be the module of $K$ that belongs to the pair of $L(4,0)$ and the unit.  It contains $L(4,0)\otimes(1,1)$, of weight $\frac43$, and its other four summands have lowest weights $\frac43,\frac{13}3,\frac{25}3,\frac{28}3$.  So its lowest weight is $\frac43$.  It
+too is a simple current of order $3$.  So $J\otimes K_1$ is a simple current of $\mathcal M(6,5)_D\otimes K$ of weight $\frac23+\frac43=2$, and we extend by the group $\Z_3$ that it generates.  No module is fixed, because $J$ fixes no module of $\mathcal M(6,5)_D$.  The added summands start at weight $2$, so the only weight-one states are the eight of $A_{2,4}$.  The result has central charge $\frac45+\frac{72}{13}=\frac{412}{65}$, twelve modules, and the vacuum character $1+8q+115q^2+\cdots$.  The central charge, the number of modules and their weights are those of the datum \texttt{B12-01214}, and $n_1=8$ singles out \cand{578} on it.  So the second route applies.
+
+\paragraph{Summary of the section.}  Tensor products, simple currents and gluings realise the $460$ candidates of the first three rows of Table~\ref{tab:standard}, the $412$ of the first route and \cand{584} without any hypothesis and the others with Hypothesis~\ref{hyp:atlas}; the last row follows in Section~\ref{sec:commutants}.  All these operations keep or enlarge an algebra.  The next section goes in the opposite direction: it finds vertex operator algebras inside lattice algebras, as the vectors fixed by a finite group.
+
+\subsubsection*{Proof of Lemma~\ref{lem:levelrank}}\label{sec:toolkit-proof}
+
+The proof can be skipped at a first reading.  It is needed only for \voa{578}.
+
+\paragraph{The idea.}  We use $A_{3,3}$ as an intermediary.  We show that both sides are braid-reversed equivalent to the same subcategory of its modules.  Two reversals compose to a braided equivalence.  This is an instance of \emph{level-rank duality}, which relates affine algebras whose rank and level are exchanged; see also \cite{OstrikSun:2014}.
+
+\paragraph{Step 1: $A_{2,4}$ and $A_{3,3}$.}  The action of $\mathfrak{sl}_3\oplus\mathfrak{sl}_4$ on $\C^3\otimes\C^4=\C^{12}$ gives $\mathfrak{sl}_3\oplus\mathfrak{sl}_4\subset\mathfrak{sl}_{12}$, and this gives $A_{2,4}\otimes A_{3,3}\subset A_{11,1}$.  The levels are $4$ and $3$ because $\C^{12}$ consists of four copies of $\C^3$ for $\mathfrak{sl}_3$ and of three copies of $\C^4$ for $\mathfrak{sl}_4$, which multiplies the invariant form by $4$ and $3$.
+\begin{itemize}
+\item The central charges agree: $\frac{32}7+\frac{45}7=11$.  So the conformal vector of $A_{11,1}$ is the sum of those of the two factors (their difference has central charge $0$ and vanishes, Section~\ref{sec:background-commutant}).  Hence the commutant of either factor has the same conformal vector as the other factor, and is an extension of it.
+\item Neither factor has a non-trivial module of integral lowest weight, so neither has a proper extension.  Hence the two are each other's commutants.
+\item The currents of $A_{11,1}$ contain the lowest space of $L(1,1)\otimes L(1,0,1)$, the product of the two adjoint representations.  The subcategory generated by $L(1,1)$ consists of the five modules of $A_{2,4}$ listed above, whose highest weights are those in the root lattice.  In the same way $L(1,0,1)$ generates the five modules of $A_{3,3}$ with highest weights in the root lattice.  By (I6)(c), the two
+  subcategories are braid-reversed equivalent.
+\end{itemize}
+
+\paragraph{Step 2: $A_{1,12}$ and $A_{3,3}$.}  The action of $\mathfrak{so}_3\oplus\mathfrak{so}_6$ on $\C^3\otimes\C^6=\C^{18}$ gives $\mathfrak{so}_3\oplus\mathfrak{so}_6\subset\mathfrak{so}_{18}$.  Since $\mathfrak{so}_3\cong\mathfrak{sl}_2$ and $\mathfrak{so}_6\cong\mathfrak{sl}_4$, this gives $A_{1,12}\otimes A_{3,3}\subset D_{9,1}$, with central charges
+$\frac{18}7+\frac{45}7=9$.  The level of $\mathfrak{so}_6$ is $3$ because $\C^{18}$ consists of three copies of $\C^6$.  For $\mathfrak{sl}_2$, the coroot has the eigenvalues $2,0,-2$ on $\C^3$, so each occurs six times on $\C^{18}$.  Its norm in $\mathfrak{so}_{18}$ is half the sum of the squares, $\frac12\cdot6\cdot8=24$, and this is $2k$ with $k=12$.
+\begin{itemize}
+\item The commutant of $A_{1,12}$ is $A_{3,3}$, as in Step 1, because $A_{3,3}$ has no proper extension.
+\item The commutant of $A_{3,3}$ is an extension of $A_{1,12}$, and it is larger than $A_{1,12}$.  To see this, we use \emph{free fermions}.  These are anticommuting fields of weight $\frac12$.  Take $18$ of them, $b_a^i$ with $a=1,2,3$ and $i=1,\dots,6$, on which $\mathfrak{so}_{18}$ acts by linear combinations.  The products of an even number of them form the algebra $D_{9,1}$, and its currents are the products of two.  Let $b_+^i$ be the combination of $b_1^i,b_2^i,b_3^i$ that is a highest-weight vector for $\mathfrak{so}_3$.  The product of the six
+  $b_+^i$ is invariant under $\mathfrak{so}_6$, because it is antisymmetric in the six values of $i$.  Each factor has $\mathfrak{sl}_2$-weight $2$, so the product is a highest-weight vector of $\mathfrak{sl}_2$-weight $12$, and its weight is $6\cdot\frac12=3$, the lowest weight of $L(12)$.
+
+  It commutes with $A_{3,3}$, the commutant of $A_{1,12}$ by the first item: apply Lemma~\ref{lem:saturated}(b) of Section~\ref{sec:commutants} (its proof uses only (I3)) to $A_{1,12}\subset D_{9,1}$ and the coroot of $\mathfrak{sl}_2$, with norm $\kappa=2\cdot12=24$, charge $t=12$ and weight $w=3=\frac{12^2}{2\cdot24}$.  Hence the product lies in the commutant, and with it the module $L(12)$ of $A_{1,12}$ that it generates.  So the commutant contains $\Ex_{\Z_2}(A_{1,12})$.
+\item No non-trivial module of $\Ex_{\Z_2}(A_{1,12})$ has integral lowest weight.  So the commutant is exactly this algebra.
+\item The currents of $D_{9,1}$ contain the lowest space of $L(2)\otimes L(0,2,0)$.  The module of $L(2)$ generates the whole category of $\Ex_{\Z_2}(A_{1,12})$-modules, which has five simple objects, and $L(0,2,0)$ generates the five modules of $A_{3,3}$ with highest weights in the root lattice.  By (I6)(c) these two categories are braid-reversed equivalent.
+\end{itemize}
+
+\paragraph{Conclusion.}  Both steps involve the same five modules of $A_{3,3}$.  Composing the two braid-reversed equivalences proves the lemma.

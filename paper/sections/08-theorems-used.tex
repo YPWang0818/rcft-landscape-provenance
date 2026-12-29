@@ -1,0 +1,240 @@
+\section{A toolkit of theorems}\label{sec:identtheorems}
+
+The constructions of this part start from known algebras and apply known operations to them.  After each operation we have to answer the same questions.  Is the result again strongly rational and unitary?  What are its simple modules, and what are their lowest weights?  This section collects the theorems that give the answers.
+
+\paragraph{How to use this section.}  It is a reference: read Section~\ref{sec:toolkit-language}, which explains the vocabulary, and come back to an item, numbered (I1) to (I7), when it is cited.  The items are theorems of the literature, stated in the form in which we use them; for the strong rationality in (I6)(e) we give the derivation from another item.  Two related statements are not in the literature in the generality that we need: the unitarity of the modules of an extension $\Ex_G(A)$ of an arbitrary VOA $A$, and that of the modules of a fixed-point algebra.  Section~\ref{sec:identstatus} deals with both.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l p{7.7cm} p{5.3cm}@{}}\toprule
+item & what it provides & where it is mainly used \\\midrule
+(I1) & modules, characters and $S$-matrices of the building blocks & everywhere \\
+(I2) & tensor products and simple-current extensions & Section~\ref{sec:standard} \\
+(I3) & charges and automorphisms of affine algebras & Sections~\ref{sec:commutants}, \ref{sec:orbifolds} \\
+(I4) & gluing two algebras along matching parts of their categories & Section~\ref{sec:explicit} \\
+(I5) & fixed points and twisted modules & Sections~\ref{sec:lattices}, \ref{sec:orbifolds}, \ref{sec:special} \\
+(I6) & commutants & Sections~\ref{sec:commutants}, \ref{sec:special} \\
+(I7) & the modular category of a VOA & Section~\ref{sec:identroutes} \\\bottomrule
+\end{tabular}
+\caption{The toolkit.}\label{tab:toolkit}
+\end{table}
+
+\subsection{The vocabulary}\label{sec:toolkit-language}
+
+\paragraph{Completely unitary.}  For three modules $M,M',P$ of a VOA, an \emph{intertwining operator} of type $M\otimes M'\to P$ is a family of fields that turns each vector of $M$ into a map from $M'$ to $P$, compatibly with the action of the algebra.  These operators form a vector space whose dimension is the fusion coefficient $N_{MM'}^P$.  A strongly rational algebra is
+\emph{completely unitary} if all its simple modules are unitary and, in addition, the spaces of intertwining operators carry natural positive-definite inner products \cite{Gui:2022}.  The building blocks have this property (Section~\ref{sec:identstatus}).  It matters because theorems of the literature carry it over from an algebra to its extensions, and so give us the unitarity of their modules.
+
+\paragraph{Subcategories and centralisers.}  Let $\mathcal C$ be the category of modules of a VOA.  A \emph{subcategory} here means the collection of all direct sums of some of the simple objects, closed under fusion and duals.  It is \emph{modular} if the $S$-matrix restricted to it, with entries for its own simple objects only, is invertible.  The \emph{centraliser} of a subcategory $\mathcal S$ consists of
+the objects $M$ of $\mathcal C$ that do not notice the objects of $\mathcal S$: carrying $M$ once around any object of $\mathcal S$, by the double braiding, has no effect.  We write it $\mathcal S'$.  If $\mathcal S$ is modular, then $\mathcal C=\mathcal S\boxtimes\mathcal S'$ \cite{Mueger:2003}.  This means that every simple object of $\mathcal C$ is $X\boxtimes M$
+for exactly one simple $X$ in $\mathcal S$ and one simple $M$ in $\mathcal S'$.  For example, the category of $A\otimes B$ contains that of $A$, whose centraliser is the category of $B$.
+
+\paragraph{Equivalences.}  A \emph{braided equivalence} between two such categories matches their objects and respects fusion, the associativity of fusion and the braiding.  We require it to respect the twists as well.  A \emph{braided autoequivalence} is a braided equivalence of a category with itself; it can permute the simple objects.  A \emph{braid-reversed equivalence} respects fusion and
+associativity but turns the braiding into its inverse, and therefore each twist into its complex conjugate.  So if the simple module $M_i$ corresponds to $M'_i$, their lowest weights add up to an integer.  This is the situation in a dual pair (Section~\ref{sec:background-commutant}): the modules of $G_{2,1}$ have weights $0$ and $\frac25$, and those of $F_{4,1}$ have weights $0$ and $\frac35$.
+
+\paragraph{Two forms on currents.}  Let $\langle x,y\rangle$ be the form given by $x_{(1)}y=\langle x,y\rangle\mathbf1$, the one that Section~\ref{sec:background-affine} wrote $(x,y)$.  From now on $(x,y)$ is the normalised form when $x$ and $y$ belong to a simple Lie algebra $\mathfrak g$, the one for which long roots have norm $2$; so $\langle x,y\rangle=k(x,y)$ at level $k$.  For the currents of a lattice algebra $V_L$, which are elements of $L\otimes\C$, there is no level: $(x,y)$ is the form of the lattice, and $\langle x,y\rangle=(x,y)$.  The number $\kappa=\langle x,x\rangle$ is called the \emph{norm of the current} $x$.
+
+\subsection{(I1) Building blocks}\label{sec:toolkit-blocks}
+
+\paragraph{The statement.}  The following are VOAs: affine vertex operator algebras at positive integral level, lattice vertex operator algebras of positive-definite even lattices, the unitary Virasoro minimal models, the parafermion algebras $\mathrm{PF}_k$, and some extensions of minimal models and of $A_{1,k}$.  The extensions are of two kinds.  Those of \emph{$D$-type} add one simple current of order $2$ and integral weight to a minimal model or to $A_{1,k}$.  Those of \emph{$E$-type} that we need are $\mathcal M(12,11)_{E_6}$ and $\mathcal M(13,12)_{E_6}$; each adds to the minimal model one module that is not a simple current.  Their simple modules, lowest weights and characters are those stated in Section~\ref{sec:blocks}
+\cite{FrenkelZhu:1992,DongLiMason:1997,Dong:1993,Wang:1993,DongRen:2017,ArakawaLamYamada:2014,AiDongJiaoRen:2018,Yamauchi:2004,KirillovOstrik:2002,DongLin:2015,DongLin:2014}.  For a simply laced $\mathfrak g$, that is, of type $A$, $D$ or $E$, the affine algebra at level $1$ is the lattice algebra of the root lattice $Q$: $L_{\mathfrak g}(1)\cong V_Q$ \cite{FrenkelKac:1980}.
+
+\paragraph{The $S$-matrices.}  Let $\rho(S)$ be the matrix of Section~\ref{sec:background-characters}, by which the characters transform under $\tau\mapsto-1/\tau$.
+\begin{itemize}
+\item \emph{Lattice algebras.}  $\rho(S)_{\lambda\mu}=|L^*/L|^{-1/2}e^{-2\pi i(\lambda,\mu)}$ for $\lambda,\mu\in L^*/L$, by the inversion formula for theta functions \cite[Thm.~13.5]{Kac:1990}.
+\item \emph{Affine algebras.}  $\rho(S)$ is the \emph{Kac--Peterson matrix}, an explicit sum over the Weyl group \cite[Thm.~13.8]{Kac:1990}, \cite{KacPeterson:1984}.  For $A_{1,k}$ it is the matrix of sines in Section~\ref{sec:background-affine}.
+\item \emph{Minimal models.}  $\rho(S)$ is \emph{Cardy's matrix} \cite{Cardy:1986}, whose entries are, up to sign and a common factor, products of two such sines.
+\end{itemize}
+
+The matrices of $\mathrm{PF}_k$, $\Ex_{\Z_2}(A_{1,k})$, $\mathcal M(6,5)_D$ and $\mathcal M(7,6)_D$ are computed in Section~\ref{sec:fixedpointmatrix}.
+
+\paragraph{Why these formulas need an argument.}  A module and its dual have the same character.  So when some module is not self-dual, the characters alone do not determine a matrix.  One therefore uses \emph{refined} characters, which also record the charges of the states under a Cartan subalgebra (for a lattice algebra, under its Heisenberg algebra).  Refined characters of different modules are linearly
+independent.  They transform with $\rho(S)$ by \cite{KrauelMason:2015}, and with the explicit matrices above by the theorems just cited.  So the two matrices are equal.  For a minimal model the ordinary characters are already linearly independent.
+
+\subsection{(I2) Tensor products and simple-current extensions}\label{sec:toolkit-extensions}
+
+\paragraph{(I2)(a) Tensor products.}  If $V$ and $V'$ are VOAs, so is $V\otimes V'$.  Its simple modules are the $M\otimes M'$, and
+$\rho_{V\otimes V'}(S)=\rho_V(S)\otimes\rho_{V'}(S)$ \cite{FrenkelHuangLepowsky:1993,DongLiMason:1997,DongLin:2014}.
+
+\paragraph{(I2)(b) Simple-current extensions.}  This item makes the recipe of Section~\ref{sec:background-extension} precise.  Let $A$ be a VOA and $G$ a finite group of simple currents of $A$ of integral lowest weight.
+\begin{itemize}
+\item \emph{The algebra.}  $\Ex_G(A)=\bigoplus_{J\in G}J$ is a simple vertex operator algebra that extends $A$.  It is unique up to isomorphism, strongly rational and unitary \cite{DongLiMason:1996,Carnahan:2020,HuangKirillovLepowsky:2015,Gui:2024}.
+\item \emph{The modules.}  Let $Q_J(M)=h_J+h_M-h_{J\boxtimes M}$ modulo $1$ be the monodromy charge of a simple $A$-module $M$ with respect to $J$.  The simple modules of $\Ex_G(A)$ come from the $G$-orbits of those $M$ with $Q_J(M)=0$ for all $J\in G$.  The \emph{stabiliser} of $M$ is the group of the $J\in G$ with $J\boxtimes M\cong M$.
+  An orbit with trivial stabiliser gives one module, $\bigoplus_{J\in G}J\boxtimes M$.  An orbit with cyclic stabiliser of order $s$ gives $s$ modules, and each of them is, as an $A$-module, the sum over the orbit \cite{Yamauchi:2004}.
+\item \emph{The $S$-matrix.}  When every stabiliser is trivial, $\rho(S)$ of the extension is $|G|$ times the matrix of $A$, restricted to representatives of the orbits \cite{FuchsSchellekensSchweigert:1996,Huang:2008}.
+\item \emph{Unitarity of the modules.}  The simple modules of $\Ex_G(A)$ are unitary when $A$ is completely unitary \cite{Gui:2022,CarpiGaudioGiorgettiHillier:2023}.  For an arbitrary VOA $A$ we prove it in Lemma~\ref{lem:extunitary}.
+\end{itemize}
+
+\noindent \emph{In words:} when a module is fixed, we still know how many modules lie over it and their characters, but not at once their rows of the $S$-matrix.  This is why such extensions mostly take the second route of Section~\ref{sec:identroutes}.
+
+\subsection{(I3) Charges and automorphisms of affine algebras}\label{sec:toolkit-charges}
+
+\paragraph{What it is for.}  For $x$ in a Cartan subalgebra, the automorphism $e^{2\pi ix_{(0)}}$ multiplies a state of charge $t$ by $e^{2\pi it}$.  To compute orbifolds by such automorphisms we must know how many states there are of each weight and each charge.
+
+\paragraph{The statement.}  Let $x$ be an element of a Cartan subalgebra $\mathfrak h$ of $\mathfrak g$.  Its zero mode $x_{(0)}$ preserves weights.  On the simple module $L(\lambda)$ of $L_{\mathfrak g}(k)$ it acts diagonally: on a state of $\mathfrak h$-weight $\nu$ it is multiplication by the number $\nu(x)$, the \emph{charge} of the state.
+\begin{itemize}
+\item The multiplicities of the $\mathfrak h$-weights in each graded piece are given by the Weyl--Kac formula, and are computed by Freudenthal's recursion for the affine algebra \cite[Thm.~10.4, \S11.14]{Kac:1990}.
+\item Let $x$ lie in the real span of the coroots, so that all charges are real.  In a unitary module, a state of weight $h$ and charge $t$ satisfies $t^2\le2\kappa h$.  Here $\kappa=\langle x,x\rangle=k(x,x)$ is the norm of the current $x$ \cite[\S12.8]{Kac:1990}, \cite{GoddardKentOlive:1986}.  So a state of small weight has small charge.  This is the bound of Section~\ref{sec:cand-currents}.
+\item In a tensor product the zero modes add.
+\item Every automorphism $g$ of $\mathfrak g$ extends to $L_{\mathfrak g}(k)$ \cite{FrenkelZhu:1992}.  It turns a module $M$ into another one, on the same space, in which $a$ acts as $g(a)$ acts on $M$.  An \emph{inner} automorphism, one of the form $e^{a_{(0)}}$ with $a\in\mathfrak g$ or a product of such, maps every module to an isomorphic one.  For a general VOA $U$ we use the word in the same sense, with currents $a\in U_1$.
+\end{itemize}
+
+\subsection{(I4) Gluing}\label{sec:toolkit-gluing}
+
+\paragraph{The idea.}  Gluing reverses the decomposition of a dual pair.  From two algebras $A$ and $B$ whose categories contain parts that are braid-reversed to each other, it builds a large algebra.
+
+\paragraph{(I4)(a) The construction.}  Let $A$ and $B$ be VOAs, let $\mathcal C_A$ and $\mathcal C_B$ be modular subcategories of their categories of modules,
+and let $F\colon\mathcal C_A\to\mathcal C_B$ be a braid-reversed equivalence.  For a simple object $X$ of $\mathcal C_A$ let $\widetilde X$ be the image under $F$ of the dual of $X$.
+\begin{itemize}
+\item \emph{The algebra.}  $\bigoplus_XX\otimes\widetilde X$, over the simple objects $X$ of $\mathcal C_A$, is a simple, strongly rational vertex operator algebra of CFT type that extends $A\otimes B$
+  \cite{CreutzigKanadeMcRae:gluing}.  It is unitary with unitary modules when $A$ and $B$ are completely unitary \cite{Gui:2022,CarpiGaudioGiorgettiHillier:2023}.
+\item \emph{The modules.}  The category of $A$-modules is $\mathcal C_A\boxtimes\mathcal C_A'$, with $\mathcal C_A'$ the centraliser \cite{Mueger:2003}, and likewise for $B$.  The simple modules of the extension are
+  $\bigoplus_X(X\boxtimes M)\otimes(\widetilde X\boxtimes M')$, one for each pair of a simple $M\in\mathcal C_A'$ and a simple $M'\in\mathcal C_B'$.  The lowest weight of this module lies in $h_M+h_{M'}+\Z$.  As a braided category, the category of modules of the extension is $\mathcal C_A'\boxtimes\mathcal C_B'$ \cite{CreutzigKanadeMcRae:gluing}.
+\end{itemize}
+The dual in the definition of $\widetilde X$ is part of the theorem; it makes no difference when all objects of $\mathcal C_A$ are self-dual.
+
+\noindent \emph{In words:} the glued parts disappear from the category, and what is left is the product of the two centralisers.  When $\mathcal C_A$ and $\mathcal C_B$ are the full categories nothing is left, and the result is holomorphic.  The gluing of $G_{2,1}$ and $F_{4,1}$ to $V_{E_8}$ is an example.
+
+\paragraph{(I4)(b) Small categories.}  To glue, we must know that a braid-reversed equivalence exists.  It is not enough in general to compare numbers, but for two kinds of category it is.  A category of \emph{Fibonacci type} has two simple objects $\mathbf1,M$ with $M\boxtimes M=\mathbf1\oplus M$.  A category of \emph{Ising type} has three simple objects
+$\mathbf1,\psi,\sigma$ with the fusion rules of the Ising model: $\psi\boxtimes\psi=\mathbf1$, $\psi\boxtimes\sigma=\sigma$ and $\sigma\boxtimes\sigma=\mathbf1\oplus\psi$.  A braided fusion category of either type with positive dimensions (the notion is that of a modular tensor category without the condition that the $S$-matrix is invertible; the dimensions are positive for modules of a VOA by (I7)) is determined by
+its fusion rules and twists \cite{Ostrik:2003}, \cite[App.~B]{DrinfeldGelakiNikshychOstrik:2010}.  (Without positivity this fails for the Ising type: the categories with $d_\sigma=-\sqrt2$ have the same eight values of $\theta_\sigma$.)  Such a category is automatically modular, as (a) requires.  Reversing the braiding of a category keeps the fusion rules and conjugates the twists.  So two such subcategories with complex conjugate twists are braid-reversed equivalent.
+
+\subsection{(I5) Fixed points and twisted modules}\label{sec:toolkit-orbifolds}
+
+\paragraph{The idea.}  Let $G$ be a finite group of automorphisms of a VOA $U$.  By Section~\ref{sec:background-orbifold} the modules of the fixed-point algebra $U^G$ come from modules of $U$ and from twisted modules.  Item (a) says exactly how.  Items (b), (c) and (d) describe the twisted modules in the three cases that we need: automorphisms of a lattice algebra that come from the
+lattice, inner automorphisms, and the exchange of two tensor factors.  Our convention is that in a $g$-twisted module, carrying $z$ once around $0$ turns the field of $a$ into that of $ga$.
+
+\paragraph{(I5)(a) The modules of $U^G$.}  Let $U$ be a VOA and $G$ a finite solvable group of automorphisms that preserve its unitary structure (Section~\ref{sec:background-voa}).
+\begin{itemize}
+\item \emph{The algebra.}  $U^G$ is simple, strongly rational and unitary.  It is unitary by \cite{DongLin:2014}, hence isomorphic to its contragredient module (the invariant form gives the isomorphism), as the next theorems require.  For a cyclic group it is $C_2$-cofinite by \cite[Thm.~1]{Miyamoto:2015} and rational by \cite[Thm.~5.18, Rem.~5.20]{McRae:2021rat}.  A solvable $G$ has a series $1=G_0\lhd G_1\lhd\dots\lhd G_n=G$ with cyclic quotients, and $U^{G_{i+1}}=(U^{G_i})^{G_{i+1}/G_i}$; applying the cyclic case step by step gives the claim \cite{CarnahanMiyamoto:2016}.  This is where solvability is used.
+\item \emph{The number of twisted modules.}  As explained in (I3), an automorphism $g$ turns a $U$-module $M$ into another one on the same space.  We call $M$ \emph{$g$-stable} if the new module is isomorphic to $M$.  For $g\in G$, the number of irreducible $g$-twisted $U$-modules is the number of $g$-stable simple $U$-modules
+  \cite{DongLiMason:2000,DongRenXu:2017}.
+\item \emph{The modules of the fixed-point algebra.}  For $g=1$ a twisted module is an ordinary module.  Letting $a$ act as $b^{-1}(a)$ did before, an element $b\in G$ turns a $g$-twisted module into a $bgb^{-1}$-twisted one, on the same space.  So $G$ permutes the pairs ($g$, irreducible $g$-twisted module).  The \emph{stabiliser} of a pair is the subgroup of $G$ that preserves it up to isomorphism.  It acts on the twisted module, possibly only up to scalar factors; such an action is called a \emph{projective representation}.  Decompose the twisted module under this action.
+  For each irreducible (projective) representation that occurs, the states that transform in it form a tensor product of this representation and a \emph{multiplicity space}.  The multiplicity spaces are simple $U^G$-modules.  All simple $U^G$-modules arise in this way, one family for each $G$-orbit of pairs, and different orbits or different representations give non-isomorphic modules \cite{DongRenXu:2017,DongNgRen:2025}.
+\end{itemize}
+Their unitarity is discussed in Section~\ref{sec:identstatus}.
+
+\paragraph{Example.}  Let $U=V_{E_8}$, and let $G=\{1,\theta\}$ with $\theta$ the automorphism that lifts $\alpha\mapsto-\alpha$.  $U$ is holomorphic, so its only simple module is stable, and there is exactly one twisted module.  Each of the two splits into two eigenspaces of $\theta$.  So $V_{E_8}^+$ has four simple modules.  In fact it is $D_{8,1}$.
+
+\paragraph{(I5)(b) Lattice automorphisms.}  An isometry $g_0$ of an even lattice $L$ should give an automorphism of $V_L$ that sends $e^a$ to $e^{g_0a}$.  This is not quite true, because there are signs in the products of the vectors $e^a$.  The first non-zero product of $e^a$ and $e^b$ is $(e^a)_{(-(a,b)-1)}e^b=(-1)^{\varepsilon(a,b)}e^{a+b}$.  The signs come from a \emph{cocycle}, for which we take
+\[
+  \varepsilon(a,b)=\sum_{i<j}(\alpha_i,\alpha_j)\,a_ib_j ,
+\]
+where $\alpha_1,\alpha_2,\dots$ is a basis of $L$ and $a=\sum_ia_i\alpha_i$, $b=\sum_ib_i\alpha_i$.  The remedy is to allow phases.
+
+\emph{Lifts.}  We use automorphisms of $V_L$ that lift $g_0$ and whose phases are roots of unity.  Such a lift is determined by $g_0$ and a function $\varphi\colon L\to\Q/\Z$.  It acts by $g_0$ on the Heisenberg currents and by $e^a\mapsto e^{2\pi i\varphi(a)}e^{g_0a}$.  To respect the products above, $\varphi$ must satisfy
+\[
+  \varphi(a+b)-\varphi(a)-\varphi(b)\equiv\tfrac12\bigl(\varepsilon(g_0a,g_0b)-\varepsilon(a,b)\bigr)\pmod1 .
+\]
+If two lifts, of $g_1$ with phase $\varphi_1$ and of $g_2$ with phase $\varphi_2$, are applied one after the other, the result has the phase $\varphi_1(a)+\varphi_2(g_1a)$ \cite[Ch.~5]{FrenkelLepowskyMeurman:1988}.  A lift is \emph{standard} if $\varphi\equiv0$ on the lattice $N=L^{g_0}$ of the vectors fixed by $g_0$.
+
+\emph{Twisted modules.}  Let $g_0$ have order $n$.  Let $\pi_N$ be the orthogonal projection onto $N\otimes\Q$, and let $m_k$ be the multiplicity of the eigenvalue $e^{2\pi ik/n}$ of $g_0$.  Take a standard lift of $g_0$, and compose it with $e^{2\pi i\beta_{(0)}}$, where $\beta\in L\otimes\Q$ is fixed by $g_0$ and $\beta_{(0)}$ is the zero mode of the corresponding Heisenberg current.  Every irreducible twisted module for this composite has two ingredients:
+\begin{itemize}
+\item a \emph{twisted Heisenberg module}, on which a current in an eigenspace of $g_0$ with eigenvalue different from $1$ has \emph{fractional modes} (its field must pick up a phase $e^{2\pi ik/n}$ when $z$ goes once around $0$, so it is a sum over powers of $z$ with exponents in $\frac kn+\Z$, and its modes change the weight by multiples of $\frac1n$), and
+\item a space of lowest states for it, each of which has a \emph{momentum} $\nu$.  The momentum records the eigenvalues of the zero modes of the currents fixed by $g_0$.  The momenta of one module form one class in $(N^*+\beta)/\pi_N(L)$.  Several independent states can have the same momentum; their number does not affect the weights.
+\end{itemize}
+The weights of the module lie in
+\[
+  \sum_{k=1}^{n-1}\frac{k(n-k)}{4n^2}\,m_k+\frac12|\nu|^2+\frac1n\Z_{\ge0}
+\]
+\cite{Lepowsky:1985,BakalovKac:2004}, \cite[Chs.~9--10]{FrenkelLepowskyMeurman:1988}, \cite{Dong:1994}.  The first term is the energy that the fractional modes add to the lowest state, the second is the energy of the momentum, and the third comes from the modes.
+
+\emph{Two cases.}  For an involution with $m_-$ eigenvalues $-1$ the first term is $\frac{m_-}{16}$, and $\pi_N=\frac12(1+g_0)$.  For an isometry of order $3$ with $p$ eigenvalues $e^{2\pi i/3}$ (and so $p$ eigenvalues $e^{-2\pi i/3}$) it is $\frac p9$.  In the example $V_{E_8}^+$ above, $m_-=8$ and $N=0$.  So the weights of the twisted module lie in $\frac12+\frac12\Z_{\ge0}$, and its two eigenspaces have
+lowest weights $\frac12$ and $1$.  The only momentum is $0$, but it occurs with multiplicity $16$: the lowest space of weight $\frac12$ is the $16$-dimensional vector representation of $\mathfrak{so}_{16}$.
+
+\paragraph{(I5)(c) Inner automorphisms and Li's operator.}  Let $U$ be a VOA, and let $x$ be an element of a Cartan subalgebra of an affine subalgebra $\bigotimes_bL_{\mathfrak g_b}(k_b)$ of $U$.  Suppose that $g=e^{2\pi ix_{(0)}}$ has finite order.  (Then $x_{(0)}$, which acts diagonalisably on $U$, has rational eigenvalues.)  Its twisted modules are easy to find: Li showed that they are the ordinary modules,
+with a changed action of $U$.
+
+\emph{The construction.}  Put
+\[
+  \Delta(x,z)=z^{x_{(0)}}\exp\Bigl(\sum_{m\ge1}\frac{x_{(m)}}{-m}(-z)^{-m}\Bigr).
+\]
+For every $U$-module $M$, the same space with the vertex operators $Y(\Delta(x,z)\,\cdot\,,z)$ is a $g$-twisted $U$-module, written $\Delta(x)M$, and every irreducible $g$-twisted module is $\Delta(x)M$ for exactly one simple $M$ \cite{Li:1997}.  The factor $z^{x_{(0)}}$ contributes $z^t$ on a state of charge $t$, and $z^t$ picks up the phase $e^{2\pi it}$ when $z$ goes once around $0$.  The other factor makes the new operators satisfy the axioms.
+
+\emph{The new grading.}  The weights change by
+\begin{equation}\label{eq:deltaweight}
+  L_0^{\Delta(x)M}=L_0+x_{(0)}+\tfrac\kappa2,\qquad \kappa=\langle x,x\rangle=\sum_bk_b(x_b,x_b)\ \text{(the norm of the current $x$)},
+\end{equation}
+where $x_b$ is the component of $x$ in $\mathfrak g_b$ and the forms are those of (I3).  So a state of weight $w$ and charge $t$ acquires the weight $w+t+\frac\kappa2$.  The charges change too: if $y$ lies in the same Cartan subalgebra, then $y_{(0)}$ acts on $\Delta(x)M$ as $y_{(0)}+\langle x,y\rangle$.  In this form the construction also applies to the currents of a lattice algebra, which are abelian and have no level.
+
+\emph{Two examples.}
+\begin{itemize}
+\item \emph{A lattice algebra.}  For $V_L$ and $x\in L\otimes\Q$ the norm is $\kappa=(x,x)$, with the form of the lattice, and $\Delta(x)V_L\cong V_{x+L}$.  Here $V_{x+L}$ is built like $V_L$, with the vectors $e^{x+a}$, $a\in L$, in place of the $e^a$.  For $x\in L^*$ it is the ordinary module of Section~\ref{sec:background-lattice}, and $g=1$; for other $x$ it is a $g$-twisted module.  All momenta are shifted by $x$.  Indeed $e^a$ has weight $\frac12(a,a)$ and charge $(x,a)$, and \eqref{eq:deltaweight} gives it the weight $\frac12(a,a)+(x,a)+\frac12(x,x)=\frac12(a+x,a+x)$.
+\item \emph{An affine algebra.}  In $A_{1,k}$ let $x$ be half the coroot of $\mathfrak{sl}_2$.  The charges in $A_{1,k}$ are integers, so $g=1$ and $\Delta(x)A_{1,k}$ is an ordinary module.  The norm of $x$ is $\kappa=\frac k2$, so the vacuum acquires the weight $\frac k4$.  This is the lowest weight of the simple current $L(k)$, and in fact $\Delta(x)A_{1,k}\cong L(k)$.
+\end{itemize}
+
+\paragraph{(I5)(d) The exchange of two factors.}  Let $V$ be a VOA of central charge $c\ne0$, and let $\sigma$ be the automorphism of $V\otimes V$ that exchanges the factors.  Each simple $V$-module $M$ gives a $\sigma$-twisted module $T(M)$.  It is the space $M$ with the grading $L_0^{T(M)}=\frac12L_0+\frac c{16}$, where $\frac c{16}$ is the lowest weight of $T(V)$.  These are all the irreducible $\sigma$-twisted modules \cite{BarronDongMason:2002}.
+
+\noindent \emph{In words:} going once around $0$ exchanges the two copies of a field, and only going around twice brings a field back to itself.  So the two copies behave like one field on a circle of twice the length, which halves the energies.  The item is used for \voa{237}, which we construct as the fixed-point algebra $(G_{2,1}\otimes G_{2,1})^{\Z_2}$.
+
+\subsection{(I6) Commutants}\label{sec:toolkit-commutants}
+
+\paragraph{(I6)(a) What is always true.}  Let $U$ be a VOA and $A\subset U$ a subalgebra whose conformal vector $\omega_A$ lies in $U_2$ and satisfies $L_1\omega_A=0$, where $L_1$ is the mode of the conformal vector $\omega_U$ of $U$.
+\begin{itemize}
+\item \emph{The algebra.}  $\Com(A,U)$ is a vertex operator algebra with conformal vector $\omega_U-\omega_A$ and central charge $c(U)-c(A)$ \cite{FrenkelZhu:1992,GoddardKentOlive:1986}.  If $A$ is a unitary subalgebra (Section~\ref{sec:background-voa}), then $\Com(A,U)$ is unitary, simple and of CFT type \cite{CarpiKawahigashiLongoWeiner:2018,DongLin:2014}.
+\item \emph{Virasoro vectors.}  A \emph{Virasoro vector} of a unitary vertex operator algebra is the conformal vector of a unitary subalgebra.  If its central charge $c$ is less than $1$, it generates the simple Virasoro algebra $L(c,0)$.  By \eqref{eq:background-fqs} this is a minimal model, or $\C$ if $c=0$.
+\item \emph{Currents.}  In a unitary vertex operator algebra, a simple Lie algebra $\mathfrak g$ of currents that is stable under the antilinear involution $\phi$ of the unitary structure generates a unitary, hence simple, affine algebra $L_{\mathfrak g}(k)$, with $k$ its level \cite[Prop.~5.1]{DongLin:2014}, \cite{CarpiKawahigashiLongoWeiner:2018}.
+\end{itemize}
+What is missing from this list is strong rationality.  It is not known in general, and the next item is our main way to prove it.
+
+\paragraph{(I6)(b) Strong rationality from a subalgebra.}  Let $B$ be a unitary, simple vertex operator algebra of CFT type.  Suppose that $B$ contains a strongly rational subalgebra $A$ with the same conformal vector, and that all simple $A$-modules other than $A$ have positive lowest weight.  Then $B$ is strongly rational
+\cite[Thms.~3.2, 3.5]{HuangKirillovLepowsky:2015}, \cite{AbeBuhlDong:2004}.
+
+\noindent \emph{In words:} an extension of a good algebra is good.  To show that a commutant $B$ is strongly rational, it suffices to find inside it a product of known algebras whose central charges add up to that of $B$.
+
+\paragraph{(I6)(c) Dual pairs.}  This generalises the dual pairs in a holomorphic algebra of Section~\ref{sec:background-commutant}.  Let $U$ be a VOA, and let $A,B\subset U$ be strongly rational subalgebras with $B=\Com(A,U)$ and $A=\Com(B,U)$.
+\begin{itemize}
+\item $U=\bigoplus_iM_i\otimes M_i'$, where the $M_i$ are distinct simple $A$-modules and the $M_i'$ distinct simple $B$-modules.  A braid-reversed equivalence between the subcategories that they generate sends $M_i$ to the dual of $M_i'$, as in (I4)(a)
+  \cite{CreutzigKanadeMcRae:gluing,Lin:2017}, \cite[Thm.~1.1]{McRae:2024}.  A module and its dual have the same weights and the same character, so the dual plays no role when characters are matched.
+\item Every simple $A$-module occurs in some simple $U$-module \cite[Thm.~2]{KrauelMiyamoto:2015}.
+\item If $U$ is holomorphic, the full categories of $A$- and $B$-modules are braid-reversed equivalent.
+\item \emph{Mirror extensions.}  Let $\bigoplus_{i\in I}M_i$ be an extension of $A$ with the same conformal vector, made of some of the $M_i$ above.  Then $\bigoplus_{i\in I}M_i'$ is an extension of $B$ (the set of modules $M_i'$, $i\in I$, contains the dual of each of its members) \cite{Xu:2007,DongJiaoXu:2014,Lin:2017}.
+\end{itemize}
+
+\noindent \emph{In words:} $A$ and $B$ are mirror images of each other inside $U$.  An extension is described by a condensable algebra in the category (Section~\ref{sec:background-extension}), and a braid-reversed equivalence carries condensable algebras to condensable algebras.  So an extension on one side produces one on the other side, even if we have no direct construction of it.  This is how \voa{398} is found
+(Section~\ref{sec:mirror}).
+
+\paragraph{(I6)(d) Diagonal cosets.}  For some commutants strong rationality is a theorem.  Let $\mathfrak g$ act diagonally on $L_{\mathfrak g}(k)\otimes L_{\mathfrak g}(l)$, by $a\mapsto a\otimes\mathbf1+\mathbf1\otimes a$.  This action generates $L_{\mathfrak g}(k+l)$, and we write, for this algebra (not a category),
+\[
+  \mathcal C^{\mathfrak g}_{k,l}=\Com\bigl(L_{\mathfrak g}(k+l),\,L_{\mathfrak g}(k)\otimes L_{\mathfrak g}(l)\bigr),\qquad \mathcal C_{k,l}=\mathcal C^{\mathfrak{sl}_2}_{k,l} .
+\]
+By symmetry $\mathcal C^{\mathfrak g}_{k,l}=\mathcal C^{\mathfrak g}_{l,k}$.  The following are strongly rational for all positive integers $k$:
+\begin{itemize}
+\item $\mathcal C_{k,1}$, the minimal model $\mathcal M(k+3,k+2)$ \cite{GoddardKentOlive:1986}, \cite[Main Thm.~1]{ArakawaCreutzigLinshaw:2019};
+\item $\mathcal C_{k,2}$ \cite[Thm.~6.3]{CreutzigFeiginLinshaw:2022};
+\item $\mathcal C_{k,4}$ \cite[Thm.~5.7]{Lin:2021};
+\item $\mathcal C_{2k,2k}$ \cite[Rem.~6.11]{CreutzigFeiginLinshaw:2022};
+\item $\mathcal C^{\mathfrak g}_{k,1}$ for simply laced $\mathfrak g$ \cite[Main Thm.~1, Cor.~1.1]{ArakawaCreutzigLinshaw:2019}, \cite{Arakawa:2015}.  It is a minimal model of the \emph{principal $W$-algebra} of $\mathfrak g$, which for $\mathfrak{sl}_2$ is the Virasoro algebra.
+\end{itemize}
+These cosets serve as the subalgebra $A$ of (I6)(b), or as a tensor factor of it, in Section~\ref{sec:commutants}.
+
+In the first case the decomposition is explicit:
+\begin{equation}\label{eq:diagonalcoset}
+  A_{1,k}\otimes A_{1,1}=\bigoplus_{0\le j\le k+1,\ j\text{ even}}L(j)\otimes L(c,h_{1,j+1}),\qquad c=1-\frac6{(k+2)(k+3)},
+\end{equation}
+with $L(j)$ the modules of $A_{1,k+1}$ and $h_{r,s}$ the weights of Section~\ref{sec:background-minimal}.  The algebras $A_{1,k+1}$ and $\mathcal M(k+3,k+2)$ are each other's commutants, and the subcategories of the modules in this decomposition are braid-reversed equivalent \cite{CreutzigKanadeMcRae:gluing}.
+
+\paragraph{(I6)(e) Heisenberg cosets.}  Suppose that some currents of a VOA $V$ generate a Heisenberg algebra, and that this Heisenberg algebra extends inside $V$ to the lattice algebra $V_K$ of a positive-definite even lattice $K$.  Then we can split off $V_K$ and keep a strongly rational rest.
+\begin{itemize}
+\item $V=\bigoplus_\mu V_{\mu+K}\otimes C_\mu$, where $\mu$ runs over finitely many classes in $K^*/K$, the classes of momenta (eigenvalues of the zero modes) that occur in $V$.  They form a group, because momenta add in products and $V$ is simple.
+\item $C=C_0=\Com(V_K,V)$ is the commutant of the Heisenberg algebra of $K$.
+\item $C$ is strongly rational.  To see this, let the dual group of the group of classes act on $V$, where a homomorphism from the group of classes to $\C^\times$ multiplies the summand of $\mu$ by its value at $\mu$.  The fixed points are $V_K\otimes C$, which is strongly rational by (I5)(a).  Hence so is its tensor factor $C$.
+\item Each simple $V$-module is a sum of products of a $V_K$-module and a $C$-module, and the $C$-modules that occur are all the simple modules of $C$ \cite{DongRenXu:2017,CreutzigKanadeLinshawRidout:2019}.
+\end{itemize}
+The parafermion algebra $\mathrm{PF}_k$ is the case $V=A_{1,k}$.
+
+\subsection{(I7) The modular category of a VOA}\label{sec:toolkit-category}
+
+This item is the bridge between the characters and the category.  Most of it was used informally in Section~\ref{sec:background-datum}.
+
+\paragraph{The statement.}  The simple modules of a VOA $V$ form a modular tensor category \cite{Huang:2008}.  Its quantum dimensions $d_i$ are real and $\ge1$, because the simple modules other than $V$ have positive lowest weights (Lemma~\ref{lem:ex-posdim}).  This positivity is all that we use.  (The category is known to be unitary when $V$ is completely unitary \cite{Gui:2019,Gui:2026}, but not for every VOA in our sense.)  Let $D=(\sum_id_i^2)^{1/2}$.
+\begin{itemize}
+\item \emph{The matrix of the characters is the matrix of the category.}  $\rho_V(S)$ is the $S$-matrix of the category divided by $D$ \cite[Thms.~3.9, 3.10]{DongLinNg:2015}.  A priori the divisor could be $-D$.  The sign is $+$ because all simple modules other than $V$ have positive lowest weight: then $\rho_V(S)_{0j}>0$ (Lemma~\ref{lem:ex-posdim}), and the $S$-matrix of the category has the entries $d_j>0$ in the row of $V$.
+\item \emph{The twists} are the numbers $e^{2\pi ih_i}$.
+\item \emph{What determines the matrix.}  The fusion rules, the twists and the quantum dimensions determine $\rho_V(S)$, through the balancing equation~\eqref{eq:background-balancing}.  In particular $\rho_V(S)_{0j}=d_j/D>0$.
+\item \emph{Simple currents.}  If $J$ is a simple current, then
+  \[
+    \rho_V(S)_{J\boxtimes i,\,j}=e^{2\pi iQ_J(j)}\,\rho_V(S)_{ij},
+  \]
+  where $Q_J(j)$ is the monodromy charge of $j$ with respect to $J$, as in (I2)(b).
+\end{itemize}
+
+\noindent The first route of Section~\ref{sec:identroutes} uses the third point: fusion rules and weights, which we can compute for $V$, fix the transformation law of its characters.

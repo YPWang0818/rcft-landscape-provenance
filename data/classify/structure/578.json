@@ -1,0 +1,188 @@
+{
+ "index": 578,
+ "argument": "a24_frame",
+ "description": "No. 578: the pair (a, b) of Virasoro vectors (central charges 7/10, 25/26) in U_2, U = Com_{V_E8}(A2,4).  The sl3 of index 4 is the diagonal of the four orthogonal regular A2 of `frame` (simple roots in the basis of the E8 Cartan matrix, Bourbaki order).  Coordinates refer to the reduced echelon kernel basis of voaclass.classify.weight2.neutral_commutant; z_i, p1, m1, p2, m2 (stage 1) and t_i, gp, gm (stage 2) are the coordinates on the bases built in voaclass.classify.structure.a24_frame; w^2 = -3.",
+ "lattice": "E8 (Cartan matrix, Bourbaki order)",
+ "frame": [
+  [
+   [
+    0,
+    -1,
+    -1,
+    -2,
+    -1,
+    -1,
+    -1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   [
+    -1,
+    -1,
+    -2,
+    -3,
+    -2,
+    -1,
+    0,
+    0
+   ]
+  ],
+  [
+   [
+    2,
+    3,
+    4,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   [
+    -2,
+    -2,
+    -3,
+    -4,
+    -3,
+    -2,
+    -2,
+    -1
+   ]
+  ]
+ ],
+ "expected": {
+  "stage1_solutions": {
+   "p1=1": 1,
+   "p1=0,m1=1": 0,
+   "p1=m1=0,p2=1": 0,
+   "p1=m1=p2=0,m2=1": 0,
+   "T2-invariant": 0
+  },
+  "stage2_solutions": {
+   "gp=1": 1,
+   "gp=0,gm=1": 0,
+   "neutral": 0
+  },
+  "stage1_groebner": {
+   "p1=1": [
+    "z0 - 1/13",
+    "z1 - 5/312",
+    "z2 + 5/312",
+    "z3 - 1/312",
+    "m1 - 1/219024",
+    "p2 + 585/2",
+    "m2 + 5/820025856",
+    "w**2 + 3"
+   ],
+   "p1=0,m1=1": [
+    "1"
+   ],
+   "p1=m1=0,p2=1": [
+    "1"
+   ],
+   "p1=m1=p2=0,m2=1": [
+    "1"
+   ],
+   "T2-invariant": [
+    "1"
+   ]
+  },
+  "stage2_groebner": {
+   "gp=1": [
+    "t0",
+    "t1 - 13/360",
+    "t2 - 5/72",
+    "gm - 4/2025"
+   ],
+   "gp=0,gm=1": [
+    "1"
+   ],
+   "neutral": [
+    "1"
+   ]
+  },
+  "b": [
+   "-1/624",
+   "-1/624",
+   "17/312",
+   "-17/312",
+   "2/13",
+   "1/26",
+   "1/26",
+   "-1/26",
+   "1/104",
+   "-1/104",
+   "-1/26",
+   "-1/26",
+   "1/26",
+   "-1/312",
+   "1/312",
+   "-1/312",
+   "1/312",
+   "-1/104"
+  ],
+  "a": [
+   "-15641/32400",
+   "-15641/32400",
+   "7261/16200",
+   "-7261/16200",
+   "0",
+   "0",
+   "0",
+   "0",
+   "-7261/16200",
+   "7261/16200",
+   "0",
+   "0",
+   "0",
+   "-16769/16200",
+   "16769/16200",
+   "7483/16200",
+   "-7483/16200",
+   "17357/16200"
+  ]
+ }
+}

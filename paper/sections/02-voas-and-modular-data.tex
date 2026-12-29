@@ -1,0 +1,132 @@
+\section{Characters and modular data}\label{sec:background}
+
+This section explains the characters of a vertex operator algebra and its modular datum.  It ends with
+the smallest interesting example.
+
+\subsection{The algebras we study}\label{sec:background-voa}
+
+\paragraph{States, fields and weights.}  A vertex operator algebra is a graded vector space $V=\bigoplus_nV_n$ in which every vector $a$ gives a
+field $Y(a,z)=\sum_{n\in\Z}a_{(n)}z^{-n-1}$.  The operators $a_{(n)}$ are called the \emph{modes} of $a$.  Two vectors are distinguished:
+the vacuum $\mathbf1\in V_0$ and the conformal vector $\omega\in V_2$.  The modes $L_n=\omega_{(n+1)}$ of the conformal vector satisfy the
+relations of the Virasoro algebra,
+\[
+  [L_m,L_n]=(m-n)L_{m+n}+\frac{c}{12}(m^3-m)\,\delta_{m+n,0},
+\]
+and the number $c$ is the \emph{central charge} of $V$.  The eigenvalue of $L_0$ on a vector is its \emph{conformal weight}, or
+weight.  (As in physics, we also call the elements of an algebra or a module \emph{states}.)  So $V_n$ consists of the vectors of weight $n$.  A module $M$ is graded in the same way, by
+$L_0$, but its weights lie in $h+\Z_{\ge0}$ for some number $h$ when $M$ is simple.  We call $h$ the \emph{lowest weight} of $M$ and the space of vectors of weight $h$ its
+\emph{lowest space}.
+
+\paragraph{The conditions.}  A \emph{VOA} in this paper is a vertex operator algebra $V$ with the following six properties.
+\begin{enumerate}
+\item[(i)] \emph{Simple}: $V$ has no ideals except $0$ and $V$.
+\item[(ii)] \emph{Of CFT type}: $V_n=0$ for $n<0$, and $V_0=\C\mathbf1$.
+\item[(iii)] \emph{Rational}: every module (graded by non-negative integers, up to a shift) is a direct sum of simple modules.  It then has only finitely many simple modules.
+\item[(iv)] \emph{$C_2$-cofinite}: the span of all vectors $a_{(-2)}b$ with $a,b\in V$ has finite codimension in $V$.  Together with rationality, this technical condition guarantees that characters converge and transform
+  into each other under the modular group $SL_2(\Z)$.
+\item[(v)] \emph{Self-contragredient}: $V$ is isomorphic, as a module, to its graded dual space.  Equivalently, $V$ carries a non-degenerate symmetric bilinear form that is compatible with its fields.
+\item[(vi)] \emph{Unitary, with unitary modules}: $V$ and each of its simple modules carry a positive-definite Hermitian inner product that is compatible with the
+  fields, in the sense of Dong and Lin \cite{DongLin:2014}.  In particular $L_n$ and $L_{-n}$ are adjoint to each other.
+\end{enumerate}
+An algebra with the properties (ii) to (v) is called \emph{strongly rational}.  Property (vi) matters for us through positivity: every weight is $\ge0$, the categorical dimensions of the modules are positive (Section~\ref{sec:background-datum}), and the central charges of subalgebras are restricted (Section~\ref{sec:background-minimal}).  That all modules of a unitary algebra are unitary is known for the standard examples
+\cite{Gui:2019,Gui:2022,Gui:2026,CarpiGaudioGiorgettiHillier:2023} but not in general, so we include it in the definition.
+
+\paragraph{Unitary subalgebras.}  Later we often pass from an algebra to a subalgebra, whose conformal vector can be a different one, and need an inner product on it.  The inner product of a unitary vertex operator algebra $V$ comes with an \emph{antilinear involution} $\phi$: an antilinear map $V\to V$ with $\phi^2=1$ that respects all products $a_{(n)}b$ and fixes the vacuum and the conformal vector.  The inner product together with $\phi$ is called a \emph{unitary structure} on $V$.  A \emph{unitary subalgebra} of $V$ is a vertex subalgebra $A$ that $\phi$ maps to itself, and whose conformal vector $\omega_A\in V_2$ is fixed by $\phi$ and satisfies $L_1\omega_A=0$.  These conditions ensure that the restricted inner product and involution are a unitary structure on $A$.  They say nothing about the modules of $A$.
+
+\subsection{Characters and their transformation law}\label{sec:background-characters}
+
+\paragraph{Characters.}  Let $M_0=V,M_1,\dots,M_{r-1}$ be the simple modules of a VOA $V$, and let $h_i$ be the lowest weight of $M_i$.  So $h_0=0$.  The \emph{character} of $M_i$ counts its states by weight:
+\begin{equation}\label{eq:characters}
+  \chi_i(\tau)=\operatorname{Tr}_{M_i}q^{L_0-c/24}=q^{h_i-c/24}\sum_{n\ge0}a_{i,n}\,q^n ,\qquad q=e^{2\pi i\tau}.
+\end{equation}
+The coefficient $a_{i,n}$ is the dimension of the space of vectors of weight $h_i+n$ in $M_i$.  So it is a non-negative integer, and $a_{0,0}=1$.  We call $\chi_0$, the character of $V$ itself, the \emph{vacuum character}, and $n$ the
+\emph{order} of the coefficient $a_{i,n}$.  We write $n_1$ for the number $a_{0,1}=\dim V_1$.
+
+\paragraph{The lowest weights are positive.}  For $i\ne0$ unitarity gives $h_i>0$.  A vector $v\ne0$ of weight $h_i$ in $M_i$ satisfies $L_1v=0$, so the squared length of $L_{-1}v$ is $(v,L_1L_{-1}v)=2h_i(v,v)\ge0$.  If $h_i$ were $0$, then $L_{-1}v=0$.  Such a vector behaves like the vacuum: $a\mapsto a_{(-1)}v$ is a non-zero homomorphism $V\to M_i$ \cite{Li:1994}.  As both modules are simple, $M_i\cong V$, contrary to $i\ne0$.
+
+\paragraph{The transformation law.}  The factor $q^{-c/24}$ is what makes the characters modular.  Zhu proved \cite{Zhu:1996} that the
+characters converge for $\operatorname{Im}\tau>0$ and that there is a matrix $S$ with
+\begin{equation}\label{eq:background-S}
+  \chi_i(-1/\tau)=\sum_jS_{ij}\,\chi_j(\tau).
+\end{equation}
+Different modules can have the same character (a module and its dual always do), and then this equation alone does not determine $S$.  We always take the matrix that comes from the category of modules (Section~\ref{sec:background-datum}); it is unitary.
+Under the other generator $\tau\mapsto\tau+1$ of the modular group, \eqref{eq:characters} shows that $\chi_i$ is multiplied by the phase $e^{2\pi i(h_i-c/24)}$.  So the matrix of this transformation is diagonal, with these phases as entries.
+
+\paragraph{Vector-valued modular functions.}  Write $\chi=(\chi_0,\dots,\chi_{r-1})$ for the column of all characters.  The two matrices generate a representation of
+the group $SL_2(\Z)$ on $\C^r$ \cite{Zhu:1996,Huang:2008}, which we denote by $\rho_V$, and the transformation rules say that $\chi(\gamma\tau)=\rho_V(\gamma)\chi(\tau)$ for $\gamma\in SL_2(\Z)$, where
+$\gamma\tau$ is the usual action by fractional linear transformations.  Inside $\rho_V(\cdot)$ the letters $S$ and $T$ stand for the elements $\tau\mapsto-1/\tau$ and $\tau\mapsto\tau+1$ of the group; elsewhere they are matrices.  So $\rho_V(S)$ is the matrix $S$ of \eqref{eq:background-S}, and $\rho_V(T)$ is the diagonal matrix just described, which is $e^{-2\pi ic/24}$ times the matrix $T$ of the modular datum (Section~\ref{sec:background-datum}).  All $\rho_V(\gamma)$ are unitary.  A column of holomorphic functions on the upper half-plane with this transformation property is called a
+\emph{vector-valued modular function} if its expansions in powers of $q$ contain only finitely many terms with negative exponent.
+
+\paragraph{Why this is so restrictive.}  Take $\tau=iy$.  For large $y$ the variable $q=e^{-2\pi y}$ is small, and the first few coefficients determine
+$\chi(iy)$ approximately.  For small $y$ all coefficients contribute.  Equation~\eqref{eq:background-S} says that the two regimes are the same up to a matrix.  This suggests that the first
+coefficients control all the others.
+
+\paragraph{The precise statement.}  Call the terms $q^e$ with exponent $e\le0$ the \emph{principal part} of a vector of $q$-series.
+
+\begin{lemma}\label{lem:principal}
+Let $\rho$ be a unitary representation of $SL_2(\Z)$, and let $F$ be a holomorphic vector-valued function on the upper half-plane with $F(\gamma\tau)=\rho(\gamma)F(\tau)$ for all $\gamma\in SL_2(\Z)$.  Suppose that each component has an expansion
+$q^{e_j}\sum_{n\ge0}f_{j,n}q^n$ with $e_j$ real.  If the principal part of $F$ is zero, then $F=0$.  Hence $F$ is determined by its principal part.
+\end{lemma}
+\begin{proof}
+The function $\|F(\tau)\|^2=\sum_j|F_j(\tau)|^2$ is invariant under $SL_2(\Z)$, because $\rho$ is unitary.  Every point of the upper half-plane can be moved by $SL_2(\Z)$ into the region $|\operatorname{Re}\tau|\le\frac12$, $|\tau|\ge1$.  If the principal part vanishes, $\|F\|^2$ tends to $0$ as $\operatorname{Im}\tau\to\infty$, so it is small high up in this region, and the rest of the region is compact.  So, unless $F=0$, $\|F\|^2$ has a maximum at a point of the upper half-plane.  A sum of squares of absolute values of
+holomorphic functions is subharmonic, and a subharmonic function with an interior maximum is constant.  The constant is $0$, so $F=0$.  For the last statement, apply the same argument to the difference of two such functions with the same principal part; it has only terms with positive exponent.
+\end{proof}
+
+\noindent The principal part of a vector of characters is small.  It consists of the terms with $h_i+n\le c/24$, and $c/24\le\frac13$ when $c\le8$.  As $h_i\ge0$, only $n=0$ is possible.  So the principal part is the known term $q^{-c/24}$ of the vacuum character together with the leading terms of the few modules with $h_i\le c/24$.  The only unknowns are the dimensions of their lowest spaces.
+
+\subsection{The category of modules and the modular datum}\label{sec:background-datum}
+
+\paragraph{The category.}  The simple modules of a VOA are the simple objects of a modular tensor category \cite{Huang:2008}.  Its tensor product, the \emph{fusion product}
+$M\boxtimes N$, is not that of vector spaces, but again a direct sum of simple modules:
+$M_i\boxtimes M_j=\bigoplus_kN_{ij}^kM_k$.  The numbers $N_{ij}^k$ are the \emph{fusion coefficients}, and $V=M_0$ is the unit object.
+
+\paragraph{The numbers attached to an object.}  Two numbers belong to each simple object $M_i$.
+\begin{itemize}
+\item The \emph{twist} is $e^{2\pi ih_i}$.  It knows the lowest weight only modulo $1$.
+\item The \emph{quantum dimension} $d_i$ is the categorical dimension of $M_i$.  It satisfies $d_id_j=\sum_kN_{ij}^kd_k$.  For a
+  VOA in our sense all $d_i$ are real and $\ge1$, as Lemma~\ref{lem:ex-posdim} deduces from $h_i>0$ for $i\ne0$.
+\end{itemize}
+The number $\sum_id_i^2$ is the \emph{global dimension} of the category.  We write it as $D^2$, with $D>0$.
+
+\paragraph{The matrix $S$.}  The matrix $S$ of \eqref{eq:background-S} is determined by the category: it is the $S$-matrix of the category divided by $D$ \cite{Huang:2008,DongLinNg:2015}.  With this normalisation it is a unitary matrix, as we used above.  Its first row is
+$S_{0i}=d_i/D$.  In turn, the fusion coefficients, twists and quantum dimensions give all its entries, through the \emph{balancing equation}
+\begin{equation}\label{eq:background-balancing}
+  D\,S_{ij}=\sum_kN_{i^*j}^{k}\,\frac{e^{2\pi ih_k}}{e^{2\pi i(h_i+h_j)}}\,d_k ,
+\end{equation}
+where $M_{i^*}$ is the dual of $M_i$.  And $S$ gives back the fusion coefficients, by the \emph{Verlinde formula} $N_{ij}^k=\sum_lS_{il}S_{jl}\overline{S_{kl}}/S_{0l}$.
+
+\paragraph{The modular datum.}  The matrix $S$ together with the diagonal matrix $T=\operatorname{diag}(e^{2\pi ih_i})$ is called the \emph{modular datum} of $V$.  It fixes the number $r$ of simple
+modules, called the \emph{rank} of the datum (not to be confused with the rank of a Lie algebra or of a lattice), and the weights $h_i$ modulo $1$.  It also fixes the central charge modulo $8$, since
+$\sum_id_i^2e^{2\pi ih_i}=D\,e^{2\pi ic/8}$.  It cannot fix $c$ itself: the lattice algebra $V_{E_8}$ (Section~\ref{sec:background-lattice}) has $c=8$ and the trivial module category, so
+$V$ and $V\otimes V_{E_8}$ have the same modular datum.  This is why Section~\ref{sec:intro} fixed $c$ in the range $1<c\le8$, and why ``$V$ is on the datum'' includes this value of $c$.
+
+\paragraph{Consequence for characters.}  The datum and $c$ together determine $S$ and the phases $e^{2\pi i(h_i-c/24)}$, and hence $\rho_V$.  So, by Lemma~\ref{lem:principal}, two VOAs on the same datum have the same characters as soon as the principal parts of their characters agree.
+
+\paragraph{Three notions used later.}
+\begin{itemize}
+\item The \emph{complex conjugate datum} has the matrices $\overline S$ and $\overline T$.  Its weights are $-h_i$ modulo $1$ and its central charge is $-c$ modulo $8$.  It belongs to the same category with
+  the braiding reversed.
+\item A \emph{simple current} is a simple module $J$ with $d_J=1$.  Equivalently, $J$ has an inverse: $J\boxtimes J^*=V$ with the dual module $J^*$.  Fusion with $J$ permutes the simple modules, and the simple currents form a
+  finite abelian group.  A category in which every simple object is a simple current is called \emph{pointed}.
+\item A VOA whose only simple module is $V$ itself is called \emph{holomorphic}.  Its category is that of vector spaces, its modular datum is trivial, and its central charge is a multiple of $8$.
+\end{itemize}
+
+\subsection{A first example: two modules}\label{sec:background-example}
+
+\paragraph{The datum.}  The datum \texttt{B02-00003} has two simple objects, the unit and an object of weight $\frac25$ modulo $1$.  The second object, call it $M$, satisfies
+$M\boxtimes M=V\oplus M$.  So its quantum dimension solves $d^2=1+d$, and $d=\frac{1+\sqrt5}2=1.618\dots$ is the golden ratio.  Then $D^2=1+d^2=2+d$, and
+\[
+  S=\frac1{\sqrt{2+d}}\begin{pmatrix}1&d\\d&-1\end{pmatrix},\qquad T=\begin{pmatrix}1&0\\0&e^{4\pi i/5}\end{pmatrix}.
+\]
+The central charge is $\frac{14}5$ modulo $8$.  Categories with these fusion rules are called \emph{Fibonacci} categories.
+
+\paragraph{The characters.}  A VOA on this datum is known: \voa{2}, an affine algebra of the exceptional Lie algebra $\mathfrak g_2$, which Section~\ref{sec:background-affine} describes.
+Its characters begin with
+\begin{align*}
+  \chi_0&=q^{-7/60}\,(1+14\,q+42\,q^2+140\,q^3+\cdots),\\
+  \chi_1&=q^{17/60}\,(7+34\,q+119\,q^2+322\,q^3+\cdots).
+\end{align*}
+At $\tau=i$, which is fixed by $\tau\mapsto-1/\tau$, the two series have the values $\chi_0(i)=2.13611\dots$ and $\chi_1(i)=1.19096\dots$.  Equation \eqref{eq:background-S} demands
+$\chi_0=(\chi_0+d\chi_1)/\sqrt{2+d}$ there, and indeed $(2.13611+1.61803\cdot1.19096)/1.90211=2.13611$.
+
+\paragraph{What we would like to know.}  Here $\frac c{24}=\frac7{60}$, and the lowest weight of $M$ is positive and $\frac25$ modulo $1$, hence at least $\frac25$.  So the principal part is $q^{-7/60}$ alone, and by Lemma~\ref{lem:principal} every VOA on this datum has the characters above.  Is \voa{2} the only such VOA?  Section~\ref{sec:glance} gives the answer, after Section~\ref{sec:building} has explained how such algebras are built.

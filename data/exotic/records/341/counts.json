@@ -1,0 +1,49 @@
+{
+ "source": "converted from the original computation (21-bit primes; see doc/exotic.md, No. 341)",
+ "primes": {
+  "2097041": {
+   "4": {
+    "dim_C": 7,
+    "kerLA": 3,
+    "B_primaries": 1
+   },
+   "5": {
+    "dim_C": 9,
+    "kerLA": 3,
+    "B_primaries": 0
+   },
+   "6": {
+    "dim_C": 25,
+    "kerLA": 7,
+    "B_primaries": 1
+   }
+  },
+  "2096909": {
+   "4": {
+    "dim_C": 7,
+    "kerLA": 3,
+    "B_primaries": 1
+   },
+   "5": {
+    "dim_C": 9,
+    "kerLA": 3,
+    "B_primaries": 0
+   },
+   "6": {
+    "dim_C": 25,
+    "kerLA": 7,
+    "B_primaries": 1
+   }
+  }
+ },
+ "kerLA_upper": [
+  1,
+  0,
+  1,
+  1,
+  3,
+  3,
+  7
+ ],
+ "note": "dim ker(L_0^A) on C_n and the number of omega_B-primaries in it (n = 4, 5, 6), modulo two primes (upper bounds); n <= 3: ker L_0^A in C_n = 1, 0, 1, 1 from the exact C_n (C_2 = span(omega_A, omega_B), C_3 = L_-1 C_2)"
+}

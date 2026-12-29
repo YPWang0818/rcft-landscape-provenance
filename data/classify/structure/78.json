@@ -1,0 +1,41 @@
+{
+ "index": 78,
+ "argument": "d4_commutant",
+ "description": "No. 78 (and Nos. 375, 376, 549 reduced to it): C = Com_V(D4,1) inside V_{sqrt2 A2}.  The weight-3/2 primaries G_a = xp e^l nu(-1) + xm e^-l nu(-1) + yp e^nu + ym e^-nu of the sector V_{M_a} (basis (lambda_a, alpha_(a+1)), Gram [[1, -1], [-1, 4]], the cocycle of the lattice kernel); types A (xp = xm = 0), B (yp = ym = 0), C (on the quadric dividing the diagonal minors).  groebner_CCC: the reduced lex Groebner basis (variables z2 z3 X2 X3 y2 y3) of the CCC system in the gauge G_1 = (1, 1, r, r), r^2 = -q1/q2, xp_2 = xp_3 = 1, xm_a = X_a, yp_a = y_a, ym_a = -(q1/q2) X_a / y_a, z_a = 1/y_a.",
+ "diagonal_factor": "4 xp xm + -1 yp ym",
+ "types": [
+  "AAA",
+  "CCC"
+ ],
+ "groebner_CCC": [
+  "-y3/16 + z2 - 15/32",
+  "y3/4 + z3 - 1/8",
+  "X2 - y3/2",
+  "X3 - y3/2 + 1/4",
+  "y2 + y3/4 - 2",
+  "y3**2 - y3/2 + 4"
+ ],
+ "vacuum_C": [
+  1,
+  0,
+  3,
+  4,
+  10,
+  16
+ ],
+ "generated_by_t": [
+  1,
+  0,
+  3,
+  4,
+  10,
+  16
+ ],
+ "generated_by_heisenberg_quadratics": [
+  1,
+  0,
+  3,
+  4,
+  12
+ ]
+}

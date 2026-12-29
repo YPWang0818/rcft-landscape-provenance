@@ -1,0 +1,515 @@
+{
+ "source": "computed",
+ "blocks": [
+  {
+   "sector": "0",
+   "weight": "2",
+   "states": 240,
+   "vectors": 2,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     24.174,
+     24.179
+    ],
+    "log10_primes": [
+     30.103,
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     13.424,
+     13.424
+    ],
+    "log10_primes": [
+     15.051,
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 2,
+   "p": 4611686018427387761,
+   "seconds": 12.0
+  },
+  {
+   "sector": "0",
+   "weight": "3",
+   "states": 1728,
+   "vectors": 2,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     24.827,
+     24.836
+    ],
+    "log10_primes": [
+     30.103,
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     13.901,
+     13.901
+    ],
+    "log10_primes": [
+     15.051,
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 2,
+   "p": 4611686018427387761,
+   "seconds": 64.7
+  },
+  {
+   "sector": "0",
+   "weight": "4",
+   "states": 9924,
+   "vectors": 7,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     34.875,
+     34.876,
+     34.869,
+     29.116,
+     27.554,
+     32.471,
+     32.775
+    ],
+    "log10_primes": [
+     37.629,
+     37.629,
+     37.629,
+     30.103,
+     30.103,
+     37.629,
+     37.629
+    ],
+    "primes": 5
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     23.91,
+     23.91,
+     23.91,
+     18.167,
+     16.611,
+     21.274,
+     21.62
+    ],
+    "log10_primes": [
+     30.103,
+     30.103,
+     30.103,
+     22.577,
+     22.577,
+     22.577,
+     22.577
+    ],
+    "primes": 4
+   },
+   "rank_mod_p": 7,
+   "p": 4611686018427387761,
+   "seconds": 76.2
+  },
+  {
+   "sector": "0",
+   "weight": "5",
+   "states": 46368,
+   "vectors": 9,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     36.635,
+     35.958,
+     36.142,
+     32.897,
+     32.604,
+     30.811,
+     34.026,
+     33.915,
+     30.484
+    ],
+    "log10_primes": [
+     37.629,
+     37.629,
+     37.629,
+     37.629,
+     37.629,
+     37.629,
+     37.629,
+     37.629,
+     37.629
+    ],
+    "primes": 5
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     25.695,
+     25.012,
+     25.202,
+     21.887,
+     21.586,
+     19.854,
+     22.973,
+     22.8,
+     19.553
+    ],
+    "log10_primes": [
+     30.103,
+     30.103,
+     30.103,
+     22.577,
+     22.577,
+     22.577,
+     30.103,
+     30.103,
+     22.577
+    ],
+    "primes": 4
+   },
+   "rank_mod_p": 9,
+   "p": 4611686018427387761,
+   "seconds": 921.6
+  },
+  {
+   "sector": "v",
+   "weight": "3/2",
+   "states": 68,
+   "vectors": 1,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     20.134
+    ],
+    "log10_primes": [
+     22.577
+    ],
+    "primes": 3,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     9.132
+    ],
+    "log10_primes": [
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 1,
+   "p": 4611686018427387761,
+   "seconds": 0.5
+  },
+  {
+   "sector": "v",
+   "weight": "5/2",
+   "states": 652,
+   "vectors": 2,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     20.891,
+     24.282
+    ],
+    "log10_primes": [
+     22.577,
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     10.16,
+     13.123
+    ],
+    "log10_primes": [
+     15.051,
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 2,
+   "p": 4611686018427387761,
+   "seconds": 5.6
+  },
+  {
+   "sector": "v",
+   "weight": "7/2",
+   "states": 4248,
+   "vectors": 4,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     26.614,
+     27.149,
+     28.505,
+     26.614
+    ],
+    "log10_primes": [
+     30.103,
+     30.103,
+     30.103,
+     30.103
+    ],
+    "primes": 4
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     15.532,
+     16.039,
+     17.512,
+     15.532
+    ],
+    "log10_primes": [
+     22.577,
+     22.577,
+     22.577,
+     22.577
+    ],
+    "primes": 3
+   },
+   "rank_mod_p": 4,
+   "p": 4611686018427387761,
+   "seconds": 11.0
+  },
+  {
+   "sector": "s",
+   "weight": "3/2",
+   "states": 68,
+   "vectors": 1,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     14.345
+    ],
+    "log10_primes": [
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     3.225
+    ],
+    "log10_primes": [
+     7.526
+    ],
+    "primes": 1,
+    "oracle": true
+   },
+   "rank_mod_p": 1,
+   "p": 4611686018427387761,
+   "seconds": 0.4
+  },
+  {
+   "sector": "s",
+   "weight": "5/2",
+   "states": 652,
+   "vectors": 2,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     23.056,
+     23.053
+    ],
+    "log10_primes": [
+     30.103,
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     12.143,
+     12.143
+    ],
+    "log10_primes": [
+     15.051,
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 2,
+   "p": 4611686018427387761,
+   "seconds": 6.7
+  },
+  {
+   "sector": "s",
+   "weight": "7/2",
+   "states": 4248,
+   "vectors": 4,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     28.75,
+     27.949,
+     27.317,
+     27.223
+    ],
+    "log10_primes": [
+     30.103,
+     30.103,
+     30.103,
+     30.103
+    ],
+    "primes": 4
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     17.811,
+     17.048,
+     16.349,
+     16.349
+    ],
+    "log10_primes": [
+     22.577,
+     22.577,
+     22.577,
+     22.577
+    ],
+    "primes": 3
+   },
+   "rank_mod_p": 4,
+   "p": 4611686018427387761,
+   "seconds": 8.0
+  },
+  {
+   "sector": "c",
+   "weight": "3/2",
+   "states": 68,
+   "vectors": 1,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     21.98
+    ],
+    "log10_primes": [
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     10.977
+    ],
+    "log10_primes": [
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 1,
+   "p": 4611686018427387761,
+   "seconds": 0.5
+  },
+  {
+   "sector": "c",
+   "weight": "5/2",
+   "states": 652,
+   "vectors": 2,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     23.641,
+     23.385
+    ],
+    "log10_primes": [
+     30.103,
+     30.103
+    ],
+    "primes": 4,
+    "oracle": true
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     12.725,
+     12.445
+    ],
+    "log10_primes": [
+     15.051,
+     15.051
+    ],
+    "primes": 2,
+    "oracle": true
+   },
+   "rank_mod_p": 2,
+   "p": 4611686018427387761,
+   "seconds": 8.3
+  },
+  {
+   "sector": "c",
+   "weight": "7/2",
+   "states": 4248,
+   "vectors": 4,
+   "T": {
+    "zero": true,
+    "log10_bound": [
+     25.46,
+     25.46,
+     28.573,
+     25.422
+    ],
+    "log10_primes": [
+     30.103,
+     30.103,
+     30.103,
+     30.103
+    ],
+    "primes": 4
+   },
+   "omega_K": {
+    "zero": true,
+    "log10_bound": [
+     14.586,
+     14.59,
+     17.604,
+     14.535
+    ],
+    "log10_primes": [
+     22.577,
+     22.577,
+     22.577,
+     22.577
+    ],
+    "primes": 3
+   },
+   "rank_mod_p": 4,
+   "p": 4611686018427387761,
+   "seconds": 12.0
+  }
+ ],
+ "seconds": 1130.1,
+ "params": {
+  "oracle_max": 1728
+ },
+ "host_note": "one process, nice 10, on a loaded machine"
+}

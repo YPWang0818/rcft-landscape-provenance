@@ -1,0 +1,277 @@
+\section{Rationality: every module is a sum of simple ones}\label{sec:ex-rat}
+
+Section~\ref{sec:ex-c2} showed how to prove that $U$ is $C_2$-cofinite.  Then $U$ has finitely many simple modules, but a module could still be built from simple ones in a non-trivial way.  This section gives the criteria that exclude this.  It is the second half of step (4) of the plan in Section~\ref{sec:ex-roadmap}.  Rationality is what makes the module category of $U$ a modular tensor category \cite{Huang:2008}, so
+without it there is no modular datum to compare with the Atlas.
+
+\paragraph{Plan.}  Section~\ref{sec:ex-rat-what} explains what has to be proved.  Then come three criteria.
+\begin{center}\small
+\begin{tabular}{@{}p{3.3cm} p{6.7cm} p{4.4cm}@{}}\toprule
+where & what is needed & main examples \\\midrule
+Section~\ref{sec:ex-rat-positive} & a positive formula for the conformal vector (it gives $C_2$-cofiniteness too) & \cand{297}, \cand{401}, \cand{163}, \cand{399}, \cand{333} \\
+Section~\ref{sec:ex-rat-vacuum} & $C_2$-cofiniteness, and: $U$ splits off from every module that has $U$ as a quotient; for this one needs the possible lowest weights of all simple modules & \cand{269} \\
+Sections~\ref{sec:ex-rat-mcrae}, \ref{sec:ex-rat-dual} & $C_2$-cofiniteness, and information about the $S$-transformation of the characters or about an ambient algebra & \cand{298}; dual pairs: \cand{341}, \cand{359}, \cand{360} \\\bottomrule
+\end{tabular}
+\end{center}
+An algebra made from a strongly rational one needs no criterion; Section~\ref{sec:ex-rat-what} ends with these cases.
+
+\subsection{What has to be proved}\label{sec:ex-rat-what}
+
+\paragraph{Extensions of modules.}  Let $M$ and $N$ be modules of $U$.  An \emph{extension} of $N$ by $M$ is a module $E$ that contains $M$ as a submodule and has the quotient $E/M\cong N$.  This is written as an exact sequence $0\to M\to E\to N\to0$.  (It has nothing to do with extensions of algebras.)  The extension \emph{splits} if $E=M\oplus N'$ with a submodule $N'\cong N$.  A module of finite length is built from simple modules by repeated extensions.  So all these modules are direct sums of simple ones if and only if every extension of a simple
+module by a simple module splits.  The vector space $\operatorname{Ext}^1(N,M)$ classifies the extensions, and it is zero exactly when all of them split.
+
+\paragraph{How an extension can fail to split.}  There are two typical ways.  The operator $L_0$ may fail to be diagonalisable: it may have a Jordan block that connects a vector of $M$ with one of $N$.  Or a mode of $U$ may map a preimage in $E$ of a vector of $N$ to a non-zero vector of $M$, with no choice of the preimage that avoids it.  The first possibility means that the right class of modules must allow Jordan blocks.
+
+\paragraph{The class of modules.}  A \emph{grading-restricted generalized module} of $U$ is a module that is the direct sum of the generalized eigenspaces of $L_0$, where these spaces are finite-dimensional and the real parts of the eigenvalues are bounded below.  If $U$ is $C_2$-cofinite, these modules have finite length and form a category with a tensor product and a braiding \cite{Huang:cofiniteness}.  We write $\mathcal C$ for it; once $U$ is strongly rational, this is $\mathrm{Rep}(U)$.
+
+\paragraph{What suffices.}  It suffices that $\mathcal C$ is \emph{semisimple}: every object is a direct sum of simple ones.  Rationality, as defined in Section~\ref{sec:background-voa}, speaks about a larger class of modules.  They are graded by non-negative integers up to a shift, but their graded pieces may be infinite-dimensional and the grading need not come from $L_0$.  Nevertheless, a simple self-contragredient $C_2$-cofinite algebra of CFT type whose category $\mathcal C$ is semisimple is strongly rational
+\cite[proof of Theorem~6.11]{McRae:2021rat}.
+
+\paragraph{Where the difficulty lies.}  Our $U$ is a subalgebra of a rational algebra $V_\Lambda$, and by unitarity $V_\Lambda$ and its modules are direct sums of simple $U$-modules.  But a $U$-module need not lie in a module of $V_\Lambda$.  For \voa{297}, for example, five of the ten simple modules do not.  At the start we know nothing about such modules, not even whether there are any.  A criterion must control them too.
+
+\paragraph{Algebras made from strongly rational ones.}  Let $\mathcal A$ be a strongly rational algebra.  Its fixed points under a finite solvable group of automorphisms are strongly rational (Theorem~\ref{thm:ex-miyamoto}).  If all simple $\mathcal A$-modules other than $\mathcal A$ have positive lowest weights, every extension of $\mathcal A$ of CFT type is strongly rational \cite{HuangKirillovLepowsky:2015}.  An orbifold combines the two.  \voa{400} is obtained in this way from \voa{399} (Section~\ref{sec:ex400}).
+
+\subsection{A positive formula for the conformal vector}\label{sec:ex-rat-positive}
+
+\paragraph{The criterion.}  The first criterion uses the same input as Theorem~\ref{thm:ex-huang}: a formula for $\omega_U$ with positive coefficients.  Recall that $o(a)$ is the weight-preserving mode of $a$; a \emph{regular} algebra is one all of whose modules, with no condition on the grading, are sums of simple ones (Section~\ref{sec:ex-c2-positive}).
+
+\begin{theorem}[Dong--Jiao--Xu, preprint]\label{thm:ex-djx}
+Let $U$ be a simple unitary vertex operator algebra of CFT type that contains finitely many simple subalgebras $\mathcal B_1,\dots,\mathcal B_m$ of
+CFT type, with conformal vectors $e_i\in U_2$.  Suppose the following.
+\begin{enumerate}\itemsep0pt
+\item[(1)] Each $\mathcal B_i$ is regular.  Every simple $\mathcal B_i$-module has a real non-negative lowest weight, and $\mathcal B_i$ itself is the only one of lowest weight $0$.
+\item[(2)] $\omega_U=\sum_it_ie_i$ with $t_i>0$.
+\item[(3)] The operators $o(e_i)$ are self-adjoint for the positive definite Hermitian form $\langle\,,\rangle$ of the unitary structure of $U$.
+\end{enumerate}
+Then $U$ is strongly rational, and every simple $U$-module other than $U$ has positive lowest weight
+\cite[Theorem~3.1]{DongJiaoXu:2026}.  The $\mathcal B_i$ need not commute with each other.
+\end{theorem}
+
+\noindent Its two conclusions are used separately: rationality gives the modular category, and the positive lowest weights give positive quantum dimensions (Lemma~\ref{lem:ex-posdim}), which are needed for the look-up in the Atlas.
+
+\paragraph{Why the lowest weights are positive.}  This part can be seen directly.  Let $M$ be a simple $U$-module with lowest space $T$ and lowest weight $h$.  The space $T$ is finite-dimensional, because $U$ is $C_2$-cofinite; this is a part of the conclusion ``strongly rational'' of the theorem.  Since $\mathcal B_i$ is regular, $M$ is a direct sum of simple $\mathcal B_i$-modules, and by (1) all eigenvalues of $o(e_i)$ on $M$ are $\ge0$.  On $T$ the operator $L_0=o(\omega_U)$ is multiplication by $h$.  Taking the trace of $L_0=\sum_it_i\,o(e_i)$ on $T$ gives
+\[
+  h\dim T=\sum_it_i\operatorname{Tr}_To(e_i)\ge0 .
+\]
+If $h=0$, all terms of the sum are zero, because none is negative.  An operator $o(e_i)$ with eigenvalues $\ge0$ and trace $0$ is zero on $T$, because by (1) it is diagonalisable.  By (1) each $v\in T$ is then a sum of vacuum vectors of copies of $\mathcal B_i$.  The operator $L_{-1}$ of $\mathcal B_i$ annihilates these.  Hence $L_{-1}v=0$, because $L_{-1}$ of $U$ is the combination of the $L_{-1}$ of the $\mathcal B_i$ with the coefficients $t_i$.  So $M\cong U$, as in the proof of Lemma~\ref{lem:ex-L0}(c).  The proof that all extensions split is the harder part, and for it we rely on the preprint.
+
+\paragraph{The form in which we use it.}  In our applications the formula contains averages, and the subalgebras are of three kinds.  The following corollary has hypotheses that can be read off from the formula.
+
+\begin{corollary}[the positive formula]\label{cor:ex-positive}
+Let $U$ be a simple unitary vertex operator algebra of CFT type with the involution $\phi'$, and suppose that
+\[
+  \omega_U=\sum_it_i\,\bar e_i\qquad\text{(a finite sum with all $t_i>0$)},
+\]
+where each $\bar e_i$ is the average, over the trivial group or over the compact group generated by the currents of a subalgebra of $U_1$ that $\phi'$ maps to itself (Section~\ref{sec:ex-construct-virasoro}), of the conformal vector $e_i\in U_2$ of a subalgebra $\mathcal B_i$ of one of these kinds:
+\begin{itemize}\itemsep0pt
+\item an affine algebra of positive integral level or a lattice algebra, mapped to itself by $\phi'$, with $\phi'(e_i)=e_i$ and $L_1e_i=0$;
+\item a minimal model $\mathcal M(m+1,m)$ generated by a Hermitian Virasoro vector $e_i$ of central charge less than $1$.
+\end{itemize}
+Then $U$ is $C_2$-cofinite.  By Theorem~\ref{thm:ex-djx}, from a preprint, $U$ is strongly rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\end{corollary}
+\begin{proof}
+The $\mathcal B_i$ are regular unitary subalgebras, so Theorem~\ref{thm:ex-huang} gives $C_2$-cofiniteness.  For the rest, replace each average by a finite positive combination of conjugates $g_j\cdot e_i$ (Section~\ref{sec:ex-c2-positive}).  This gives a formula as in (2) of Theorem~\ref{thm:ex-djx}, for the subalgebras $g_j\cdot\mathcal B_i$.
+
+\emph{Condition (1).}  The lowest weights are known.  For an affine algebra they are given by \eqref{eq:background-hlambda}, which is positive for $\lambda\ne0$.  For a minimal model $\mathcal M(m+1,m)$ they are the numbers $h_{r,s}\ge0$ of Section~\ref{sec:background-minimal}.  For a lattice algebra they are $\frac12(\beta,\beta)$ with $\beta$ a shortest vector of its coset.  They are zero only for the algebra itself.
+
+\emph{Condition (3).}  Each $g_j\cdot e_i$ is Hermitian and quasi-primary, because $g_j$ commutes with $\phi'$ and fixes $\omega_U$.  For such a vector $e$ of weight two the adjoint of $o(e)$ is $o(\phi'(e))=o(e)$.
+\end{proof}
+
+\subsection{When the vacuum always splits off}\label{sec:ex-rat-vacuum}
+
+\paragraph{The idea.}  If no positive formula is known, we could try to split all extensions one by one.  In a category with good duals it is enough to do this when the quotient is the unit object $U$.  The reason is that an extension of $N$ by $M$ can be moved to one of $U$ by $M\boxtimes N^*$, where $N^*$ is the dual of $N$.  A category in which every object has a dual, with the usual evaluation and coevaluation maps, is called \emph{rigid}.  For module categories of vertex operator algebras rigidity is a deep property.  The next proposition does not assume rigidity.  Its proof in the preprint derives it from the other hypotheses.
+
+\begin{proposition}[Dong--Jiao--Xu, preprint]\label{prop:ex-djx34}
+Let $U$ be a simple, self-contragredient, $C_2$-cofinite vertex operator algebra of CFT type.  Suppose that $U$, as a module over itself, is \emph{projective} in the category
+of grading-restricted generalized modules: every surjective map $E\to U$ of such modules splits.  Then $U$ is strongly rational \cite[Proposition~3.4]{DongJiaoXu:2026}.
+\end{proposition}
+
+\paragraph{What has to be checked.}  Since $U$ is $C_2$-cofinite, all modules in question have finite length.  So it is enough that $\operatorname{Ext}^1(U,M)=0$ for every simple module $M$, by induction on the length of the kernel: divide by a simple submodule of the kernel, split, and then split the remaining extension by this submodule.  For most $M$ this is automatic.  If the lowest weight of $M$ is not an integer, the generalized eigenvalues of $L_0$ on $M$ and on $U$ differ, and $E$ is the direct sum of the part with integral
+eigenvalues and the rest.  For modules $M\not\cong U$ with integral lowest weight we use the following lemma.  The case $M=U$ is discussed after it.
+
+\begin{lemma}[extensions of the vacuum]\label{lem:ex-vacext}
+Let $U$ be a vertex operator algebra of CFT type and $M$ a grading-restricted generalized $U$-module.  Suppose that $M$ has no non-zero vector of weight $0$, and no non-zero vector of weight $1$ that is annihilated by the zero modes $x_{(0)}$ of all currents $x\in U_1$.  Then every extension
+$0\to M\to E\to U\to0$ of grading-restricted generalized modules splits.
+\end{lemma}
+
+\paragraph{The idea of the proof.}  A splitting is a copy of $U$ inside $E$, and such a copy is generated by a vector that behaves like the vacuum.  We take a preimage $w$ of $\mathbf 1$ in $E$.  The only thing that can go wrong is that $L_{-1}w$ is not zero.  This vector would lie in $M$, have weight one, and be invariant under the currents.
+
+\begin{proof}
+The space $E_0$ of generalized weight $0$ is mapped onto $U_0=\C\mathbf 1$.  Let $w\in E_0$ be a preimage of $\mathbf 1$.  Since $M$ has no vectors of weight $0$, $E_0=\C w$, and $L_0w=0$.
+
+Let $v\in U$ be homogeneous of positive weight.  Then $o(v)w\in E_0=\C w$.  The image of $o(v)w$ in $U$ is $o(v)\mathbf 1=0$, so $o(v)w=0$.  In particular $x_{(0)}w=0$ for $x\in U_1$.
+
+Now let $s=L_{-1}w$.  It is mapped to $L_{-1}\mathbf 1=0$, so it lies in $M$, and it has weight $1$.  The modes $x_{(0)}$ commute with $L_{-1}$, so $x_{(0)}s=L_{-1}x_{(0)}w=0$ for all $x\in U_1$.  By assumption $s=0$.
+
+A vector with $L_{-1}w=0$ is \emph{vacuum-like}: the map $v\mapsto v_{(-1)}w$ is a homomorphism of modules $U\to E$ \cite{Li:1994}.  It sends $\mathbf 1$ to $w$, so it splits the sequence.
+\end{proof}
+
+\paragraph{Which cases remain.}  The lemma settles every simple module of positive lowest weight, except those of lowest weight $1$ whose lowest space contains non-zero vectors invariant under the currents.  It says nothing about modules $M\not\cong U$ of lowest weight $0$ or of negative integral lowest weight.  So one must first show that there are none.  This requires some knowledge of the lowest weights of all simple modules, before rationality is proved; Section~\ref{sec:ex-modules-zhu} explains how it is obtained.
+
+\paragraph{The case $M=U$.}  This case is also left.  Let $0\to U\to E\to U\to0$ be an extension, and let $w\in E$ be a preimage of $\mathbf 1$ of generalized weight $0$.  Now $L_0w$ could be a non-zero multiple of the vacuum $\mathbf 1$ of the submodule $U$; this is a Jordan block.  Put $s=L_{-1}w$.  This is a current in the submodule $U$.  For a current $x$ the vector $x_{(0)}w$ has generalized weight $0$ and is mapped to $x_{(0)}\mathbf 1=0$, so it is a multiple of $\mathbf 1\in U$.  Hence
+$[x,s]=x_{(0)}s=L_{-1}x_{(0)}w=0$, and $s$ lies in the centre of the Lie algebra $U_1$.  If $U_1$ is semisimple, $s=0$.  Then $w$ is vacuum-like, and the sequence splits as before.  In particular there is no Jordan block.  If $U_1$ has an abelian part, a further argument is needed.
+
+\paragraph{Example: \cand{269}.}  This is the algebra for which the criterion is used.  Its currents have an abelian part, and it has modules of lowest weight $1$ with invariant vectors, so the lemma is not enough.  Section~\ref{sec:ex269-rational} treats the remaining cases with the help of a lattice subalgebra of $U$ and of further linear conditions on $L_{-1}w$.
+
+\subsection{McRae's criteria}\label{sec:ex-rat-mcrae}
+
+\paragraph{The idea.}  The third approach reads rationality off the behaviour of the characters under $\tau\mapsto-1/\tau$.  For a rational algebra the transformed character of $U$ is a combination of characters of modules, by \eqref{eq:background-S}.  For an algebra that is only $C_2$-cofinite, further functions can occur in the transformation, which are not characters of modules \cite{Miyamoto:2004modular}.  McRae proved results in the converse direction: if the transformed character is a combination of characters, then the category $\mathcal C$ has good properties; for dual pairs we shall see that it is even semisimple.  A second result starts from a rational algebra $A$ that contains $U$.  The idea is that of Maschke's theorem: a splitting over $A$ is averaged to one over $U$, by a projection $A\to U$, and this needs that the dimension of $A$, which plays the role of the group order, is not zero.
+
+\paragraph{Characters with an inserted vector.}  Different modules can have the same character; a module and its dual always do.  To separate them one inserts a vector $u\in U$ and takes
+\[
+  \operatorname{ch}_M(u;\tau)=\operatorname{Tr}_Mo(u)\,q^{L_0-c/24}\qquad(M\text{ a $U$-module}),
+\]
+as a function of $u$ and $\tau$; this function is meant by $\operatorname{ch}_M$ without arguments.  If only $\tau$ is written, $u=\mathbf 1$, and $\operatorname{ch}_M(\tau)$ is the character of $M$.  As functions of $u$ and $\tau$ the characters of different simple modules are linearly independent.  If $U$ is rational and $C_2$-cofinite, Zhu's theorem \cite{Zhu:1996} says
+\begin{equation}\label{eq:ex-rat-S}
+  \operatorname{ch}_M(u;-1/\tau)=\tau^{\operatorname{wt}[u]}\sum_NS_{MN}\operatorname{ch}_N(u;\tau),
+\end{equation}
+with the same matrix $S$ for all $u$.  Here $\operatorname{wt}[u]$ is the weight of $u$ in a second grading that Zhu introduced on the space $U$, and $u$ is homogeneous in this grading.  The second grading
+comes from the change of coordinates from the plane to the cylinder.  We only need to know that it exists, and that $\operatorname{wt}[\mathbf 1]=0$.  Both sides are extended linearly to all $u$.  By the \emph{$S$-transform} of the function $\operatorname{ch}_M(u;\tau)$ we mean $\tau^{-\operatorname{wt}[u]}\operatorname{ch}_M(u;-1/\tau)$, and we write $S(\operatorname{ch}_M)$ for it.  For a rational algebra this operation is given by the matrix $S$.
+
+\paragraph{Terms in the theorem.}
+\begin{itemize}
+\item A \emph{ribbon} category is a rigid category with a braiding and twists.  A \emph{factorizable finite ribbon category} is a modular tensor category in the wider sense in which semisimplicity is not required: it has finitely many simple objects, all objects have finite length, and the braiding is non-degenerate (only multiples of the unit object braid trivially with all objects).
+\item Let $Q$ and $M$ be objects of a ribbon category.  Carry $Q$ once around $M$ and close the path of $Q$ to a loop.  This gives an endomorphism $\mathsf h_{Q,M}$ of $M$, called the \emph{open Hopf link}.  (It has nothing to do with the lowest weights $h_M$.  The orientation of the loop is a matter of convention.)  If $M$ is simple, it is a number.  In a modular tensor category this number is $S_{QM}/S_{\mathbf 1M}$.
+\item The \emph{Grothendieck ring}, also called tensor ring, of $\mathcal C$ consists of the integral combinations of the simple objects.  An object of finite length is the sum of its composition factors, and the product comes from the tensor product.
+\item $\dim_{\mathcal C}A$ is the categorical dimension of an object $A$, the generalisation of the quantum dimension.
+\end{itemize}
+
+\begin{theorem}[McRae]\label{thm:ex-mcrae}
+Let $U$ be a simple, self-contragredient, $C_2$-cofinite vertex operator algebra of CFT type, and let $\mathcal C$ be its category of grading-restricted generalized modules.
+\begin{enumerate}\itemsep2pt
+\item[(i)] \emph{Characters.}  Suppose that the $S$-transform of $\operatorname{ch}_U(u;\tau)$ is a linear combination of
+  characters $\operatorname{ch}_M(u;\tau)$ of simple $U$-modules $M$, with coefficients independent of $u\in U$.  Then $\mathcal C$ is rigid, and it is a
+  factorizable finite ribbon category \cite[Corollary~5.10, Theorem~5.3]{McRae:2021rat}.  For every simple $Q$, $S(\operatorname{ch}_Q)$
+  is the same combination, with the term of $M$ multiplied by the number $\mathsf h_{Q,M}$, the open Hopf link, and for each $M$ the map $Q\mapsto\mathsf h_{Q,M}$ is a
+  representation of the Grothendieck ring on $\C$, that is, additive and multiplicative \cite[Theorem~5.2, Section~5.3]{McRae:2021rat}.
+\item[(ii)] \emph{Conformal subalgebras.}  Let $A$ be strongly rational and $U\subseteq A$ a conformal subalgebra.  Then $U$ is strongly rational if and only if the following hold: there is
+  a $U$-module map $\varepsilon_A\colon A\to U$ with $\varepsilon_A|_U=\mathrm{Id}$, $\mathcal C$ is rigid, and $\dim_{\mathcal C}A\ne0$ \cite[Theorem~1.2(2)]{McRae:2021ext}.
+\item[(iii)] \emph{Rigidity (preprint).}  $\mathcal C$ is a (not necessarily
+  semisimple) modular tensor category, which is another name for a factorizable finite ribbon category; in particular it is rigid \cite[Theorem~1.3]{McRae:2026rigidity}.  (The theorem is stated there for $\Z_{\ge0}$-graded algebras; those of CFT type have this property.)  \textbf{The proof of the main
+  theorem of \cite{McRae:2026rigidity} (its Theorem~1.1, from which Theorem~1.3 follows) is stated there to be AI-generated (ChatGPT) and
+  checked by the author.}
+\end{enumerate}
+\end{theorem}
+
+\paragraph{How the parts are used.}  Part (ii) concludes that an algebra is strongly rational.  Parts (i) and (iii) give duals and a non-degenerate braiding, but $\mathcal C$ may still fail to be semisimple.
+\begin{itemize}
+\item \emph{Part (i)} is used for dual pairs, through Proposition~\ref{prop:ex-dualpair}.  The formula for $S(\operatorname{ch}_Q)$ is familiar in the rational case: there $\mathsf h_{Q,M}=S_{QM}/S_{\mathbf 1M}$, so multiplying the terms of $S(\operatorname{ch}_U)=\sum_MS_{\mathbf 1M}\operatorname{ch}_M$ by $\mathsf h_{Q,M}$ gives $\sum_MS_{QM}\operatorname{ch}_M$.  The point is that the formula holds before rationality is known.
+\item \emph{Part (ii)} is the criterion for \voa{298}, with $A=V_{A_6}$.  The map $\varepsilon_A$ is the orthogonal projection of $A$ to $U$.  The rigidity is taken from part (iii), and this is the only place where Part~\ref{part:exotic} rests on the preprint \cite{McRae:2026rigidity}.  The dimension of $A$ is shown to be non-zero in Section~\ref{sec:ex298-rational}, with an extension of the formula of part (i) that is ours, not McRae's (Lemma~\ref{lem:ex298-mcrae}).
+\end{itemize}
+
+\subsection{Dual pairs}\label{sec:ex-rat-dual}
+
+\paragraph{The situation.}  The algebras of \cand{341}, \cand{359} and \cand{360} are constructed as one half of a dual pair in $V=V_{E_8}\otimes V_{E_8}$: $U$ and $U^{\rm c}=\Com(U,V)$ are each other's commutants.  The following observation shows when this is so.
+
+\begin{lemma}[commutants of commutants]\label{lem:ex-double}
+Let $V$ be a vertex operator algebra and $U=\Com(X,V)$ for some vertex subalgebra $X\subseteq V$.  Then $U=\Com(\Com(U,V),V)$.  If $X$ has a conformal vector $\omega_X\in V_2$ with $L_1\omega_X=0$, then $\Com(X,V)$ depends only on $\omega_X$.
+\end{lemma}
+\begin{proof}
+$X$ commutes with $U$, so $X\subseteq\Com(U,V)$, and hence $\Com(\Com(U,V),V)\subseteq\Com(X,V)=U$.  The opposite inclusion holds because $U$ commutes with $\Com(U,V)$.  The last statement was seen in Section~\ref{sec:ex-conventions}.
+\end{proof}
+
+\noindent The ambient algebra $V$ is rational, and its characters transform in a known way.  We want to conclude that $U$ is rational.  The difficulty is that a character of $V$ is a sum of products of a character of $U$ and one of $U^{\rm c}$, and we need to extract the character of $U$.
+
+\paragraph{The idea on an example.}  Take $V=V_{E_8}$ with $U=G_{2,1}$ and $U^{\rm c}=F_{4,1}$, as at the end of Section~\ref{sec:background-commutant}.  Let $\chi_0,\chi_1$ be the characters of $G_{2,1}$ and $\chi_0',\chi_1'$ those of $F_{4,1}$.  We pretend that we do not know how they transform.  The conformal vector of $V$ is the sum of those of the two factors, and we give each factor its own variable:
+\[
+  Z(\tau_1,\tau_2)=\operatorname{Tr}_Vq_1^{L_0^{U}-c_U/24}\,q_2^{L_0^{\rm c}-c_{U^{\rm c}}/24}=\chi_0(\tau_1)\chi_0'(\tau_2)+\chi_1(\tau_1)\chi_1'(\tau_2),\qquad q_j=e^{2\pi i\tau_j} .
+\]
+Here $L_0^{\rm c}$ is the operator $L_0$ of $U^{\rm c}$.  Suppose we know that $Z$ is invariant when both variables are transformed at once:
+\[
+  \chi_0(-\tfrac1{\tau_1})\,\chi_0'(-\tfrac1{\tau_2})+\chi_1(-\tfrac1{\tau_1})\,\chi_1'(-\tfrac1{\tau_2})=\chi_0(\tau_1)\chi_0'(\tau_2)+\chi_1(\tau_1)\chi_1'(\tau_2).
+\]
+The two functions $\chi_j'(-1/\tau_2)$ are linearly independent, because $\chi_0'$ and $\chi_1'$ start with different powers of $q$.  So there is a linear functional $\xi$ on functions of $\tau_2$ that has the value $1$ on the first and $0$ on the second.  We apply it to both sides and get
+\[
+  \chi_0(-\tfrac1{\tau_1})=\xi(\chi_0')\,\chi_0(\tau_1)+\xi(\chi_1')\,\chi_1(\tau_1).
+\]
+So the transformed character of $U$ is a combination of characters of $U$-modules.  This is the hypothesis of Theorem~\ref{thm:ex-mcrae}(i) for $u=\mathbf 1$.  With a vector $u\in U$ inserted in the traces the argument is the same.  The functional $\xi$ acts only on functions of $\tau_2$, which do not involve $u$, so the coefficients do not depend on $u$.
+
+\paragraph{Traces in several variables.}  The transformation of both variables at once is a theorem of Krauel and Miyamoto.  Two conformal vectors are \emph{orthogonal} if the algebras that they generate commute with each other.  For a conformal vector $\omega^j$ of the theorem, $L_0^j$ is its operator $L_0$, and $\operatorname{wt}_j[u]$ is the weight of $u$ in the second grading that Zhu's construction gives for $\omega^j$ in place of $\omega$.  The upper half-plane is denoted by $\mathbb H$.
+
+\begin{theorem}[Krauel--Miyamoto]\label{thm:ex-km}
+Let $V$ be a regular vertex operator algebra of CFT type and $\omega=\omega^1+\dots+\omega^g$ a sum of mutually orthogonal conformal
+vectors, with central charges $c_j$.  For $u\in V$ homogeneous in each of these second gradings and a simple module $M$ let
+\[
+  Z_M(u;\tau_1,\dots,\tau_g)=\operatorname{Tr}_Mo(u)\prod_jq_j^{L^j_0-c_j/24}.
+\]
+Suppose that these functions converge on $\mathbb H^g$ for all simple modules $M$, for the given $u$ and for the vectors obtained from $u$ by the Virasoro algebras of the $\omega^j$.  Then
+\[Z_M\bigl(u;-\tfrac1{\tau_1},\dots,-\tfrac1{\tau_g}\bigr)=\prod_j\tau_j^{\operatorname{wt}_j[u]}\sum_NS_{MN}Z_N(u;\tau_1,\dots,\tau_g),\]
+with the matrix $S$ of Zhu's theorem for $V$ \cite[Theorem~1]{KrauelMiyamoto:2015}.
+\end{theorem}
+
+\paragraph{The result for dual pairs.}  The next proposition turns the example into a general statement.  It also shows that all simple $U$-modules lie in $V$-modules.  So they are unitary, and Hypothesis~\ref{hyp:ex-unitary} is not needed for these algebras.
+
+\begin{proposition}[dual pairs]\label{prop:ex-dualpair}
+Let $V$ be a strongly rational unitary vertex operator algebra all of whose simple modules are unitary (for instance a
+lattice vertex operator algebra).  Let $\phi$ be the involution of its unitary structure (in the applications it is called $\phi'$), and let $U\subset V$ be a vertex subalgebra with $\phi(U)=U$ and with a Hermitian Virasoro vector
+$\omega_U\in V_2$, $L_1\omega_U=0$, as its conformal vector.  Let $U^{\rm c}=\Com(U,V)$, and suppose that $U=\Com(U^{\rm c},V)$.  If $U$ is $C_2$-cofinite, then:
+\begin{enumerate}\itemsep0pt
+\item[(a)] the $S$-transform of $\operatorname{ch}_U(u;\tau)$, $u\in U$, is a linear combination, with coefficients independent of $u$, of
+  the characters of the simple $U$-submodules of simple $V$-modules;
+\item[(b)] the category of grading-restricted generalized $U$-modules is rigid, and it is a factorizable finite ribbon category;
+\item[(c)] every simple $U$-module is isomorphic to a $U$-submodule of a simple $V$-module; so it is unitary, and its
+  lowest weight is positive unless it is $U$;
+\item[(d)] $U$ is strongly rational.
+\end{enumerate}
+Neither $U$ nor $U^{\rm c}$ is assumed to be rational, and $U^{\rm c}$ is not assumed to be $C_2$-cofinite.
+\end{proposition}
+
+\paragraph{The strategy of the proof.}  Step 1 decomposes the $V$-modules under $U$ and $U^{\rm c}$, as in \eqref{eq:background-dualpair} but without assuming rationality.  Step 2 repeats the argument of the example and gives (a).  McRae's theorem then gives (b).  For (c) we count: the $S$-transform is injective, so there cannot be more simple modules than those we see in $V$.  For (d) we show that the Grothendieck ring is semisimple and quote a theorem that this suffices.
+
+\begin{proof}
+\emph{Step 1: the decomposition.}  $U$ is unitary of CFT type, hence simple and self-contragredient.  We have $\omega=\omega_U+\omega_{U^{\rm c}}$, and the two Virasoro vectors are Hermitian and commute.  Let $L^U_n$ and $L^{\rm c}_n$ be their modes.  Let $X$ be a simple $V$-module, which is unitary by assumption.  By Lemma~\ref{lem:ex-L0}(a) the operators $L^U_0$ and $L^{\rm c}_0$ on $X$ are self-adjoint and non-negative, and they commute.  The adjoint of a mode of $u\in U$ is a combination of modes of elements of $U$, so orthogonal complements of $U$-submodules are $U$-submodules.  Indeed the formula for the adjoint
+involves only $\phi$ and powers of $L_1=L_1^U+L_1^{\rm c}$, and $L^{\rm c}_1u=0$.
+
+Let $X^{(y)}$ be the eigenspace of $L^{\rm c}_0$ for the eigenvalue $y$.  It is a unitary $U$-module.  The eigenspaces of $L_0^U$ in it are finite-dimensional, because $L_0=L_0^U+y$ on $X^{(y)}$, and the eigenvalues are bounded below.  In such a module every submodule has an orthogonal complement, so $X^{(y)}$ is a direct sum of simple $U$-modules.  There are only finitely many simple $U$-modules, since $U$ is $C_2$-cofinite.  So
+\[
+  X=\bigoplus_{j\in J_X}M_j\otimes\Omega^X_j,\qquad\Omega^X_j=\operatorname{Hom}_U(M_j,X),
+\]
+with a finite set $J_X$ of labels, taken from one numbering $M_0,M_1,\dots$ of all simple $U$-modules.  Let $J$ be the union of the sets $J_X$ for the simple $V$-modules $X$.  The multiplicity space $\Omega^X_j$ is a $U^{\rm c}$-module with finite-dimensional weight spaces.
+
+Now let $X=V$, and write $\Omega_j=\Omega^V_j$.  We number the modules so that $M_0=U$.  Then $\Omega_0=U^{\rm c}$: a homomorphism $U\to V$ is determined by the image of $\mathbf 1$, and this can be any vector annihilated by all $a_{(n)}$ with $a\in U$, $n\ge0$, that is, any element of $\Com(U,V)=U^{\rm c}$.  \emph{For $j\ne0$ the module $\Omega_j$ has no non-zero vector of weight $0$.}  Suppose that $w$ is one.  Then $L^{\rm c}_0$ is zero on $M_j\otimes w$, so by Lemma~\ref{lem:ex-L0}(b) $M_j\otimes w$ lies in $\Com(U^{\rm c},V)=U$.  Hence $j=0$.
+
+\emph{Step 2: part (a).}  For $u\in U$, homogeneous in Zhu's second grading for $\omega_U$, put
+\[
+  Z_X(u;\tau_1,\tau_2)=\operatorname{Tr}_Xo(u)\,q_1^{L^U_0-c_U/24}q_2^{L^{\rm c}_0-c_{U^{\rm c}}/24}=\sum_{j\in J_X}\operatorname{ch}_{M_j}(u;\tau_1)\operatorname{ch}_{\Omega^X_j}(\tau_2).
+\]
+\emph{Convergence.}  The first factors converge because $U$ is $C_2$-cofinite.  The second ones converge because the dimension of the space of weight $n$ in $\Omega^X_j$ is at most that of the space of weight $n+h_{M_j}$ in $X$.
+
+Theorem~\ref{thm:ex-km} also asks for the vectors obtained from $u$ by the two Virasoro algebras, as in \cite[proof of Theorem~6.10]{McRae:2021rat}.  They are sums of vectors $u'\otimes p'$, where $u'\in U$ is obtained from $u$ by the Virasoro algebra of $\omega_U$, and $p'$ from $\mathbf 1$ by that of $\omega_{U^{\rm c}}$.  For $u'$ nothing changes in the first factor.  In the second factor $o(p')$ is inserted in the trace.  By Zhu's recursion \cite{Zhu:1996} this trace is obtained from $\operatorname{ch}_{\Omega^X_j}(\tau_2)$ by a differential operator in $\tau_2$ whose coefficients are holomorphic on $\mathbb H$, so it converges as well.
+
+\emph{The transformation.}  Theorem~\ref{thm:ex-km} for $V$ and $\omega=\omega_U+\omega_{U^{\rm c}}$ gives
+\[\sum_{j\in J_V}S(\operatorname{ch}_{M_j})(u;\tau_1)\,\operatorname{ch}_{\Omega_j}(-1/\tau_2)=\sum_XS_{V,X}\sum_{j\in J_X}\operatorname{ch}_{M_j}(u;\tau_1)\operatorname{ch}_{\Omega^X_j}(\tau_2),\]
+where $X$ runs over the simple $V$-modules and $S_{V,X}$ are the entries in the row of $V$ of the $S$-matrix of $V$, as in the theorem.  The power of $\tau_1$ is part of the definition of $S(\operatorname{ch}_{M_j})$.  There is no power of $\tau_2$, because $u\in U$ commutes with $\omega_{U^{\rm c}}$ and so has weight $0$ in the grading for $\omega_{U^{\rm c}}$.
+
+\emph{Isolating $U$.}  The function $\operatorname{ch}_{\Omega_0}$ begins with the exponent $-c_{U^{\rm c}}/24$.  By Step 1 this exponent does not occur in $\operatorname{ch}_{\Omega_j}$ for $j\ne0$.  So $\operatorname{ch}_{\Omega_0}$ is not in the span of these other functions, and the same is true after the substitution $\tau_2\mapsto-1/\tau_2$.  The functions of $\tau_2$ in the equation span a finite-dimensional space.  On it there is a linear functional $\xi$ with
+$\xi(\operatorname{ch}_{\Omega_0}(-1/\tau_2))=1$ and $\xi(\operatorname{ch}_{\Omega_j}(-1/\tau_2))=0$ for $j\ne0$.  Applying $\xi$ we get
+\[
+  S(\operatorname{ch}_U)(u;\tau)=\sum_X\sum_{j\in J_X}S_{V,X}\,\xi(\operatorname{ch}_{\Omega^X_j})\operatorname{ch}_{M_j}(u;\tau),
+\]
+and the coefficients do not depend on $u$.  This is (a).
+
+\emph{Step 3: part (b)} is Theorem~\ref{thm:ex-mcrae}(i).
+
+\emph{Step 4: part (c).}  We show that $J$ contains all labels.  By Theorem~\ref{thm:ex-mcrae}(i), $S$ maps the characters of all simple $U$-modules
+into the span of the $\operatorname{ch}_{M_j}$ with $j\in J$.  The $S$-transform is injective, because applying $\tau\mapsto-1/\tau$ twice gives back the function up to the sign $(-1)^{\operatorname{wt}[u]}$.  The characters of non-isomorphic simple modules are linearly
+independent as functions on $U\times\mathbb H$.  So there are at most $|J|$ simple $U$-modules, and every simple module is an $M_j$ with $j\in J$.  The $M_j$ are unitary, as submodules of unitary $V$-modules.
+
+By Step 1 all lowest weights are $\ge0$.  If $M_j$ has lowest weight $0$, then $M_j\cong U$ by Lemma~\ref{lem:ex-L0}(c).
+
+\emph{Step 5: part (d).}  Let $s_k$ be the coefficient of $\operatorname{ch}_{M_k}$ in $S(\operatorname{ch}_U)$, and let $\mathsf h_{ik}=\mathsf h_{M_i,M_k}$ be the open Hopf links, which are numbers because $M_k$ is simple.  By (c), the characters of the $M_i$ span a space that $S$ maps to itself bijectively.  By Theorem~\ref{thm:ex-mcrae}(i) its matrix is $(s_k\mathsf h_{ik})$.  This matrix is invertible, so all $s_k\ne0$, and $(\mathsf h_{ik})$ is invertible.
+
+Let $\mathrm{Gr}(\mathcal C)$ be the Grothendieck ring.  Its elements are the integral combinations of the $M_i$.  For each $k$ the map $M_i\mapsto\mathsf h_{ik}$ extends to a linear map $\mathrm{Gr}(\mathcal C)\otimes\C\to\C$.  By the last statement of Theorem~\ref{thm:ex-mcrae}(i) it is multiplicative.  So it is a homomorphism of commutative algebras.  There is one such homomorphism for each $k$, so their number is the number of simple modules, which is the dimension of the algebra, and they
+are linearly independent because $(\mathsf h_{ik})$ is invertible.  So the algebra is isomorphic to a product of copies of $\C$; it is semisimple.
+
+A factorizable pivotal finite tensor category over $\C$ whose Grothendieck ring becomes semisimple after tensoring with $\C$ is itself semisimple \cite[Corollary~8.7]{GainutdinovRunkel:2020}.  (Pivotal means that every object is identified with its double dual in a way compatible with tensor products; every ribbon category is pivotal.)  By (b), $\mathcal C$ is a category of this kind.  So $\mathcal C$ is semisimple, and $U$ is strongly rational by the criterion in the paragraph ``What suffices'' of Section~\ref{sec:ex-rat-what}.
+\end{proof}
+
+\paragraph{Passing to the double commutant.}  For \cand{359} we first find a $C_2$-cofinite subalgebra, without knowing that it equals its double commutant.  (For \cand{360} we know no such subalgebra; there the $C_2$-cofiniteness is a hypothesis, Section~\ref{sec:ex360}.)
+
+\begin{corollary}\label{cor:ex-double}
+Let $V$ be as in Proposition~\ref{prop:ex-dualpair}, and let $U'\subset V$ be a $C_2$-cofinite unitary subalgebra.  Then its double commutant $U=\Com(\Com(U',V),V)\supseteq U'$ is $C_2$-cofinite, and the proposition applies to $U$, whether or not $U=U'$.
+\end{corollary}
+\begin{proof}
+$U$ and $\Com(U',V)$ form a dual pair (Lemma~\ref{lem:ex-double}), and $\omega_U=\omega_{U'}$ (Section~\ref{sec:background-commutant}); it is Hermitian with $L_1\omega_U=0$.  Since $\phi(U')=U'$ and $\phi$ respects products, $\phi$ maps $\Com(U',V)$, and then $U$, to itself.  As a $U'$-module $U$ is unitary, with finitely many simple constituents, each of finite multiplicity, because $U$ and $U'$ have the same conformal vector and the weight spaces of $U$ are finite-dimensional.  Hence
+$U$ is $C_2$-cofinite \cite{AbeBuhlDong:2004}, by the last paragraph of Section~\ref{sec:ex-c2-algebra}.
+\end{proof}
+
+\paragraph{What has been achieved.}  Once steps (1) to (4) have been carried out, $U$ is strongly rational, and its modules form a modular tensor category.  We still do not know the modules.  Finding them, or at least counting them, is the task of the next section.

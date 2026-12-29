@@ -1,0 +1,108 @@
+{
+ "description": "The bosonic records of rank 1..12 of the Anyon Atlas download, copied byte for byte (gzip-compressed). sha256 is that of the uncompressed member.",
+ "citation": "The Anyon Atlas, arXiv:2610.25439; Learning the Anyon Atlas, arXiv:2611.24752; cite record ids (e.g. B11-00119)",
+ "download": {
+  "file": "anyonatlas-full-exact-json.zip",
+  "bytes": 1951454229,
+  "sha256": "142d28138c1d49ec8375c9ccdd158d4bcf4b151875be59c6506dc8e384ceaa19",
+  "generatedAt": "2026-11-17T09:52:06.784Z"
+ },
+ "members": [
+  {
+   "rank": 1,
+   "member": "bosonic/anyonatlas-bosonic-rank-01-exact.json",
+   "file": "bosonic-rank-01-exact.json.gz",
+   "bytes": 2090,
+   "sha256": "9a76b2f4758f13bcec2b68715cffecbbcbe906c2236751ebfcee18b91ffca30f",
+   "records": 1
+  },
+  {
+   "rank": 2,
+   "member": "bosonic/anyonatlas-bosonic-rank-02-exact.json",
+   "file": "bosonic-rank-02-exact.json.gz",
+   "bytes": 13784,
+   "sha256": "7a56591a2283848a1534e8c09d09753f9d9e3e80ed36c1095031f831cc2df092",
+   "records": 8
+  },
+  {
+   "rank": 3,
+   "member": "bosonic/anyonatlas-bosonic-rank-03-exact.json",
+   "file": "bosonic-rank-03-exact.json.gz",
+   "bytes": 51089,
+   "sha256": "9d26e2c34d019c3d029a13c283eb2f5b8c708f4c63275eeb31ee839c78da83d0",
+   "records": 24
+  },
+  {
+   "rank": 4,
+   "member": "bosonic/anyonatlas-bosonic-rank-04-exact.json",
+   "file": "bosonic-rank-04-exact.json.gz",
+   "bytes": 139480,
+   "sha256": "7117904b497371a591194401256983ef882e896102e17d5432c465f31e5ffeac",
+   "records": 55
+  },
+  {
+   "rank": 5,
+   "member": "bosonic/anyonatlas-bosonic-rank-05-exact.json",
+   "file": "bosonic-rank-05-exact.json.gz",
+   "bytes": 72556,
+   "sha256": "c69a8edf208d5430905196205b17d7b19b7032dd7c01fdcb34923c3037fb3400",
+   "records": 26
+  },
+  {
+   "rank": 6,
+   "member": "bosonic/anyonatlas-bosonic-rank-06-exact.json",
+   "file": "bosonic-rank-06-exact.json.gz",
+   "bytes": 668345,
+   "sha256": "4661bf14c999e4adbbe175dc39abaff5c52e295166811277f367f50244ad4b59",
+   "records": 192
+  },
+  {
+   "rank": 7,
+   "member": "bosonic/anyonatlas-bosonic-rank-07-exact.json",
+   "file": "bosonic-rank-07-exact.json.gz",
+   "bytes": 404029,
+   "sha256": "c295d310624e958c44fc573cd9f1be69718870d31b73dd45f285f397e7effda9",
+   "records": 96
+  },
+  {
+   "rank": 8,
+   "member": "bosonic/anyonatlas-bosonic-rank-08-exact.json",
+   "file": "bosonic-rank-08-exact.json.gz",
+   "bytes": 1374611,
+   "sha256": "de7625720c401841df47ab42d8f4354aaedd16dd7aed760487ed3a8c506083da",
+   "records": 294
+  },
+  {
+   "rank": 9,
+   "member": "bosonic/anyonatlas-bosonic-rank-09-exact.json",
+   "file": "bosonic-rank-09-exact.json.gz",
+   "bytes": 1648195,
+   "sha256": "14f1e7305b684e00c8a4746ed0ffa7a6d744be0715c00b95cd24bdff81918d26",
+   "records": 299
+  },
+  {
+   "rank": 10,
+   "member": "bosonic/anyonatlas-bosonic-rank-10-exact.json",
+   "file": "bosonic-rank-10-exact.json.gz",
+   "bytes": 2386772,
+   "sha256": "4c40ab4a3be5493150007bacf3d3fb4903bed0c015c32094ea4166c58cd3955d",
+   "records": 332
+  },
+  {
+   "rank": 11,
+   "member": "bosonic/anyonatlas-bosonic-rank-11-exact.json",
+   "file": "bosonic-rank-11-exact.json.gz",
+   "bytes": 1587137,
+   "sha256": "0231e5e6a590fac9a3bd0b06787e5a921a0fcc49d071d30c7ae9c205a726bba0",
+   "records": 158
+  },
+  {
+   "rank": 12,
+   "member": "bosonic/anyonatlas-bosonic-rank-12-exact.json",
+   "file": "bosonic-rank-12-exact.json.gz",
+   "bytes": 11647871,
+   "sha256": "65602064ac954ae74aa03dbdd93e4cb1d37fbaa799b149005ba35356a50493b3",
+   "records": 1310
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# Every dependency of the repository: Python with its packages, the C libraries (FLINT 3.0 with Arb, GMP, MPFR), a C compiler
+# and Singular.  `make env` creates it in ./.env (with micromamba, mamba or conda); `make` then builds the C programs against
+# it, and `make check-deps` tests everything.  The versions are those of the shipped records (doc/trust-base.md, section 1):
+#   - the C programs use FLINT 3.0 (they use its matrix internals, changed in later versions), and Singular 4.3.2 is built
+#     against the same FLINT 3.0;
+#   - python-flint 0.9 comes from pip: its wheel carries its own FLINT, independent of the one the C programs link.
+name: voaclass
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - sympy
+  - mpmath
+  - pytest
+  - libflint=3.0
+  - gmp
+  - mpfr
+  - singular=4.3.2
+  - make
+  - c-compiler
+  - pkg-config
+  - pip
+  - pip:
+      - python-flint==0.9.*

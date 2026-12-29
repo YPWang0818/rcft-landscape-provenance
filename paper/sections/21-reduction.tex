@@ -1,0 +1,439 @@
+\section{Reduction to a classified candidate}\label{sec:clreduction}
+
+Sometimes an unknown VOA $V$ is hard to reach directly, but it is closely related to a VOA that we have already classified.  For example, $V$ may consist of the fixed points of an involution of a known algebra.  Then the question ``what is $V$?'' becomes a question about the known algebra: which involutions does it have?  This section settles $36$ candidates in this way.  The known algebras are classified in earlier sections, with three exceptions: \cand{302} and \cand{518} are settled in this section before they are used, and \cand{78}, needed for \cand{374}, in Section~\ref{sec:clexplicit}.
+
+\paragraph{The four kinds of reduction.}  From an arbitrary VOA $V$ on the candidate we build a VOA $\tilde V$ on another candidate, which we call the \emph{target}.
+\begin{center}\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{9.2cm} r l@{}}\toprule
+kind & relation between $V$ and $\tilde V$ & number & section \\\midrule
+simple currents & $\tilde V$ extends $V$, and $V$ is the fixed-point algebra of a group acting on $\tilde V$ & $9$ & \ref{sec:redboson} \\
+free fermions & $V$ is the commutant in $\tilde V$ of an algebra made from free fermions, or $\tilde V$ is such a commutant in $V$ & $19$ & \ref{sec:redfermion} \\
+a subalgebra $A_{1,1}$ & $V$ is the commutant of $A_{1,1}$ in $\tilde V$; or $V$ contains $A_{1,1}$, and the commutant of $A_{1,1}$ in $V$ is the fixed-point algebra of an involution of $\tilde V$ & $5$ & \ref{sec:redsemion} \\
+inverse orbifold & $\tilde V$ is an orbifold of $V$ by a cyclic group, and $V$ is an orbifold of $\tilde V$ & $3$ & \ref{sec:clorbifold}--\ref{sec:invcandidates} \\\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:redidea} explains what the four have in common, and Section~\ref{sec:redstatement} states the constructions for the second and third kind.  Section~\ref{sec:redcheck} contains two verifications for the first three kinds, on the unitarity and on the modular datum of $\tilde V$; it can be skipped at a first reading.  The inverse orbifolds follow after it; from the rest they use only the automorphism group of $\Ex_{\Z_2}(A_{1,k})$ (Section~\ref{sec:redboson}).
+
+\subsection{The common pattern}\label{sec:redidea}
+
+\paragraph{A pair instead of $V$.}  Each construction attaches to $V$ a pair $(\tilde V,\mathcal X)$.  Here $\mathcal X$ is a subalgebra of $\tilde V$, a group of automorphisms of $\tilde V$, or, when fermions are removed from $V$, a simple current of $\tilde V$.  In each case $V$ can be recovered from the pair, and isomorphic pairs give isomorphic VOAs: if an isomorphism $\tilde V\to\tilde V'$ maps $\mathcal X$ to $\mathcal X'$, then $V\cong V'$.  So uniqueness is proved in two steps.
+\begin{enumerate}
+\item \emph{$\tilde V$ is known.}  We show that $\tilde V$ has the characters of the target.  Since the target carries exactly one VOA, $\tilde V$ is this VOA.
+\item \emph{$\mathcal X$ is unique.}  We list the subalgebras, groups or simple currents $\mathcal X$ of this known VOA that lead back to the characters of the candidate, up to automorphisms of $\tilde V$.  If there is one class, the candidate has at most one VOA.
+\end{enumerate}
+That the candidate has a VOA at all is known from its identification in Part~\ref{part:identifications}.  So ``at most one'' means ``exactly one''.
+
+\paragraph{How step 1 is done for the first three kinds.}  In most cases the simple modules of $\tilde V$ are sums of modules of $V$, multiplied by modules of the added algebra if there is one (Section~\ref{sec:background-extension}).  So their characters are computed exactly from those of $V$, and they agree with the characters of the target in all components and in the first sixteen coefficients.  The modular datum of $\tilde V$ is that of the target; this is proved in Section~\ref{sec:redcheck}, without Hypothesis~\ref{hyp:atlas} (the completeness of the Anyon Atlas).  The sixteen coefficients include all terms $q^e$ with $e\le0$, which determine the characters (Lemma~\ref{lem:principal}), so the characters agree completely.
+
+In the other cases (fermions are removed from $V$, three candidates; $A_{1,1}$ is removed, four candidates) $\tilde V$ is smaller than $V$, and its characters are not a simple expression in those of $V$.  There we use the completeness~\eqref{eq:completeness} of the list of candidates: the characters of $\tilde V$ are those of some candidate on its datum, and all but one are ruled out.
+
+\paragraph{No hypothesis is used.}  All targets are classified without a hypothesis, and so are, by the arguments below, the $36$ candidates: there is \emph{at most} one VOA on each.  The identifications can use hypotheses (Appendix~\ref{app:identifications}).
+
+\subsection{Adding simple currents}\label{sec:redboson}
+
+\paragraph{An example: \voa{238}.}  This candidate has $c=\frac{12}5$, nine simple objects and $n_1=1$.  Let $V$ be a VOA on it.
+\begin{enumerate}
+\item \emph{The extension.}  One simple object, $J$, is a simple current of order $2$ and weight $1$, and the lowest space of the module $V_J$ has dimension $2$.  So $\tilde V=V\oplus V_J$ is a simple-current extension.  It has $1+2=3$ currents, and its characters turn out to be those of \voa{25}.  This candidate carries one VOA, so $\tilde V=\Ex_{\Z_2}(A_{1,8})=L(0)\oplus L(8)$.
+\item \emph{The involution.}  Let $g$ be the automorphism of $\tilde V$ that is $1$ on $V$ and $-1$ on $V_J$.  Then $V=\tilde V^g$.  So we must find the possible involutions $g$ of $\Ex_{\Z_2}(A_{1,8})$.
+\item \emph{All automorphisms.}  The automorphism group of $\Ex_{\Z_2}(A_{1,8})$ is $SO(3)\times\Z_2$.  The factor $SO(3)$ consists of the \emph{inner} automorphisms, the products of exponentials $e^{a_{(0)}}$ of zero modes of currents $a\in\mathfrak{sl}_2$.  An automorphism that is not inner is called \emph{outer}.  (Here and below $SO(3)$, $G_2$ and similar names stand for the complex groups.)  The factor $\Z_2$ is generated by $\varepsilon$, which is $1$ on $L(0)$ and $-1$ on $L(8)$.  There are no others: every automorphism of $\mathfrak{sl}_2$ is inner, and an automorphism that is trivial on the currents multiplies $L(8)$ by a number, which is $\pm1$ because the product of $L(8)$ with itself contains the vacuum.
+\item \emph{The currents.}  The fixed subalgebra of $g$ in $\mathfrak{sl}_2$ is $V_1$, of dimension $n_1=1$.  So on $\mathfrak{sl}_2$ the involution $g$ is a rotation $r$ by the angle $\pi$, and $g=r$ or $g=r\varepsilon$.
+\item \emph{Counting modules.}  The two cases are distinguished by the number of modules of the fixed-point algebra.  The algebra $\tilde V$ has four simple modules: $L(0)\oplus L(8)$, $L(2)\oplus L(6)$, and two that are both equal to $L(4)$ as modules of $A_{1,8}$, of weight $\frac35$.  On the last two the fields of $L(8)$ act with opposite signs.
+  \begin{itemize}
+  \item \emph{The case $g=r$.}  An inner automorphism maps each module to an isomorphic one.  By (I5)(a) there are then as many $r$-twisted modules as modules, namely four.  On each of these eight modules, twisted or not, the involution acts, and its two eigenspaces are simple modules of the fixed-point algebra.  This gives $16$ simple modules.  But the datum has nine simple objects, so this case is impossible.
+  \item \emph{The case $g=r\varepsilon$.}  This case gives the right number.  Since $r$ is inner, $g$ permutes the modules as $\varepsilon$ does.  Now $\varepsilon$ changes the sign of the fields of $L(8)$, so it exchanges the two modules $L(4)$, and it fixes the other two.  The exchanged pair gives one module of the fixed-point algebra.  Each of the two fixed modules splits into two.  By (I5)(a) there are as many twisted modules as fixed ones, namely two, and each of them splits into two as well.  Together these are $1+4+4=9$ modules.
+  \end{itemize}
+  Hence $g=r\varepsilon$.
+\end{enumerate}
+All rotations by $\pi$ are conjugate in $SO(3)$.  So there is one class of possible $g$, and exactly one VOA on the candidate.
+
+\paragraph{The same for other levels.}  We shall meet $\Ex_{\Z_2}(A_{1,k})=L(0)\oplus L(k)$ with $4\mid k$, $k\ge8$, twice more.  For the same reasons its automorphism group is $SO(3)\times\{1,\varepsilon\}$, where $\varepsilon$ is $-1$ on $L(k)$.  The automorphism $\varepsilon$ exchanges the two modules that are equal to $L(\frac k2)$ as modules of $A_{1,k}$, and it fixes the others.  The counts are as in the example: if $\Ex_{\Z_2}(A_{1,k})$ has $u$ simple modules, the fixed-point algebra of $r$ has $4u$ of them, and that of $r\varepsilon$ has $1+4(u-2)$.
+
+\paragraph{The general statement.}  In physics a simple current of twist $1$ is a \emph{boson}, and the extension is called \emph{boson condensation}.  In a datum the simple currents appear as the \emph{invertible} objects, those that have an inverse under fusion.  Several of them can be added together if they have trivial double braiding with each other (their \emph{mutual braiding} is trivial).
+
+\begin{proposition}[boson condensation]\label{prop:clboson}
+Let $B$ be a group of invertible objects of the datum, of integral weight and with trivial mutual braiding.  Let $V$ be a VOA on the candidate, and let $V_J$ be its module that corresponds to $J$.
+\begin{enumerate}
+\item[(i)] $\tilde V=\bigoplus_{J\in B}V_J$ is a VOA, whose vacuum character is the sum of the characters of the $V_J$ with $J\in B$.
+\item[(ii)] The dual group $\hat B$, the group of homomorphisms $B\to\C^\times$, acts on $\tilde V$, and $\tilde V^{\hat B}=V$.
+\item[(iii)] Let $V'$ be another VOA on the candidate, and let $\tilde V'$, $\hat B'$ be constructed from it.  If the pairs $(\tilde V,\hat B)$ and $(\tilde V',\hat B')$ are isomorphic, then $V\cong V'$.  Conversely, every isomorphism $V\to V'$ that respects the choice of $B$ comes from an isomorphism of pairs.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\tilde V$ is a simple-current extension.  It exists and is unique \cite{DongLiMason:1996,Carnahan:2020}, and it is unitary with unitary modules by Lemma~\ref{lem:extunitary}.  An element $\beta\in\hat B$ acts on the summand $V_J$ as multiplication by $\beta(J)$.  Only the summand $V$ is fixed by all of $\hat B$.  An isomorphism of pairs maps fixed points to fixed points.  Conversely, an isomorphism $V\to V'$ that maps the modules $V_J$, $J\in B$, to the $V'_J$, $J\in B$, extends to an isomorphism $\tilde V\to\tilde V'$, because the extension is unique.
+\end{proof}
+
+\paragraph{The nine candidates.}  We take for $B$ the group of all invertible objects of integral weight.  It has order $2$, except for \cand{302}, where it has order $3$.  Table~\ref{tab:redboson} lists the candidates.  Let $g$ be a generator of the cyclic group $\hat B$.  The targets are classified by their currents, in Theorems~\ref{thm:clA} and~\ref{thm:clA1}.  The exception is
+\voa{302}: it is a target, but it is also one of the nine candidates, and it is settled first.
+
+\paragraph{How the classes of $g$ are found.}  The order of $g$ is known, and its fixed subalgebra in $\tilde V_1$ is $V_1$, of dimension $n_1$.  We proceed in three steps, as for \cand{238}.  They settle all candidates except \cand{238}, which is done, and \cand{495} and \cand{496}, whose target is \voaname{302}; these two follow after the table, where \cand{302} is also written out.
+\begin{enumerate}
+\item \emph{The restriction to $\tilde V_1$.}  We list the automorphisms of the Lie algebra $\tilde V_1$ whose order divides $|B|$, up to conjugation.  In our cases $g$ preserves each simple summand, and it is $\pm1$ on a summand $\mathfrak u(1)$.  So we may take one summand at a time.  The automorphisms of order $2$ and $3$ of the simple Lie algebras are classified, both the inner and the outer ones \cite[Ch.~8]{Kac:1990}, and the dimensions of their fixed subalgebras are known.  For example, the only class of outer involutions of $\mathfrak{sl}_3$ has the fixed subalgebra $\mathfrak{so}_3$.
+
+  In every case exactly one class has a fixed subalgebra of dimension $n_1$.  For \cand{257}, for instance, the fixed subalgebra has dimension $8$, $4$ or $3$ in $\mathfrak{sl}_3$ and $14$ or $6$ in $\mathfrak g_2$, and $n_1=9$ is only $3+6$.
+\item \emph{From $\tilde V_1$ to $\tilde V$.}  By step 1 the restrictions of two possible $g$ are conjugate.  For \cand{492} and \cand{493}, where $\tilde V$ is not affine, the conjugation can be done by an inner automorphism of $\tilde V_1$, because $\mathfrak{sl}_2$ and $\mathfrak{sp}_6$ have no outer ones.  Inner automorphisms extend to $\tilde V$, because the zero modes of the currents act on all of $\tilde V$.  In the other cases $\tilde V$ is affine, and all automorphisms of $\tilde V_1$ that preserve the levels extend.  So we may assume that the restrictions are equal.
+\item \emph{The automorphisms that are trivial on $\tilde V_1$.}  Two automorphisms of $\tilde V$ with the same restriction to $\tilde V_1$ differ by an automorphism that is trivial on $\tilde V_1$.  Such an automorphism commutes with all fields of the currents.  Here $\tilde V$ is a sum of pairwise non-isomorphic simple modules of the algebra that the currents generate.  So the automorphism multiplies each summand by a number, and these numbers are compatible with the products of the summands.
+  \begin{itemize}
+  \item When $\tilde V$ is an affine algebra it is generated by $\tilde V_1$, so there is no such automorphism except the identity, and $\operatorname{Aut}\tilde V$ is the group of the automorphisms of $\tilde V_1$ that preserve the levels.
+  \item For \cand{492} and \cand{493} let $j_{(0)}$ be the zero mode of the abelian current $j$.  Here $\tilde V$ is $\Ex_{\Z_2}(C_{3,1}\otimes V_{\sqrt{10}\Z})$ or $\Ex_{\Z_2}(A_{1,3}\otimes V_{\sqrt{10}\Z})$.  The lattice algebra is a sum of Heisenberg modules, one for each momentum, and the momentum is the eigenvalue of $j_{(0)}$; each momentum occurs with one module of the affine factor.  So the summands of $\tilde V$ are distinguished by this eigenvalue, and the eigenvalues form a group isomorphic to $\Z$.  So the automorphisms that are trivial on $\tilde V_1$ are the $e^{zj_{(0)}}$ with $z\in\C$.  Here $g=-1$ on $\mathfrak u(1)$, so $gj_{(0)}g^{-1}=-j_{(0)}$ and $ge^{zj_{(0)}}=e^{-zj_{(0)}/2}\,g\,e^{zj_{(0)}/2}$.  So all choices are conjugate to $g$.
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r l l l@{}}\toprule
+candidate & $n_1$ & target & currents $\tilde V_1$ & fixed subalgebra $V_1$ and automorphism $g$ \\\midrule
+\cand{238} & $1$ & \cand{25} & $\mathfrak{sl}_2$ & $\mathfrak u(1)$; the rotation by $\pi$ times $\varepsilon$ \\
+\cand{257} & $9$ & \cand{51} & $\mathfrak{sl}_3\oplus\mathfrak g_2$ & $\mathfrak{so}_3\oplus\mathfrak{so}_4$; outer on $\mathfrak{sl}_3$ \\
+\cand{258} & $27$ & \cand{50} & $\mathfrak{sl}_3\oplus\mathfrak f_4$ & $\mathfrak{so}_3\oplus(\mathfrak{sp}_6\oplus\mathfrak{sl}_2)$; outer on $\mathfrak{sl}_3$ \\
+\cand{302} & $14$ & \cand{16} & $\mathfrak{so}_8$ & $\mathfrak g_2$; $g$ of order $3$, outer \\
+\cand{492} & $9$ & \cand{300} & $\mathfrak{sp}_6\oplus\mathfrak u(1)$ & $\mathfrak{gl}_3\subset\mathfrak{sp}_6$; $g=-1$ on the summand $\mathfrak u(1)$ \\
+\cand{493} & $1$ & \cand{299} & $\mathfrak{sl}_2\oplus\mathfrak u(1)$ & $\mathfrak u(1)\subset\mathfrak{sl}_2$; $g=-1$ on the summand $\mathfrak u(1)$ \\
+\cand{494} & $3$ & \cand{303} & $\mathfrak{sl}_3$ & $\mathfrak{so}_3$; outer \\
+\cand{495} & $6$ & \cand{302} & $\mathfrak g_2$ & $\mathfrak{so}_4$; the involution of $\mathfrak g_2$ times $\tau$ \\
+\cand{496} & $14$ & \cand{302} & $\mathfrak g_2$ & $\mathfrak g_2$; $g=\tau$ \\\bottomrule
+\end{tabular}
+\caption{The candidates settled by adding simple currents.  The automorphisms $\varepsilon$ and $\tau$ are trivial on the currents; $\varepsilon$ is defined in the example, and $\tau$ at the end of this subsection.}\label{tab:redboson}
+\end{table}
+
+\paragraph{\voa{302}.}  Here $\tilde V=D_{4,1}$, with $\tilde V_1=\mathfrak{so}_8$, and $g$ has order $3$ and a fixed subalgebra of dimension $n_1=14$.  The inner automorphisms of order $3$ of $\mathfrak{so}_8$ have fixed subalgebras of dimension $16$ or $10$.  The outer ones come from \emph{triality}, the symmetry of order $3$ of the Dynkin diagram.
+They form two classes, with the fixed subalgebras $\mathfrak g_2$ and $\mathfrak{sl}_3$, of dimensions $14$ and $8$; the first is the class of the diagram automorphism itself, which permutes the Chevalley generators.  So we may take $g$ to be this automorphism, and $V=D_{4,1}^{\Z_3}$.
+
+\paragraph{The automorphisms of \voaname{302}.}  This $V$ is the target of \cand{495} and \cand{496}, so we need its automorphism group.  Every automorphism of $V$ permutes its two simple currents of weight $1$, the parts of $D_{4,1}$ on which $g$ is $e^{\pm2\pi i/3}$.  Hence it preserves the extension $D_{4,1}$ and lifts to an automorphism of $D_{4,1}$ that normalises the group $\Z_3$ generated by $g$, that is, maps it to itself under conjugation.  The lift is unique up to elements of $\Z_3$.
+
+The automorphisms of $\mathfrak{so}_8$ that normalise this $\Z_3$ form the group $G_2\times S_3$.  Here $S_3$ is the group of diagram automorphisms.  It contains $g$, normalises $\Z_3$ and acts trivially on $\mathfrak g_2$.  It also represents every automorphism up to inner ones, so only the inner automorphisms $x$ that normalise $\Z_3$ remain to be found.
+\begin{itemize}
+\item Such an $x$ commutes with $g$: otherwise $xgx^{-1}=g^{-1}$, but $xgx^{-1}$ differs from $g$ by an inner automorphism, and $g^{-1}$ does not.
+\item So $x$ preserves $\mathfrak g_2$.  Every automorphism of $\mathfrak g_2$ is inner, so after multiplying $x$ by an element of $G_2$ we may assume that $x$ is trivial on $\mathfrak g_2$.
+\item Under $\mathfrak g_2$, $\mathfrak{so}_8$ is the sum of $\mathfrak g_2$ and two $7$-dimensional representations, on which $g$ is $e^{2\pi i/3}$ and $e^{-2\pi i/3}$.  So $x$ multiplies them by two numbers $a$ and $b$.  The brackets of the first with itself lie in the second, and conversely, the brackets between them have a component in $\mathfrak g_2$, and none of these brackets is zero.  Hence $a^2=b$, $b^2=a$ and $ab=1$.  So $x$ is a power of $g$, and as $x$ is inner, $x=1$.
+\end{itemize}
+Dividing by $\Z_3$, which acts trivially on $V$, gives
+\[
+  \operatorname{Aut}V=G_2\times\{1,\tau\}.
+\]
+The involution $\tau$ comes from a transposition in $S_3$.  It is trivial on $V_1=\mathfrak g_2$, and it exchanges the two simple currents.
+\begin{itemize}
+\item \voa{496} has $n_1=14$, so $g$ is trivial on $\mathfrak g_2$.  As $g\ne1$, it is $\tau$.
+\item \voa{495} has $n_1=6$, so on $\mathfrak g_2$ the automorphism $g$ is the involution with the fixed subalgebra $\mathfrak{so}_4$.  There are two possibilities, this involution alone and its product with $\tau$.  \voaname{302} has ten simple modules, so the first, which is inner, would give $4\cdot10=40$ simple modules, as in the first example, but the datum has $12$.  So $g$ is the product.
+\end{itemize}
+
+\paragraph{Result.}  In each case one class of $g$ remains, so each of the nine candidates has exactly one VOA.
+
+\subsection{Adding or removing a known algebra: the statement}\label{sec:redstatement}
+
+\paragraph{An example: \voa{448}.}  This candidate has $c=\frac53$, twelve simple objects and no currents at all.  So neither the theorems about currents nor lattices help.  But it has a simple current $J$ of order $2$ and weight $\frac74$.  The algebra $A_{1,1}$ has one module besides itself, $L(1)$, a simple current of weight $\frac14$.  The weights add up to an integer, so for every VOA $V$ on the candidate
+\[
+  \tilde V=\bigl(V\otimes A_{1,1}\bigr)\oplus\bigl(V_J\otimes L(1)\bigr)
+\]
+is a VOA, of central charge $\frac53+1=\frac83$, and $V$ is the commutant of $A_{1,1}$ in it.  The datum of the candidate is the product of the datum of \cand{40} and the complex conjugate of that of $A_{1,1}$, and the characters of $\tilde V$ are those of \voa{40}, which carries exactly one VOA (Section~\ref{sec:clgluing}).  It remains to see where $A_{1,1}$ sits in it.  But $\dim\tilde V_1=3$, so $\tilde V_1$ is the Lie algebra $\mathfrak{sl}_2$ of $A_{1,1}$, and there is no choice.  Hence exactly one VOA has the
+characters of \cand{448}.
+
+\paragraph{Three constructions.}  The proposition below contains this construction as part (a).  Part (b) replaces $A_{1,1}$ by an algebra made from free fermions.  Part (c) goes in the opposite direction and removes a subalgebra $A_{1,1}$ that $V$ already contains.  We first explain the terms.
+
+\emph{Semions.}  Let $\mathrm{Sem}$ be the modular datum of $A_{1,1}$, one of the two semions of Section~\ref{sec:category}: two invertible objects, the second of weight $\frac14$.  The other one, $\overline{\mathrm{Sem}}$, has the weight $\frac34$ instead.  For two data $\mathcal D_1$ and $\mathcal D_2$, $\mathcal D_1\boxtimes\mathcal D_2$ is the datum of the product category, as for a tensor product of VOAs.  (If a datum has such a factor, its category splits as well: an object of weight $\frac14$ or $\frac34$ and order $2$ generates a modular subcategory, and a modular subcategory is always a factor \cite{Mueger:2003}.)
+
+\emph{Free fermions.}  They are fields $\xi^1(z),\dots,\xi^m(z)$ of weight $\frac12$ that anticommute with each other, with $\xi^i_{(0)}\xi^j=\delta_{ij}\mathbf1$.  They generate a \emph{vertex operator superalgebra} $F(m)$: it satisfies the axioms of a vertex operator algebra with signs for its odd elements.  Its central charge is $\frac m2$, and
+the states made from an even number of fermions have integral weight.  These states form a VOA, which we call $F_m$.
+\begin{itemize}
+\item For $m\ge4$ it is the affine algebra of $\mathfrak{so}_m$ at level $1$; its currents are the products of two fermions.  (For $m=4$ this is $A_{1,1}\otimes A_{1,1}$.)  For $m=3$ it is $A_{1,2}$, since $\mathfrak{so}_3\cong\mathfrak{sl}_2$ has level $2$ in our normalisation.  For $m=2$ it is $V_{\sqrt4\Z}$, and for $m=1$ the Ising model $\mathcal M(4,3)$.
+\item The states made from an odd number of fermions form a module $F_m^{(v)}$ of $F_m$, the \emph{vector module}.  It is a simple current of order $2$ and lowest weight $\frac12$, and its lowest space has dimension $m$: the fermions themselves.
+\end{itemize}
+
+\emph{Why part (c) has one step more.}  In part (c) we remove $A=A_{1,1}$ from $V$.  Unless $V$ is a tensor product, the commutant $U$ of $A$ in $V$ has four times as many simple modules as the target.  But it has a simple current $Z$ of integral weight, and adding $Z$ gives a VOA $\tilde V$ on the datum of the target.  So $U$ is recovered as the fixed-point algebra of the involution $g$ of $\tilde V$ that is $-1$ on $Z$.
+
+\begin{proposition}[semion and fermion reductions]\label{prop:clsemion}
+Let $V$ be a VOA on the candidate, of central charge $c$.
+\begin{enumerate}
+\item[(a)] \emph{Adding $A_{1,1}$.}  Let the datum be a product $\mathcal E\boxtimes\overline{\mathrm{Sem}}$ with a modular datum $\mathcal E$, and let $J$ be its invertible object of order $2$ and weight $\frac34$ modulo $1$.  Then $\tilde V=V\otimes A_{1,1}\oplus V_J\otimes L(1)$ is a VOA on $\mathcal E$, of central charge $c+1$.  $A_{1,1}$ and $V$ form a dual pair in $\tilde V$, that is, each is the commutant of the other ((I6)(c)).  If the pairs $(\tilde V,A_{1,1}\subset\tilde V)$ and $(\tilde V',A_{1,1}\subset\tilde V')$ are isomorphic, then $V\cong V'$.
+\item[(b)] \emph{Adding and removing fermions.}  Let the datum have an invertible object $\psi$ of order $2$ and weight in $\frac12+\Z$, and let $m<16$.  Then $\tilde V=V\otimes F_m\oplus V_\psi\otimes F_m^{(v)}$ is a VOA of central charge $c+\frac m2$.  $F_m$ and $V$ form a dual pair in $\tilde V$, and if the pairs $(\tilde V,F_m\subset\tilde V)$ and $(\tilde V',F_m\subset\tilde V')$ are isomorphic, then $V\cong V'$.
+
+  Conversely, suppose that $\psi$ has weight $\frac12$ and that $V_\psi$ has $s>m$ linearly independent states of weight $\frac12$.  Then $V$ has a subalgebra $F_m$ with
+  \[
+    V=\tilde V\otimes F_m\oplus\tilde V_{\tilde\psi}\otimes F_m^{(v)},\qquad\tilde V=\Com(F_m,V),
+  \]
+  where $\tilde V$ is a VOA of central charge $c-\frac m2$ and $\tilde V_{\tilde\psi}$ is one of its simple currents.
+\item[(c)] \emph{Removing $A_{1,1}$.}  Let the datum be $\mathcal E\boxtimes\mathrm{Sem}$, where $\mathcal E$ has no invertible object except the unit, and let $J$ be the invertible object of weight $\frac14$ modulo $1$.  Suppose that $V_1$ contains an $\mathfrak{sl}_2$ of level $1$, and let $A\cong A_{1,1}$ be the subalgebra that it generates.  Then there are two possibilities:
+  \begin{itemize}
+  \item $V=A\otimes\Com(A,V)$; or
+  \item $\Com(A,V)=\tilde V^g$ for a VOA $\tilde V$ on $\mathcal E$ of central charge $c-1$ and an involution $g$ of $\tilde V$.  If two VOAs of this kind have isomorphic pairs $(\tilde V,g)$, they are isomorphic.  Conversely, an isomorphism $V\to V'$ that maps $A$ to the corresponding subalgebra of $V'$ gives an isomorphism of pairs.
+  \end{itemize}
+\end{enumerate}
+In \textup{(a)} and \textup{(b)} the converse holds for isomorphisms $V\to V'$ that map $V_J$ to $V'_J$, or $V_\psi$ to $V'_\psi$: they come from isomorphisms of pairs.
+\end{proposition}
+
+\begin{proof}
+\emph{(a), and the first half of (b).}  Write $F$ for $A_{1,1}$ or $F_m$, and $v$ for its module $L(1)$ or $F_m^{(v)}$.  The weights of $V_J\otimes v$, or of $V_\psi\otimes v$, are integers.  So $\tilde V$ is a simple-current extension of $V\otimes F$ by a group of order $2$, and it is unique.  We have $V=\Com(F,\tilde V)$.  The commutant $\Com(V,\tilde V)$ is an extension of $F$ with the
+same conformal vector.  But neither $A_{1,1}$ nor $F_m$ with $m<16$ has a proper extension, since none of the other modules has a positive integral lowest weight.  (Those of $F_m$ have the lowest weights $\frac12$ and $\frac m{16}$.)  So $\Com(V,\tilde V)=F$.  An isomorphism of pairs maps the commutant of $F$ to the commutant of $F$, that is, $V$ to $V'$.  An isomorphism $V\to V'$ that respects $V_J$ or $V_\psi$ extends to $\tilde V\to\tilde V'$ by the uniqueness of the extension.
+
+\emph{(a): the datum of $\tilde V$.}  The category of $V\otimes A_{1,1}$ is the product of one with the datum $\mathcal E$, one with the datum $\overline{\mathrm{Sem}}$ and one with the datum $\mathrm{Sem}$.  The simple current $J\boxtimes L(1)$ belongs to the last two.  Their product has four objects, and adding a simple current of order $2$ divides the global dimension by $4$.  So the last two factors disappear, and $\mathcal E$ remains.
+
+\emph{The converse in (b): the fermions split off.}  $V\oplus V_\psi$ is a vertex operator superalgebra \cite{Carnahan:2020}.  Let $P$ be its space of weight $\frac12$, which has dimension $s$.  For $a,b\in P$ and $j\ge0$ the product $a_{(j)}b$ has weight $-j$.  So it vanishes except for $j=0$, where $a_{(0)}b=\langle a,b\rangle\mathbf1$ with $\langle\,,\rangle$ the invariant form.  This form is
+non-degenerate, because the superalgebra is simple.  Hence $P$ generates a copy $F(P)$ of the algebra of $s$ free fermions.  Now regard $V\oplus V_\psi$ as a module of $F(P)$.  Applying modes that lower the weight to a given vector gives $0$ after finitely many steps, since weights are bounded below.  So there are vectors that all these modes annihilate.  By the anticommutation relations each of them generates a copy of $F(P)$, and the module is a sum of such copies.  So
+\[
+  V\oplus V_\psi=F(P)\otimes R ,
+\]
+where $R$ is the commutant of $F(P)$.
+
+\emph{The converse in (b): the algebra $\tilde V$.}  Choose an orthonormal basis of $P$ that is compatible with the unitary structure, and divide it into $m$ and $s-m$ fermions.  Then $F(P)=F(m)\otimes F(s-m)$, and $V\oplus V_\psi=F(m)\otimes Y$ with $Y=F(s-m)\otimes R$.  Let $\tilde V$ and $\tilde V_{\tilde\psi}$ be the even and the odd part of $Y$.  The odd part is not zero, because $s>m$ and so $Y$ contains at least one fermion.  The even part of the product, which is $V$, is $F_m\otimes \tilde V\oplus F_m^{(v)}\otimes \tilde V_{\tilde\psi}$, as claimed.  The map that is $1$ on the first
+summand and $-1$ on the second is an involution of $V$.  Its fixed-point algebra $F_m\otimes \tilde V$ is strongly rational by (I5)(a), and hence so is $\tilde V$.  The $-1$-eigenspace of an involution of a VOA is a simple current of the fixed-point algebra, of order $2$ \cite{DongRenXu:2017}.  Here it is $F_m^{(v)}\otimes \tilde V_{\tilde\psi}$.  So $\tilde V_{\tilde\psi}$ is a simple current of $\tilde V$.
+
+\emph{(c): the module paired with $L(1)$.}  Let $U=\Com(A,V)$.  It is strongly rational by (I6)(e), since $A_{1,1}$ is a lattice algebra.  $A$ has no proper extension, so $A$ and $U$ form a dual pair.  If only the vacuum module of $A$ occurs in $V$, then $V=A\otimes U$.  Otherwise $L(1)$ occurs, and $V=A\otimes U\oplus L(1)\otimes U_{K}$ for a simple current $K$ of $U$ of weight $\frac34$ modulo $1$.
+
+\emph{(c): the category of $U$.}  In this second case it is $\mathcal E\boxtimes\mathrm{Sem}\boxtimes\overline{\mathrm{Sem}}$.  Indeed $K$ generates a factor $\overline{\mathrm{Sem}}$, the reverse of the category of $A$.  So the category of $A\otimes U$ is the product of $\mathrm{Sem}$, $\overline{\mathrm{Sem}}$ and a rest.  Adding $L(1)\boxtimes K$ removes the first two, as in (a), and gives the category of $V$.  So the rest is the category of $V$, which is $\mathcal E\boxtimes\mathrm{Sem}$.  In particular $J$ is also a simple current of $U$.  Since $\mathcal E$ has no invertible object except the unit, $U$ has exactly four, with the twists
+$1$, $i$, $-i$, $1$: they are the unit, $J$, $K$ and $Z=J\boxtimes K$.
+
+\emph{(c): the algebra $\tilde V$.}  The object $Z$ has order $2$ and twist $1$.  So $\tilde V=U\oplus U_Z$ is a VOA.  Its category is the part of the category of $U$ that remains after $Z$ is added, and this is $\mathcal E$.  Let $g$ be $1$ on $U$ and $-1$ on $U_Z$.  Then $\tilde V^g=U$.
+
+\emph{(c): $V$ and the pair determine each other.}  The construction gives $(\tilde V,g)$ from $V$ and $A$, because $Z$ is the only invertible object of $U$ of twist $1$ besides the unit.  Conversely, the pair gives $U=\tilde V^g$, and $K$ is its only invertible object of twist $-i$.  So the pair gives $V$.
+\end{proof}
+
+\subsection{Free fermions}\label{sec:redfermion}
+
+\paragraph{An example: \voa{501}.}  This candidate has $c=\frac{17}6$ and one current.  It has a simple current $\psi$ of order $2$ and weight $\frac12$, and the module $V_\psi$ has one state of weight $\frac12$, that is, one fermion.  We add ten more.  The algebra $\tilde V=V\otimes F_{10}\oplus V_\psi\otimes F_{10}^{(v)}$ has central charge $\frac{17}6+5=\frac{47}6$, and its characters are those of \voa{505}, which carries one VOA, with $\tilde V_1=\mathfrak{so}_{11}\oplus\mathfrak u(1)$.  The eleven fermions, ten new and one old, are the states of weight $\frac12$ in one module of $\tilde V$, and they span a space of dimension $11$ with a non-degenerate form.  To recover $V$ we choose a non-degenerate subspace of dimension $10$ in it and take the commutant of the algebra $F_{10}$ that it gives.  All choices are equivalent, because the orthogonal group $O(11)$ of the space acts on $\tilde V$ by automorphisms, as we show next.  So there is one VOA with the characters of \cand{501}.
+
+\paragraph{Where the subalgebra $F_m$ can sit.}  Let $\tilde V$ be known.  (Recall that $F(m)$ contains all states made from $m$ fermions, and $F_m$ only those made from an even number.)  We must list the subalgebras $F_m\subset\tilde V$ that arise from part (b) of the proposition.  Each comes with a simple current of $\tilde V$, which we call $\phi$: its module is
+\[
+  \tilde V_\phi=\bigl(V\otimes F_m^{(v)}\bigr)\oplus\bigl(V_\psi\otimes F_m\bigr),
+\]
+and it contains the $m$ fermions of $F_m^{(v)}$ among its states of weight $\frac12$.  We claim that $\phi$ determines $F_m$ up to automorphisms of $\tilde V$.  Let $P_\phi$ be the space of all states of weight $\frac12$ in $\tilde V_\phi$, and $s$ its dimension.  By the proof of the converse in (b), $\tilde V\oplus\tilde V_\phi=F(P_\phi)\otimes R$.  The orthogonal group of $P_\phi$ acts on $F(P_\phi)$ by automorphisms and preserves the parity of the number of fermions.  Let it act trivially on $R$.  Then it acts by automorphisms on the even part of $F(P_\phi)\otimes R$, which is $\tilde V$.  It maps every
+non-degenerate $m$-dimensional subspace of $P_\phi$ to every other one, and the fermions of $F_m$ span such a subspace.
+
+\paragraph{Which simple current it is.}  So only $\phi$ has to be found.  It is a simple current of $\tilde V$ of order $2$ and lowest weight $\frac12$ with $s\ge m$.  For each such $\phi$ we compute the vacuum character of the commutant of $m$ of its fermions and compare it with that of $V$.  By the proof in (b), the commutant is the even part of $F(s-m)\otimes R$.  The states of $s$ free fermions are counted by
+\[
+  N_s(q)=\prod_{j\ge1}\bigl(1+q^{j-1/2}\bigr)^s .
+\]
+Let $\chi_{\mathbf1}$ and $\chi_\phi$ be the characters of $\tilde V$ and $\tilde V_\phi$, without the factor $q^{-\tilde c/24}$, where $\tilde c$ is the central charge of $\tilde V$.  Then $R$ has the character $(\chi_{\mathbf1}+\chi_\phi)/N_s$, and the commutant has the vacuum character
+\[
+  \text{the part with integral exponents of}\quad N_{s-m}\,\frac{\chi_{\mathbf1}+\chi_\phi}{N_s}.
+\]
+This is computed exactly.  In all cases but those with the target \cand{577}, exactly one $\phi$ gives the vacuum character of $V$.
+
+The exception is \voa{577}, an extension of $A_{1,1}^{\otimes3}\otimes A_{1,5}$ by a simple current.  It has three simple currents of weight $\frac12$, each given by $L(1)$ on two of the three factors $A_{1,1}$, and all three give the right character.  But these factors can be permuted: the permutations fix the simple current that is added, so they lift to automorphisms of the VOA.  These automorphisms permute the three simple currents.  So there is again one class.
+
+\paragraph{The candidates.}  Table~\ref{tab:redfermion} lists the $19$ candidates.  For sixteen of them we add fermions, and the target has the larger central charge.  For the other three we remove fermions.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l l l l@{}}\toprule
+ & target & candidates, with the number $m$ of fermions & the target is classified by \\\midrule
+adding & \cand{420} & \cand{231} ($5$), \cand{482} ($2$) & Theorem~\ref{thm:clA} \\
+ & \cand{577} & \cand{234} ($3$), \cand{484} ($2$) & Theorem~\ref{thm:clA} \\
+ & \cand{339} & \cand{263} ($3$), \cand{326} ($2$) & Theorem~\ref{thm:clA} \\
+ & \cand{265} & \cand{271} ($2$), \cand{280} ($4$), \cand{320} ($3$), \cand{340} ($5$) & gluing \\
+ & \cand{505} & \cand{499} ($8$), \cand{501} ($10$), \cand{515} ($4$), \cand{518} ($6$) & gluing \\
+ & \cand{504} & \cand{510} ($2$) & gluing \\
+ & \cand{543} & \cand{542} ($2$) & gluing \\\midrule
+removing & \cand{577} & \cand{232} ($5$), \cand{235} ($3$) & Theorem~\ref{thm:clA} \\
+ & \cand{518} & \cand{509} ($4$) & this table \\\bottomrule
+\end{tabular}
+\caption{The candidates settled by adding or removing free fermions.  The number $m$ is twice the difference of the central charges.  ``Gluing'' refers to Section~\ref{sec:clgluing}.}\label{tab:redfermion}
+\end{table}
+
+\paragraph{Removing fermions.}  For \cand{232}, \cand{235} and \cand{509} the module $V_\psi$ has $s=9$, $7$ and $9$ fermions.  This is more than $m=5$, $3$ and $4$.  So by the converse in (b)
+\[
+  V=\tilde V\otimes F_m\oplus\tilde V_{\tilde\psi}\otimes F_m^{(v)},\qquad\tilde V=\Com(F_m,V).
+\]
+We identify $\tilde V$ as follows.
+\begin{enumerate}
+\item \emph{Its datum.}  We need it to know with which candidates to compare $\tilde V$.  Instead of removing $m$ fermions from $V$ we add $16-m$, because sixteen fermions do not change the category.  By part (b) and its proof the result is
+  \[
+    V\otimes F_{16-m}\oplus V_\psi\otimes F_{16-m}^{(v)}=\tilde V\otimes F_{16}\oplus\tilde V_{\tilde\psi}\otimes F_{16}^{(v)},
+  \]
+  the even part of $F(16)\otimes Y$, where $Y=\tilde V\oplus\tilde V_{\tilde\psi}$.  To see that this algebra has the category of $\tilde V$, note that $F_{16}$ has four modules, all invertible: the unit, the vector module and two of weight $1$; let $e$ be one of the latter.  In the extension of $\tilde V\otimes F_{16}$, every simple object is represented by exactly one object of the form $M\boxtimes\mathbf1$ or $M\boxtimes e$, with $M$ a simple object for $\tilde V$: the first if $M$ has trivial double braiding with $\tilde\psi$, the second if this braiding is $-1$.  These signs multiply under fusion, and $e$ has order $2$, twist $1$ and dimension $1$.  So the fusion rules, twists and quantum dimensions, and hence $S$ by the balancing equation, are those of the objects $M$.
+
+  So we compute the rank and the twists from the extension of $V\otimes F_{16-m}$.  They are those of the target.  Section~\ref{sec:redcheck} shows that the fusion rules agree too, without Hypothesis~\ref{hyp:atlas}.
+\item \emph{Its characters.}  By the completeness~\eqref{eq:completeness} they are those of a candidate on this datum.  For each of these candidates we add $m$ fermions, as above.  Only the target gives the characters of $V$.
+\end{enumerate}
+So $\tilde V$ is the VOA of the target.  The simple-current extension $V$ of $\tilde V\otimes F_m$ is unique, once $\tilde\psi$ is chosen.  This $\tilde\psi$ is a simple current of order $2$ and half-integral weight.  The target \cand{518} has only one.  The target \cand{577} has three, and they are permuted by the automorphisms discussed above.
+
+\paragraph{Result.}  Each of the $19$ candidates has exactly one VOA.
+
+\subsection{A subalgebra \texorpdfstring{$A_{1,1}$}{A1,1}}\label{sec:redsemion}
+
+Part (a) of Proposition~\ref{prop:clsemion} settled \voa{448}.  The other four candidates of this kind use part (c): $V$ contains a subalgebra $A\cong A_{1,1}$, which we remove.  For these four candidates $A$ is never a tensor factor of $V$, so the second possibility in part (c) holds.
+
+\paragraph{An example: \voa{372}.}  This candidate has $c=7$ and $n_1=17$.  Its datum is $\mathcal E\boxtimes\mathrm{Sem}$, where $\mathcal E$ is the datum \texttt{B06-00157} of \voa{77}.
+\begin{enumerate}
+\item \emph{An $\mathfrak{sl}_2$ of level $1$.}  The admissible current algebras, those that pass the tests of Section~\ref{sec:admissible}, are $G_{2,1}\oplus A_{1,9}$, $A_{3,1}\oplus\mathfrak u(1)^2$ and $G_{2,1}\oplus\mathfrak u(1)^3$.  Each contains a simple factor of level $1$, namely $\mathfrak g_2$ or $\mathfrak{sl}_4$.  The $\mathfrak{sl}_2$ of a long root of this factor has level $1$.  It is not an ideal of $V_1$, so $A_{1,1}$ is not a tensor factor of $V$, and the
+  second possibility in part (c) holds.  So $\Com(A,V)=\tilde V^g$.
+\item \emph{The fixed currents.}  The currents of $\Com(A,V)$ are those that commute with this $\mathfrak{sl}_2$.  So $(\tilde V_1)^g$ is the centraliser of the $\mathfrak{sl}_2$ in $V_1$.  For $G_{2,1}\oplus A_{1,9}$ it is $A_{1,3}\oplus A_{1,9}$, of dimension $6$ and rank $2$.  For the other two current algebras it has dimension $6$ and rank $4$.
+\item \emph{The algebra $\tilde V$.}  It is a VOA on $\mathcal E$ with $c=6$.  There are two candidates on this datum with this central charge: \voa{77}, with the currents $\mathfrak g_2$, and \voa{78}, with the currents $\mathfrak{so}_8$.  No involution of $\mathfrak{so}_8$ has a fixed subalgebra of dimension $6$.  For $\mathfrak g_2$ there is exactly one class, with the fixed subalgebra $\mathfrak{so}_4$, of rank $2$.  So the two current algebras with a centraliser of rank $4$ do not occur, and $V_1=G_{2,1}\oplus A_{1,9}$.
+\end{enumerate}
+So $\tilde V=G_{2,3}$.  This algebra is generated by its currents, so $g$ is determined by its action on $\mathfrak g_2$ and is unique up to conjugation.  Hence there is exactly one VOA.
+
+\paragraph{The general procedure.}
+\begin{enumerate}
+\item \emph{The $\mathfrak{sl}_2$.}  For every admissible current algebra of the candidate we take a simple factor $\mathfrak g$ of level $1$ other than $A_{1,1}$, and in it the $\mathfrak{sl}_2$ of a long root.  It has level $1$ and is not an ideal of $V_1$.  So the second possibility of part (c) holds.
+\item \emph{The fixed currents.}  Under the $\mathfrak{sl}_2$ of a long root, $\mathfrak g$ decomposes into one $3$-dimensional representation, $2h^\vee-4$ representations of dimension $2$, and trivial ones, where $h^\vee$ is the dual Coxeter number of $\mathfrak g$.  So the centraliser $(\tilde V_1)^g$ of the $\mathfrak{sl}_2$ in $V_1$ has dimension $\dim V_1-4h^\vee+5$ and rank $\operatorname{rank}V_1-1$.
+\item \emph{The pairs.}  By the completeness~\eqref{eq:completeness} the characters of $\tilde V$ are those of a candidate on $\mathcal E$ of central charge $c-1$.  For each of these candidates and each of its admissible current algebras we list the automorphisms of order at most $2$ ($g$ has order $2$, but it could be trivial on the currents) whose fixed subalgebra has this dimension and rank, as in Section~\ref{sec:redboson}.
+\end{enumerate}
+In each case exactly one pair of a candidate and a class of automorphisms remains.  The candidate is the target.  What is still to be done is to pass from $\tilde V_1$ to $\tilde V$: how many classes of involutions $g$ of $\tilde V$ have the given restriction to $\tilde V_1$?
+
+\paragraph{Two further candidates.}
+\begin{itemize}
+\item \voa{459}, with the target \voa{76}.  The only admissible current algebra is $A_{2,1}\oplus\mathfrak u(1)$.  The $\mathfrak{sl}_2$ of a root has the centraliser $\mathfrak u(1)^2$.  The target is $\tilde V=\Ex_{\Z_2}(A_{1,1}\otimes A_{1,11})=L(0)\otimes L(0)\oplus L(1)\otimes L(11)$.  The two factors $\mathfrak{sl}_2$ of $\tilde V_1$ have different levels, so no automorphism exchanges them, and every automorphism of $\tilde V$ acts on $\tilde V_1$ by an inner one.  The group $SL_2(\C)\times SL_2(\C)$ acts on $\tilde V$ by inner automorphisms.  The lowest spaces of $L(1)$ and $L(11)$ have even dimension, so $-1$ in either factor acts as $-1$ on the second summand of $\tilde V$ and trivially on the first.  Hence $(-1,-1)$ acts trivially.  As in Section~\ref{sec:redboson}, an automorphism that is trivial on the currents is $\pm1$ on the second summand, so it is given by $(1,1)$ or $(-1,1)$.  Therefore the automorphism group of $\tilde V$ is $(SL_2(\C)\times SL_2(\C))/\langle(-1,-1)\rangle$.  It has one class of involutions with the fixed subalgebra $\mathfrak u(1)^2$.  Indeed such an involution is conjugate to the class of $(h,h)$ or of $(-h,h)$ with $h=\operatorname{diag}(i,-i)$, and $-h$ is conjugate to $h$ in $SL_2(\C)$.
+\item \voa{285}, with the target \voa{34}.  The only admissible current algebra is $A_{2,1}$, and the $\mathfrak{sl}_2$ of a root has the centraliser $\mathfrak u(1)$.  This is the fixed subalgebra of $g$ in $\tilde V_1=\mathfrak{sl}_2$, where $\tilde V=\Ex_{\Z_2}(A_{1,12})$.  As for \cand{238}, $g$ is a rotation $r$ by $\pi$ or $r\varepsilon$.  Since $\tilde V^g$ has the category $\mathcal E\boxtimes\mathrm{Sem}\boxtimes\overline{\mathrm{Sem}}$, it has four times as many simple modules as $\tilde V$.  So $g$ is the rotation.
+\end{itemize}
+
+\paragraph{\voa{374}, with the target \voa{78}.}  The only admissible current algebra is $A_{1,2}\oplus C_{3,1}$.  We take the $\mathfrak{sl}_2$ of a long root of $C_{3,1}$.  Its centraliser in $V_1$ is $A_{1,2}\oplus\mathfrak{sp}_4$, of dimension $13$ and rank $3$.  This is the fixed subalgebra $\mathfrak{so}_3\oplus\mathfrak{so}_5$ of an outer involution of $\mathfrak{so}_8$.  Up to automorphisms of $\mathfrak{so}_8$ it is the only involution with a fixed subalgebra of dimension $13$.  It remains to see how many involutions $g$ of $\tilde V$ restrict to it.
+\begin{enumerate}
+\item \emph{The structure of $\tilde V$.}  We use four facts from Section~\ref{sec:structfermi}, where \cand{78} is classified.  First, $\tilde V=\bigoplus_aD_{4,1}^{(a)}\otimes C^{(a)}$.  Here $D_{4,1}^{(a)}$, $a=0,1,2,3$, are the four modules of $D_{4,1}$, with the algebra itself for $a=0$, the vector module for $a=1$ and the two \emph{spinor modules} for $a=2,3$, all three of lowest weight $\frac12$, and $C^{(a)}$ is the module of the commutant $C^{(0)}=\Com(D_{4,1},\tilde V)$ that is paired with the $a$-th one.  Second, for $a\ne0$ the lowest space of $C^{(a)}$ is a line, spanned by a vector $\eta_a$.  Third, $\tilde V$ is generated by $D_{4,1}$ and the lowest
+  spaces of the three summands with $a\ne0$.  Fourth, $\tilde V$ lies in the lattice algebra $V_{E_6}$, with $\mathfrak{so}_8$ given by a sublattice $D_4\subset E_6$; and if two VOAs on \cand{78} lie in $V_{E_6}$ in this way and contain the same $\mathfrak{so}_8$, an automorphism of $V_{E_6}$ that is trivial on $\mathfrak{so}_8$ maps one to the other.
+\item \emph{All automorphisms of $\mathfrak{so}_8$ lift to $\tilde V$.}  Let $g,g'$ be two possible involutions of $\tilde V$.  Their restrictions to $\mathfrak{so}_8$ have fixed subalgebras of dimension $13$, so, as noted before this list, they are conjugate by an automorphism $\theta$ of $\mathfrak{so}_8$.  If $\theta$ lifts to $\tilde V$, we can replace $g'$ by a conjugate with the same restriction as $g$.  So we show that every $\theta$ lifts.  First $\theta$ extends to $V_{E_6}$, because the isometries of $E_6$ that preserve $D_4$ induce all symmetries of the Dynkin diagram of $D_4$.  The extension maps $\tilde V$ to a second such VOA, and by the fourth fact we can map this one back to $\tilde V$ without changing the action on $\mathfrak{so}_8$.
+\item \emph{The automorphisms that are trivial on $\mathfrak{so}_8$.}  Such an automorphism commutes with the fields of $D_{4,1}$, so it acts on each $C^{(a)}$ and preserves its lowest space.  This space is a line, so $\eta_a$ is multiplied by a number $\nu_a$.  By the third fact the numbers $\nu_1,\nu_2,\nu_3$ determine the automorphism.  Products of $\eta_a$ with itself contain the vacuum, so $\nu_a^2=1$.  Products of $\eta_1$ and $\eta_2$ lie in $C^{(3)}$ and are not all zero, because $\tilde V$ is simple, so $\nu_1\nu_2=\nu_3$.  So these automorphisms form the group $\{1,z_1,z_2,z_3\}\cong\Z_2\times\Z_2$, where $z_a$ is $1$ on the summand $a$ and on the summand $0$, and $-1$ on the other two.  (This is the centre of the group $\mathrm{Spin}(8)$.)
+\item \emph{The involutions.}  By item 2 we may fix the restriction.  Let $g$ be an involution of $\tilde V$ with this restriction.  An outer involution of $\mathfrak{so}_8$ exchanges two of the three outer nodes of the Dynkin diagram, and so two of the three modules with $a\ne0$.  For $g$ we may take these to be the two spinor modules, $a=2,3$.  So it commutes with $z_1$ and exchanges $z_2$ and $z_3$ under conjugation.  The automorphisms with this restriction are $g z$ with $z\in\{1,z_1,z_2,z_3\}$, and $(g z)^2=(g zg^{-1})z$.  This is $1$ for $z=1$ and $z=z_1$, but not for the other two.
+\item \emph{They are conjugate.}  $z_2g z_2^{-1}=g z_3z_2=g z_1$.
+\end{enumerate}
+So $g$ is unique up to conjugation.
+
+\paragraph{Result.}  Each of the four candidates that use part (c) has exactly one VOA.  The targets \cand{34}, \cand{76} and \cand{77} are classified by Theorem~\ref{thm:clA}, and \cand{78} in Section~\ref{sec:clexplicit}.
+
+\subsection{Two verifications}\label{sec:redcheck}
+
+For the first three kinds of reduction, this subsection supplies what Section~\ref{sec:redidea} took for granted: that $\tilde V$ is a VOA in our sense, with unitary modules, and that it lies on the datum of the target.
+
+\subsubsection*{Unitarity}
+
+The target is classified among the VOAs with unitary modules (Section~\ref{sec:background-voa}).  So we must show that $\tilde V$ is one of them.
+
+In all the reductions $\tilde V$ is an extension, by simple currents, of one of the following: $V$, $V\otimes A_{1,1}$, $V\otimes F_m$, or a commutant $\Com(A,V)$ with $A=A_{1,1}$ or $A=F_m$.  (When fermions are removed, the group of simple currents is trivial: $\tilde V$ is the commutant itself.)  By Lemma~\ref{lem:extunitary} such an extension is unitary with unitary modules if the smaller algebra is.  For the first three this holds by assumption.  For the commutants we choose $A$ inside $V$ as a unitary subalgebra: the fermions compatible with the unitary structure, respectively the $\mathfrak{sl}_2$ of a root for a Cartan subalgebra that the structure preserves.  Nothing is lost, since all choices are conjugate.  Then $A$ and $\Com(A,V)$ form a dual
+pair.  So by (I6)(c) every simple module of $\Com(A,V)$ occurs, multiplied by an $A$-module, in a simple $V$-module, and it is unitary.
+
+\subsubsection*{The datum of the target}
+
+\paragraph{What has to be shown.}  The construction tells us the simple modules of $\tilde V$ and their twists.  We must show that the fusion rules agree as well.  There are three groups of candidates.
+
+\paragraph{Group 1: at most one fixed object.}  Suppose that $\tilde V$ is obtained by adding a group $\{\mathbf1,J\}$ of order $2$ that fixes at most one simple object $f$.  Then the matrix $S$ of $\tilde V$ follows from the matrix $S$ of the smaller algebra, which is $V$ or its product with the known factor.  This is shown in Section~\ref{sec:fixedpointmatrix}, where the entries are given.
+The Verlinde formula, evaluated in ball arithmetic, then gives the fusion rules of $\tilde V$.  In each case there is a bijection between its modules and the simple objects of the target that preserves the fusion rules, the twists and, except for \cand{509}, the characters.  This settles \cand{238} and all candidates of Table~\ref{tab:redfermion} except Nos.~\nr{231}, \nr{232}, \nr{234}, \nr{235} and~\nr{263}.
+
+(For \cand{509}, where fermions are removed, this is applied to the extension of $V\otimes F_{16-m}$ in Section~\ref{sec:redfermion}, which has the category of $\tilde V$.)
+
+\paragraph{Group 2: parts (a) and (c) of the proposition.}  For \cand{448}, \cand{285}, \cand{372}, \cand{374} and \cand{459} nothing has to be computed: the datum $\mathcal E$ of $\tilde V$ is a tensor factor of the datum of $V$.  (For \cand{448} this is read off the records: the six objects of weights $0,\frac19,\frac19,\frac19,\frac13,\frac23$ are closed under fusion, their fusion rules and twists are those of \texttt{B06-00001}, the datum of \cand{40}, and the whole datum is their product with the semion $\{\mathbf1,J\}$; this is checked exactly.)
+
+\paragraph{Group 3: several fixed objects.}  The remaining candidates need an argument for each type.
+\begin{itemize}
+\item \cand{231}, \cand{232}, \cand{234}, \cand{235}, \cand{263}.  Here $\tilde V$ arises by adding or removing fermions.
+  \begin{enumerate}
+  \item Let $\mathcal K$ be the centraliser of $\psi$ in the category of $V$: the objects with trivial double braiding with $\psi$.  The map
+    \[
+      M\mapsto\bigl(M\otimes F_m\bigr)\oplus\bigl((\psi\boxtimes M)\otimes F_m^{(v)}\bigr)
+    \]
+    embeds $\mathcal K$ in the category of $\tilde V$, and its image is the centraliser of a simple current of twist $-1$.  So the category of $\tilde V$ is a \emph{minimal modular extension} of $\mathcal K$: a modular category that contains $\mathcal K$ and in which only $\mathbf1$ and this simple current have trivial double braiding with all of $\mathcal K$ (see the proof of Lemma~\ref{lem:fermion}).  (For \cand{232} and \cand{235}, where fermions are removed, exchange the roles of $V$ and $\tilde V$.)
+  \item The fusion rules and twists of $\mathcal K$ are those of the centraliser of a simple current of twist $-1$ in the target's datum.  They determine $\mathcal K$ as a category.  For \cand{263} it is the category of Lemma~\ref{lem:fermion} with $k=10$.  For the others it is the product of $\mathrm{sVec}$, the category with the two objects $\mathbf1$ and $\psi$, and a factor with the fusion rules of the even part of $A_{1,k}$, $k$ odd (Table~\ref{tab:category}).
+  \item $\mathcal K$ has $16$ minimal modular extensions.  By the proof of Lemma~\ref{lem:fermion} one obtains all of them from one, by adding up to $15$ free fermions (the category of $F_s$ is the extension of $\mathrm{sVec}$ of central charge $\frac s2$ used there), and each of them adds $\frac12$ to the central charge.  So they have different central charges modulo $8$.  The central charge of $\tilde V$ is that of the target.  So the categories agree, and with them the data.
+  \end{enumerate}
+\item \cand{257}, \cand{258}, \cand{492}, \cand{493}.  The datum is the product of a Fibonacci datum (two simple objects $\mathbf1$ and $M$ with $M\boxtimes M=\mathbf1\oplus M$) and a factor $\mathcal P$.  The factor $\mathcal P$ contains the simple current $J$ of twist $1$, and one object of dimension $2$ fixed by $J$ (for \cand{257} and \cand{258}) or two such objects (for \cand{492} and \cand{493}).  The other objects of $\mathcal P$, besides $\mathbf1$ and $J$, have non-trivial double braiding with $J$ and drop out.  When $J$ is added, $\mathbf1$ and $J$ together give the unit, and each object of dimension $2$ fixed by $J$ splits into two objects of dimension $1$.  So what remains of $\mathcal P$ has only
+  invertible objects, $3$ or $5$ of them.  Such a category is determined by its twists, and these are those of the target.  The Fibonacci factor is unchanged.
+\item \cand{302}, \cand{494}, \cand{495}, \cand{496}.  Here we recognise $\tilde V$ directly.
+  \begin{enumerate}
+  \item \emph{A group of order $3$.}  We look for a group $\{\mathbf1,\gamma,\gamma^*\}$ of simple currents of $\tilde V$ of integral weight; for \cand{302} we look for it in $V$ itself.  In the datum of \cand{302} the objects of twist $1$ are three invertible ones, and they form this group.  In the other three data they are $\mathbf1$, $J$ and an object $M$ of dimension $2$, with $J\boxtimes M=M$ and $M\boxtimes M=\mathbf1\oplus J\oplus M$.  When $J$ is added, $\mathbf1$ and $J$ together give the unit of $\tilde V$, and $M$ splits into two objects of dimension $1$.  These are $\gamma$ and $\gamma^*$.  The three objects are closed under fusion because $\mathbf1$, $J$ and $M$ are.
+  \item \emph{The extension by this group.}  It is a VOA by Lemma~\ref{lem:extunitary}, of central charge $4$.  The algebra that we extend has ten simple objects: the three of the group, one of dimension $3$ and twist $-1$, and six of dimension $2$.  (For \cand{302} we read this from the datum.  For the others we read it from the orbits of $J$ in the datum of $V$: $J$ exchanges the two objects of dimension $3$, and it fixes the three of dimension $4$, so each of these splits into two; the other objects have non-trivial double braiding with $J$ and drop out.)  So its global dimension is $3+9+24=36$, and that of the extension is $36/3^2=4$.  The object of dimension $3$ is fixed by the group and splits into three objects of dimension $1$ and twist $-1$.  With the unit they account for the global dimension $4$, so there are no other objects.  This is the datum of \voa{16}.  \cand{16} is the only candidate on this datum with $c=4$, and $D_{4,1}$ is its only VOA.  So the extension is $D_{4,1}$, which proves the claim for \cand{302}.
+  \item For the other three, $\tilde V=D_{4,1}^g$ for an element $g$ of order $3$ whose fixed subalgebra has dimension $\dim\tilde V_1=8$, $14$, $14$, for \cand{494}, \cand{495}, \cand{496}.  As we saw in Section~\ref{sec:redboson}, inner automorphisms of order $3$ have fixed subalgebras of dimension $10$ or $16$, and the two classes of outer ones have $\mathfrak{sl}_3$ and $\mathfrak g_2$.  In the second case $\tilde V$ is \voaname{302}, by Section~\ref{sec:redboson}.  In the first case the $\mathfrak{sl}_3$ acts on the vector representation $\C^8$ of $\mathfrak{so}_8$ as on its adjoint representation, so it has level $3$ in $D_{4,1}$, and $A_{2,3}$ has the central charge $4$.  So $D_{4,1}^g$ is an extension of $A_{2,3}$ with the same conformal vector.  Both have the global dimension $36$, so they are equal.  Therefore $\tilde V$ is
+    \voa{303} for \cand{494} and \voa{302} for the other two.
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Inverse orbifolds: the idea in an example}\label{sec:clorbifold}\label{sec:invidea}
+
+Some algebras of Part~\ref{part:identifications} were built as orbifolds: we took a known VOA, passed to the fixed points of an automorphism, and added parts of the twisted modules (Section~\ref{sec:background-orbifold}).  Is an unknown VOA $V$ with the same characters built in this way too?  To decide this, we undo the construction: we show that an orbifold of $V$ is the known VOA, and then $V$ is an orbifold of it.  This settles three candidates, \voa{197}, \voa{394} and \voa{488}.  Their data have no invertible object except the unit, so the method of Section~\ref{sec:redboson} does not apply.
+
+\paragraph{Going back.}  Let $\sigma$ be an automorphism of $V$ of prime order $n$, and suppose that the orbifold $V/\!/\sigma$ exists.  It is made from $V^\sigma$ and, for each $a=1,\dots,n-1$, one piece of a $\sigma^a$-twisted module, that is, one eigenspace of $\sigma$ on it.  Multiplying the piece with index $a$ by $e^{2\pi ia/n}$ defines an automorphism $g$ of $V/\!/\sigma$, the \emph{dual automorphism}, whose fixed points are $V^\sigma$ again.  The orbifold of $V/\!/\sigma$ by $g$ is $V$:
+\[
+  (V/\!/\sigma)/\!/g=V .
+\]
+This is proved at the end of Section~\ref{sec:invcharacters}, which also shows that for our candidates no choice is involved in either orbifold.  So, with $\tilde V=V/\!/\sigma$, $V$ is determined by the pair $(\tilde V,g)$.  Conjugate automorphisms give isomorphic orbifolds \cite{vanEkerenMoellerScheithauer:2020}.
+
+\paragraph{The example.}  Let $V$ be a VOA on the candidate of \voa{197}, with $c=7$ and $n_1=8$.
+\begin{enumerate}
+\item \emph{The automorphism.}  The only admissible current algebra is $A_{2,4}$.  So the group $SL_3(\C)$ acts on $V$, and we take for $\sigma$ a generator of its centre.  It fixes all currents.  It does not act trivially on $V$; this is shown below.
+\item \emph{The orbifold.}  We show that $V/\!/\sigma$ exists and that it is a VOA on the same datum.  So its characters are those of one of the candidates on this datum, \cands{196}{200}.
+\item \emph{Which candidate.}  The characters of $V^\sigma$ satisfy strong conditions, which are explained in Section~\ref{sec:invcharacters}.  They leave exactly one possibility for the candidate, \voa{200}, and one for the characters of $V^\sigma$.  This candidate carries only one VOA, by Theorem~\ref{thm:clA}.  So $V/\!/\sigma=G_{2,4}$.
+\item \emph{The dual automorphism.}  $g$ is an automorphism of $G_{2,4}$ of order $3$, that is, an element of order $3$ of the group $G_2$.  Its fixed points $V^\sigma$ have $8$ currents.  There are two classes of elements of order $3$ in $G_2$, and their centralisers have the dimensions $8$ and $4$.  So $g$ belongs to the first class, whose centraliser is the $\mathfrak{sl}_3$ of the long roots.
+\end{enumerate}
+Hence $V$ is the orbifold of $G_{2,4}$ by this class of automorphisms.  So there is exactly one VOA.
+
+\subsection{The characters of the fixed-point algebra}\label{sec:invcharacters}
+
+We now explain the tools behind steps 2 and 3.
+
+\paragraph{The automorphism and its twisted modules.}  Let $\sigma=e^{2\pi ix_{(0)}}$ have prime order $n$, where $x$ lies in a Cartan subalgebra of $V_1$ and $x_{(0)}$ is its zero mode.  By (I5)(c) the $\sigma^a$-twisted modules are the modules $\Delta(ax)M$ of Li \cite{Li:1997}, where $M$ is a $V$-module.  The space is $M$, and the weight of a state changes from the eigenvalue of $L_0$ to that of
+\[
+  L_0+a\,x_{(0)}+\tfrac{a^2}2\langle x,x\rangle .
+\]
+Here $\langle x,x\rangle$ is the norm of the current $x$ (called $\kappa$ in Section~\ref{sec:orbifolds}), defined by $x_{(1)}x=\langle x,x\rangle\mathbf1$, so it includes the level.
+
+\paragraph{The type.}  Suppose from now on that the datum has no invertible object except the unit, as is the case for our three candidates.  When can a piece of a twisted module be added to $V^\sigma$?  Its weights must be integers.  Since $\sigma^n=1$, the charges, that is, the eigenvalues of $x_{(0)}$, are multiples of $\frac1n$.  So the weights of $\Delta(x)V$ lie in $\frac12\langle x,x\rangle+\frac1n\Z$.  Put
+\[
+  l=\tfrac{n^2}2\langle x,x\rangle .
+\]
+This is an integer: $\Delta(nx)V$ is isomorphic to $V$ (Lemma~\ref{lem:sectors}), and $\mathbf1$ has the weight $l$ in it.  We call $l$ modulo $n$ the \emph{type} of $\sigma$; type $0$ has the same meaning as in Section~\ref{sec:innerorb}.
+\begin{itemize}
+\item If the type is not $0$, then $\frac12\langle x,x\rangle=\frac l{n^2}$ is not a multiple of $\frac1n$.  No weight of $\Delta(x)V$ is an integer, and there is no orbifold.
+\item If the type is $0$, the orbifold exists, and it is a VOA on the same datum as $V$ (Theorem~\ref{thm:innerorb} and the remark after Lemma~\ref{lem:extunitary}).
+\end{itemize}
+
+\paragraph{The modules of $V^\sigma$.}  The simple modules of $V^\sigma$ are labelled by three things, $(i;a,b)$ with $a,b\in\Z/n$: a simple module $M_i$ of $V$, the number $a$ of the twist, and an eigenvalue of $\sigma$, numbered by $b$.  Indeed $\sigma$ is inner, so there is one $\sigma^a$-twisted module $\Delta(ax)M_i$ for each $i$ and $a$, and the eigenspaces of $\sigma$ on it are simple modules of $V^\sigma$ (I5)(a).  All $n$ eigenvalues occur.  On $V$ they form a group, because charges add under products and products of non-zero states of $V$ do not all vanish; this group is not trivial and $n$ is prime.  Acting with $V$ on any of the modules multiplies an eigenvalue there by all of them.  We number the eigenvalues so that $(0;0,0)=V^\sigma$.
+
+\emph{The case of type $0$.}  Let $h_i$ be the lowest weight of $M_i$; only its value modulo $1$ matters here.  The charges on $M_i$ are multiples of $\frac1n$, as on $V$: we have $\Delta(nx)M_i\cong\Delta(nx)V\boxtimes M_i\cong M_i$ \cite{Li:1997,DongLiMason:1996}, so the change of the weights, $n$ times the charge plus $l$, is an integer.  Hence the weights of $\Delta(ax)M_i$ lie in $h_i+\frac1n\Z$.  They contain the term $a\,x_{(0)}$, so for $a\ne0$ the $n$ eigenspaces have different weights modulo $1$.  We number them so that $(i;a,b)$ has the weight $h_i+\frac{ab}n$ modulo $1$.  In particular $(0;a,0)$ has integral weights, and $V/\!/\sigma=\bigoplus_a(0;a,0)$.  For $a=0$, $b$ belongs to the charges in $\frac bn+\Z$.
+
+\emph{The category.}  Since $V$ has no simple current except itself, the category of $V^\sigma$ is a product of two modular categories \cite{EtingofNikshychOstrik:2010}.  The first factor is a copy of the category of $V$; for type $0$ it consists of the modules $(i;0,0)$.  The second one has the $n^2$ simple objects $(0;a,b)$, which we abbreviate by $(a,b)$, and $(i;a,b)=(i;0,0)\boxtimes(0;a,b)$.  It depends only on $n$ and the type and is called the \emph{twisted double} of $\Z_n$.  We write $\rho_l$ for its representation of $SL_2(\Z)$, where only $l$ modulo $n$ matters.  For type $0$ the object $(a,b)$ has the weight $\frac{ab}n$ modulo $1$, and the fusion is the addition of the labels.
+
+\paragraph{A vector-valued modular function.}  Let $X_{(i;a,b)}$ be the character of $(i;a,b)$.  Together these characters form a vector-valued modular function for the representation $\rho_V\otimes\rho_l$, where $\rho_V$ is the representation of $SL_2(\Z)$ on the characters of $V$.  By Lemma~\ref{lem:principal} it is determined by its principal part, the coefficients of the terms with exponent $\le0$, which we call $p$.  Since $\frac c{24}<1$, each component has at most one such term, so $p_{(i;a,b)}$ is one number.  It counts states of $(i;a,b)$, so it is a non-negative integer.  This is the situation of the residue test (Section~\ref{sec:residue}), with the twisted double in the place of the affine algebra.  We use four conditions on $p$.
+\begin{itemize}
+\item \emph{The untwisted part.}  For $a=0$ the modules $(i;0,b)$ add up to $M_i$.  So $\sum_bp_{(i;0,b)}$ is the corresponding coefficient of the candidate.
+\item \emph{The vacuum.}  $V^\sigma$ is a VOA with unitary modules, so the vacuum is the only state of weight $0$ in all its modules.  So $p$ vanishes in every component of integral weight, except in that of $V^\sigma$, where it is $1$.
+\item \emph{Residues.}  Each holomorphic form of weight $2$ for the dual representation gives a linear equation for $p$, because its product with $X$ has no constant term.
+\item \emph{The orbifold.}  Let $\sigma$ have type $0$.  Then $V/\!/\sigma$ is a VOA on the same datum, with the simple modules $\bigoplus_a(i;a,0)$.  By the completeness~\eqref{eq:completeness}, the sums $\sum_aX_{(i;a,0)}$ are, up to an automorphism of the datum, the characters of a candidate on this datum.  We do not know which, so we try them all.  For each, $\sum_ap_{(i;a,0)}$ is known.
+\end{itemize}
+
+\paragraph{The enumeration.}  The sums in the first and the last condition bound the entries with $a=0$ or $b=0$.  The remaining entries are bounded by the residue equations together with $p\ge0$; the computation shows this in each case.  So there are finitely many possibilities.  For every candidate on the datum, as a possible $V/\!/\sigma$, and for every way of relabelling its components by an automorphism of the datum, we list all integer solutions $p$.  Each solution is continued to a full vector $X$, as in Section~\ref{sec:residue}, and it is kept if
+\begin{enumerate}
+\item the coefficients of $X$ are non-negative integers;
+\item the sums $\sum_bX_{(i;0,b)}$ are the characters of the candidate, and the sums $\sum_aX_{(i;a,0)}$ are those of the possible $V/\!/\sigma$;
+\item the number of states of weight one in $X_{(0;0,0)}$ is the number of currents fixed by $\sigma$, which we know because we know how $\sigma$ acts on $V_1$.
+\end{enumerate}
+We say that the possible $V/\!/\sigma$ \emph{admits} a principal part if one is kept.
+
+\paragraph{Arithmetic.}  The forms of weight $2$ and the coefficients of $X$ (for states of weight up to $10$ above the lowest exponents) are enclosed in ball arithmetic with $256$ bits and certified error bounds, and the solutions $p$ are enumerated from these balls.
+
+\paragraph{The conclusion.}  If exactly one candidate with exactly one $p$ is left, and it carries exactly one VOA, then $V/\!/\sigma$ is this VOA.  It remains to see that $V$ can be recovered without a choice.  The simple currents of $V^\sigma$ are the $n^2$ objects $(a,b)$, of weight $\frac{ab}n$ modulo $1$, since the first factor of the category has none but the unit.  As $n$ is prime, those of integral weight are the $(a,0)$ and the $(0,b)$.  Adding the first group to $V^\sigma$ gives $V/\!/\sigma$, and adding the second gives $V$.  So there are only these two ways to extend $V^\sigma$ by $n$ simple currents of integral weight, and an extension by given simple currents is unique (I2).  Hence $V$ is determined by $V/\!/\sigma$ and its subalgebra $V^\sigma$, that is, by $V/\!/\sigma$ and the dual automorphism $g$ of order $n$.  The characters of the algebra fixed by $g$ are known, since this algebra is $V^\sigma$, with the character $X_{(0;0,0)}$.  In our cases this fixes the class of $g$.
+
+\paragraph{Other types.}  If the type is not $0$, there is no orbifold.  So of the four conditions on $p$ only those on the untwisted part, the vacuum and the residues are available.  Then we ask for an $X$ with non-negative integral coefficients for which the sums $\sum_bX_{(i;0,b)}$ are the characters of the candidate.  If there is none, $\sigma$ cannot have this type.
+
+\subsection{The three candidates}\label{sec:invcandidates}
+
+\paragraph{\voa{197}, completed.}  Two points of the example remain.
+\begin{itemize}
+\item \emph{The type is $0$.}  We can write $\sigma=e^{2\pi ix_{(0)}}$ with $x=\operatorname{diag}(\frac23,-\frac13,-\frac13)$, because $e^{2\pi ix}$ is the scalar $e^{-2\pi i/3}$ on $\C^3$.  This $x$ is a \emph{fundamental coweight}: it is $1$ on one simple root and $0$ on the other.  Its norm in $\mathfrak{sl}_3$ is $\frac49+\frac19+\frac19=\frac23$, and at level $4$ this gives $\langle x,x\rangle=\frac83$.  So $l=\frac92\cdot\frac83=12\equiv0$ modulo $3$.
+\item \emph{$\sigma$ is not trivial on $V$.}  Otherwise all charges would be integers, and $\Delta(x)V$ would be an ordinary $V$-module.  It would be invertible (Section~\ref{sec:innerorb}), and its weight would be $\frac12\cdot\frac83=\frac43$ modulo $1$.  But the only invertible module is $V$ itself, with integral weights.
+\end{itemize}
+Among the candidates on the datum only \cand{200} admits a principal part, and it admits one.  The fixed-point algebra has $\dim(V^\sigma)_1=8$, since $\sigma$ fixes all currents.  This completes the argument.
+
+\paragraph{\voa{394}.}  This candidate has $c=\frac{70}9$ and $n_1=8$, and four admissible current algebras:
+\[
+  A_{2,5},\qquad A_{1,1}\oplus\mathfrak u(1)^5,\qquad A_{1,1}^{\oplus2}\oplus\mathfrak u(1)^2,\qquad A_{1,1}\oplus A_{1,8}\oplus\mathfrak u(1)^2 .
+\]
+
+\emph{The first current algebra.}  For $A_{2,5}$ the argument is that of \cand{197}.  Now $\langle x,x\rangle=5\cdot\frac23=\frac{10}3$, so $l=15\equiv0$ modulo $3$, and $\sigma$ is not trivial, since $\frac12\cdot\frac{10}3=\frac53$ is not an integer.  Among the eleven candidates on the datum only that of \voa{396} admits a principal part.  It carries one VOA, by Theorem~\ref{thm:clA}.  The dual automorphism is again the element of order $3$ of $G_2$ with an $8$-dimensional centraliser.  So $V=G_{2,5}/\!/\Z_3$.
+
+\emph{The other three} are excluded: for each we find a $\sigma$ of order $3$ and type $0$ for which $V/\!/\sigma$ has the wrong currents or cannot exist.  Each contains an abelian part $\mathfrak u(1)^d$ with $d\ge2$, which allows several choices of $\sigma$.  Let $\Lambda$ be the set of those $\mu\in\mathfrak u(1)^d$ whose zero modes have only integral eigenvalues on $V$.  It is a lattice of rank $d$.  Indeed, as in the proof of Theorem~\ref{thm:clA1}, the abelian currents lie in a lattice algebra $V_K\subset V$, with a lattice $K$ of rank $d$ \cite{Mason:lattice}.  Every state of $V$ is a sum of states with a \emph{momentum} $\nu\in\mathfrak u(1)^d$: the zero mode of $\mu$ multiplies such a state by the number $\langle\mu,\nu\rangle$.  Since $V$ is a sum of $V_K$-modules, all momenta lie in the dual lattice $K^*$, so $K\subset\Lambda$.  All vectors of $K$ occur as momenta, so $\Lambda\subset K^*$.
+\begin{enumerate}
+\item \emph{A quadratic form modulo $3$.}  For $\mu\in\Lambda$ the module $\Delta(\mu)V$ is an ordinary invertible $V$-module, so it is $V$.  Its vacuum has weight $\frac12\langle\mu,\mu\rangle$.  So $Q(\mu)=\frac12\langle\mu,\mu\rangle$ is an integer.  Modulo $3$, $Q$ is a quadratic form on $\Lambda/3\Lambda\cong\mathbb F_3^d$.
+\item \emph{It is not $1$ on all non-zero vectors.}  Suppose it were.  For two independent vectors $\mu$, $\nu$ the identity $Q(\mu+\nu)+Q(\mu-\nu)=2Q(\mu)+2Q(\nu)$ would read $2=4$, which is false modulo $3$.  So there is $\mu\in\Lambda$, not in $3\Lambda$, with $Q(\mu)\equiv0$ or $Q(\mu)\equiv2$.
+\item \emph{The case $Q(\mu)\equiv0$.}  Put $x=\frac\mu3$.  Then $\sigma^3=1$ because $\mu\in\Lambda$, and $\sigma\ne1$ because $\mu\notin3\Lambda$.  So $\sigma$ has order $3$.  Its type is $\frac92\langle x,x\rangle=Q(\mu)\equiv0$, and it fixes all of $V_1$.  These are the data that we had for $A_{2,5}$: $n=3$, type $0$, and eight fixed currents.  So again only \cand{396} admits a principal part, so $V/\!/\sigma=G_{2,5}$.  Then $V_1=(V^\sigma)_1$ would be the subalgebra of $\mathfrak g_2$ fixed by $g$.  It has dimension $8$, so it is an $\mathfrak{sl}_3$, of rank $2$.  But the three current
+  algebras have rank $6$, $4$ and $4$.
+\item \emph{The case $Q(\mu)\equiv2$.}  Put $x=\frac{\alpha+\mu}3$, where $\alpha$ is a root of a factor $A_{1,1}$, regarded as an element of its Cartan subalgebra.  The zero modes of $\alpha$ and of $\mu$ have integral eigenvalues on $V$, so $\sigma^3=1$.  And $\sigma\ne1$, since it multiplies the root vectors of $\pm\alpha$ by $e^{\pm4\pi i/3}$.  So $\sigma$ has order $3$.  Since $\frac12\langle\alpha,\alpha\rangle=1$ and $\alpha$ is orthogonal to $\mu$, the type is $1+2\equiv0$.  Now $\sigma$ fixes all currents except the two root vectors of $\pm\alpha$, so six currents are fixed.  Only the vector \vect{B12-00200}{3,0,0} admits a principal part with six fixed currents.  But that vector is excluded (Sections~\ref{sec:stageb} and~\ref{sec:fourth}): no VOA has its characters, so $V/\!/\sigma$ cannot exist.  This is a contradiction.
+\end{enumerate}
+So the other three current algebras belong to no VOA on this candidate, and \cand{394} has exactly one VOA.
+
+\paragraph{\voa{488}.}  This candidate has $c=\frac{20}7$ and $n_1=1$, and $V_1=\mathfrak u(1)$ is the only admissible current algebra.  The zero mode of the current generates a one-parameter group of automorphisms.  It is a circle, since the charges are integral multiples of one number; this follows from the lattice $K$, as for \cand{394}.  We take for $\sigma$ its element of order $2$.  Its type is not known, so both cases are treated.
+\begin{itemize}
+\item \emph{Type $1$.}  Here the twisted double is the product of the categories of $A_{1,1}$ and its reverse.  No principal part exists, so this case does not occur.
+\item \emph{Type $0$.}  Two candidates on the datum pass items 1 and 2 of the enumeration, with one $p$ each.  Item 3, the number of fixed currents, then decides.  For \cand{487} the resulting $V^\sigma$ has no current.  But $\sigma$ fixes $V_1$, so this is impossible.  The other is the candidate of \voa{490}.  It carries one VOA, by Theorem~\ref{thm:clA}.  So $V/\!/\sigma=\Ex_{\Z_2}(A_{1,40})$.
+\end{itemize}
+It remains to find the class of the dual involution $g$.  The automorphism group of $\Ex_{\Z_2}(A_{1,40})=L(0)\oplus L(40)$ is $SO(3)\times\{1,\varepsilon\}$ (Section~\ref{sec:redboson}).  Let $r$ be the rotation by $\pi$.  There are three classes of involutions, $\varepsilon$, $r$ and $r\varepsilon$, and we compare the characters of their fixed-point algebras with $X_{(0;0,0)}$.
+\begin{itemize}
+\item $\varepsilon$ fixes three currents, but $V^\sigma$ has one.
+\item $r$ and $r\varepsilon$ differ first at weight $10$, the lowest weight of $L(40)$.  The lowest space of $L(40)$ has dimension $41$, and the two involutions fix $21$ and $20$ of its states.  In $L(0)$ both fix $1328$ states of weight $10$.  The continuation of the principal part gives $1349=1328+21$.
+\end{itemize}
+So $g=r$, which is one conjugacy class.  Hence \cand{488} has exactly one VOA.
+
+The method needs an inner automorphism, that is, at least one current.  For \voa{487}, which has none, it cannot start; we return to this candidate in Section~\ref{sec:clopen}.

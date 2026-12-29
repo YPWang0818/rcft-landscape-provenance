@@ -1,0 +1,637 @@
+{
+ "source": "computed",
+ "h_offset": "3/7",
+ "n_max": 46750,
+ "top": 6,
+ "systems": [
+  {
+   "top_type": "1",
+   "system": "Cartan quotient (linear in chi)",
+   "known_roots": [
+    "0",
+    "1/11",
+    "2/5"
+   ],
+   "polynomials": [
+    {
+     "p": 2097143,
+     "coefficients": [
+      0,
+      610078,
+      152519,
+      1
+     ],
+     "degree": 3,
+     "groebner_dim": 0
+    }
+   ]
+  },
+  {
+   "top_type": "14",
+   "system": "Cartan quotient (linear in chi)",
+   "known_roots": [
+    "5/7",
+    "12/11",
+    "46/55"
+   ],
+   "polynomials": [
+    {
+     "p": 2097143,
+     "coefficients": [
+      314447,
+      845297,
+      1819337,
+      1
+     ],
+     "degree": 3,
+     "groebner_dim": 0
+    }
+   ]
+  },
+  {
+   "top_type": "7",
+   "system": "Cartan quotient, multiplicativity and rank conditions",
+   "known_roots": [
+    "3/7",
+    "4/11"
+   ],
+   "polynomials": [
+    {
+     "p": 2097143,
+     "coefficients": [
+      1110046,
+      1954011,
+      1825270,
+      669906,
+      1713083,
+      1516476,
+      1
+     ],
+     "degree": 6,
+     "groebner_dim": 0
+    }
+   ]
+  },
+  {
+   "top_type": "1+7",
+   "system": "arrow model",
+   "known_roots": [
+    "9/10",
+    "5/11",
+    "13/11",
+    "0",
+    "1/11",
+    "2/5"
+   ],
+   "polynomials": [
+    {
+     "p": 2097143,
+     "coefficients": [
+      0,
+      1074254,
+      967018,
+      64252,
+      1666972,
+      591010,
+      1
+     ],
+     "degree": 6,
+     "groebner_dim": 1
+    },
+    {
+     "p": 2097133,
+     "coefficients": [
+      0,
+      75314,
+      1308605,
+      498489,
+      13522,
+      1353601,
+      1
+     ],
+     "degree": 6,
+     "groebner_dim": 1
+    },
+    {
+     "p": 2097041,
+     "coefficients": [
+      0,
+      366155,
+      2021447,
+      1810197,
+      1180932,
+      57189,
+      1
+     ],
+     "degree": 6,
+     "groebner_dim": 1
+    },
+    {
+     "p": 2096957,
+     "coefficients": [
+      0,
+      255542,
+      1248186,
+      159468,
+      707423,
+      934096,
+      1
+     ],
+     "degree": 6,
+     "groebner_dim": 1
+    }
+   ]
+  },
+  {
+   "top_type": "27",
+   "system": "loop model",
+   "known_roots": [
+    "1",
+    "6/7",
+    "9/11",
+    "14/11"
+   ],
+   "polynomials": [
+    {
+     "p": 2097143,
+     "coefficients": [
+      1827431,
+      959989,
+      2096159,
+      800338,
+      562433,
+      1982216,
+      854890,
+      1887004,
+      1215209,
+      391950,
+      1985379,
+      273587,
+      383711,
+      1809634,
+      113456,
+      902951,
+      1679109,
+      559259,
+      529043,
+      60132,
+      886132,
+      1320768,
+      1092140,
+      210073,
+      320821,
+      1077083,
+      146326,
+      1415323,
+      174166,
+      1843289,
+      1
+     ],
+     "degree": 30,
+     "groebner_dim": 6
+    },
+    {
+     "p": 2097133,
+     "coefficients": [
+      862222,
+      1834063,
+      1769098,
+      2081709,
+      900253,
+      1030896,
+      942844,
+      794296,
+      1182212,
+      766726,
+      1063373,
+      1590655,
+      766173,
+      1047156,
+      411266,
+      378277,
+      1755318,
+      345984,
+      834855,
+      1421544,
+      1887575,
+      902853,
+      151083,
+      1746572,
+      637987,
+      1214565,
+      1380301,
+      1154101,
+      1251099,
+      1449071,
+      1
+     ],
+     "degree": 30,
+     "groebner_dim": 6
+    },
+    {
+     "p": 2097041,
+     "coefficients": [
+      1674823,
+      786514,
+      695754,
+      1354056,
+      1846701,
+      1410477,
+      1491394,
+      498616,
+      2095459,
+      143034,
+      1726782,
+      1833078,
+      1611696,
+      274760,
+      1285016,
+      272462,
+      768783,
+      433494,
+      640542,
+      164075,
+      125171,
+      1982404,
+      398336,
+      871566,
+      457412,
+      1368001,
+      1223700,
+      180224,
+      749730,
+      994513,
+      1
+     ],
+     "degree": 30,
+     "groebner_dim": 6
+    },
+    {
+     "p": 2096957,
+     "coefficients": [
+      1091258,
+      1762144,
+      1177892,
+      1542829,
+      921301,
+      1952505,
+      572336,
+      445508,
+      423953,
+      593817,
+      546706,
+      1417411,
+      681491,
+      748342,
+      1173818,
+      1362067,
+      2087131,
+      599254,
+      288597,
+      995919,
+      369639,
+      789258,
+      430215,
+      595284,
+      1494794,
+      511336,
+      501662,
+      50949,
+      1764767,
+      368257,
+      1
+     ],
+     "degree": 30,
+     "groebner_dim": 6
+    }
+   ]
+  }
+ ],
+ "runs": {
+  "2097143": {
+   "p": 2097143,
+   "top": 6,
+   "dim_U": [
+    1,
+    14,
+    120,
+    519,
+    2130,
+    7318,
+    11514
+   ],
+   "dim_U0": [
+    1,
+    2,
+    12,
+    39,
+    138,
+    418,
+    1236
+   ],
+   "dim_E": 1846,
+   "rank_circ": 1594,
+   "rank_OU": 1594,
+   "rank_common_products": 1824,
+   "rank_common": 1828,
+   "dim_E_mod_OU": 252,
+   "monomials": 1238,
+   "commutator_words": 2,
+   "relations": 986,
+   "relations_with_commutators": 988,
+   "arrows": [
+    {
+     "shape": "1+7",
+     "dim_T": 8,
+     "arrows": 4
+    }
+   ],
+   "loop": {
+    "levels": [
+     2,
+     2
+    ],
+    "loops": 519,
+    "longest": 6,
+    "loops_by_length": [
+     2,
+     8,
+     20,
+     68,
+     185,
+     236
+    ],
+    "monomials": 3353,
+    "equation_rows": 39850,
+    "rank": 1527,
+    "solved_linearly": 200,
+    "equations": 1327,
+    "variables": 214,
+    "h_degree": 3,
+    "validation_words": 1200,
+    "variables_after_elimpart": 9
+   },
+   "products": 239458,
+   "checked_components": 844163,
+   "time_s": 2726.9,
+   "ideal": [
+    579400
+   ],
+   "wall_seconds": 2727.1
+  },
+  "2097133": {
+   "p": 2097133,
+   "top": 6,
+   "dim_U": [
+    1,
+    14,
+    120,
+    519,
+    2130,
+    7318,
+    1236
+   ],
+   "dim_U0": [
+    1,
+    2,
+    12,
+    39,
+    138,
+    418,
+    1236
+   ],
+   "dim_E": 1846,
+   "rank_circ": 1594,
+   "rank_OU": 1594,
+   "dim_E_mod_OU": 252,
+   "monomials": 1238,
+   "commutator_words": 2,
+   "relations": 986,
+   "relations_with_commutators": 988,
+   "arrows": [
+    {
+     "shape": "1+7",
+     "dim_T": 8,
+     "arrows": 4
+    }
+   ],
+   "loop": {
+    "levels": [
+     2,
+     2
+    ],
+    "loops": 518,
+    "longest": 6,
+    "loops_by_length": [
+     2,
+     8,
+     20,
+     68,
+     184,
+     236
+    ],
+    "monomials": 3349,
+    "equation_rows": 39850,
+    "rank": 1527,
+    "solved_linearly": 200,
+    "equations": 1327,
+    "variables": 214,
+    "h_degree": 3,
+    "validation_words": 1200,
+    "variables_after_elimpart": 9
+   },
+   "products": 19863,
+   "checked_components": 78466,
+   "time_s": 1267.6,
+   "ideal": [
+    443982
+   ],
+   "wall_seconds": 1267.8
+  },
+  "2097041": {
+   "p": 2097041,
+   "top": 6,
+   "dim_U": [
+    1,
+    14,
+    120,
+    519,
+    2130,
+    7318,
+    1236
+   ],
+   "dim_U0": [
+    1,
+    2,
+    12,
+    39,
+    138,
+    418,
+    1236
+   ],
+   "dim_E": 1846,
+   "rank_circ": 1594,
+   "rank_OU": 1594,
+   "dim_E_mod_OU": 252,
+   "monomials": 1238,
+   "commutator_words": 2,
+   "relations": 986,
+   "relations_with_commutators": 988,
+   "arrows": [
+    {
+     "shape": "1+7",
+     "dim_T": 8,
+     "arrows": 4
+    }
+   ],
+   "loop": {
+    "levels": [
+     2,
+     2
+    ],
+    "loops": 518,
+    "longest": 6,
+    "loops_by_length": [
+     2,
+     8,
+     20,
+     68,
+     184,
+     236
+    ],
+    "monomials": 3349,
+    "equation_rows": 39850,
+    "rank": 1527,
+    "solved_linearly": 200,
+    "equations": 1327,
+    "variables": 214,
+    "h_degree": 3,
+    "validation_words": 1200,
+    "variables_after_elimpart": 9
+   },
+   "products": 19863,
+   "checked_components": 78466,
+   "time_s": 1273.7,
+   "ideal": [
+    69010
+   ],
+   "wall_seconds": 1273.7
+  },
+  "2096957": {
+   "p": 2096957,
+   "top": 6,
+   "dim_U": [
+    1,
+    14,
+    120,
+    519,
+    2130,
+    7318,
+    1236
+   ],
+   "dim_U0": [
+    1,
+    2,
+    12,
+    39,
+    138,
+    418,
+    1236
+   ],
+   "dim_E": 1846,
+   "rank_circ": 1594,
+   "rank_OU": 1594,
+   "dim_E_mod_OU": 252,
+   "monomials": 1238,
+   "commutator_words": 2,
+   "relations": 986,
+   "relations_with_commutators": 988,
+   "arrows": [
+    {
+     "shape": "1+7",
+     "dim_T": 8,
+     "arrows": 4
+    }
+   ],
+   "loop": {
+    "levels": [
+     2,
+     2
+    ],
+    "loops": 518,
+    "longest": 6,
+    "loops_by_length": [
+     2,
+     8,
+     20,
+     68,
+     184,
+     236
+    ],
+    "monomials": 3349,
+    "equation_rows": 39850,
+    "rank": 1527,
+    "solved_linearly": 200,
+    "equations": 1327,
+    "variables": 214,
+    "h_degree": 3,
+    "validation_words": 1200,
+    "variables_after_elimpart": 9
+   },
+   "products": 19863,
+   "checked_components": 78466,
+   "time_s": 1276.0,
+   "ideal": [
+    788684
+   ],
+   "wall_seconds": 1276.0
+  }
+ },
+ "dim_U0": [
+  1,
+  2,
+  12,
+  39,
+  138,
+  418,
+  1236
+ ],
+ "dim_U0_by_prime": {
+  "2097143": [
+   1,
+   2,
+   12,
+   39,
+   138,
+   418,
+   1236
+  ],
+  "2097133": [
+   1,
+   2,
+   12,
+   39,
+   138,
+   418,
+   1236
+  ],
+  "2097041": [
+   1,
+   2,
+   12,
+   39,
+   138,
+   418,
+   1236
+  ],
+  "2096957": [
+   1,
+   2,
+   12,
+   39,
+   138,
+   418,
+   1236
+  ]
+ }
+}

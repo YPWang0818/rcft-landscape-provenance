@@ -1,0 +1,445 @@
+\section{Commutants in holomorphic lattice vertex operator algebras}\label{sec:commutants}
+
+Some algebras are most easily found from the other side.  Take candidate \cand{35}, of central charge $\frac{38}7$.  The complex conjugate of its modular datum belongs to an extension of $A_{1,12}$, of central charge $\frac{18}7$.  The two central charges add up to $8$, the central charge of the holomorphic algebra
+$V_{E_8}$.  This suggests that the algebra we want is what is left of $V_{E_8}$ when $A_{1,12}$ is taken out, that is, a commutant (Section~\ref{sec:background-commutant}).  This section constructs VOAs in this way.
+
+\paragraph{The idea.}  We choose an affine algebra $A$ inside a holomorphic lattice algebra and take its commutant $V$.  In a dual pair, the modules of the two members correspond to each other and their weights are opposite modulo $1$.  So the modules of $A$, which are known, tell us how many modules $V$ has and what
+their weights are modulo $1$.  Two things have to be done for this.  We must find out exactly which algebra is the partner of $V$ in the dual pair; it can be larger than $A$.  And we must prove that $V$ is strongly rational, which is not automatic for a commutant.
+
+\paragraph{The candidates treated here.}  They are $45$.  Table~\ref{tab:commutant-hosts} lists the holomorphic algebras, which we call the \emph{hosts}.  Two further candidates, counted elsewhere as mixed products, are tensor products: \voa{248} of $A_{1,1}$ and the algebra of \cand{39}, and \voa{583} of $G_{2,1}$ and that of \cand{75}.  Each can also be written as one commutant,
+because $A_{1,1}=\Com(E_{7,1},V_{E_8})$ and $G_{2,1}=\Com(F_{4,1},V_{E_8})$: one takes a further copy of $V_{E_8}$ for the first factor.  We treat them in this form.  So there are $47$ commutants.  Two of the $45$ are tensor products as well, and we keep their direct proofs: \voa{286} is $A_{1,1}\otimes{}$the algebra of \cand{35}, since $E_{7,1}$ and $A_{1,12}$ lie in different copies of $V_{E_8}$ and $\Com(E_{7,1},V_{E_8})=A_{1,1}$; and \voa{458} is $A_{1,1}\otimes{}$the algebra of \cand{75}, since the $\mathfrak{sl}_2$ of the root $\alpha_7$ commutes with its $A_{1,11}$, and an $L(1)$ of this $A_{1,1}$ would need a module of \cand{75} of weight in $\frac34+\Z$, which does not exist.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r l@{}}\toprule
+host & candidates & \\\midrule
+$V_{E_8}$ & $17$ & \\
+$V_{E_8}\otimes V_{E_8}$ & $25$ & \\
+$V_{D_{16}^+}$ & $2$ & Nos.~\nr{167}, \nr{497} \\
+$V(D_{10,1}E_{7,1}^2)$ & $1$ & \cand{250} \\\midrule
+total & $45$ & \\\bottomrule
+\end{tabular}
+\caption{The hosts of the $45$ commutants.  $D_{16}^+$ is the even unimodular lattice of rank $16$ that contains the root lattice $D_{16}$ as its sublattice of index $2$.  The last one is the lattice algebra of the Niemeier lattice with root system $D_{10}E_7^2$; the Niemeier lattices are the even unimodular lattices of rank $24$ that contain vectors of norm $2$, and each is determined by its root system.  In addition \cand{248} is treated in $V_{E_8}^{\otimes3}$ and
+\cand{583} in $V_{E_8}^{\otimes2}$.}\label{tab:commutant-hosts}
+\end{table}
+
+\paragraph{How far the proofs go.}  For $36$ of the $47$ commutants we prove strong rationality: $15$ by Theorem~\ref{thm:centralizer}, which uses the currents of $V$ (Nos.~\nr{248} and~\nr{583} are among them), and $21$ by Theorem~\ref{thm:cosetchain}, which uses a chain of subalgebras.  For the other
+$11$ it follows from Hypothesis~\ref{hyp:commutant}.  All identifications of this section follow the second route of Section~\ref{sec:identroutes}.  For the commutants the datum is computed: by Proposition~\ref{prop:commutantmodules}(b) the category of $V$ is that of its partner $W$ with the braiding reversed, and for all commutants but Nos.~\nr{261} and~\nr{570} the first route gives the fusion rules and twists of $W$.  Then the central charge, the number of modules, their weights modulo $1$ and a few dimensions single out the candidate.  For Nos.~\nr{261} and~\nr{570}, whose $W$ the first route does not cover (a fixed module of a group of order $4$, resp.\ two fixed modules with stabilisers of order $3$), and for the extensions Nos.~\nr{504}, \nr{511}, \nr{513} and~\nr{520}, the datum is recognised from the list of modular data (Hypothesis~\ref{hyp:atlas}).
+
+\paragraph{Plan.}  Section~\ref{sec:commutantfirst} works out one example.  Section~\ref{sec:commutantconstruction} gives the construction and the description of the modules in general.  Section~\ref{sec:commutantrational} proves strong rationality.  Section~\ref{sec:commutantresults} gives the data and the results.  Section~\ref{sec:commutantextensions} extends two of the commutants by simple currents, which realises the last four candidates of Section~\ref{sec:standard}.
+
+\subsection{A first example}\label{sec:commutantfirst}
+
+We construct \voa{35}, on the datum \texttt{B05-00011}, with $c=\frac{38}7$, $n_1=28$ and five modules of weights $0,\frac67,\frac47,\frac17,\frac17$.
+
+\paragraph{The subalgebra.}  Let $\mathfrak g$ be a simple Lie subalgebra of $\mathfrak e_8$.  Its level in $V_{E_8}$ (Section~\ref{sec:background-affine}) is the factor between the normalised forms of $\mathfrak e_8$ and $\mathfrak g$, because $\mathfrak e_8$ has level $1$.  As a property of the inclusion $\mathfrak g\subset\mathfrak e_8$ this number is called the \emph{Dynkin index}; so in this section index and level mean the same number.  So we need an $\mathfrak{sl}_2$ of index $12$.  We take it in the chain
+\[
+  \mathfrak{sl}_2\subset\mathfrak{so}(8)\subset\mathfrak{so}(8)\oplus\mathfrak{so}(8)\subset\mathfrak{so}(16)\subset\mathfrak e_8 ,
+\]
+where $\mathfrak{sl}_2$ lies in the second $\mathfrak{so}(8)$ and acts on its vector representation as $\mathbf5\oplus\mathbf3$.  Bold numbers denote irreducible representations by their dimensions, here of $\mathfrak{sl}_2$.  So $\mathfrak{sl}_2$ is embedded diagonally into $\mathfrak{so}(5)\oplus\mathfrak{so}(3)\subset\mathfrak{so}(8)$.  The subalgebra $\mathfrak{so}(8)$ has index $1$ in $\mathfrak e_8$, so we can compute the index of $\mathfrak{sl}_2$ in $\mathfrak{so}(8)$, whose normalised form is half the trace form of the vector representation.  The element $x=\operatorname{diag}(1,-1)$ of $\mathfrak{sl}_2$ has norm $2$ in $\mathfrak{sl}_2$.  On $\mathbf5\oplus\mathbf3$ its eigenvalues are $4,2,0,-2,-4$ and $2,0,-2$, so its norm in $\mathfrak{so}(8)$ is $\frac12(40+8)=24=2\cdot12$.  So the index is $12$, and $A=A_{1,12}$.
+
+\paragraph{How it acts on $\mathfrak e_8$.}  Under $\mathfrak{so}(8)\oplus\mathfrak{so}(8)$,
+\[
+  \mathfrak e_8=(\mathbf{28},\mathbf1)\oplus(\mathbf1,\mathbf{28})\oplus(\mathbf8_v,\mathbf8_v)\oplus(\mathbf8_s,\mathbf8_s)\oplus(\mathbf8_c,\mathbf8_c),
+\]
+where $(\mathbf a,\mathbf b)$ is the tensor product of a representation $\mathbf a$ of the first summand and $\mathbf b$ of the second, and $\mathbf8_v,\mathbf8_s,\mathbf8_c$ are the vector representation of $\mathfrak{so}(8)$ and two further irreducible representations of dimension $8$, the half-spin representations.  Restricted to $\mathfrak{so}(5)\oplus\mathfrak{so}(3)$, each half-spin representation is the product of the $4$-dimensional spin representation of $\mathfrak{so}(5)$ and the $2$-dimensional one of $\mathfrak{so}(3)$.  As representations of our $\mathfrak{sl}_2$ these are $\mathbf4$ and $\mathbf2$, and $\mathbf4\otimes\mathbf2=\mathbf5\oplus\mathbf3$.
+So our $\mathfrak{sl}_2$ acts on all three as $\mathbf5\oplus\mathbf3$, and on $\mathbf{28}=\Lambda^2(\mathbf5\oplus\mathbf3)$ as $2\cdot\mathbf7\oplus\mathbf5\oplus3\cdot\mathbf3$.  Altogether
+\begin{equation}\label{eq:comm-248}
+  \mathfrak e_8=28\cdot\mathbf1\oplus27\cdot\mathbf3\oplus25\cdot\mathbf5\oplus2\cdot\mathbf7 .
+\end{equation}
+We use this twice below.
+
+\paragraph{The partner.}  Put $V=\Com(A_{1,12},V_{E_8})$, of central charge $8-\frac{18}7=\frac{38}7$.  Conversely, the vectors of $V_{E_8}$ that commute with $V$ form an algebra $W$ that contains $A_{1,12}$.  It is larger: the last module $L(12)$ of $A_{1,12}$ is a simple current of integral weight $\frac{12}4=3$, and
+it occurs in $V_{E_8}$ at weight $3$.  To see this, we exhibit a highest-weight vector.  The element $x$ has the eigenvalue $j$ on the highest-weight vector of the representation of dimension $j+1$.  It lies in the Cartan subalgebra and has norm $12\cdot2=24$ in the form of $\mathfrak e_8$.  By \eqref{eq:comm-248} only odd-dimensional representations of $\mathfrak{sl}_2$ occur in $\mathfrak e_8$, so $x$ has even inner products with all roots.  Hence $\beta=\frac12x$ lies in the dual lattice of $E_8$, which is $E_8$.  The state $e^\beta$ has weight $\frac12(\beta,\beta)=3$ and
+$x$-eigenvalue $(x,\beta)=12$.  A state built on $e^{\beta'}$ with $\beta'\in E_8$ and weight at most $3$ has $(\beta',\beta')\le6$, so its $x$-eigenvalue is at most $\sqrt{24\cdot6}=12$, with equality only for $\beta'=\beta$.  So $e^\beta$ is a highest-weight vector for $\mathfrak{sl}_2$, and there is no second one.
+
+Why does it lie in $W$?  The reason is an argument that we shall use many times.
+
+\begin{lemma}[saturated weights]\label{lem:saturated}
+Let $H$ be a unitary vertex operator algebra of CFT type, let $A\subset H$ be a unitary subalgebra as in \textup{(I6)(a)}, and $C=\Com(A,H)$.
+\begin{enumerate}
+\item[(a)] If a vector $v\in H$ has the same weight for $A$ as for $H$, then $v$ commutes with $C$, that is, $v\in\Com(C,H)$.
+\item[(b)] This holds in particular if $v$ has weight $w$ and charge $t$ with respect to a current $x\in A$ with $x_{(0)}$ self-adjoint and of norm $\kappa>0$, and $t^2=2\kappa w$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The operator $L_0$ of $H$ is the sum of those of $A$ and $C$, so $v$ has weight $0$ for $C$.  For the operators $L_n$ of $C$ we have $L_1v=0$, because this vector would have weight $-1$.  So $\|L_{-1}v\|^2=2(v,L_0v)=0$, and a vector commutes with $C$ if the operator $L_{-1}$ of $C$ kills it (Section~\ref{sec:background-commutant}).  This proves (a).  In (b) write $v$ as a sum of eigenvectors of the operator $L_0$ of $A$.  Each has charge $t$, so its weight for $A$ is at least $\frac{t^2}{2\kappa}=w$ by (I3) (for any $A$: this $L_0$ is the Sugawara operator of the Heisenberg algebra of $x$, which is at least $\frac{t^2}{2\kappa}$, plus the operator $L_0$ of its commutant in $A$, which is not negative), and at most $w$ because its weight for $C$ is not negative.  So (a) applies.
+\end{proof}
+
+\noindent We apply part (b) to $e^\beta$ and the current $x$, with $\kappa=24$, $t=12$ and $w=3=\frac{12^2}{2\cdot24}$.  So $e^\beta\in W$.  Its weight for $A_{1,12}$ is $3=h_{12}$, the lowest weight of $L(12)$, so it generates a copy of $L(12)$.  Hence $L(12)\subset W$.
+
+No other module of $A_{1,12}$ can be added, because the weights in $V_{E_8}$ are integers and the lowest weight $\frac{\lambda(\lambda+2)}{56}$ of $L(\lambda)$ is an integer only for $\lambda=0$ and $\lambda=12$.  So $W=\Ex_{\Z_2}(A_{1,12})=L(0)\oplus L(12)$.  This explains the name $\Com(\Ex_{\Z_2}(A_{1,12}),V_{E_8})$; the commutant of $W$ is the same as that of $A_{1,12}$.
+
+\paragraph{The modules.}  By the rules of Section~\ref{sec:background-extension}, the modules of $W$ come from the $L(\lambda)$ with $\lambda$ even, and $\lambda$ is paired with $12-\lambda$.  The orbits $\{0,12\}$, $\{2,10\}$ and $\{4,8\}$ give one module each.  The fixed point $\lambda=6$ gives two.  So $W$ has five modules, and so has $V$ (assuming for now that $V$ is strongly rational).
+The weights of $L(\lambda)$ are $h_\lambda=\frac{\lambda(\lambda+2)}{56}$, so those of the modules of $V$ are, modulo $1$,
+\[
+  -h_\lambda\equiv0,\ \tfrac67,\ \tfrac47,\ \tfrac17\qquad\text{for }\lambda=0,2,4,6,
+\]
+the last one twice.  These are the weights of candidate \cand{35}.
+
+\paragraph{The lowest spaces.}  Some dimensions can be read off from the Lie algebra $\mathfrak e_8$ alone.  We use the decomposition \eqref{eq:comm-248} of $\mathfrak e_8$ under $\mathfrak{sl}_2$.
+\begin{itemize}
+\item The $28$ invariant vectors are the currents that commute with $\mathfrak{sl}_2$.  They form $V_1$, which is the first $\mathfrak{so}(8)$, of level $1$.
+\item A copy of $\mathbf5$ in weight $1$ is the lowest space of $L(4)$, of weight $\frac37$, times a state of weight $\frac47$ in a $V$-module.  So there are $25$ such states.
+\item In the same way $\mathbf3$ gives states of weight $\frac67$.  One of the $27$ copies is $\mathfrak{sl}_2$ itself and belongs to $A$, so $26$ are left.
+\item The two copies of $\mathbf7$ give two states of weight $\frac17$ in total in the two modules over the fixed point.
+\end{itemize}
+This agrees with the candidate, which has $n_1=28$ and lowest spaces of dimensions $26$, $25$, $1$, $1$.  The central charge, the five weights modulo $1$ and $n_1=28$ already single out \cand{35} by the second route, given that $V$ is strongly rational; the other dimensions are a check.
+
+\paragraph{What is missing.}  We used that $V$ is strongly rational; only then does the theory of dual pairs apply.  The currents of $V$ generate $D_{4,1}$, of central charge $4$, and leave a central charge of $\frac{38}7-4=\frac{10}7\ge1$, about which unitarity says nothing.  But the embedding itself tells us what this
+part is.  The parts $\mathbf5$ and $\mathbf3$ contributed $20$ and $4$ to the norm $24$ of $x$, so the $\mathfrak{sl}_2\subset\mathfrak{so}(5)$ and the $\mathfrak{sl}_2=\mathfrak{so}(3)$ have the indices $10$ and $2$.  Hence
+\[
+  D_{4,1}\otimes A_{1,10}\otimes A_{1,2}\subset V_{E_8},\qquad 4+\tfrac52+\tfrac32=8,
+\]
+and $A_{1,12}$ is the diagonal in $A_{1,10}\otimes A_{1,2}$.  So $V$ contains $D_{4,1}\otimes\Com(A_{1,12},A_{1,10}\otimes A_{1,2})$, of the full central charge $4+\frac{10}7$.  The second factor is a \emph{diagonal coset}, and it is known to be strongly rational \cite[Thm.~6.3]{CreutzigFeiginLinshaw:2022}.  So $V$ is an extension of a
+strongly rational algebra, and this makes $V$ itself strongly rational.  Section~\ref{sec:commutantrational} turns this argument into a theorem.
+
+\subsection{The construction and the modules}\label{sec:commutantconstruction}
+
+Proposition~\ref{prop:commutantmodules} describes the modules of a commutant in a lattice algebra, given that it is strongly rational.
+
+\paragraph{The host and the subalgebra.}  Let $L$ be an even unimodular lattice.  The host is the holomorphic algebra $H=V_L$, whose central charge is the rank $\operatorname{rk}L$.  Its currents $H_1$ form a Lie algebra with Cartan subalgebra $L\otimes\C$; the root vectors are the $e^\alpha$ with $(\alpha,\alpha)=2$ \cite{FrenkelKac:1980}.
+Let $\mathfrak g=\bigoplus_j\mathfrak g_j\subset H_1$ be a semisimple subalgebra with simple summands $\mathfrak g_j$.
+
+We give $\mathfrak g$ by Chevalley generators $e_{j,i},h_{j,i},f_{j,i}$, where $i$ numbers the simple roots of $\mathfrak g_j$ (Section~\ref{sec:background-affine}), with coroots $h_{j,i}$ in $L$ (not to be confused with the lowest weights $h_\lambda$).  They satisfy
+\[
+  [e_{j,i},f_{j',i'}]=\delta_{jj'}\delta_{ii'}h_{j,i},\quad[h_{j',i'},e_{j,i}]=\delta_{jj'}\,a^{(j)}_{i'i}\,e_{j,i},\quad[h_{j',i'},f_{j,i}]=-\delta_{jj'}\,a^{(j)}_{i'i}\,f_{j,i},
+\]
+where the integers $a^{(j)}_{i'i}$ form the Cartan matrix of $\mathfrak g_j$.  Conversely, elements of $H_1$ with these relations generate a copy of $\mathfrak g$, because in a finite-dimensional Lie algebra the remaining defining relations (the Serre relations) follow.  So it is enough to check these relations, and this is done exactly.
+
+All simple ideals of $H_1$ have level $1$, so the level $k_j$ of $\mathfrak g_j$ is its Dynkin index in $H_1$.  It is read off from the inner products in $L$: $(h_{j,i},h_{j,i'})=k_j(\alpha_{j,i}^\vee,\alpha_{j,i'}^\vee)$.  On the right, $\alpha_{j,i}^\vee$ is the same coroot, and the product is that of the normalised form of $\mathfrak g_j$ (long roots have norm $2$).
+
+\paragraph{Compatibility with the inner product.}  A set of currents generates a unitary subalgebra when the antilinear involution maps its span to itself.  We need this for $\mathfrak g$ together with further subalgebras.  All of them are sums of simple subalgebras and an abelian one that consists of diagonalisable elements; in our cases the abelian one is spanned by vectors of $L$.  Let us call such subalgebras \emph{reductive}.  By a theorem of Mostow \cite{Mostow:1955} the unitary structure of $V_L$ can be chosen so that its involution preserves
+\begin{itemize}
+\item $\mathfrak g$ and one further reductive subalgebra that commutes with $\mathfrak g$ (used in Theorem~\ref{thm:centralizer}); or
+\item all members of a decreasing sequence of reductive subalgebras of $H_1$ that ends with $\mathfrak g$ (used in Theorem~\ref{thm:cosetchain}).
+\end{itemize}
+Indeed the theorem gives a compact real form of $H_1$ that is compatible with a given reductive subalgebra; we apply it to $\mathfrak g\oplus\mathfrak g'$, respectively to the largest member of the sequence and then inside each member to the next one (the compact real forms of a reductive Lie algebra are conjugate under its inner automorphisms, which preserve the larger members).  All compact real forms of $H_1$ are conjugate, so an inner automorphism of $H_1$ moves these subalgebras to subalgebras stable under the involution of the usual unitary structure of $V_L$.  It extends to $V_L$, and we transport the unitary structure with it.  The simple summands of these subalgebras are then preserved one by one: the involution, combined with the invariant form, gives a definite inner product, so it cannot map a summand to a different one, which would be orthogonal to it.  We always choose the unitary structure of $V_L$ in this way.  Then $\mathfrak g$ generates the affine algebra $A=\bigotimes_jL_{\mathfrak g_j}(k_j)\subset H$ (statement (I6)(a) of Section~\ref{sec:identtheorems}).
+
+\paragraph{The two commutants.}  Put
+\[
+  V=\Com(A,H),\qquad W=\Com(V,H)\supseteq A .
+\]
+$V$ is the algebra that we want to construct.  $W$ is the double commutant of $A$.  Let $c(A)$ be the central charge of $A$.  The central charges are $\operatorname{rk}L-c(A)$ for $V$ and $c(A)$ for $W$, so $W$ is an extension of $A$.  By (I6)(a) again, $V$ is unitary, simple and of CFT type.  Its currents $V_1$ are the elements of $H_1$ that commute with $\mathfrak g$: the \emph{centraliser} of $\mathfrak g$.
+
+\paragraph{Which modules belong to the double commutant?}  Let $\lambda$ be a highest weight for which $L(\lambda)$ is a module of $A$; it consists of one highest weight for each $\mathfrak g_j$, and $h_\lambda$ is the lowest weight of $L(\lambda)$.  Let $v\in H$ be a highest-weight vector of $\mathfrak g$ of weight $\lambda$.
+
+The operator $L_0$ of $A$ is, for each $\mathfrak g_j$, the Casimir operator of $\mathfrak g_j$ divided by $2(k_j+h_j^\vee)$, where $h_j^\vee$ is the dual Coxeter number (the integer in~\eqref{eq:background-sugawara}), plus a sum of terms that are $\ge0$ in a unitary module.  (The Casimir operator of $\mathfrak g_j$ acts on the irreducible representation of highest weight $\lambda$ as the number $(\lambda,\lambda+2\rho)$, where $2\rho$ is the sum of the positive roots; the other terms are products $a_{(-n)}a_{(n)}$ with $n\ge1$.)  On $v$ the Casimir parts add up to $h_\lambda$, by \eqref{eq:background-hlambda}.  The other terms vanish on $v$ only if all modes $a_{(n)}$, $n\ge1$, of the currents of $A$ kill $v$, and then $v$ generates a copy of $L(\lambda)$.  So $v$ has weight at least $h_\lambda$ for $A$, and also in $H$, because its weight for $V$ is not negative.  If its weight is exactly $h_\lambda$, then $v$ generates a copy of $L(\lambda)$ and lies in $W$, by Lemma~\ref{lem:saturated}(a).  Conversely, every summand $L(\lambda)$ of $W$ arises in this way.
+
+So we have to know for which $\lambda$ there is a highest-weight vector of weight exactly $h_\lambda$ in $H$.  Conformal weights in $H$ are integers, so $h_\lambda$ must be one.  There is also a simple necessary condition.  The vector $v$ has the eigenvalues $\lambda_{j,i}$ under the $h_{j,i}$.  In $V_L$ such a $v$ is a combination of states built on vectors $e^\beta$ with
+$\beta\in L$, and these states have weight at least $\frac12(\beta,\beta)$.  So there must be a $\beta\in L$ with
+\begin{equation}\label{eq:latticevector}
+  (\beta,h_{j,i})=\lambda_{j,i}\ \text{ for all }j,i,\qquad (\beta,\beta)\le2h_\lambda .
+\end{equation}
+Usually no lattice vector satisfies this.  We require, and check, the following \emph{double-commutant condition \textup{(D)}}, which determines $W$:
+\begin{itemize}
+\item the simple currents $L(\lambda)$ of $A$ with integral $h_\lambda$ for which \eqref{eq:latticevector} has a solution form a group $G$, and each of them does occur in $V_L$ at weight $h_\lambda$;
+\item for no other $\lambda\ne0$ with integral $h_\lambda$ does \eqref{eq:latticevector} have a solution;
+\item every module $L(\lambda)$ of trivial monodromy charge with respect to $G$ (these are the modules that survive in the extension) is fixed either by no element of $G$ but the identity, or by a subgroup of prime order.
+\end{itemize}
+The occurrence in the first point is a statement on multiplicities.  The number of highest-weight vectors of given weight $\lambda$ and given conformal weight is computed by counting the states of $V_L$ by their eigenvalues under the $h_{j,i}$ and subtracting the contributions of the larger highest weights.  The first two points say that $W=\Ex_G(A)$; no simple current occurs twice in $W$, since its product with
+the inverse simple current would give a second vacuum.  The third makes the stabilisers cyclic, so that the rules for the modules of a simple-current extension (Section~\ref{sec:background-extension}; (I2)(b)) apply.  Hence all simple modules of $W$ are known.  In the example, $G=\{L(0),L(12)\}$.
+
+\paragraph{The modules of the commutant.}  The next proposition transfers this knowledge to $V$.  We say that a simple $W$-module $M$ \emph{lies over} $\lambda$ if $L(\lambda)$ is a summand of $M$.  The stabiliser of $\lambda$ consists of the elements of $G$ that fix $L(\lambda)$.
+
+\begin{proposition}\label{prop:commutantmodules}
+In this setting, suppose that condition \textup{(D)} holds and that $V$ is strongly rational.
+\begin{enumerate}
+\item[(a)] $V$ is a VOA; in particular its modules are unitary.  Its central charge is $\operatorname{rk}L-c(A)$.
+\item[(b)] The simple $V$-modules correspond to the simple $W$-modules.  The module $N_M$ corresponding to $M$ is the multiplicity space of $M$ in $V_L$:
+\[
+  V_L=\bigoplus_MM\otimes N_M .
+\]
+The categories of $V$- and $W$-modules are braid-reversed equivalent.
+\item[(c)] If $M$ lies over $\lambda$, the lowest weight of $N_M$ is congruent to $-h_\lambda$ modulo $1$.
+\item[(d)] If $M$ lies over $\lambda$, the stabiliser of $\lambda$ is trivial and $h_\lambda\le1$, then
+\[
+  \dim(N_M)_{1-h_\lambda}+\#\{j:\lambda=\theta_j\}=\operatorname{mult}_\lambda\bigl((V_L)_1\bigr),
+\]
+where $\operatorname{mult}_\lambda((V_L)_1)$ is the number of times that the irreducible representation of $\mathfrak g$ of highest weight $\lambda$ occurs in $(V_L)_1$, that is, the number of linearly independent highest-weight vectors of weight $\lambda$; $(N_M)_{1-h_\lambda}$ is the space of vectors of weight $1-h_\lambda$ in $N_M$ and $\theta_j$ is the highest root of $\mathfrak g_j$.
+\end{enumerate}
+\end{proposition}
+
+\noindent Part (d) is the count of lowest states that we made in the example, for modules without a fixed point; the term with $\theta_j$ removes $\mathfrak g_j$ itself.
+
+\begin{proof}
+$A$ and $W$ are strongly rational by (I1) and (I2).  $V$ and $W$ are each other's commutants in the holomorphic algebra $V_L$, so they form a dual pair.  By (I6)(c), the statement on dual pairs, $V_L=\bigoplus_MM\otimes N_M$ over the simple $W$-modules, every simple $V$-module occurs exactly once as an $N_M$, and
+sending $M$ to the dual of $N_M$ gives a braid-reversed equivalence onto the category of $V$-modules.  This is (b).  (A module and its dual have the same weights and dimensions, so the dual plays no role below.)  Since $V_L$ has integral weights, the lowest weight of $N_M$ is congruent to $-h_M\equiv-h_\lambda$, which is (c).
+
+For (d), decompose $(V_L)_1$ under $\mathfrak g$.  Its highest-weight vectors of weight $\lambda$ are lowest states of $L(\lambda)$ times vectors of weight $1-h_\lambda$ in $N_M$, because $L(\lambda)$ occurs in no other simple $W$-module than $M$, and in $M$ only once.  (Over a fixed point it occurs in several.)  A highest-weight vector of $\mathfrak g$ could also lie above the lowest space of some $L(\mu)$.  Then its weight is at least $h_\mu+1$, and in weight $1$ this forces $\mu=0$.  So it lies in $A_1\otimes V_0=\mathfrak g$.  These exceptions are the highest-weight vectors of the summands $\mathfrak g_j$, of weight $\theta_j$.
+
+For (a) it remains to see that the modules of $V$ are unitary.  By (b) every simple $V$-module is an $N_M$, and for a fixed $m\ne0$ in $M$ the subspace $m\otimes N_M$ of the unitary algebra $V_L$ inherits its inner product.  It is invariant under $V$, because $V$ is a unitary subalgebra: $\mathfrak g$, and hence $A$, was chosen stable under the involution.
+\end{proof}
+
+\subsection{Proving that the commutant is strongly rational}\label{sec:commutantrational}
+
+\paragraph{The principle.}  Proposition~\ref{prop:commutantmodules} assumes that $V$ is strongly rational.  By (I6)(b) this follows if $V$ contains a strongly rational subalgebra $T$ with the same conformal vector whose simple modules other than $T$ have positive lowest weight.  A subalgebra with the same conformal vector is called \emph{conformal}; in our unitary setting it is enough that the central charges agree.  So we look for a conformal subalgebra $T\subset V$ made from known algebras.  (In this section $T$ always denotes this subalgebra, not the matrix of twists.)  There are two sources for it.
+
+\paragraph{First source: the currents.}  The currents of $V$ generate affine algebras and a lattice algebra.  If the central charge that remains is below $1$, the rest contains a Virasoro minimal model with the same conformal vector, and this is all we need.
+
+\begin{theorem}[centraliser]\label{thm:centralizer}
+In the setting of Section~\ref{sec:commutantconstruction}, with condition \textup{(D)}, suppose that $V_1=\mathfrak g'=\bigoplus_j\mathfrak g'_j$ is semisimple, given by Chevalley generators with coroots in $L$, and let $k'_j$ be the Dynkin index of $\mathfrak g'_j$.  Suppose that
+\[
+  c_{\rm res}=\operatorname{rk}L-c(A)-\textstyle\sum_jc(L_{\mathfrak g'_j}(k'_j))
+\]
+is $0$ or $1-\frac6{m(m+1)}$ for an integer $m\ge3$.  Then $V$ contains the conformal subalgebra
+\[
+  T=L_{\mathfrak g'}(k')\otimes\mathcal M(m+1,m),
+\]
+without the last factor if $c_{\rm res}=0$.  Here $L_{\mathfrak g'}(k')=\bigotimes_jL_{\mathfrak g'_j}(k'_j)$.  Moreover $V$ is strongly rational, and the conclusions of Proposition~\ref{prop:commutantmodules} hold.
+\end{theorem}
+
+\begin{proof}
+By our choice of the unitary structure (Section~\ref{sec:commutantconstruction}), the antilinear involution of $V_L$ preserves $\mathfrak g$ and $\mathfrak g'$.  So $\mathfrak g'$ generates $L_{\mathfrak g'}(k')\subset V$ by (I6)(a).  The difference $\omega_V-\omega_{\mathfrak g'}$ of the conformal vectors of $V$ and $L_{\mathfrak g'}(k')$ is a Virasoro vector of central charge $c_{\rm res}$ that commutes with $L_{\mathfrak g'}(k')$ \cite{FrenkelZhu:1992,GoddardKentOlive:1986}.  If $c_{\rm res}=0$ it vanishes.  Otherwise it is unitary, because the involution fixes $\omega_{\mathfrak g'}$, and has central charge below $1$, so it generates $\mathcal M(m+1,m)$ by (I6)(a).  So $T\subset V$ with the same conformal vector.  $T$ is strongly rational by (I1) and (I2)(a), and its modules other than $T$ have positive weights.  By (I6)(b) $V$ is strongly rational.
+\end{proof}
+
+\paragraph{Example.}  \voa{516} has $c=\frac{19}6$, and the $\mathfrak{sl}_2$ formed by its three currents has level $6$.  The affine algebra $A_{1,6}$ has central charge $\frac{18}8=\frac94$, and $\frac{19}6-\frac94=\frac{11}{12}=1-\frac6{8\cdot9}$.  So $T=A_{1,6}\otimes\mathcal M(9,8)$.
+
+\paragraph{Second source: the way $A$ is embedded.}  If more central charge is left, we argue as for \cand{35}, where $A_{1,12}$ is the diagonal of two factors of a conformal subalgebra of the host.  In general one goes from a conformal subalgebra of the host to $A$ in several steps.  Each step replaces an algebra by a smaller one, and the commutant of the smaller one in the larger one is a piece of $V$.  We only allow steps in which this piece is known to be strongly rational.  The most important ones are the diagonal cosets $\mathcal C^{\mathfrak g}_{s,t}=\Com(L_{\mathfrak g}(s+t),L_{\mathfrak g}(s)\otimes L_{\mathfrak g}(t))$ of (I6)(d), with $\mathcal C_{s,t}=\mathcal C^{\mathfrak{sl}_2}_{s,t}$.  The order of $s$ and $t$ does not matter, and $\mathcal C_{s,1}$ is the minimal model $\mathcal M(s+3,s+2)$.
+
+\paragraph{Coset chains.}  Here is the precise setting for several steps.  A \emph{family} is a set of simple subalgebras of $(V_L)_1$ that commute with each other, each given by Chevalley generators with coroots in $L$ and with its index.  For a family $P$ let $\mathcal A_P$ be the tensor product of the affine algebras of its members, and $c(P)$ its central
+charge.  A \emph{coset chain} for $\mathfrak g$ consists of the following data.
+\begin{enumerate}
+\item \emph{Start.}  A family $F_0$ and $\ell\ge0$ independent lattice vectors that commute with it.  Let $K$ be the lattice they span.  The central charge $c_0=\operatorname{rk}L-c(F_0)-\ell$ that they leave in $V_L$ must be $0$ or a value $1-\frac6{m(m+1)}$ of the discrete series.
+\item \emph{Steps.}  Each step takes some members $P$ of the family reached so far and replaces them by a family $P'$ of simple subalgebras of the Lie algebra generated by $P$.  The coset $\Com(\mathcal A_{P'},\mathcal A_P)$ must satisfy one of two conditions: its central charge $c(P)-c(P')$ is $0$ or in the discrete series; or $P$ consists of two members with isomorphic
+  Lie algebras, $P'$ is their diagonal, and the coset is one of the strongly rational diagonal cosets of (I6)(d).
+\item \emph{End.}  The summands $\mathfrak g_j$ of $\mathfrak g$ are members of the final family.  Let $R$ be the family of its other members.
+\end{enumerate}
+
+\begin{theorem}[coset chain]\label{thm:cosetchain}
+In the setting of Section~\ref{sec:commutantconstruction}, with condition \textup{(D)}, suppose that $\mathfrak g$ has a coset chain.  Then
+\[
+  T=\mathcal A_R\otimes V_K\otimes\mathrm{Vir}_{c_0}\otimes\bigotimes_{\text{steps}}(\text{the minimal model or the diagonal coset of the step})
+\]
+is a strongly rational conformal subalgebra of $V$.  Here $\mathrm{Vir}_{c_0}$ is the Virasoro minimal model of central charge $c_0$, and a factor of central charge $0$ is omitted.  Moreover $V$ is strongly rational, and the conclusions of Proposition~\ref{prop:commutantmodules} hold.
+\end{theorem}
+
+\begin{proof}
+The Lie algebras generated by the successive families (together with the lattice vectors), and finally $\mathfrak g$, form a decreasing sequence.  By Mostow's theorem the antilinear involution can be chosen to preserve all of them and their simple summands, so all subalgebras below are unitary.  Consider the conformal vectors.  At the start, $\omega_{V_L}=\omega_{F_0}+\omega_K+\omega_0$, where $\omega_0$ has central charge $c_0$.  A step from $P$ to $P'$ splits $\omega_P$ into $\omega_{P'}$ and the conformal vector
+$\omega_P-\omega_{P'}$ of the coset.  This coset contains the minimal model of its central charge by (I6)(a), or it is a diagonal coset of (I6)(d).  At the end the summands of $\mathfrak g$ contribute $\omega_A$.  Adding up, $\omega_V=\omega_{V_L}-\omega_A$ is the sum of the conformal vectors of the factors of $T$.
+
+The cosets of different steps commute with each other, because a later step takes place inside $\mathcal A_{P'}$ and the other members of the family, and the coset $\Com(\mathcal A_{P'},\mathcal A_P)$ commutes with all of these.  The factors also commute with $A$.  So $T\subset V$ is a conformal subalgebra.  Its factors are strongly rational by (I1) and (I6)(d), and their modules other than the factor itself have positive weights.  For affine, lattice and minimal-model factors this is known.  For a diagonal coset, every simple module occurs in a module of $L_{\mathfrak g}(s)\otimes L_{\mathfrak g}(t)$ by (I6)(c), applied to the coset and its commutant in $L_{\mathfrak g}(s)\otimes L_{\mathfrak g}(t)$ (a strongly rational extension of $L_{\mathfrak g}(s+t)$), and these are unitary; so its weights are $\ge0$.  A module with a vector of weight $0$ is the coset itself, because $L_{-1}$ kills this vector as in the proof of Lemma~\ref{lem:saturated}.  So the vector behaves like the vacuum and generates a copy of the coset.  By (I6)(b) $V$ is strongly rational.
+\end{proof}
+
+\paragraph{Example: a chain with three steps.}  \voa{108} is the commutant of $A=A_{1,13}\otimes E_{7,1}$ in $V_{E_8}\otimes V_{E_8}$.  The $\mathfrak{sl}_2$ of level $13$ is put together from smaller pieces.
+\begin{itemize}
+\item \emph{Start.}  In the first copy take $\mathfrak e_7\oplus\mathfrak{sl}_2\subset\mathfrak e_8$.  In the second take $\mathfrak g_2\oplus\mathfrak f_4\subset\mathfrak e_8$, then $\mathfrak g_2\oplus\mathfrak{sl}_2\subset\mathfrak f_4$ with $\mathfrak{sl}_2$ of index $8$, and $\mathfrak{sl}_2\oplus\mathfrak{sl}_2\subset\mathfrak g_2$ with indices
+  $1$ and $3$ in one of the two $\mathfrak g_2$.  All these inclusions preserve the central charge.  So $F_0$ consists of $E_{7,1}$, $A_{1,1}$ in the first copy and $A_{1,1}$, $A_{1,3}$, $A_{1,8}$, $G_{2,1}$ in the second.  The sum of the central charges is $16$, and $c_0=0$.
+\item \emph{Steps.}  Three diagonals, two in the second copy and the last across the copies.  The table gives the levels of the two $\mathfrak{sl}_2$ and of their diagonal.
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}\toprule
+levels & coset & its central charge \\\midrule
+$1+3\to4$ & $\mathcal C_{1,3}=\mathcal M(6,5)$ & $\frac45$ \\
+$4+8\to12$ & $\mathcal C_{4,8}$ & $\frac{64}{35}$ \\
+$1+12\to13$ & $\mathcal C_{1,12}=\mathcal M(15,14)$ & $\frac{34}{35}$ \\\bottomrule
+\end{tabular}
+\end{center}
+The coset $\mathcal C_{4,8}$ is strongly rational by \cite[Thm.~5.7]{Lin:2021}.
+\item \emph{End.}  The final family is $E_{7,1}$, $A_{1,13}$, $G_{2,1}$.  The first two are the summands of $\mathfrak g$, and $R$ is $G_{2,1}$.
+\end{itemize}
+So $T=G_{2,1}\otimes\mathcal M(6,5)\otimes\mathcal C_{4,8}\otimes\mathcal M(15,14)$, of central charge $\frac{14}5+\frac45+\frac{64}{35}+\frac{34}{35}=\frac{32}5=16-7-\frac{13}5$.
+
+The double commutant is $W=\Ex_{\Z_2}(A)=A\oplus L(13)\otimes L(\mathbf{56})$, where $L(\mathbf{56})$ is the module of $E_{7,1}$ with a lowest space of dimension $56$ and weight $\frac34$ and $L(13)\otimes L(\mathbf{56})$ is a simple current of weight $\frac{13\cdot15}{60}+\frac34=4$.  It gives the seven modules of candidate \cand{108}.  The currents of $V$ are $V_1=\mathfrak{so}(8)$, larger
+than the $\mathfrak g_2$ that is visible in $T$: $V$ is a proper extension of $T$, and the other summands contribute currents.
+
+\paragraph{The chains that occur.}  Table~\ref{tab:commutant-chains} gives the chains for all $21$ candidates.  For all but three of them the initial family (for \cand{227} together with one lattice vector) has the central charge of the host, so $c_0=0$.  For \cand{325}, \cand{575} and \cand{581} it leaves $c_0=\frac12$, $\frac12$ and $\frac45$, and the factor $\mathcal M(4,3)$, $\mathcal M(4,3)$, $\mathcal M(6,5)$ of $T$ in Table~\ref{tab:commutants} is $\mathrm{Vir}_{c_0}$.
+
+The initial families in $\mathfrak e_8$ are obtained by composing the following inclusions; an index $k\ne1$ is written as a superscript $(k)$.
+\begin{equation}\label{eq:comm-inclusions}
+\begin{aligned}
+  \mathfrak e_8&\supset\mathfrak e_7\oplus\mathfrak{sl}_2,\ \ \mathfrak e_6\oplus\mathfrak{sl}_3,\ \ \mathfrak{sl}_6\oplus\mathfrak{sl}_3\oplus\mathfrak{sl}_2,\ \ \mathfrak{so}(16),\ \ \mathfrak g_2\oplus\mathfrak f_4, &
+  \mathfrak e_7&\supset\mathfrak{sl}_2^{(3)}\oplus\mathfrak f_4,\ \ \mathfrak{sl}_2^{(7)}\oplus\mathfrak g_2^{(2)},\\
+  \mathfrak f_4&\supset\mathfrak g_2\oplus\mathfrak{sl}_2^{(8)},\ \ \mathfrak{sl}_3\oplus\mathfrak{sl}_3^{(2)}, &
+  \mathfrak g_2&\supset\mathfrak{sl}_2\oplus\mathfrak{sl}_2^{(3)},\ \ \mathfrak{sl}_2^{(28)},\ \ \mathfrak{sl}_3,\\
+  \mathfrak{sl}_3&\supset\mathfrak{sl}_2^{(4)},\qquad\mathfrak{sl}_6\supset\mathfrak{sl}_3^{(5)}, &
+  \mathfrak{so}(5)&\supset\mathfrak{sl}_2^{(10)},
+\end{aligned}
+\end{equation}
+and $\mathfrak{so}(m)\oplus\mathfrak{so}(n)\subset\mathfrak{so}(m+n)$, where $\mathfrak{so}(3)=\mathfrak{sl}_2^{(2)}$ and $\mathfrak{so}(4)=\mathfrak{sl}_2\oplus\mathfrak{sl}_2$.  All of them preserve the central charge, except $\mathfrak{sl}_3\subset\mathfrak g_2$, which leaves $\frac45$ (\cand{581}), and $\mathfrak{so}(15)\subset\mathfrak{so}(16)$, which leaves $\frac12$ (\cand{325}, \cand{575}).
+
+For the host $V_{D_{16}^+}$ the currents are $\mathfrak{so}(32)$, and a subalgebra is given by a $32$-dimensional orthogonal representation.  For \cand{167} it is $\mathfrak{so}(7)^3\oplus\mathfrak{so}(11)$, with one $\mathfrak g_2$ in each $\mathfrak{so}(7)$.  For \cand{497} the representation of $\mathfrak{sl}_2\oplus\mathfrak{sp}_{10}$ is $\C^{32}=(\C^2\otimes\C^{10})\oplus\C^3\oplus\C^9$, with $\C^3$ the adjoint representation of $\mathfrak{sl}_2$ and trivial action on $\C^9$; the first two summands give $\mathfrak{sl}_2$ the indices $5$ and $2$.
+
+The steps are diagonals, with two exceptions, $\mathfrak g_2\subset\mathfrak{so}(7)$ for \cand{167} and $\mathfrak{so}(9)\subset\mathfrak f_4$ for \cand{510}.  In both of these all levels are $1$ and the coset is $\mathcal M(5,4)$.
+
+\begin{table}[p]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l l l l@{}}\toprule
+ & & \multicolumn{2}{c}{initial family} & \\
+candidate & $A$ & first copy & second copy & steps \\\midrule
+\multicolumn{5}{@{}l}{\emph{host $V_{E_8}$}} \\
+\cand{35} & $A_{1,12}$ & $D_{4,1}A_{1,2}A_{1,10}$ & & $2+10\to12$ \\
+\cand{283} & $A_{1,1}A_{1,12}$ & $A_{1,1}^2A_{1,3}^2A_{1,8}$ & & $1+3\to4$, $4+8\to12$ \\
+\cand{290} & $G_{2,1}A_{1,12}$ & $G_{2,1}A_{1,1}A_{1,3}A_{1,8}$ & & $1+3\to4$, $4+8\to12$ \\
+\cand{302} & $A_{2,3}$ & $G_{2,1}A_{2,1}A_{2,2}$ & & $1+2\to3$ \\
+\cand{313} & $A_{1,32}$ & $A_{2,2}A_{1,4}A_{1,28}$ & & $4+28\to32$ \\\midrule
+\multicolumn{5}{@{}l}{\emph{host $V_{E_8}\otimes V_{E_8}$}} \\
+\cand{108} & $E_{7,1}A_{1,13}$ & $E_{7,1}A_{1,1}$ & $A_{1,1}A_{1,3}A_{1,8}G_{2,1}$ & $1+3\to4$, $4+8\to12$, $1+12\to13$ \\
+\cand{148} & $A_{1,1}A_{1,7}F_{4,1}$ & $E_{6,1}A_{1,4}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+4\to7$ \\
+\cand{225} & $A_{1,1}A_{1,2}A_{1,5}D_{5,1}$ & $A_{1,2}^2D_{5,1}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+2\to5$ \\
+\cand{227} & $A_{1,1}A_{1,2}A_{1,5}D_{4,1}$ & $A_{1,2}^2D_{4,1}$, $V_K$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+2\to5$ \\
+\cand{261} & $A_{1,2}A_{1,10}D_{5,1}$ & $A_{1,2}^2D_{5,1}$ & $A_{1,8}G_{2,1}^2$ & $8+2\to10$ \\
+\cand{286} & $E_{7,1}A_{1,12}$ & $E_{7,1}A_{1,1}$ & $D_{4,1}A_{1,2}A_{1,10}$ & $2+10\to12$ \\
+\cand{325} & $A_{1,1}^2A_{1,10}D_{4,1}$ & $A_{1,1}^2A_{1,2}D_{4,1}$ & $A_{1,8}G_{2,1}^2$ & $8+2\to10$ \\
+\cand{364} & $A_{1,1}A_{5,1}A_{2,7}$ & $A_{1,1}A_{5,1}A_{2,1}$ & $A_{1,1}A_{2,1}A_{2,5}$ & $5+1\to6$, $1+6\to7$ \\
+\cand{378} & $A_{1,1}A_{1,7}E_{6,1}$ & $E_{6,1}A_{1,4}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+4\to7$ \\
+\cand{456} & $A_{1,3}A_{1,5}F_{4,1}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $A_{1,2}^2D_{5,1}$ & $2+1\to3$, $2+3\to5$ \\
+\cand{479} & $A_{1,1}A_{1,5}D_{5,1}$ & $A_{1,2}^2D_{5,1}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+2\to5$ \\
+\cand{510} & $B_{4,1}G_{2,2}$ & $F_{4,1}G_{2,1}$ & $F_{4,1}G_{2,1}$ & $B_{4,1}\subset F_{4,1}$; $1+1\to2$ \\
+\cand{575} & $A_{1,1}A_{1,5}D_{6,1}$ & $A_{1,2}D_{6,1}$ & $A_{1,1}A_{1,3}F_{4,1}$ & $3+2\to5$ \\
+\cand{581} & $A_{1,1}A_{1,11}F_{4,1}$ & $A_{1,4}F_{4,1}$ & $A_{1,1}A_{1,7}G_{2,2}$ & $7+4\to11$ \\\midrule
+\multicolumn{5}{@{}l}{\emph{host $V_{D_{16}^+}$}} \\
+\cand{167} & $G_{2,1}^3$ & \multicolumn{2}{l}{$B_{3,1}^3B_{5,1}$} & $G_{2,1}\subset B_{3,1}$, three times \\
+\cand{497} & $A_{1,7}C_{5,1}$ & \multicolumn{2}{l}{$C_{5,1}A_{1,2}A_{1,5}B_{4,1}$} & $2+5\to7$ \\\bottomrule
+\end{tabular}
+\caption{The coset chains of Theorem~\ref{thm:cosetchain}.  For the host $V_{E_8}\otimes V_{E_8}$ the initial family has members in both copies.  A step replaces two members of the levels $s$ and $t$ by their diagonal; the levels tell which members are meant.  Of two members with the same level one is used and the other stays; for \cand{283} the first step uses the $A_{1,1}$ and the $A_{1,3}$ inside a $\mathfrak g_2$.  In \cand{456} each step joins one member of each copy.  For \cand{227} there is one lattice vector, and $V_K$ is its lattice algebra.  \cand{364} has a second VOA, with $V_1=A_{1,16}$ (Section~\ref{sec:cltwo}).}\label{tab:commutant-chains}
+\end{table}
+
+\subsection{The computations and the results}\label{sec:commutantresults}
+
+\paragraph{What is computed.}  For each candidate the following is checked, in exact arithmetic.
+\begin{enumerate}
+\item \emph{The subalgebras.}  The Chevalley relations of $\mathfrak g$, and of $\mathfrak g'$ or of the members of the chain; and their indices.
+\item \emph{The double commutant.}  Condition (D) of Section~\ref{sec:commutantconstruction}, and the list of the simple $W$-modules with their weights.
+\item \emph{The hypothesis of the theorem.}  For Theorem~\ref{thm:centralizer}, that $\mathfrak g'$ is all of $V_1$, by its dimension.  For Theorem~\ref{thm:cosetchain}, the steps of the chain.  In a step from $P$ to $P'$ each generator of $P'$ is written as a rational combination of iterated brackets of generators of $P$; for a diagonal step it is the
+  sum of two corresponding generators.  The central charge of the coset is then computed.
+\item \emph{Dimensions.}  The numbers of highest-weight vectors in $(V_L)_1$ of Proposition~\ref{prop:commutantmodules}(d).
+\item \emph{The datum.}  The fusion rules of $W$, by the first route, and a bijection of the modules of $W$ with the objects of the datum of the candidate that preserves them and takes the twists to their complex conjugates (all but Nos.~\nr{261} and~\nr{570}).
+\end{enumerate}
+The number of modules, the weights modulo $1$ and $n_1=\dim V_1$ are then those of the candidate, and they single it out by the second route of Section~\ref{sec:identroutes}.  Only for \cand{167} are they not enough; there the dimensions of item 4 are used as well (see below).
+
+\paragraph{The $36$ commutants with proved rationality.}  Table~\ref{tab:commutants} gives the host, the currents and the conformal subalgebra $T$ for each.  The subalgebra $A$ and its embedding are given in Table~\ref{tab:commutant-chains} for the commutants of Theorem~\ref{thm:cosetchain} and in Table~\ref{tab:commutant-embeddings} for the others.  The double commutant is $W=\Ex_G(A)$.  For $38$ of the $47$ commutants $G$ consists of all simple currents of $A$ of integral weight (sometimes only $A$ itself).  For \cand{277}, \cand{279}, \cand{302} and \cand{416} there are such simple currents other than $A$, but none of them occurs in $W$, and $W=A$.  For the other five it is generated by the simple currents with the following highest weights, one entry for each factor of $A$ in the order of the tables:
+\begin{center}\small
+\begin{tabular}{@{}l l@{\qquad}l l@{}}\toprule
+\cand{227} & $(0,2,0,\omega_4)$, $(1,0,5,\omega_4)$ & \cand{461} & $(0,1,11)$ \\
+\cand{325} & $(0,0,10,\omega_4)$, $(1,1,0,\omega_4)$ & \cand{575} & $(1,5,\omega_1)$ \\
+\cand{364} & $(1,\omega_5,7\omega_1)$ & & \\\bottomrule
+\end{tabular}
+\end{center}
+  In each row the central charges of the factors of $T$ add up to $c$.  For this check, recall that $A_{1,s}$ has central charge $\frac{3s}{s+2}$, so that $\mathcal C_{s,t}$ has $\frac{3s}{s+2}+\frac{3t}{t+2}-\frac{3(s+t)}{s+t+2}$.
+
+\begin{table}[p]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l l l l@{}}\toprule
+candidate & lattice of the host & $c$ & currents $V_1$ & conformal subalgebra $T$ \\\midrule
+\multicolumn{5}{@{}l}{\emph{Theorem~\ref{thm:centralizer}}} \\
+\cand{39} & $E_8^2$ & $\frac{72}{11}$ & $G_{2,1}^2$ & $G_{2,1}^{\otimes2}\otimes \mathcal M(11,10)$ \\
+\cand{75} & $E_8$ & $\frac{58}{13}$ & $B_{3,1}$ & $B_{3,1}\otimes \mathcal M(13,12)$ \\
+\cand{145} & $E_8^2$ & $\frac{92}{15}$ & $F_{4,1}$ & $F_{4,1}\otimes \mathcal M(10,9)$ \\
+\cand{205} & $E_8^2$ & $\frac{120}{19}$ & $A_{2,6}$ & $A_{2,6}\otimes \mathcal M(19,18)$ \\
+\cand{245} & $E_8$ & $\frac{61}{11}$ & $A_{1,3}G_{2,1}$ & $A_{1,3}\otimes G_{2,1}\otimes \mathcal M(11,10)$ \\
+\cand{248} & $E_8^3$ & $\frac{83}{11}$ & $A_{1,1}G_{2,1}^2$ & $A_{1,1}\otimes G_{2,1}^{\otimes2}\otimes \mathcal M(11,10)$ \\
+\cand{277} & $E_8^2$ & $7$ & $A_{1,1}F_{4,1}$ & $A_{1,1}\otimes F_{4,1}\otimes \mathcal M(6,5)$ \\
+\cand{279} & $E_8$ & $5$ & $C_{3,1}$ & $C_{3,1}\otimes \mathcal M(6,5)$ \\
+\cand{307} & $E_8$ & $\frac{206}{55}$ & $G_{2,1}$ & $G_{2,1}\otimes \mathcal M(11,10)$ \\
+\cand{416} & $E_8^2$ & $\frac{48}7$ & $C_{4,1}$ & $C_{4,1}\otimes \mathcal M(7,6)$ \\
+\cand{458} & $E_8$ & $\frac{71}{13}$ & $A_{1,1}B_{3,1}$ & $A_{1,1}\otimes B_{3,1}\otimes \mathcal M(13,12)$ \\
+\cand{461} & $E_8$ & $\frac{45}{13}$ & $A_{1,1}A_{1,2}$ & $A_{1,1}\otimes A_{1,2}\otimes \mathcal M(13,12)$ \\
+\cand{506} & $E_8^2$ & $\frac{31}6$ & $A_{1,1}^2A_{1,6}$ & $A_{1,1}^{\otimes2}\otimes A_{1,6}\otimes \mathcal M(9,8)$ \\
+\cand{516} & $E_8$ & $\frac{19}6$ & $A_{1,6}$ & $A_{1,6}\otimes \mathcal M(9,8)$ \\
+\cand{583} & $E_8^2$ & $\frac{472}{65}$ & $B_{3,1}G_{2,1}$ & $B_{3,1}\otimes G_{2,1}\otimes \mathcal M(13,12)$ \\\midrule
+\multicolumn{5}{@{}l}{\emph{Theorem~\ref{thm:cosetchain}}} \\
+\cand{35} & $E_8$ & $\frac{38}7$ & $D_{4,1}$ & $D_{4,1}\otimes \mathcal C_{2,10}$ \\
+\cand{108} & $E_8^2$ & $\frac{32}5$ & $D_{4,1}$ & $G_{2,1}\otimes \mathcal M(6,5)\otimes \mathcal C_{4,8}\otimes \mathcal M(15,14)$ \\
+\cand{148} & $E_8^2$ & $\frac{112}{15}$ & $E_{6,1}$ & $E_{6,1}\otimes \mathcal C_{3,4}$ \\
+\cand{167} & $D_{16}^+$ & $\frac{38}5$ & $B_{5,1}$ & $B_{5,1}\otimes \mathcal M(5,4)^{\otimes3}$ \\
+\cand{225} & $E_8^2$ & $\frac{89}{14}$ & $F_{4,1}$ & $F_{4,1}\otimes \mathcal C_{3,2}$ \\
+\cand{227} & $E_8^2$ & $\frac{103}{14}$ & $F_{4,1}\oplus\mathfrak u(1)$ & $F_{4,1}\otimes V_K\otimes \mathcal C_{3,2}$ \\
+\cand{261} & $E_8^2$ & $7$ & $G_{2,1}^2$ & $G_{2,1}^{\otimes2}\otimes \mathcal C_{8,2}$ \\
+\cand{283} & $E_8$ & $\frac{31}7$ & $A_{1,1}^3$ & $A_{1,3}\otimes \mathcal M(6,5)\otimes \mathcal C_{4,8}$ \\
+\cand{286} & $E_8^2$ & $\frac{45}7$ & $A_{1,1}D_{4,1}$ & $A_{1,1}\otimes D_{4,1}\otimes \mathcal C_{2,10}$ \\
+\cand{290} & $E_8$ & $\frac{92}{35}$ & $0$ & $\mathcal M(6,5)\otimes \mathcal C_{4,8}$ \\
+\cand{302} & $E_8$ & $4$ & $G_{2,1}$ & $G_{2,1}\otimes \mathcal C^{\mathfrak{sl}_3}_{1,2}$ \\
+\cand{313} & $E_8$ & $\frac{88}{17}$ & $A_{2,2}$ & $A_{2,2}\otimes \mathcal C_{4,28}$ \\
+\cand{325} & $E_8^2$ & $\frac{15}2$ & $G_{2,1}^2$ & $G_{2,1}^{\otimes2}\otimes \mathcal M(4,3)\otimes \mathcal C_{8,2}$ \\
+\cand{364} & $E_8^2$ & $\frac{22}5$ & $A_{1,1}$ & $A_{1,1}\otimes \mathcal C^{\mathfrak{sl}_3}_{5,1}\otimes \mathcal C^{\mathfrak{sl}_3}_{1,6}$ \\
+\cand{378} & $E_8^2$ & $\frac{20}3$ & $F_{4,1}$ & $F_{4,1}\otimes \mathcal C_{3,4}$ \\
+\cand{456} & $E_8^2$ & $\frac{48}7$ & $D_{5,1}$ & $D_{5,1}\otimes \mathcal M(5,4)\otimes \mathcal C_{2,3}$ \\
+\cand{479} & $E_8^2$ & $\frac{55}7$ & $A_{1,2}F_{4,1}$ & $A_{1,2}\otimes F_{4,1}\otimes \mathcal C_{3,2}$ \\
+\cand{497} & $D_{16}^+$ & $\frac{122}{21}$ & $B_{4,1}$ & $B_{4,1}\otimes \mathcal C_{2,5}$ \\
+\cand{510} & $E_8^2$ & $\frac{41}6$ & $F_{4,1}$ & $F_{4,1}\otimes \mathcal M(5,4)\otimes \mathcal M(10,9)$ \\
+\cand{575} & $E_8^2$ & $\frac{48}7$ & $F_{4,1}$ & $F_{4,1}\otimes \mathcal M(4,3)\otimes \mathcal C_{3,2}$ \\
+\cand{581} & $E_8^2$ & $\frac{472}{65}$ & $G_{2,2}$ & $G_{2,2}\otimes \mathcal M(6,5)\otimes \mathcal C_{7,4}$ \\\bottomrule
+\end{tabular}
+\caption{The commutants of Theorems~\ref{thm:centralizer} and~\ref{thm:cosetchain}: the lattice $L$ of the host $V_L$, the
+central charge, the weight-one Lie algebra with its levels, and the strongly rational conformal subalgebra $T$.  The cosets $\mathcal C_{s,t}$ are those of Section~\ref{sec:commutantrational}.  For
+\cand{227}, $K$ has rank $1$.}\label{tab:commutants}
+\end{table}
+
+\paragraph{The $11$ commutants that use Hypothesis~\ref{hyp:commutant}.}  For these we know no strongly rational conformal subalgebra of $V$.  Affine and Virasoro subalgebras can be found as before, but a piece remains whose rationality is not known.  Table~\ref{tab:commutants-open} lists this piece, and Table~\ref{tab:commutant-embeddings} the embeddings.  Condition (D), which determines the double commutant, is checked as for the others.  The hypothesis, applied to $W$, gives that $V=\Com(W,H)$ is $C_2$-cofinite, and strong rationality follows (Section~\ref{sec:identhyp}).  So Proposition~\ref{prop:commutantmodules} applies.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l l >{\raggedright\arraybackslash}p{8cm}@{}}\toprule
+candidate & lattice & $c$ & $V_1$ & what is left of $V$ after the affine and Virasoro pieces \\\midrule
+\cand{89} & $E_8$ & $\frac{58}{11}$ & $A_{4,1}$ & the commutant in $A_{4,1}$ of its principal $\mathfrak{sl}_2$, of central charge $\frac{14}{11}$ \\
+\cand{332} & $E_8^2$ & $\frac{144}{23}$ & $A_{4,1}$ & the same \\
+\cand{491} & $E_8$ & $\frac{36}7$ & $0$ & two copies of the same commutant, and $\mathcal C_{20,20}$, which is strongly rational by (I6)(d); together $\frac{14}{11}+\frac{14}{11}+\frac{200}{77}=\frac{36}7$ \\
+\cand{327} & $E_8$ & $\frac{98}{19}$ & $G_{2,1}$ & the commutant in $C_{3,1}$ of its principal $\mathfrak{sl}_2$, of central charge $\frac{252}{185}$ \\
+\cand{133} & $E_8$ & $\frac{74}{17}$ & $A_{1,24}$ & $\Com(A_{1,15}\otimes A_{1,24},E_{7,1})$, of central charge $\frac{350}{221}$ \\
+\cand{159} & $E_8$ & $\frac{68}{13}$ & $A_{1,1}A_{1,15}$ & the same as for \cand{133} \\
+\cand{582} & $E_8^2$ & $\frac{472}{65}$ & $G_{2,1}^2$ & $\Com(A_{1,11},A_{1,3}\otimes\Ex_{\Z_2}(A_{1,8}))$, an extension of the diagonal coset $\mathcal C_{3,8}$, of central charge $\frac{108}{65}$ \\
+\cand{550} & $E_8^2$ & $\frac{36}5$ & $A_{1,1}A_{1,7}A_{1,8}$ & the diagonal coset $\mathcal C^{\mathfrak g_2}_{2,1}$, of central charge $\frac{22}{15}$ \\
+\cand{551} & $E_8^2$ & $\frac{24}5$ & $A_{1,1}A_{1,7}$ & the same as for \cand{550} \\
+\cand{250} & $D_{10}E_7^2$ & $8$ & $A_{3,1}G_{2,1}$ & the diagonal coset $\mathcal C^{\mathfrak{sp}_6}_{1,2}$, of central charge $\frac{11}5$ \\
+\cand{570} & $E_8^2$ & $\frac{118}{15}$ & $D_{4,1}$ & the diagonal coset $\mathcal C^{\mathfrak{so}(8)}_{1,1}$, which is strongly rational by (I6)(d), and $\Com(L_{\mathfrak{sl}_3}(6),L_{\mathfrak{so}(8)}(2))$; together $1+\frac53=\frac83$ \\\bottomrule
+\end{tabular}
+\caption{The commutants whose strong rationality follows from Hypothesis~\ref{hyp:commutant}: the lattice of the host, the central charge, the currents with their levels, and the open piece.  For $D_{10}E_7^2$ the root system of the Niemeier lattice is given.  The \emph{principal} $\mathfrak{sl}_2$ of a simple Lie algebra is the one whose raising operator is the sum of the simple root vectors; in $\mathfrak{sl}_n$ and $\mathfrak{sp}_{2n}$ it is the one that acts irreducibly on the vector representation.}\label{tab:commutants-open}
+\end{table}
+
+\paragraph{Example: \voa{89}.}\label{sec:commutantexamples}  This candidate lies on the datum \texttt{B07-00006}.  Let $\mathfrak{sl}_2$ be the principal subalgebra of the first summand of $\mathfrak{sl}_5\oplus\mathfrak{sl}_5\subset\mathfrak e_8$.  Its coroot $x$ has the eigenvalues $4,2,0,-2,-4$ on $\C^5$ and hence the norm $40$, so $A=A_{1,20}$ and $c=8-\frac{30}{11}=\frac{58}{11}$.  The weight $h_\lambda=\frac{\lambda(\lambda+2)}{88}$ is an integer only for $\lambda=0$ and for $\lambda=20$, where it is $5$.  It occurs in $V_{E_8}$ as in Section~\ref{sec:commutantfirst}: $\mathfrak e_8$ is a sum of subspaces of tensor products of $\C^5$ and its dual for the two $\mathfrak{sl}_5$, so $x$ has even eigenvalues on it, $\frac12x$ lies in $E_8$, and $e^{x/2}$ is a highest-weight vector of weight $5$.  So $W=\Ex_{\Z_2}(A_{1,20})$, and its modules correspond to the orbits $\{\lambda,20-\lambda\}$ of even $\lambda$.  The weights of the modules of $V$ are, modulo $1$, $-h_\lambda=0,\frac{10}{11},\frac8{11},\frac5{11},\frac1{11}$ for $\lambda=0,2,4,6,8$, and $\frac7{11}$, twice, for the fixed point $\lambda=10$.  The centraliser of $\mathfrak{sl}_2$ is the second $\mathfrak{sl}_5$, so $n_1=24$.  These are the data of \cand{89}.  The currents generate $A_{4,1}$, and the rest of $V$ is the commutant of $A_{1,20}$ in the affine algebra of the first $\mathfrak{sl}_5$, of central charge $4-\frac{30}{11}=\frac{14}{11}$, whose strong rationality we cannot prove.
+
+\paragraph{How to read Table~\ref{tab:commutant-embeddings}.}  Several embeddings are composed of the inclusions \eqref{eq:comm-inclusions}.  In particular $\mathfrak e_8\supset\mathfrak{sl}_2\oplus\mathfrak e_7$, then $\mathfrak e_7\supset\mathfrak{sl}_2\oplus\mathfrak f_4$, $\mathfrak f_4\supset\mathfrak g_2\oplus\mathfrak{sl}_2$ and $\mathfrak g_2\supset\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ give five commuting $\mathfrak{sl}_2$ of the indices $1$, $3$, $8$, $1$, $3$.  Other embeddings are given by coroots.  The index of an $\mathfrak{sl}_2$ is half the norm of its coroot, and the raising operators, combinations of root vectors, are found by solving the Chevalley relations.  The multiplicities on which condition (D) and the dimensions depend are read off from the eigenvalues of the coroots alone.  So for the number of modules, their weights and $n_1$ any solution will do.
+
+\begin{table}[p]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l >{\raggedright\arraybackslash}p{11.2cm}@{}}\toprule
+candidate & $A$ & embedding \\\midrule
+\multicolumn{3}{@{}l}{\emph{Theorem~\ref{thm:centralizer}}} \\
+\cand{39} & $F_{4,2}$ & the diagonal of the $\mathfrak f_4$ of $\mathfrak g_2\oplus\mathfrak f_4\subset\mathfrak e_8$ in the two copies \\
+\cand{75} & $A_{1,1}A_{1,11}$ & $(0,0,0,0,0,0,1,0)$; $(8,12,16,24,20,16,11,6)$ \\
+\cand{145} & $F_{4,1}G_{2,2}$ & $\mathfrak g_2\oplus\mathfrak f_4\subset\mathfrak e_8$ in both copies: the diagonal of the two $\mathfrak g_2$, and the $\mathfrak f_4$ of the second copy \\
+\cand{205} & $E_{7,1}A_{1,17}$ & copy 1: $\mathfrak e_7\oplus\mathfrak{sl}_2\subset\mathfrak e_8$; $A_{1,17}$ is the diagonal $1+16\to17$ of this $\mathfrak{sl}_2$ and, in copy 2, the diagonal of the five commuting $\mathfrak{sl}_2$ of the indices $1,3,8,1,3$ described in the text \\
+\cand{245} & $A_{1,9}$ & $(8,11,15,22,18,14,10,5)$ \\
+\cand{248} & $F_{4,2}E_{7,1}$ & $F_{4,2}$ as for \cand{39}; copy 3: $\mathfrak e_7\oplus\mathfrak{sl}_2\subset\mathfrak e_8$ \\
+\cand{277} & $E_{7,1}A_{1,4}$ & copy 2: $\mathfrak e_7\oplus\mathfrak{sl}_2\subset\mathfrak e_8$; $A_{1,4}$ is the diagonal $1+3\to4$ of this $\mathfrak{sl}_2$ and the one of index $3$ in $\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak f_4\subset\mathfrak e_8$ in copy 1 \\
+\cand{279} & $A_{1,1}A_{1,4}$ & $(0,0,1,1,1,1,0,0)$; $(5,8,10,15,12,9,6,3)$ \\
+\cand{307} & $A_{1,3}A_{1,9}$ & $\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak g_2\oplus\mathfrak{sl}_2\subset\mathfrak e_8$ with the indices $1,3,1,8$: the second summand, and the diagonal $1+8\to9$ \\
+\cand{416} & $E_{7,1}A_{1,5}$ & copy 1: the $\mathfrak{sl}_2$ with coroot $\alpha_5$ has the centraliser $\mathfrak e_7$; $A_{1,5}$ is the diagonal $1+4\to5$ of it and $(5,8,10,15,12,9,6,3)$ in copy 2 \\
+\cand{458} & $A_{1,11}$ & $(8,12,16,24,20,16,11,6)$ \\
+\cand{461} & $A_{1,1}^2A_{1,11}$ & $(1,1,2,2,1,0,0,0)$; $(0,0,0,0,0,0,1,0)$; $(8,12,16,24,20,16,11,6)$ \\
+\cand{506} & $E_{7,1}A_{1,2}A_{1,7}$ & $\mathfrak e_7$ and $\alpha_5$ as for \cand{416}; $A_{1,2}$ is $(0,1,2,2,1,0,0,0)$ in copy 2; $A_{1,7}$ is the diagonal $1+6\to7$ of $\alpha_5$ and $(6,9,12,18,15,12,8,4)$ in copy 2 \\
+\cand{516} & $A_{1,1}A_{1,2}A_{1,7}$ & $(1,0,0,0,0,0,0,0)$; $(0,1,0,2,1,0,0,0)$; $(7,10,14,20,16,12,8,4)$ \\
+\cand{583} & $A_{1,1}A_{1,11}F_{4,1}$ & copy 1: $\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak g_2\oplus\mathfrak{sl}_2\subset\mathfrak e_8$ with the indices $1,3,1,8$: the first summand, and the diagonal $3+8\to11$; copy 2: the $\mathfrak f_4$ of $\mathfrak g_2\oplus\mathfrak f_4\subset\mathfrak e_8$ \\\midrule
+\multicolumn{3}{@{}l}{\emph{Hypothesis~\ref{hyp:commutant}}} \\
+\cand{89} & $A_{1,20}$ & the principal $\mathfrak{sl}_2$ of one summand of $\mathfrak{sl}_5\oplus\mathfrak{sl}_5\subset\mathfrak e_8$ \\
+\cand{133} & $A_{1,1}A_{1,15}$ & $(0,1,0,0,0,0,0,0)$; $(10,15,20,30,24,18,12,6)$ \\
+\cand{159} & $A_{1,24}$ & $(12,18,24,36,30,24,16,8)$ \\
+\cand{250} & $C_{3,3}E_{7,1}$ & host $V(D_{10,1}E_{7,1}^2)$.  One summand $\mathfrak e_7$ is the factor $E_{7,1}$.  The $\mathfrak{sp}_6$ of index $3$ is the diagonal of an $\mathfrak{sp}_6$ of index $1$ in the other $\mathfrak e_7$, with the centraliser $\mathfrak g_2$, and an $\mathfrak{sp}_6\subset\mathfrak{so}(14)\subset\mathfrak{so}(20)$ of index $2$, which commutes with $\mathfrak{so}(6)\cong\mathfrak{sl}_4$ \\
+\cand{327} & $A_{1,36}$ & $(16,22,30,44,36,28,20,10)$ \\
+\cand{332} & $E_{7,1}A_{1,21}$ & $\mathfrak e_7$ and $\alpha_5$ as for \cand{416}; $A_{1,21}$ is the diagonal $1+20\to21$ of $\alpha_5$ and $(12,16,22,32,26,20,14,8)$ in copy 2 \\
+\cand{491} & $A_{1,40}$ & $(16,24,32,48,40,30,20,10)$ \\
+\cand{550} & $G_{2,3}G_{2,1}$ & $G_{2,3}$, copy 1: $(6,9,12,18,15,12,8,4)$ and $-(2,4,5,8,7,6,4,2)$, of index $2$; copy 2: $(4,6,8,12,10,8,6,3)$ and $-(2,3,4,6,5,4,3,1)$, of index $1$.  $G_{2,1}$, copy 2: $(2,3,4,6,4,2,0,0)$ and $-(1,1,2,3,2,1,0,0)$ \\
+\cand{551} & $G_{2,3}F_{4,1}$ & $G_{2,3}$ as for \cand{550}; copy 2: the centraliser $\mathfrak f_4$ of its part in this copy \\
+\cand{570} & $A_{1,1}A_{1,3}A_{2,6}$ & copy 1: $(1,2,2,3,2,1,0,0)$ and $(1,0,2,3,2,1,0,0)$ for the two $\mathfrak{sl}_2$; $A_{2,6}$, copy 1: $(4,6,8,12,10,8,6,3)$ and $-(2,3,4,6,5,4,3,0)$; copy 2: $(3,5,6,9,6,5,3,2)$ and $-(3,4,6,9,6,4,3,1)$; both of index $3$ \\
+\cand{582} & $A_{1,1}A_{1,11}F_{4,1}$ & copy 1: $\mathfrak{sl}_2\oplus\mathfrak{sl}_2\oplus\mathfrak f_4\subset\mathfrak e_8$ with the indices $1,3,1$; $A_{1,11}$ is the diagonal $3+8\to11$ of the second summand and $(8,10,14,20,16,12,8,4)$ in copy 2 \\\bottomrule
+\end{tabular}
+\caption{The embedding of $A$ for the other $26$ commutants.  A vector $(m_1,\dots,m_8)$ is the coroot $\sum_im_i\alpha_i$ of an $\mathfrak{sl}_2$ in $\mathfrak e_8$, where $\alpha_1,\dots,\alpha_8$ are the simple roots of $E_8$ in Bourbaki's numbering; for $\mathfrak g_2$ and $\mathfrak{sl}_3$ the two simple coroots are given (for $\mathfrak g_2$ first the short root's, then the long root's).  The factors are listed in the order of the second column.  A factor $\mathfrak{sl}_2$, $\mathfrak g_2$ or $\mathfrak{sl}_3$ that has a part in two copies is the diagonal of the two parts, and its level is the sum of their indices.  Unless a copy is named, the host is $V_{E_8}$.}\label{tab:commutant-embeddings}
+\end{table}
+
+\paragraph{\voa{167}: more dimensions are needed.}  The datum carries three candidates with $n_1=55$.  Since $G_{2,1}$ has only one simple current, itself, $W=A=G_{2,1}^{\otimes3}$.  Its modules have the highest weights $(\lambda_1,\lambda_2,\lambda_3)$, where each $\lambda_i$ is $0$ or the highest weight of the $7$-dimensional representation, of weight $\frac25$.  If one $\lambda_i$ is not $0$, the module of $V$ has weight $\frac35$; if two are not $0$, it has weight $\frac15$ modulo $1$.  We count representations of $\mathfrak g_2^3$ in the currents $\mathfrak{so}(32)=\Lambda^2(\mathbf7\oplus\mathbf7\oplus\mathbf7\oplus11\cdot\mathbf1)$, with one $\mathbf7$ for each $\mathfrak g_2$.  Each single $\mathbf7$ occurs $1+11=12$ times, since $\Lambda^2\mathbf7=\mathbf7\oplus\mathbf{14}$, and each product of two occurs once.  So the dimensions are $12,12,12$ at weight $\frac35$ and $1,1,1$ at weight $\frac15$.  (The module with all three $\lambda_i\ne0$ has weight $\frac45$ modulo $1$.  It is not visible in $H_1$, and it is not needed.)  Of the three candidates only \cand{167} has these dimensions.
+
+\subsection{Extensions with a commutant as a factor}\label{sec:commutantextensions}
+
+Nos.~\nr{504}, \nr{511}, \nr{513} and~\nr{520} are counted among the standard constructions (Table~\ref{tab:standard}).  Each is an extension by a simple current of order $2$.  One factor is $V_{\sqrt4\Z}$, $A_{3,1}$ or $D_{4,1}$, and the other is one of two commutants of Table~\ref{tab:commutants}: that of \cand{510}, of central charge $\frac{41}6$, or that of \cand{516}, of central charge $\frac{19}6$.
+\begin{center}\small
+\begin{tabular}{@{}l l c@{}}\toprule
+candidate & extended algebra & $n_1$ \\\midrule
+\cand{504} & $V_{\sqrt4\Z}\ \otimes$ the algebra of \cand{510} & $1+52=53$ \\
+\cand{511} & $V_{\sqrt4\Z}\ \otimes$ the algebra of \cand{516} & $1+3=4$ \\
+\cand{513} & $A_{3,1}\ \otimes$ the algebra of \cand{516} & $15+3=18$ \\
+\cand{520} & $D_{4,1}\ \otimes$ the algebra of \cand{516} & $28+3=31$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The simple current.}  Each of the two commutants has twelve simple modules.  Exactly one of them has weight $\frac12$ modulo $1$; we call it $J'$.  Its partner in the double commutant $W$ is a simple current of order $2$: for \cand{510} it is the module $L(\omega_1)$ of $B_{4,1}$, and for \cand{516} the one that contains the module $L(2)$ of $A_{1,2}$.  By the braid-reversed equivalence of Proposition~\ref{prop:commutantmodules}(b), $J'$ is a simple current of order $2$ as well, and its monodromy charges are the negatives of those of its partner.  The first factor also has a simple current $J$ of order $2$ and weight $\frac12$.  For $V_{\sqrt4\Z}$ it is $V_{\mu+\sqrt4\Z}$ with $\mu$ half the generator of $\sqrt4\Z$, for $A_{3,1}$ it is $L(\omega_2)$, and for $D_{4,1}$ it is $L(\omega_1)$.  ($D_{4,1}$ has two more, but automorphisms of $D_{4,1}$ exchange the three, so the choice does not matter.)  We extend by $J\otimes J'$, which has integral weight.
+
+\paragraph{The result is a VOA.}  The product of the two factors is a VOA, by Theorems~\ref{thm:centralizer} and~\ref{thm:cosetchain}.  So the extension is strongly rational by (I2)(b), and it and its modules are unitary by Lemma~\ref{lem:extunitary}.
+
+\paragraph{The modules and the currents.}  All modules of the first factor are simple currents, so $J$ fixes none of them, and $J\otimes J'$ fixes no module of the product.  The product has $4\cdot12=48$ modules.  Half of them have trivial monodromy charge, and these form pairs, so the extension has $12$ modules, with the weights of the pairs.  The module $J\otimes J'$ has no state of weight one: it would need a state of weight $\frac12$ in $J'$, and there are none.  By Proposition~\ref{prop:commutantmodules}(d) their number is the multiplicity of the partner's lowest space in $H_1$, minus one if this space is a summand $\mathfrak g_j$ itself.  For \cand{510} the $9$-dimensional representation of $\mathfrak{so}(9)$, with trivial action of $\mathfrak g_2$, does not occur in $H_1$.  For \cand{516} the adjoint representation of the second $\mathfrak{sl}_2$ occurs only once, as this $\mathfrak{sl}_2$ itself.  So $n_1$ is the sum of the values of the two factors.  The central charge, the number of modules, their weights modulo $1$ and $n_1$ are those of the candidate, and the second route identifies all four.
+
+\paragraph{Summary.}  The $45$ candidates of this section, Nos.~\nr{248} and~\nr{583}, and the four extensions are identified.  Eleven commutants use Hypothesis~\ref{hyp:commutant}; Nos.~\nr{261} and~\nr{570} and the four extensions use Hypothesis~\ref{hyp:atlas}.  The next section collects the constructions that fit into none of the families so far.

@@ -1,0 +1,317 @@
+\section{\texorpdfstring{\voaname{297} (\cand{297})}{No. 297}: a principal \texorpdfstring{$\mathfrak{sl}_2$ in $V_{A_6}$}{sl2 in the lattice algebra of A6}}\label{sec:ex297}
+
+Does a vertex operator algebra with the characters of candidate \cand{297} exist?  This section constructs one inside the lattice algebra $V_{A_6}$ and determines its modules and characters.  It is the first of the exotic algebras and the model for the others: all seven steps of Section~\ref{sec:ex-roadmap} work here in their simplest form, and we carry out each of them in full.  The general statements were proved in Sections~\ref{sec:ex-cat}--\ref{sec:ex-modules}.  What remains is to supply the data that they ask for, and to check their hypotheses.
+
+Throughout, $U$ is the name of the algebra that we are looking for, and $N$ is its module that will have lowest weight $1$.  The construction will give $V_{A_6}=U\oplus N$.
+
+\subsection{Step (1): the candidate and the ambient algebra}\label{sec:ex297-candidate}
+
+\paragraph{The candidate.}  Candidate \cand{297} lies on the datum \texttt{B10-00224}, with ten simple objects, $c=6$ and global dimension $\frac{693+77\sqrt{77}}2$.  Its vacuum character is
+\[
+  \chi_0=q^{-1/4}\bigl(1+3q+54q^2+277q^3+1338q^4+5085q^5+17582q^6+\cdots\bigr).
+\]
+Table~\ref{tab:ex297-rows} lists the ten simple objects.  The first three columns are read off from the candidate.  The last one says what the modules will turn out to be; this is proved in the present section.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c c r l@{}}\toprule
+spin & lowest weight & dimension of the lowest space & module of $U$ \\\midrule
+$0$ & $0$ & $1$ & $U$ \\
+$0$ & $1$ & $45$ & $N$ \\
+$\frac37$ & $\frac37$ & $7$ & $R_1$ \\
+$\frac57$ & $\frac57$ & $21$ & $R_2$ \\
+$\frac67$ & $\frac67$ & $35$ & $R_3$ \\\midrule
+$\frac1{11}$ & $\frac{12}{11}$ & $50$ & non-local \\
+$\frac3{11}$ & $\frac3{11}$ & $5$ & non-local \\
+$\frac4{11}$ & $\frac4{11}$ & $3$ & non-local \\
+$\frac5{11}$ & $\frac5{11}$ & $9$ & non-local \\
+$\frac9{11}$ & $\frac9{11}$ & $25$ & non-local \\\bottomrule
+\end{tabular}
+\caption{The simple objects of the datum \texttt{B10-00224} and the characters of candidate \cand{297}.  The spin is the lowest weight modulo $1$.  $R_1,R_2,R_3$ are the restrictions to $U$ of the modules of $V_{A_6}$ other than $V_{A_6}$ itself.  ``Non-local'' marks the simple $U$-modules that occur in no module of $V_{A_6}$ (Section~\ref{sec:ex-cat-ng}).}\label{tab:ex297-rows}
+\end{table}
+
+\paragraph{What the category predicts.}  The datum belongs to the non-pointed factor of the Drinfeld centre of a near-group category of type $\Z_7{+}7$ \cite{EvansGannon:2014}, a fusion category with seven invertible objects and one more simple object $\rho$, which occurs seven times in $\rho\otimes\rho$.  This factor contains a condensable algebra $\mathbf 1\oplus N$ whose local modules are seven simple currents (Section~\ref{sec:ex-cat-data}).  So by Theorem~\ref{thm:ex-ambient} a VOA with this category has an extension by $N$ that is a lattice algebra of rank $c=6$ with seven simple modules.
+
+\paragraph{The numbers point to $V_{A_6}$.}  The root lattice $A_6$ of $\mathfrak{sl}_7$ has rank $6$ and determinant $7$, and $(V_{A_6})_1=\mathfrak{sl}_7$ has dimension $48=3+45$, the number of states of weight one in $U$ and $N$ together.  The other modules fit too.  Let $\varpi_\mu$, for $\mu=1,\dots,6$, be the $\mu$-th fundamental weight of $\mathfrak{sl}_7$, and put $\varpi_0=0$.  The modules of $V_{A_6}$ are the $V_{A_6+\varpi_\mu}$ with $\mu\in\Z_7=\{0,1,\dots,6\}$.  For $\mu\ne0$ the lowest space of $V_{A_6+\varpi_\mu}$ is the exterior power $\Lambda^\mu\C^7$, of weight $\frac{\mu(7-\mu)}{14}$.  For $\mu=1,2,3$ the weights are $\frac37,\frac57,\frac67$ and the dimensions $7,21,35$, as in the lines $R_1,R_2,R_3$ of the table; the modules for $\mu$ and $7-\mu$ are dual to each other and have the same character.  The seven modules form the pointed category $\mathcal C(\Z_7,q)$, where $q(\mu)=\frac{\mu(7-\mu)}{14}$ modulo $1$ is a quadratic form and not the variable of the characters.
+
+So we choose $V_{A_6}$ as the ambient algebra.  This is a guess, and the construction will justify it.
+
+\paragraph{The currents.}  The three currents of $U$ form a Lie subalgebra of $\mathfrak{sl}_7$, whose level is its Dynkin index (Section~\ref{sec:ex-construct-equations}).  The tests of Section~\ref{sec:candidates} leave two current algebras for this candidate, $\mathfrak u(1)^3$ and $A_{1,56}$.  We choose the second, because $56$ is the Dynkin index of a well-known subalgebra: the \emph{principal} $\mathfrak{sl}_2$, the one that acts irreducibly on $\C^7$.  We write $\mathfrak s$ for it and $\mathfrak s^\perp$ for its orthogonal complement in $\mathfrak{sl}_7$.  (We do not claim that $\mathfrak u(1)^3$ is impossible for another algebra with these characters.)
+
+\paragraph{Related work.}  In two preprints T.-C.~Huang built algebras for the Drinfeld centres of two Haagerup categories in this way: for the group $\Z_3$ inside $V_{E_6\oplus A_2}$ \cite{Huang:Haagerup}, and for the group $\Z_5$ inside $V_{A_4\oplus A_4}$, where the currents form a principal $\mathfrak{sl}_2$ embedded diagonally, of level $20+20$ \cite{Huang:2026}.  Our algebra is the analogue for the near-group type $\Z_7{+}7$, and the proof follows the same steps.
+
+\subsection{The result and the plan of the proof}\label{sec:ex297-result}
+
+In words, the theorem says this.  Inside $V_{A_6}$ there is an explicit space $Y$ of $45$ states of weight two.  Together with the principal $\mathfrak{sl}_2$ it generates a subalgebra $U$ whose ten simple modules have exactly the characters of the candidate.  As in Section~\ref{sec:ex-cat-condensable}, $\mathcal C_A$ is the category of all modules, local or not, of the condensable algebra $A=V_{A_6}$ in $\mathrm{Rep}(U)$.
+
+\begin{theorem}[uses Theorem~\ref{thm:ex-djx} (preprint) and Hypothesis~\ref{hyp:atlas}]\label{thm:ex297}
+Let $U\subset V_{A_6}$ be the vertex subalgebra generated by $\mathfrak s$ and the $45$-dimensional space $Y\subset(V_{A_6})_2$ given by either of the two solutions of Proposition~\ref{prop:ex297-y}.  Then:
+\begin{enumerate}
+\item[(a)] $U$ is a simple unitary vertex operator algebra of CFT type and central charge $6$ with $U_1=\mathfrak s$, so its current algebra is $A_{1,56}$.  For $n=0,\dots,5$ the dimensions $\dim U_n$ are $1,3,54,277,1338,5085$.  $U$ is strongly generated by $\mathfrak s$, $Y$, at most $75$ vectors of weight $3$ and at most $7$ vectors of weight $4$.
+\item[(b)] $U$ is $C_2$-cofinite and rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\item[(c)] $V_{A_6}=U\oplus N$ with $N$ a simple $U$-module of lowest weight $1$ and $N_1=\mathfrak s^\perp$.  For $\mu\ne0$ each $V_{A_6+\varpi_\mu}$ is a simple $U$-module, and $V_{A_6+\varpi_\mu}$ and $V_{A_6+\varpi_{7-\mu}}$ restrict to isomorphic $U$-modules.
+\item[(d)] $\mathrm{Rep}(U)$ has the modular datum \texttt{B10-00224}.  The category $\mathcal C_A$ is a near-group category of type $\Z_7{+}7$, and $\mathrm{Rep}(U)\boxtimes\mathcal C(\Z_7,q)^{\rm rev}\simeq\mathcal Z(\mathcal C_A)$.
+\item[(e)] The characters of the ten simple $U$-modules are those of candidate \cand{297}.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Status.}  Candidate \cand{297} is identified, not classified: we do not know whether $U$ is the only algebra with these characters.  Part (a), $C_2$-cofiniteness and the decompositions into simple modules in (c) need no assumption.  Rationality and the positive lowest weights rest on the preprint \cite{DongJiaoXu:2026}, and so does what is derived from them: the last statement of (c), and (d) and (e).  The datum and the characters need Hypothesis~\ref{hyp:atlas} as well.  Hypothesis~\ref{hyp:ex-unitary}, that all simple $U$-modules are unitary, is needed only to call $U$ a VOA in the sense of Section~\ref{sec:background-voa}.
+
+\paragraph{Plan.}  Step (1) is done.  Table~\ref{tab:ex297-plan} shows the others.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l p{5.2cm} l p{6.1cm}@{}}\toprule
+step & question & where & main tool \\\midrule
+(2) & Which $45$ states generate $U$, and is $U$ unitary? & \ref{sec:ex297-y} & closure equations, Lemma~\ref{lem:ex-unitary} \\
+(3) & How large is $U$ in small weights? & \ref{sec:ex297-strong} & Corollary~\ref{cor:ex-strong-next}: compute up to weight $4$, conclude up to weight $5$ \\
+(4) & Is $U$ $C_2$-cofinite and rational? & \ref{sec:ex297-c2} & a positive formula with one Ising vector, Corollary~\ref{cor:ex-positive} \\
+(5) & How do $V_{A_6}$ and its modules decompose over $U$? & \ref{sec:ex297-split} & Corollary~\ref{cor:ex-split} \\
+(6) & Is the integer $k$ of the near-group category equal to $1$? & \ref{sec:ex297-ng} & Proposition~\ref{prop:ex-ng}, Corollary~\ref{cor:ex-k1} \\
+(6), (7) & What are the datum and the characters? & \ref{sec:ex297-id} & Proposition~\ref{prop:ex-identify}, Lemma~\ref{lem:ex-line} \\\bottomrule
+\end{tabular}
+\caption{The steps of the proof for \cand{297}, with the sections that carry them out.}\label{tab:ex297-plan}
+\end{table}
+
+\subsection{Step (2): the states of weight two}\label{sec:ex297-y}
+
+Which states of weight two must be added to the currents?  Section~\ref{sec:ex-construct-equations} explained the method with this very example.  Here we fix the notation and state the solution.
+
+\paragraph{The principal $\mathfrak{sl}_2$.}  Let $\alpha_1,\dots,\alpha_6$ be the simple roots.  The standard basis $x^+,x^0,x^-$ of $\mathfrak s$ consists of $x^0=\operatorname{diag}(6,4,2,0,-2,-4,-6)$ and, up to one overall sign, of $x^+=\sum_ie^{\alpha_i}$ and $x^-=\sum_ii(7-i)\,e^{-\alpha_i}$.  The \emph{charge} of a state is its eigenvalue under the zero mode $x^0_{(0)}$.  All charges in $V_{A_6}$ are even, because $x^0$ has even eigenvalues on the roots.
+
+Let $\pi_J$ be the irreducible representation of $\mathfrak{sl}_2$ of highest weight $J$; it has dimension $J+1$.  Under $\mathfrak s$ the currents of $V_{A_6}$ decompose as
+\[
+  \mathfrak{sl}_7=\pi_2\oplus\pi_4\oplus\cdots\oplus\pi_{12},\qquad\text{so}\qquad\mathfrak s^\perp=\pi_4\oplus\pi_6\oplus\pi_8\oplus\pi_{10}\oplus\pi_{12},
+\]
+and $\mathfrak s^\perp$ has dimension $45$.
+
+\paragraph{The conformal vector splits in two.}  Let $\omega$ be the conformal vector of $V_{A_6}$ and $\omega_{\mathfrak s}$ that of the affine algebra $A_{1,56}$ generated by $\mathfrak s$.  The central charge of $A_{1,56}$ is $\frac{84}{29}$, and its simple module of highest weight $J$, $0\le J\le56$, has the lowest weight
+\[
+  h_{\mathfrak s}(J)=\frac{J(J+2)}{232}.
+\]
+The difference $\omega_C=\omega-\omega_{\mathfrak s}$ is the conformal vector of the commutant of $A_{1,56}$ in $V_{A_6}$.  Its central charge is $6-\frac{84}{29}=\frac{90}{29}$.
+
+\paragraph{The shape of $Y$ and the equations.}  The candidate has $54$ states of weight two.  The products and derivatives of the currents span a space $L(\mathfrak s)_2$ of dimension $9$, so $\dim Y=45$.  We may take $Y$ to consist of \emph{quasi-primary affine primaries}, the vectors annihilated by $L_1$ and by $x_{(n)}$ for $x\in\mathfrak s$ and $n\ge1$.  (It is an accident that $\mathfrak s^\perp$, a space of weight one, has the same dimension.)  The candidate also fixes the sums of the second and fourth powers of the charges on $U_2$ (Section~\ref{sec:fourth}), and exactly one representation of dimension $45$ has the right sums:
+\[
+  Y\cong\pi_0\oplus\pi_4\oplus\pi_8\oplus\pi_{12}\oplus\pi_{16}.
+\]
+So we have to choose five lines, one in each space of highest-weight vectors of highest weight $J=0,4,8,12,16$ among the quasi-primary affine primaries; the first is that of $\omega_C$.  The equations \eqref{eq:ex-closure} say that products of elements of $Y$ do not lead out of the chosen spaces:
+\begin{equation}\label{eq:ex297-closure}
+  y_{(1)}y'\in L(\mathfrak s)_2\oplus Y,\qquad y_{(2)}y'\in\mathfrak s,\qquad y_{(3)}y'\in\C\mathbf 1\qquad(y,y'\in Y).
+\end{equation}
+
+\begin{proposition}\label{prop:ex297-y}
+\begin{enumerate}
+\item[(a)] The equations \eqref{eq:ex297-closure} have two solutions of this shape, complex conjugate to each other, whose coordinates in the monomial basis of $(V_{A_6})_2$ are affine-linear in the root $\gamma$ of
+\[
+  7725\gamma^2+14294\gamma+7725=0,\qquad\gamma=\frac{-7147\pm884\sqrt{-11}}{7725} .
+\]
+The summand $\pi_0$ of $Y$ is spanned by $\omega_C$.  So $\omega\in L(\mathfrak s)_2\oplus Y$, and the algebra $U$ generated by $\mathfrak s$ and $Y$ is a conformal subalgebra of $V_{A_6}$.
+\item[(b)] $U$ is unitary, simple and isomorphic to its dual, and the two solutions give isomorphic algebras.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Over the field $K=\Q(\sqrt{-11})$ every condition in \eqref{eq:ex297-closure} is an identity between vectors with coordinates in $K$, and all of them are verified exactly, as is $\omega_C\in Y$.  The other properties hold by construction: $Y$ is spanned by the images, under $\mathfrak s$, of highest-weight vectors among the quasi-primary affine primaries.
+
+(b) We apply Lemma~\ref{lem:ex-unitary}, which deduces unitarity from a check on the generators.  It needs an antilinear involution $\phi'$ that preserves $\mathfrak s$ and $L(\mathfrak s)_2\oplus Y$ and that comes from the standard involution $\phi$ by conjugation with an element of the positive part of the torus.  We take the one of Section~\ref{sec:ex-construct-unitary}: up to signs, it maps $e^{\alpha_i}$ to $i(7-i)\,e^{-\alpha_i}$, with the coefficients $6,10,12,12,10,6$.  It exchanges $x^+$ and $x^-$ up to sign, so $\phi'(\mathfrak s)=\mathfrak s$.  That it preserves $L(\mathfrak s)_2\oplus Y$ is verified exactly over $K$.  The last hypothesis is $\omega\in L(\mathfrak s)_2\oplus Y$, which is (a).  Part (c) of the lemma gives the isomorphism, because $K$ is not real.
+\end{proof}
+
+\noindent From now on we fix one root $\gamma$.  The compact group generated by the currents (Section~\ref{sec:ex-construct-virasoro}) is $SU(2)$.  It acts on $U$ by automorphisms that preserve the unitary structure.
+
+\subsection{Step (3): the size of the algebra}\label{sec:ex297-strong}
+
+We now have generators, but we do not know how large $U$ is.  It could be all of $V_{A_6}$.  Products of generators give lower bounds for $\dim U_n$; to exclude further states we need an upper bound.
+
+\paragraph{The idea, recalled.}  Section~\ref{sec:ex-strong-certificate} introduced three spaces in each weight $w$.  A \emph{letter} is a mode of an element of $\mathfrak s$ or $Y$.
+\begin{itemize}
+\item $\mathcal W_w\subseteq U_w$ is spanned by the vectors made from $\mathbf 1$ with raising letters, those that raise the weight.
+\item $\mathcal R_w$ is spanned by the vectors made from $\mathfrak s^\perp$ with raising letters.  It should be orthogonal to $U$.
+\item $\mathcal D'_w\subseteq\mathcal W_w$ is the part that comes from smaller weights by negative modes of $\mathfrak s$ and $Y$ and by $L_{-1}$.  It needs no new strong generators.
+\end{itemize}
+If $\mathcal W_w$ and $\mathcal R_w$ are orthogonal, and lower bounds for their dimensions add up to $\dim(V_{A_6})_w$, then these bounds are the true dimensions.
+
+\begin{proposition}\label{prop:ex297-strong}
+$U_1=\mathfrak s$, and for $n=2,\dots,5$ we have $U_n=\mathcal W_n=\mathcal R_n^\perp$, with $\dim U_n=54,277,1338,5085$, exactly.  $U$ is strongly generated by $\mathfrak s$, $Y$, a complement of $\mathcal D'_3$ in $U_3$ (at most $75$ vectors) and a complement of $\mathcal D'_4$ in $U_4$ (at most $7$ vectors).
+\end{proposition}
+
+\noindent Recall that \emph{strong} generation allows only negative modes.  The states of $\mathfrak s$ and $Y$ generate $U$, but only with the help of the modes $y_{(0)}$; this is why further strong generators of weights $3$ and $4$ appear.
+
+\paragraph{What has to be checked.}  Corollary~\ref{cor:ex-strong-next}, applied with $w=4$, gives the proposition from three checks: the spaces $\mathcal W_w$ are stable modulo several primes, the product of the primes exceeds a bound $B$, and the ranks at one prime are large enough.  The first two together show that certain algebraic integers, inner products between $\mathcal W_w$ and $\mathcal R_w$ for $w\le5$, are divisible by numbers larger than their absolute values.  So they are zero, and the spaces are orthogonal.  The third check then makes the dimensions exact.  The general setting of the corollary is given by Proposition~\ref{prop:ex297-y}(a), and $\mathfrak s$ is an $\mathfrak{sl}_2$, as the corollary requires.
+
+\begin{proof}
+The basis of $Y$ is homogeneous for the charge, has coordinates in $\Z[\sqrt{-11}]$, and is made small by LLL reduction.
+
+\emph{Condition (1), stability.}  We use the three largest primes below $2^{62}$ that split in $K$, namely $2^{62}-87$, $2^{62}-143$ and $2^{62}-153$, and both prime ideals over each of them.  Modulo each of the six prime ideals the following holds.
+\begin{itemize}
+\item $\operatorname{rank}\mathcal W_w=1,3,54,277,1338$ for $w=0,\dots,4$, and every weight-preserving and every lowering letter maps the spaces $\mathcal W_w$, $w\le4$, into each other, including $y_{(1)}\mathcal W_4\subseteq\mathcal W_4$.  All these letters are checked directly.
+\item The span of the products $y'_{(0)}y$ with $y,y'\in Y$ has dimension $271$.  It is spanned by the images of its $29$ highest-weight vectors $u$ under $x^-_{(0)}$, and $u_{(2)}\mathcal W_4\subseteq\mathcal W_4$ for each of these $u$.
+\end{itemize}
+
+\emph{Condition (2), enough primes.}  The basis vectors of $\mathfrak s^\perp$ are integral, and the absolute values of the coordinates of each add up to at most $8$; this enters the bound $B$.  For the inner products named in the corollary, up to weight $5$, the bound is
+\[
+  B<10^{50.18},\qquad\text{while the product of the three primes is}\quad\prod p>10^{55.99} .
+\]
+
+\emph{Condition (3), enough vectors.}  Let $\mathfrak p_0$ be a prime ideal of $K$ over $p=2097143$, which splits in $K$.  The ranks modulo $\mathfrak p_0$ are these; entries that are not needed are left blank.
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}\toprule
+weight $w$ & $1$ & $2$ & $3$ & $4$ & $5$ \\\midrule
+$\operatorname{rank}\mathcal W_w$ & $3$ & $54$ & $277$ & $1338$ & \\
+$\operatorname{rank}\mathcal R_w$ & $45$ & $435$ & $2565$ & $11745$ & \\
+$\dim(V_{A_6})_w$ & $48$ & $489$ & $2842$ & $13083$ & \\\midrule
+$\operatorname{rank}\mathcal D'_w$ & & & $202$ & $1331$ & $5085$ \\\bottomrule
+\end{tabular}
+\end{center}
+For $w\le4$ the first two rows add up to the third.  In weight five, let $m_J$ be the upper bound of the corollary for the multiplicity of $\pi_J$ in $\mathcal R_5^\perp$, found by counting highest-weight vectors, without computing $\mathcal R_5$.  It is non-zero for the $16$ values $J=0,2,\dots,30$ only, and
+\[
+  \sum_J(J+1)\,m_J=5085=\operatorname{rank}\mathcal D'_5 .
+\]
+So $\mathcal R_5^\perp$ has no room for more than $\mathcal D'_5$, and no strong generator of weight five is needed.
+
+\emph{Conclusion.}  The corollary gives the spaces and dimensions for $n\le5$, in particular $U_1=\mathfrak s$, and strong generation by $\mathfrak s$, $Y$ and complements of $\mathcal D'_3$ and $\mathcal D'_4$.  These have at most $277-202=75$ and $1338-1331=7$ elements.
+\end{proof}
+
+\paragraph{What we have gained.}  $U$ is a proper subalgebra of $V_{A_6}$ with exactly three currents, its first dimensions agree with the candidate, and $U_2=L(\mathfrak s)_2\oplus Y$.
+
+\subsection{Step (4): \texorpdfstring{$C_2$}{C2}-cofiniteness and rationality}\label{sec:ex297-c2}
+
+Has $U$ only finitely many simple modules, and is every module a sum of simple ones?  Corollary~\ref{cor:ex-positive} answers both questions if $\omega$ is a combination with \emph{positive} coefficients of conformal vectors of known rational subalgebras, or of averages of such vectors.
+
+One rational subalgebra is $A_{1,56}$, with conformal vector $\omega_{\mathfrak s}$.  To obtain $\omega=\omega_{\mathfrak s}+\omega_C$ we need a second one whose conformal vector has a component along $\omega_C$.  We find an Ising model.  Its conformal vector is not invariant under $SU(2)$, but its average is.
+
+\begin{proposition}\label{prop:ex297-c2}
+\begin{enumerate}
+\item[(a)] $U_2$ contains an Ising vector $e$ of charge zero, a Virasoro vector of central charge $\frac12$, with $\phi'(e)=e$.  Its average over $SU(2)$ is $\bar e=\frac1{24}\,\omega_{\mathfrak s}+\frac{11}{90}\,\omega_C$.  Hence
+  \begin{equation}\label{eq:ex297-dec}
+    \omega=\tfrac{90}{11}\,\bar e+\tfrac{29}{44}\,\omega_{\mathfrak s} .
+  \end{equation}
+\item[(b)] $U$ is $C_2$-cofinite and rational, and every simple $U$-module other than $U$ has positive lowest weight.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The states of charge zero in $U_2$ form a space of dimension $8$: three from $L(\mathfrak s)_2$ and one from each summand of $Y$.  In it the vector $e$ is found numerically, and the conditions $L_1e=0$, $e_{(1)}e=2e$, $e_{(2)}e=0$, $e_{(3)}e=\frac14\mathbf 1$ and $\phi'(e)=e$ are verified exactly over $K$.
+
+By Lemma~\ref{lem:ex-hermitian}(a), $\bar e$ is the orthogonal projection of $e$ to the $SU(2)$-invariant vectors of $U_2$.  There are two independent ones: $\omega_{\mathfrak s}$ in $L(\mathfrak s)_2$, and $\omega_C$, which spans the summand $\pi_0$ of $Y$.  They are orthogonal, so the coefficients are $(e,\omega_{\mathfrak s})/(\omega_{\mathfrak s},\omega_{\mathfrak s})=\frac1{24}$ and $(e,\omega_C)/(\omega_C,\omega_C)=\frac{11}{90}$, computed exactly.
+
+To obtain \eqref{eq:ex297-dec} we multiply $\bar e$ by $\frac{90}{11}$, so that the coefficient of $\omega_C$ becomes $1$.  The coefficient of $\omega_{\mathfrak s}$ is then $\frac{90}{11}\cdot\frac1{24}=\frac{15}{44}$, and $\frac{29}{44}$ is missing.  It is positive, and this is the decisive point.
+
+(b) We check the hypotheses of Corollary~\ref{cor:ex-positive}.  $U$ is simple and unitary by Proposition~\ref{prop:ex297-y}(b), and of CFT type as a conformal subalgebra of $V_{A_6}$.  In \eqref{eq:ex297-dec} both coefficients are positive.  The vector $e$ is a Hermitian Virasoro vector with $c=\frac12<1$, so it generates a minimal model $\mathcal M(4,3)$, and it is averaged over the compact group generated by the currents.  The vector $\omega_{\mathfrak s}$ is the conformal vector of the affine algebra $A_{1,56}$, which $\phi'$ maps to itself because $\phi'(\mathfrak s)=\mathfrak s$; it is quasi-primary and fixed by $\phi'$, and no average is needed.  The corollary gives $C_2$-cofiniteness, and with the preprint behind it (Theorem~\ref{thm:ex-djx}) the rest.
+\end{proof}
+
+\paragraph{What we have gained.}  $U$ is strongly rational.  So $\mathrm{Rep}(U)$ is a modular tensor category, and the characters of the simple $U$-modules transform into each other under $SL_2(\Z)$.  The formula \eqref{eq:ex297-dec} is used twice more: for the decomposition of $V_{A_6}$ and for a lower bound on lowest weights.
+
+\subsection{Step (5): how \texorpdfstring{$V_{A_6}$}{V(A6)} and its modules decompose}\label{sec:ex297-split}
+
+We look for modules of $U$.  The first place to look is $V_{A_6}$ itself, together with its other modules.  By unitarity they are direct sums of simple $U$-modules.  Which ones?
+
+\paragraph{A finite search.}  The lowest space of a summand is annihilated by all modes of $U$ that lower the weight, and it is a representation of $\mathfrak s$.  So we search for highest-weight vectors for $\mathfrak s$ with this property.  Let such a vector have weight $h$ and highest weight $J$.  Lemma~\ref{lem:ex-split}(c) turns the formula \eqref{eq:ex297-dec} into bounds for $h$.  The lowest weights of the Ising model are at most $\frac12$, and $\frac{90}{11}\cdot\frac12=\frac{45}{11}$, so
+\begin{equation}\label{eq:ex297-bound}
+  h_{\mathfrak s}(J)\ \le\ h\ \le\ \tfrac{45}{11}+\tfrac{29}{44}\,h_{\mathfrak s}(J).
+\end{equation}
+Only finitely many pairs $(h,J)$ satisfy this: the two inequalities together give $h\le\frac{45}{11}+\frac{29}{44}h$, that is, $h\le12$, and for each $h$ the first one bounds $J$.  For each pair the search is linear algebra in a finite-dimensional space.
+
+\begin{proposition}\label{prop:ex297-split}
+\begin{enumerate}
+\item[(a)] $V_{A_6}=U\oplus N$ as $U$-modules, with $N$ simple of lowest weight $1$ and $N_1=\mathfrak s^\perp$.
+\item[(b)] For $\mu\ne0$ the module $V_{A_6+\varpi_\mu}$ is a simple $U$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We apply Corollary~\ref{cor:ex-split}.  Its hypotheses on $U$ hold: $U$ is conformal and unitary, $U_1=\mathfrak s$ and $U\ne V_{A_6}$.  It then asks for two things: no summand begins at a larger weight than expected, and only the scalars commute with the zero modes of $U$ on the expected lowest space.  Both are computed modulo the prime ideal $\mathfrak p_0$ over $p=2097143$.  This is enough, because the dimension of a kernel or commutant modulo a prime ideal is an upper bound for the true one.
+
+(a) \emph{The lowest space $\mathfrak s^\perp$.}  The linear maps on $(V_{A_6})_1=\mathfrak s\oplus\mathfrak s^\perp$ that commute with the zero modes $x_{(0)}$, $x\in\mathfrak s$, and $y_{(1)}$, $y\in Y$, form a space of dimension $2$ modulo $\mathfrak p_0$.  It contains the projections to the two parts, so on $\mathfrak s^\perp$ only the scalars commute.
+
+\emph{No summand of lowest weight $h\ge2$.}  The bounds \eqref{eq:ex297-bound} leave $63$ pairs $(h,J)$ with $h\ge2$ integral and $J$ even, all with $h\le10$.  At one of them, $(8,42)$, there is no highest-weight vector at all.  At each of the other $62$ pairs we compute the space of the vectors of weight $h$ and charge $J$ that are annihilated by
+\begin{itemize}
+\item $x^+_{(0)}$, which makes them highest-weight vectors,
+\item $x_{(n)}$ for $x\in\mathfrak s$ and $n\ge1$, and $y_{(n)}$ for $y\in Y$ and $n\ge2$, the lowering modes of the generators.
+\end{itemize}
+It is zero modulo $\mathfrak p_0$ in all $62$ cases.  As a control, the same computation at $h=1$ returns exactly the five highest-weight vectors of $\mathfrak s^\perp$.
+
+(b) It suffices to treat $\mu=1,2,3$, because $V_{A_6+\varpi_{7-\mu}}$ is the dual of $V_{A_6+\varpi_\mu}$.  On the lowest space $\Lambda^\mu\C^7$ only the scalars commute with the zero modes of $U$ modulo $\mathfrak p_0$.  A further summand would begin at a weight $h>\frac{\mu(7-\mu)}{14}$.  The pairs $(h,J)$ with such $h$ that satisfy \eqref{eq:ex297-bound}, and for which highest-weight vectors exist, number $66$, $65$ and $65$ for $\mu=1,2,3$; all have $h\le\frac{80}7$.
+
+Here the lowering modes of $\mathfrak s$ and $Y$ are not enough: a few vectors survive, at $h=\frac{10}7$ for $\mu=1$ and at one pair for $\mu=2$.  So we use the lowering modes of all elements of $U_1,\dots,U_4$, that is, also of the strong generators of weights $3$ and $4$.  Then no vector is left modulo $\mathfrak p_0$ at any of these pairs.
+\end{proof}
+
+\paragraph{What we have gained.}  We know the simple modules $U$, $N$ and the restrictions of the $V_{A_6+\varpi_\mu}$.  Their characters fit the candidate: that of $N$ is the character of $V_{A_6}$ minus that of $U$, with the coefficients $45,435,2565,11745,45435$ in the weights $1$ to $5$.  The five modules marked as non-local in Table~\ref{tab:ex297-rows} are still missing.
+
+\subsection{Step (6): the near-group category and the integer \texorpdfstring{$k$}{k}}\label{sec:ex297-ng}
+
+How much can we say about the category $\mathrm{Rep}(U)$ although we have not found all its objects?  Proposition~\ref{prop:ex-ng} determines its global dimension, a bound on its rank and part of its $S$-matrix, up to one integer $k\ge1$.  We apply it and then prove $k=1$.
+
+\paragraph{The proposition applies.}  We go through its hypotheses, for the group $G=\Z_7$.
+\begin{itemize}
+\item $\mathrm{Rep}(U)$ is a modular category with positive dimensions.  This follows from the positive lowest weights (Lemma~\ref{lem:ex-posdim}).
+\item $A=V_{A_6}=\mathbf 1\oplus N$ is a condensable algebra in it with $N$ simple, and its local modules are the seven $V_{A_6+\varpi_\mu}$, which form the pointed category $\mathcal C(\Z_7,q)$.
+\item $N$ is not invertible.  Otherwise Lemma~\ref{lem:ex-notinvertible} would give $\dim U_1\ge21$, the number of positive roots of $\mathfrak{sl}_7$.  But $\dim U_1=3$.
+\item The restrictions of the $V_{A_6+\varpi_\mu}$ with $\mu\ne0$ are simple (Proposition~\ref{prop:ex297-split}(b)).
+\item The two arithmetic conditions, on $7(7k^2+4)$ and on the values $\frac37,\frac57,\frac67$ of $q$, hold as noted after the proposition.
+\end{itemize}
+
+\paragraph{What it gives.}  The modules $V_{A_6+\varpi_\mu}$ and $V_{A_6+\varpi_{7-\mu}}$ restrict to the same $U$-module $R_\mu$, so there are three modules $R_1,R_2,R_3$.  The category $\mathcal C_A$ is a near-group category of type $\Z_7{+}7k$ for an integer $k\ge1$, and $N$ occurs $k^2$ times in $N\otimes N$.  Let $d_N$ be the quantum dimension of $N$ and $D=\sqrt7\,(1+d_N)$ the positive square root of the global dimension.  The number $\sigma=(d_N-1)/D$ satisfies
+\[
+  \sigma^2=\tfrac1{11}\ \text{ for }k=1,\qquad\tfrac18\le\sigma^2<\tfrac17\ \text{ for }k\ge2 .
+\]
+
+\paragraph{Why $k$ needs an argument.}  Nothing so far rules out $k\ge2$; for $k=2$, for instance, the proposition simply gives $d_N=15+4\sqrt{14}$.  That $k=1$ is a property of $U$, and we prove it with the dimensions $\dim U_n$.  The tool is the moment certificate (Section~\ref{sec:ex-modules-moment}).  It needs a lower bound for the lowest weights of all simple modules other than $U$, including those that we do not know.
+
+\begin{lemma}\label{lem:ex297-gap}
+Every simple $U$-module $M\not\cong U$ has lowest weight $h\ge\frac1{29}$.
+\end{lemma}
+\begin{proof}
+The charges in $V_{A_6}$, hence in $U$, are even.  Since Proposition~\ref{prop:ex-ng} applies, Lemma~\ref{lem:ex-even} says that all charges on all $U$-modules are even.  Now we apply Corollary~\ref{cor:ex-gap} with $V=V_{A_6}$, whose modules are unitary, and with the involution $\phi'$.  By Propositions~\ref{prop:ex297-y} and~\ref{prop:ex297-c2}, $U$ is a conformal subalgebra, mapped to itself by $\phi'$, strongly rational and with positive lowest weights except that of $U$; the formula it asks for is \eqref{eq:ex297-dec}, with the single Hermitian Ising vector $e$, so there is nothing to commute.  The corollary distinguishes two cases for the lowest space $T$ of $M$.
+\begin{itemize}
+\item If $\mathfrak s$ acts non-trivially on $T$, then a charge $J\ge2$ occurs, and $h\ge h_{\mathfrak s}(2)=\frac1{29}$.
+\item If $\mathfrak s$ acts trivially on $T$, then $h=\frac{90}{11}\,b$, where $b$ is a non-zero lowest weight of the Ising model, $\frac1{16}$ or $\frac12$.  So $h$ is $\frac{45}{88}$ or $\frac{45}{11}$, and both are larger than $\frac1{29}$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:ex297-k1}
+$k=1$.  So $N$ occurs once in $N\otimes N$, $d_N=\frac{9+\sqrt{77}}2$, the global dimension of $\mathrm{Rep}(U)$ is $7(1+d_N)^2=\frac{693+77\sqrt{77}}2$, and $\mathcal C_A$ is a near-group category of type $\Z_7{+}7$.
+\end{proposition}
+
+\paragraph{The argument in words.}  Let $f_n=\dim U_n-\dim N_n=2\dim U_n-\dim(V_{A_6})_n$.  Proposition~\ref{prop:ex-moment} gives, for every real polynomial $\psi$, explicit coefficients $w_n(\sigma)$ with $\sum_nf_nw_n(\sigma)\ge0$ for the true value of $\sigma$.  We choose $\psi$ such that the sum is negative for all $\sigma^2\in[\frac18,\frac17]$, whatever the unknown $f_n$ are within their bounds.  So $k\ge2$ is impossible.
+
+\begin{proof}
+We apply Corollary~\ref{cor:ex-k1}.  $U$ is simple, unitary and strongly rational, $V_{A_6}=U\oplus N$, and Proposition~\ref{prop:ex-ng} applies with $|G|=7$.  We take $h_{\min}=\frac1{29}$, by Lemma~\ref{lem:ex297-gap}, and $\frac c{24}=\frac14$.  The numbers $f_n$ with $n\le5$ are known from Proposition~\ref{prop:ex297-strong}, and for $n\ge6$ we use only $|f_n|\le\dim(V_{A_6})_n$.  For a polynomial $\psi$ of degree $6$, ball arithmetic with $400$ bits shows that the largest possible value of $\sum_nf_nw_n(\sigma)$ is less than $-6.6\cdot10^{-6}$ at $\sigma^2=\frac18$ and less than $-1.6\cdot10^{-5}$ at $\sigma^2=\frac17$.  Both are negative, as the corollary requires.
+\end{proof}
+
+\noindent Not all of the exact dimensions are needed: $w_1(\sigma),w_2(\sigma)$ are positive and $w_3(\sigma),w_4(\sigma),w_5(\sigma)$ negative, so upper bounds for $\dim U_1,\dim U_2$ and lower bounds for $\dim U_3,\dim U_4,\dim U_5$ would suffice.
+
+\subsection{Steps (6) and (7): the datum and the characters}\label{sec:ex297-id}
+
+Which modular datum has the properties found so far, and which characters belong to it?  For the first question we consult the Atlas.  The second is then a matter of one integer.
+
+\begin{proposition}\label{prop:ex297-id}
+$\mathrm{Rep}(U)$ has the modular datum \texttt{B10-00224}, and the characters of the simple $U$-modules are those of candidate \cand{297}.
+\end{proposition}
+\begin{proof}
+\emph{The datum.}  $U$ satisfies the hypotheses of Proposition~\ref{prop:ex-identify} by Propositions~\ref{prop:ex297-y} and~\ref{prop:ex297-c2}.  By Proposition~\ref{prop:ex-ng}(c), with $k=1$, $\mathrm{Rep}(U)$ has at most ten simple objects, and its global dimension is $\frac{693+77\sqrt{77}}2$.  The Anyon Atlas \cite{AnyonAtlas} contains two data with positive quantum dimensions and this global dimension (Table~\ref{tab:ex-ng}): \texttt{B10-00224} with central charge $6$ modulo $8$, and \texttt{B10-00227} with $2$.  Since $c=6$, the datum is the first one, by Proposition~\ref{prop:ex-identify}(a); this uses Hypothesis~\ref{hyp:atlas}.
+
+\emph{The simple modules.}  The datum has ten simple objects.  The modules $U,N,R_1,R_2,R_3$ are five of them.  So there are exactly five non-local objects, with the spins $\frac1{11},\frac3{11},\frac4{11},\frac5{11},\frac9{11}$.
+
+\emph{What is still free.}  By Proposition~\ref{prop:ex-identify}(b) the characters are determined by their terms $q^x$ with $x\le0$, that is, by the states of weight at most $\frac c{24}=\frac14$.  The modules $N,R_1,R_2,R_3$ begin at $1,\frac37,\frac57,\frac67$ and have no such states.  The lowest weights of the non-local objects are positive, so they are at least their spins, and only $\frac1{11}$ is less than $\frac14$.  So besides the vacuum term $q^{-1/4}$ there is at most one term, $\ell\,q^{\frac1{11}-\frac14}$ in the character of the object of spin $\frac1{11}$.  Here $\ell\ge0$ is the dimension of the space of weight $\frac1{11}$ in this module.
+
+\emph{The integer $\ell$.}  This is the situation of Lemma~\ref{lem:ex-line}, with the first datum of the table there.  The two candidates have the chosen coefficients $(1,0)$ for \cand{297} and $(1,1)$ for \cand{298}, and $3$ and $14$ currents.  Since $\dim U_1=3$, part (a) of the lemma gives $\ell=0$, and the characters of $U$ are those of \cand{297}.
+\end{proof}
+
+\subsection{Conclusion of the proof}\label{sec:ex297-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ex297}]
+Part (a) is Propositions~\ref{prop:ex297-y} (which gives $\omega\in U$, hence the central charge $6$, and unitarity) and~\ref{prop:ex297-strong}.  Part (b) is Proposition~\ref{prop:ex297-c2}(b).  Part (c) is Proposition~\ref{prop:ex297-split} together with Proposition~\ref{prop:ex-ng}(b).  Part (d) is Propositions~\ref{prop:ex297-k1} and~\ref{prop:ex297-id}, with Proposition~\ref{prop:ex-ng}(e) for the Drinfeld centre.  Part (e) is Proposition~\ref{prop:ex297-id}.
+\end{proof}
+
+\paragraph{What has been achieved.}  \voa{297} exists, under the assumptions of Theorem~\ref{thm:ex297}: it is generated inside $V_{A_6}$ by the principal $\mathfrak{sl}_2$ and $45$ states of weight two.  Four of its other simple modules, $N$ and $R_1,R_2,R_3$, were found inside the modules of $V_{A_6}$.  The remaining five, and the characters, were found through the category, without constructing these modules.  Section~\ref{sec:ex401} repeats the construction with $\mathfrak{sl}_9$ in place of $\mathfrak{sl}_7$.
+
+\subsection{Observations}\label{sec:ex297-obs}
+
+The following remarks are not used in any proof.
+
+\paragraph{Dimensions.}  By Proposition~\ref{prop:ex-ng}(c) the non-local objects $j$ satisfy $A\otimes j\cong m_j\rho$ with $\sum_jm_j^2=5$.  There are five of them, so all $m_j=1$, and each has the quantum dimension $d_\rho=\frac{7+\sqrt{77}}2$.  The dimension $d_N\approx8.887$ is visible in the characters: for $10\le n\le15$ the ratio $\dim N_n/\dim U_n$ is within $0.002$ of it.  For $k=2$ it would approach $15+4\sqrt{14}\approx29.97$.  This is the intuition behind the moment certificate.
+
+\paragraph{$U$ inside $V_{E_8}$.}  The orthogonal complement of $A_6$ in $E_8$ is the lattice $A_6^\perp$ with Gram matrix $\bigl(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\bigr)$, of determinant $7$.  So $U\otimes V_{A_6^\perp}$ is a conformal subalgebra of $V_{E_8}$, and
+\[
+  V_{E_8}=(U\oplus N)\otimes V_{A_6^\perp}\ \oplus\ \bigoplus_{\mu\ne0}R_\mu\otimes V_{A_6^\perp+\mu'} ,
+\]
+where $R_\mu=R_{7-\mu}$ and $A_6^\perp+\mu'$ is the coset that $E_8$ pairs with $A_6+\varpi_\mu$.  This is the condensable algebra behind the equivalence in Theorem~\ref{thm:ex297}(d).  $\mathrm{Rep}(U)$ alone is not a Drinfeld centre, because a centre has central charge $0$ modulo $8$.
+
+\paragraph{Symmetries and \cand{298} (numerical).}  Numerically, all automorphisms of $U$ are inner, and $\operatorname{Aut}(U)\cong PSL_2(\C)$: an automorphism that fixes $\mathfrak s$ acts by a scalar on each of the five summands of $Y$, which are pairwise non-isomorphic, and the products $y_{(1)}y'$, computed in floating-point arithmetic, force all these scalars to be $1$.  The algebra of \cand{298}, on the same datum, also lies in $V_{A_6}$ and contains the same principal $\mathfrak{sl}_2$ (Section~\ref{sec:ex298}).  It is not an orbifold of $U$ by a finite group of inner automorphisms: by the numerically computed multiplicities of the $A_{1,56}$-modules in $U$, an extension of the fixed points by twisted modules would have at most $10$ currents, and \cand{298} has $14$.

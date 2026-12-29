@@ -1,0 +1,415 @@
+\section{The gluing principle}\label{sec:gluing}
+
+Suppose that we know one VOA with the characters of a candidate.  How can we find all of them?  When the currents generate almost the whole algebra, they answer the question (Section~\ref{sec:clcurrent}).  When they do not, we need information about the part of the algebra that they do not see.  This section provides the main tool for that case.  We complete an unknown VOA $V$ to a holomorphic VOA, which is known because such algebras are classified for small central charge.  Then we find $V$ again as a commutant inside it.
+
+\paragraph{The idea.}  Section~\ref{sec:glance-gluing} showed the method on a small example.  We need a \emph{partner}: a known VOA $W$ whose module category is that of $V$ with the braiding reversed.  The gluing principle says that every VOA $V$ on the datum fits together with $W$ into a holomorphic VOA $H$, in which $V$ is the commutant of $W$.  In the cases of this section $W$ is an extension of an affine algebra $A$, and $V$ is also the commutant of $A$.  So $V$ is determined by the way $A$ sits in $H$, that is, by a Lie subalgebra of $H_1$.  Such subalgebras can be listed.  This gives three steps:
+\begin{enumerate}
+\item list all embeddings of $A$ in the possible $H$;
+\item compute the characters of the commutant of each;
+\item keep the embeddings whose double commutant is exactly $W$ (what commutes with $\Com(A,H)$ is $W$ and nothing larger), and compare their characters with the candidate.
+\end{enumerate}
+Section~\ref{sec:commutants} chose one embedding and showed that its commutant realises a candidate.  Here we start from an arbitrary $V$ and show that it is one of finitely many commutants.
+
+\paragraph{Plan.}  Section~\ref{sec:gluingstatement} states the principle, and Sections~\ref{sec:gluingstep1} and~\ref{sec:gluingstep23} describe the three steps for $H$ of central charge $8$ and $16$.  The principle has one hypothesis, an equivalence of categories, which does not follow from the equality of modular data.  Section~\ref{sec:category} proves it for every datum to which we apply the principle, except one, where we assume it.  Section~\ref{sec:extremal} shows how to find simple currents in a double commutant, and Section~\ref{sec:gluing24} uses this and the principle to exclude a vector of characters with $H$ of central charge $24$.  The candidates are classified by gluing in Sections~\ref{sec:clgluing} and~\ref{sec:clgluing24}.
+
+\subsection{From an unknown algebra to an embedding}\label{sec:gluingstatement}
+
+\paragraph{The principle.}  Let $V$ be a VOA of central charge $c$ and $W$ a VOA of central charge $\tilde c$ whose modular datum is the complex conjugate of that of $V$, with $c+\tilde c\in\{8,16,24\}$.  Suppose that the categories of modules of $V$ and $W$ are \emph{braid-reversed equivalent}: there is an equivalence that respects the fusion product together with its associativity isomorphisms, and turns the
+braiding into its inverse.  Then $V\otimes W$ has a holomorphic extension
+\begin{equation}\label{eq:gluing}
+  H=\bigoplus_i M_i\otimes M_i' ,
+\end{equation}
+where $M_i$ runs over the simple $V$-modules and $M_i'$ is the dual of the simple $W$-module that corresponds to $M_i$, as in (I4)(a) of Section~\ref{sec:toolkit-gluing}.  (A module and its dual have the same weights.)  Moreover $V$ and $W$ are each other's commutants in $H$:
+\[
+  V=\Com(W,H),\qquad W=\Com(V,H)
+\]
+\cite{CreutzigKanadeMcRae:gluing}, \cite[Prop.~3.8]{MoellerRayhaun:genus}.  We call $H$ the \emph{host}.  In outline, $H$ has these properties for the following reasons:
+\begin{itemize}
+\item \emph{$H$ is an algebra.}  The weights of $M_i'$ are the negatives of those of $M_i$ modulo $1$, so $H$ has integral weights.  To multiply states of $H$ one uses the fusion products of $V$ and $W$ at the same time.  Their associativity isomorphisms and their braidings cancel, since one category is the reverse of the other, and the product is associative and commutative.
+\item \emph{$H$ is holomorphic.}  Let $d_i$ be the quantum dimensions of the simple $V$-modules and $D^2=\sum_id_i^2$.  Both $V$ and $W$ have global dimension $D^2$, so $V\otimes W$ has $D^4$.  As a module of $V\otimes W$, $H$ has quantum dimension $\sum_id_i^2=D^2$, and an extension of quantum dimension $\delta$ divides the global dimension by $\delta^2$ \cite{KirillovOstrik:2002} (for simple currents $\delta=|G|$, Section~\ref{sec:background-extension}).  So $H$ has global dimension $1$, and its only simple module is $H$ itself.
+\item \emph{$V$ and $W$ are commutants.}  The vacuum module of $W$ occurs in \eqref{eq:gluing} only in the summand $V\otimes W$, so the vectors that commute with $W$ are those of $V$.  The same holds with $V$ and $W$ exchanged.
+\end{itemize}
+
+\paragraph{The possible hosts.}  The holomorphic VOAs of these central charges are known as far as we need them.
+\begin{itemize}
+\item For $c+\tilde c=8$ the host is $V_{E_8}$, and for $c+\tilde c=16$ it is $V_{E_8}\otimes V_{E_8}$ or $V_{D_{16}^+}$ \cite{DongMason:holomorphic}.  Here $D_{16}^+$ is the even unimodular lattice of rank $16$ that is the union of the root lattice $D_{16}$ and the coset of $(\frac12,\dots,\frac12)$.
+\item For $c+\tilde c=24$ the Lie algebra $H_1$ is one of the $71$ algebras of Schellekens' list \cite{Schellekens:1993,vanEkerenMoellerScheithauer:2020}.  If $H_1$ has rank $24$, then $H$ is a lattice vertex operator algebra \cite[Thm.~3]{DongMason:holomorphic}.
+\end{itemize}
+
+\paragraph{The partners.}  In this section, and wherever we list embeddings, $W$ is a simple-current extension
+\[
+  W=\bigoplus_{\mu\in G}L(\mu)
+\]
+of an affine vertex operator algebra $A=\bigotimes_jL_{\mathfrak g_j}(k_j)$.  Here $G$ is a group of simple currents of integral weight, and we denote a simple current by its highest weight $\mu$.  ($G$ can be trivial; then $W=A$.)  The $S$-matrix of $A$ is given by the formula of Kac and Peterson \cite{KacPeterson:1984}, and that of $W$ follows by the
+formula for simple-current extensions \cite{FuchsSchellekensSchweigert:1996}.  From them we compute the modular datum of $W$.  We check that its fusion rules and its conformal weights modulo $1$ are those of the complex conjugate of the datum of the candidate, under a bijection of the simple objects.
+
+\paragraph{The affine algebra suffices.}  A priori we would have to embed $W$ in $H$.  But $A$ and $W$ have the same conformal vector, and a commutant depends only on the conformal vector (Section~\ref{sec:background-commutant}).  Hence
+\begin{equation}\label{eq:doublecom}
+  V=\Com(A,H),\qquad \Com(\Com(A,H),H)=W .
+\end{equation}
+The algebra in the second equation is the \emph{double commutant} of $A$.
+
+\paragraph{Embeddings are Lie subalgebras.}  An embedding of $A$ in $H$ is the same as a Lie subalgebra $\bigoplus_j\mathfrak g_j\subset H_1$ in which each $\mathfrak g_j$ has level $k_j$.  Indeed, $A$ is generated by its states of weight one, so an embedding is determined by the images of these.  Conversely, such a subalgebra generates a copy of $A$. The modes of the currents of a simple ideal of $H_1$ span an \emph{affine Lie algebra}.  As a representation of it, $H$ is \emph{integrable}: the modes of the root vectors act locally nilpotently \cite{DongMason:levels}.  The same then holds for the affine Lie algebra of each $\mathfrak g_j$, and in such a representation the vacuum generates the simple affine VOA.
+
+The level of $\mathfrak g_j$ is the sum, over the simple ideals of $H_1$, of the level of the ideal times the Dynkin index of $\mathfrak g_j$ in it (Section~\ref{sec:commutantfirst}).  We call two subalgebras \emph{conjugate} if an automorphism of $H$ maps one to the other; these automorphisms include the exponentials of the zero modes of $H_1$.  Conjugate subalgebras give isomorphic commutants.  A semisimple Lie algebra has only finitely many conjugacy classes of semisimple subalgebras \cite{Dynkin:1952}, and there are finitely many possible $H_1$.  For $c+\tilde c\in\{8,16\}$ there are at most two hosts, so there are finitely many possibilities.
+
+\paragraph{Conclusion.}  If the datum determines its category, that is, allows only one (Section~\ref{sec:category}), every VOA on it arises from a conjugacy class of subalgebras $\bigoplus_j\mathfrak g_j\subset H_1$ of the right levels whose double commutant is $W$.  Different classes, or classes in different $H$, may give isomorphic VOAs.  So the number of classes is an upper bound for the number of VOAs.
+
+\subsection{Step 1: listing the embeddings}\label{sec:gluingstep1}
+
+From here to the end of Section~\ref{sec:gluingstep23} the host has central charge $8$ or $16$.  We have to list the subalgebras $\bigoplus_j\mathfrak g_j$ of given levels in $\mathfrak e_8$, in $\mathfrak e_8\oplus\mathfrak e_8$ and in $\mathfrak{so}(32)$.  Since we look for an upper bound for the number of VOAs, every list below may be too long, but not too short.
+
+\paragraph{Subalgebras of $\mathfrak e_8$ through their coroots.}  All simple ideals of $H_1$ have level $1$ here, so the level is the Dynkin index.  Let $\mathfrak t$ be a Cartan subalgebra of $\mathfrak e_8$ and $\Weyl(E_8)$ its Weyl group, the finite group generated by the reflections in the roots.  A homomorphism $\phi:\bigoplus_j\mathfrak g_j\to\mathfrak e_8$ with Dynkin indices $k_j$ can be conjugated so that it maps a Cartan
+subalgebra into $\mathfrak t$.  Let $h_{j,i}\in\mathfrak t$ be the image of the simple coroot $\alpha_{j,i}^\vee$ of $\mathfrak g_j$.  We call the collection of the vectors $h_{j,i}$ the \emph{Cartan datum} of $\phi$.  (A Cartan datum is just these vectors; it has nothing to do with a modular datum.  We always write both words.)  It has four properties.
+\begin{itemize}
+\item[(C1)] $h_{j,i}$ lies in the lattice $E_8$.  Indeed its inner products with the roots of $\mathfrak e_8$ are eigenvalues of a coroot in a representation, hence integers.  So it lies in the dual lattice of $E_8$, which is $E_8$.
+\item[(C2)] $(h_{j,i},h_{j',i'})=\delta_{jj'}\,k_j\,(\alpha_{j,i}^\vee,\alpha_{j,i'}^\vee)$, by the definition of the index for $j=j'$; for $j\ne j'$ the images of two different summands commute, so they are orthogonal for an invariant form.
+\item[(C3)] The $248$ vectors $\bigl((h_{j,i},\alpha)\bigr)_{j,i}$, where $\alpha$ is a root of $\mathfrak e_8$ or one of eight zero vectors, are the weights, with multiplicities, of a representation of $\bigoplus_j\mathfrak g_j$: the representation on $\mathfrak e_8$.  (This is tested by removing the weights of irreducible
+  representations, highest weights first.)
+\item[(C4)] Each $h_{j,i}$ is the middle element $h$ of a triple $e,h,f$ in $\mathfrak e_8$ with the relations of $\mathfrak{sl}_2$.
+\end{itemize}
+Cartan data are considered up to $\Weyl(E_8)$.
+
+\paragraph{The enumeration.}  We list one representative of every $\Weyl(E_8)$-orbit of collections of vectors with the properties (C1)--(C4), one vector at a time.
+\begin{itemize}
+\item The first vector has the norm required by (C2).  A vector is \emph{dominant} if its inner products with all simple roots are $\ge0$, and every orbit of the Weyl group contains exactly one dominant vector.  So we may take the first vector dominant.
+\item Each further vector has the required norm and inner products.  It can be moved by the elements of $\Weyl(E_8)$ that fix the vectors already chosen.  They form a group generated by reflections (a parabolic subgroup), with its own set of simple roots.  We may choose the vector with inner products $\ge0$ with these simple roots.
+\item (C4) is decided by exact linear algebra in $\mathfrak e_8$.  Let $\mathfrak e_8[m]$ be the eigenspace of $\mathrm{ad}\,h$ in $\mathfrak e_8$ with eigenvalue $m$.  We pick an $e\in\mathfrak e_8[2]$ with random non-zero integer coefficients on the root vectors that span $\mathfrak e_8[2]$, and check that it is \emph{generic}, that is, $[\mathfrak e_8[0],e]=\mathfrak e_8[2]$.  For a generic $e$, a theorem of Kostant says that $h$ is the middle element of a triple exactly when the linear equation $[e,f]=h$ has a solution $f\in\mathfrak e_8[-2]$ (Collingwood and McGovern, \emph{Nilpotent orbits in semisimple Lie algebras}, \S4.1).  Both conditions are computations of ranks.  If $\dim\mathfrak e_8[0]<\dim\mathfrak e_8[2]$, there is no triple.  If the dimensions allow a generic $e$ but none of four choices is generic, we keep $h$.  As a check, we applied this test to the dominant vectors with inner products in $\{0,1,2\}$ with the simple roots.  It returns the $69$ \emph{characteristics} in Dynkin's classification of the $\mathfrak{sl}_2$-subalgebras of $\mathfrak e_8$ \cite{Dynkin:1952}, that is, the dominant vectors $h$ of these subalgebras.
+\end{itemize}
+The list is finite and contains the Cartan data of all homomorphisms.  It may also contain collections that come from no homomorphism.  In the other direction, several conjugacy classes of subalgebras can have the same Cartan datum.  Step~2 below uses only the Cartan datum, so it does not distinguish them.  Whether they give the same VOA has to be decided separately (Section~\ref{sec:clgluing}).
+
+\paragraph{Example.}  The partner of \voa{89} is the extension $\Ex_{\Z_2}(A_{1,20})$, of central charge $\frac{30}{11}=8-\frac{58}{11}$.  For $\mathfrak{sl}_2$ there is one coroot, of norm $2$, so the Cartan datum is one vector $h\in E_8$ of norm $20\cdot2=40$.  Two Cartan data pass the tests.  We return to them in Step 3.
+
+\paragraph{Two copies of $\mathfrak e_8$.}  For $H_1=\mathfrak e_8\oplus\mathfrak e_8$ a summand $\mathfrak g_j$ projects to both copies, and its index is the sum of the two indices.  So we list the Cartan data for every way to distribute the indices over the two copies.
+
+\paragraph{The orthogonal algebra.}  For $H_1=\mathfrak{so}(32)$ a homomorphism is a $32$-dimensional orthogonal representation of $\bigoplus_j\mathfrak g_j$.  Its isomorphism class determines it up to conjugation in $O(32)$ \cite{Malcev:1944}.  A representation also has a Dynkin index, the factor between its trace form $\operatorname{Tr}(xy)$ and the normalised form.  For the vector representation of $\mathfrak{so}(32)$ it is $2$.  So the index of $\mathfrak g_j$ in $\mathfrak{so}(32)$ is half the sum of the Dynkin indices of the irreducible constituents of $\C^{32}$, and this must equal $k_j$.  Only finitely many representations of dimension $32$ satisfy this for every $j$.  The Cartan datum is read off from the weights of the representation.  The $32$ weights of $\C^{32}$ come in pairs $\pm\mu_m$, $m=1,\dots,16$, and in an orthonormal basis of the Cartan subalgebra of $\mathfrak{so}(32)$ the vector $h_{j,i}$ has the coordinates $\mu_m(\alpha^\vee_{j,i})$.
+
+One point needs care: two subalgebras that are conjugate under $O(32)$ need not be conjugate under automorphisms of the host $V_{D_{16}^+}$.  Up to an element of $SO(32)$, an element of $O(32)$ outside $SO(32)$ changes the sign of one of the sixteen coordinates.  So it exchanges the coset of $(\frac12,\dots,\frac12)$ in $D_{16}^+$ with the coset of $(\frac12,\dots,\frac12,-\frac12)$, which would give a different, though isomorphic, lattice.  Hence it is not an automorphism of $V_{D_{16}^+}$.  Therefore each representation gives two Cartan data, which coincide if some $\mu_m$ is $0$: the coordinates $\mu_m(\alpha^\vee_{j,i})$, and the same with the sign of one $\mu_m$ reversed.  (The two cosets are called the \emph{half-spin cosets}, after the two representations of $\mathfrak{so}(32)$ whose weights are their vectors of smallest norm.)
+
+\subsection{Steps 2 and 3: the commutants and the comparison}\label{sec:gluingstep23}
+
+\paragraph{Step 2: refined characters.}  The host is a lattice algebra $V_L$, with $L$ even unimodular.  To separate the modules of $A$ in it, we count its states not only by their weight but also by their charges under the Cartan subalgebra of $\bigoplus_j\mathfrak g_j$.  This gives the \emph{refined character}
+\begin{equation}\label{eq:refined}
+  Z(q,z)=\frac1{\eta(q)^{\operatorname{rk}L}}\sum_{\alpha\in L}q^{(\alpha,\alpha)/2}\,z^{\operatorname{ch}(\alpha)},
+  \qquad \operatorname{ch}(\alpha)=\bigl((h_{j,i},\alpha)\bigr)_{j,i} .
+\end{equation}
+Here $\eta$ is the Dedekind function, $\eta(q)=q^{1/24}\prod_{n\ge1}(1-q^n)$ (Section~\ref{sec:background-lattice}).  The vector $\operatorname{ch}(\alpha)$ lists the charges of $\alpha$, and $z^{\operatorname{ch}(\alpha)}$ is a product of powers of variables, one variable for each simple coroot, with these charges as exponents.  The refined character decomposes into the refined characters $\chi^A_\lambda$ of the modules $L(\lambda)$ of $A$:
+\begin{equation}\label{eq:branching}
+  Z(q,z)=\sum_\lambda\chi^A_\lambda(q,z)\,b_\lambda(q).
+\end{equation}
+The series $b_\lambda$ is the character of the multiplicity space of $L(\lambda)$ in $H$, graded by the conformal vector of the commutant.  Its vectors are the highest-weight vectors of weight $\lambda$ that are also killed by all modes $a_{(n)}$, $n\ge1$, of the currents of $A$; we call them highest-weight vectors \emph{for the affine algebra}.  So its coefficients are non-negative integers, and $b_0$ is the character of $\Com(A,H)$.
+
+\paragraph{How the $b_\lambda$ are computed.}  By the Weyl--Kac formula \cite[Thm.~10.4]{Kac:1990} each refined character is a fraction whose denominator $\Delta_A$ does not depend on $\lambda$:
+\[
+  \chi^A_\lambda(q,z)=\frac{1}{\Delta_A(q,z)}\sum_w\epsilon(w)\,q^{e(w,\lambda)}\,z^{w(\lambda+\rho)} .
+\]
+Here $\rho$ is half the sum of the positive roots.  The sum is over the affine Weyl group, which is generated by the Weyl group and certain translations and acts on the weights, $\epsilon(w)=\pm1$ is the determinant of $w$, and the $e(w,\lambda)$ are explicit exponents.  The weights $\lambda+\rho$ of different modules lie in different orbits of this group, and only the identity fixes such a
+weight.  So the monomial $z^{\lambda+\rho}$ occurs once in the numerator of $\chi^A_\lambda$ and in no other numerator.  Hence, if we multiply $Z$ by $\Delta_A$, the coefficient of $z^{\lambda+\rho}$ is $b_\lambda$, up to a known power of $q$.  We compute far enough to obtain the first three coefficients of every character to be compared, and the first sixteen where a full comparison is stated.  To reject an embedding, one disagreeing coefficient suffices.
+
+\paragraph{Step 3: the double commutant.}  The embedding must satisfy the second equation of \eqref{eq:doublecom}.  The double commutant is the sum of the $L(\lambda)$ for which $b_\lambda$ has a state of conformal weight $0$, because the vectors that commute with $V$ are those on which the conformal vector of $V$ has weight $0$.  So the double commutant is $W$ if $b_\lambda$ has exactly one state of weight $0$ for $\lambda\in G$ and none otherwise.
+
+\paragraph{Step 3: the characters.}  Suppose that a Cartan datum passes, and that it comes from a VOA $V$ on the datum of the candidate.  Then by \eqref{eq:gluing} the characters of the modules of $V=\Com(A,H)$ are the $b_\lambda$, one for each orbit of $G$ on the highest weights that occur, with one exception.  If the stabiliser of $\lambda$ in $G$ has order $s>1$, then $s$ simple $W$-modules belong to the same orbit
+(Section~\ref{sec:background-extension}), and $b_\lambda$ is the sum of the characters of the $s$ modules of $V$ paired with them.  This sum is all that the Cartan datum determines; two embeddings with the same Cartan datum may divide it differently among the $s$ modules.  So we look, for all orbits at once, for a way to distribute the characters of the candidate over these series, each character used exactly once, that agrees in all computed coefficients.  A $\lambda$ whose stabiliser has order $s$ receives $s$ characters, whose sum must equal $b_\lambda$.  We allow every assignment, not only the bijection of simple objects by which the partner was found, because the equivalence that defines $H$ need not realise that one.  If there is no assignment, no VOA with the characters of the candidate comes from this Cartan datum.  If there is one, agreement in the first three coefficients means agreement in all: the characters of $V$, hence also their sums, are determined by their terms with exponent $\le0$ (Section~\ref{sec:background-datum}), which are among these three.
+
+\paragraph{Example, continued.}  For \voa{89} the two Cartan data belong to two classes of $\mathfrak{sl}_2\subset\mathfrak e_8$ of index $20$.
+\begin{itemize}
+\item For one of them, modules $L(\lambda)$ with $\lambda$ odd occur in $V_{E_8}$.  Their monodromy charge with respect to the simple current $L(20)$ is $\frac\lambda2$ modulo $1$ (Section~\ref{sec:background-extension}), so it is not trivial.  If $L(20)$ belonged to the double commutant, all of $V_{E_8}$ would consist of modules of the extension by $L(20)$, and only modules of trivial charge could occur.  So the double commutant is not $W$.  This class is rejected.
+\item The other is the $\mathfrak{sl}_2$ that acts irreducibly on $\C^5$, inside a subalgebra $\mathfrak{sl}_5\subset\mathfrak e_8$ of index $1$ (the \emph{principal} $\mathfrak{sl}_2$ of $\mathfrak{sl}_5$).  Its coroot has the eigenvalues $4,2,0,-2,-4$ and hence the norm $40=2\cdot20$.  This is the one used in Section~\ref{sec:commutantexamples}.  Its double commutant is $W$, and the $b_\lambda$ are the characters of the candidate.
+\end{itemize}
+An $\mathfrak{sl}_2$ in $\mathfrak e_8$ is determined up to conjugation by its characteristic \cite{Dynkin:1952,Malcev:1944}.  That the datum of \cand{89} determines its category, as the principle requires, is part of Theorem~\ref{thm:category} below.  So every VOA with these characters is the commutant of the principal $\mathfrak{sl}_2$ of $\mathfrak{sl}_5$, and there is at most one.  That this commutant is a VOA with these characters is the identification of Section~\ref{sec:commutantexamples}, which uses Hypothesis~\ref{hyp:commutant}.
+
+\paragraph{The converse.}  The three steps check only what every VOA on the candidate must satisfy, and this is all that an upper bound needs.  An embedding that passes gives a VOA $\Com(A,H)$ on the datum of the candidate if this commutant is strongly rational (item (I6)(c) in Section~\ref{sec:toolkit-commutants}).  That is known when the commutant contains a strongly rational subalgebra with the same conformal vector, and assumed under Hypothesis~\ref{hyp:commutant} otherwise.
+
+\subsection{When does a modular datum determine its category?}\label{sec:category}
+
+\paragraph{Why equal matrices are not enough.}  The gluing principle needs a braid-reversed equivalence between the module categories of $V$ and $W$, while we have only compared their modular data.  The product of $H$ is associative and commutative only if the associativity isomorphisms and the braidings of the two categories cancel each other.  The matrices $S$ and $T$ do not contain these isomorphisms, only certain traces formed from the braiding.  In fact there are modular tensor categories that have the same modular datum and are not equivalent \cite{MignardSchauenburg:2021}.  So for each datum we must prove that its category is unique.
+
+\paragraph{The definition.}  In this subsection a simple current is called an invertible object, the usual name for categories, and all categories have positive dimensions, as the module categories of our VOAs do.  We say that \emph{a datum determines its category} if any two modular tensor categories that have this datum are equivalent as \emph{ribbon categories}, that is, by an equivalence that respects fusion (with its associativity isomorphisms), braiding and twists.  The twists need no separate attention: the structure that defines traces and dimensions (the \emph{spherical structure}) is the only one with positive dimensions \cite[Prop.~8.23]{EtingofNikshychOstrik:2005}, so an equivalence that respects the braiding respects the twists as well.
+
+This gives the hypothesis of the principle.  The category of an unknown $V$ on the candidate and the category of the partner $W$ with its braiding reversed both have the datum of the candidate.  If this datum determines its category, the two are equivalent.
+
+\paragraph{Cutting a category into pieces.}  A \emph{fusion subcategory} $\mathcal A$ of a modular category $\mathcal C$ is a subcategory as in Section~\ref{sec:toolkit-language}, given by a set of simple objects.  Two objects \emph{centralise} each other if the double braiding between them is trivial, and the centraliser $\mathcal A'$ consists of the objects that centralise all of $\mathcal A$.  If $\mathcal A\cap\mathcal A'$ contains only multiples of the unit $\mathbf1$, then $\mathcal A$ splits off: $\mathcal C\simeq\mathcal A\boxtimes\mathcal A'$ \cite{Mueger:2003}.  A category that cannot be split further is \emph{prime}. 
+
+\paragraph{Splitting a datum.}  The splitting can be seen in the datum alone.  Write $\theta_i=e^{2\pi ih_i}$ for the twist of the object $i$.  Simple objects $i$, $j$ centralise each other if and only if $\theta_l=\theta_i\theta_j$ for all simple $l\subset i\boxtimes j$; this follows from the balancing equation \eqref{eq:background-balancing} and the positivity of the dimensions.  So the datum determines the fusion subcategories and their centralisers, that is, which sets of objects give a splitting, and the fusion rules and twists of the factors.  A splitting need not be unique; we choose one, and it splits every category with this datum in the same way.  When we speak of the prime factors of a datum, we mean these.
+
+So it is enough to treat the prime factors, and they are of few types.
+
+\paragraph{The types of prime factors.}  The prime factors that we need are of the following types.  Table~\ref{tab:category} below lists them precisely.
+\begin{itemize}
+\item \emph{Pointed} factors, in which every simple object is invertible, and factors of \emph{Ising} type, with the fusion rules of the Ising model.
+\item Three types related to $\mathfrak{sl}_2$.  Call the modules $L(\lambda)$, $\lambda$ even, of $A_{1,k}$, with their fusion products, the \emph{even part} of $A_{1,k}$.  The types are: the even part with $k$ odd; the extension $\Ex_{\Z_2}(A_{1,k})$ with $4\mid k$; and, for $k\equiv2$ modulo $4$, a larger category that contains a fusion subcategory with the fusion rules of the even part.  The even part alone is then not modular, because it contains $L(k)$, a \emph{fermion} (an invertible object of twist $-1$), which centralises it.
+\item $G_{2,3}$ and $G_{2,4}$, and the parts of $A_{2,7}$ and $C_{3,3}$ formed by the modules whose highest weights lie in the root lattice.  As is usual, we call these two parts $SU(3)_7/\Z_3$ and $Sp(6)_3/\Z_2$: the groups $SU(3)$ and $Sp(6)$ have the Lie algebras of types $A_2$ and $C_3$, the subscript is the level, and the quotient indicates that only the root lattice is kept.
+\end{itemize}
+In every type other than pointed and Ising, we name the objects of the factor, or of the fusion subcategory in the type with a fermion, by the modules with the same fusion rules.  (For the extension, $L(2)$ means the module that contains $L(2)$.)
+
+\paragraph{The conditions on the twists.}  For most types the fusion rules leave several categories, and the twists must select one.  Two of the conditions in the table need an explanation.  Both are computed from the datum.
+\begin{itemize}
+\item \emph{Twist and indicator condition} (types related to $\mathfrak{sl}_2$).  Let $X$ be the object that corresponds to $L(2)$.  The condition is that its twist $\theta_X$ is not real and that its \emph{Frobenius--Schur indicators} $\nu_2(X)$ and $\nu_3(X)$ equal $1$.  These are the numbers
+  \[
+    \nu_n(X)=\frac1{\sum_id_i^2}\sum_{i,j}N_{ij}^X\,d_id_j\Bigl(\frac{\theta_i}{\theta_j}\Bigr)^{n}
+  \]
+  \cite[Thm.~7.5]{NgSchauenburg:2007}, where $N_{ij}^l$ are the fusion coefficients and $d_i$ the dimensions.  They describe how diagrams with strands labelled $X$ behave under rotation; this is explained after the theorem, where it is used.
+\item \emph{Sign condition} (types related to $G_2$ and $Sp(6)$).  For $G_{2,k}$ let $X$ be the object that corresponds to the $7$-dimensional module.  Every simple summand $Y$ of $X\boxtimes X$ occurs only once, so the braiding $c_{X,X}$ of $X$ with itself acts on it by a number $r_Y$.  The datum gives $r_{\mathbf1}=\nu_2(X)\theta_X^{-1}$, and for the other $Y$ the square $r_Y^2=\theta_Y\theta_X^{-2}$, so that only a sign is open.  It also gives the trace of the braiding:
+  \begin{equation}\label{eq:signcondition}
+    \sum_Yr_Yd_Y=\theta_Xd_X .
+  \end{equation}
+  The condition is that only one choice of the open signs satisfies this equation.  Then the datum determines all $r_Y$.  For $Sp(6)$ the condition is the same, for the product of the factor with a \emph{semion}, a modular category with two simple objects, both invertible; $X$ is now the object of the product that corresponds to the vector representation of $Sp(6)$.  There are two semions with positive dimensions; the object other than $\mathbf1$ has twist $i$ in one and $-i$ in the other.
+\end{itemize}
+
+The table also uses the \emph{fusion ring}: the formal integer combinations of the simple objects, with the product given by the fusion coefficients.  A simple object \emph{generates} the ring if every simple object occurs in one of its powers.
+
+\begin{theorem}\label{thm:category}
+A datum determines its category if it splits into prime factors, each of which is of one of the types of Table~\ref{tab:category} and satisfies the conditions given there.  This holds for $361$ of the $435$ data
+of the $596$ candidates, among them every datum to which Sections~\ref{sec:exclusions}, \ref{sec:cllattice}, \ref{sec:clgluing}, \ref{sec:clgluing24} and~\ref{sec:clexplicit} apply the gluing principle or
+a consequence of it, except \texttt{B09-00143}.
+\end{theorem}
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.1cm} p{6.0cm} p{5.0cm}@{}}\toprule
+type & condition on the datum & determined by \\\midrule
+pointed & all simple objects are invertible & the twists, a quadratic form on the group of invertible objects \cite{DrinfeldGelakiNikshychOstrik:2010} \\
+Ising & three simple objects $\mathbf1,\sigma,\psi$, with $\sigma\boxtimes\sigma=\mathbf 1\oplus\psi$ & the twist $\theta_\sigma$ \cite[App.~B]{DrinfeldGelakiNikshychOstrik:2010} \\
+even part of $A_{1,k}$, $k\ge3$ odd & the fusion rules of the even part; the twist and indicator condition; $\mathbf1$ the only invertible object, and every other simple object generating the whole fusion ring & Lemma~\ref{lem:evenspin} \\
+$\Ex_{\Z_2}(A_{1,k})$, $4\mid k$, $k\ge12$ & the fusion rules of this extension; the twist and indicator condition; $\mathbf1$ the only invertible object, and every other simple object generating the whole fusion ring & Lemma~\ref{lem:evenspin} \\
+even part with a fermion, $k=6,10$ & a fusion subcategory with the fusion rules of the even part of $A_{1,k}$, whose centraliser is $\{\mathbf 1,f\}$; the twist and indicator condition, and $\theta_f=-1$ & Lemma~\ref{lem:fermion} \\
+$G_{2,3}$, $G_{2,4}$ & the fusion rules of $G_{2,k}$; the sign condition & \cite[Thm.~6.6]{MartirosyanWenzl:2025} \\
+$SU(3)_7/\Z_3$ & the fusion rules of the modules of $A_{2,7}$ whose highest weights lie in the root lattice; the list of twists, with multiplicities, not equal to its complex conjugate (reversing the braiding conjugates all twists) & \cite{KazhdanWenzl:1993,FengMingRowell:2023} \\
+$Sp(6)_3/\Z_2$ & the fusion rules of the modules of $C_{3,3}$ whose highest weights lie in the root lattice; the sign condition for the product with a semion & \cite[Thm.~9.4]{TubaWenzl:2005} \\\bottomrule
+\end{tabular}
+\caption{The types of prime factors in Theorem~\ref{thm:category}.  In the row with a fermion, $f$ is the object $L(k)$ of the subcategory; it centralises the whole subcategory, and the factor is larger than the subcategory.  For the types $G_{2,3}$ and $G_{2,4}$ the theorem relies on \cite{MartirosyanWenzl:2025}, which is a preprint.}
+\label{tab:category}
+\end{table}
+
+\noindent For the exception \texttt{B09-00143}, the datum of \voa{217}, the statement is Hypothesis~\ref{hyp:mtc}.
+
+\paragraph{How the proof goes.}  There are three patterns.
+\begin{itemize}
+\item \emph{Pointed and Ising.}  The classification of these categories is known, and the twists tell them apart.
+\item \emph{Types related to $\mathfrak{sl}_2$ (the even part, with or without a fermion, and the extensions), and $SU(3)_7/\Z_3$.}  First, the fusion category, that is, the category without its braiding, is determined.  Second, only two braidings are possible, inverse to each other, and the twists tell them apart.  For the $\mathfrak{sl}_2$ types the first stage is Lemma~\ref{lem:trivalent}; for $SU(3)_7/\Z_3$ it is in the literature.  A factor with a fermion
+  needs a third stage: the first two determine only a subcategory, and the central charge determines the rest.
+\item \emph{$G_{2,k}$ and $Sp(6)_3/\Z_2$.}  A theorem from the literature says that the category is determined by the eigenvalues of one braiding, and these can be computed from the datum.
+\end{itemize}
+Readers who are willing to believe the theorem can go on to Section~\ref{sec:extremal}.
+
+\subsubsection*{The types related to $\mathfrak{sl}_2$}
+
+\paragraph{The model.}  In the category of $A_{1,k}$ the object $X=L(2)$ generates all $L(\lambda)$ with $\lambda$ even.  Fusion with $X$ gives $X\boxtimes L(2n)=L(2n-2)\oplus L(2n)\oplus L(2n+2)$, except near the ends of the range $0\le2n\le k$.  We want to recognise this category from the fusion rules and twists of an object $X$ alone.
+
+\paragraph{Assumptions on $X$.}  Put $\zeta=e^{\pi i/(k+2)}$ and $[n]=(\zeta^n-\zeta^{-n})/(\zeta-\zeta^{-1})$; in $A_{1,k}$ the module $L(n-1)$ has dimension $[n]$.  Here $k\ge3$ is an integer.  Let $\mathcal C$ be a modular category; in the application it is one prime factor of the category of a VOA.  It has simple objects $i$, dimensions $d_i$, twists $\theta_i$ and fusion coefficients $N_{ij}^l$.  Let $X$ be a simple object with
+\begin{enumerate}
+\item[(a)] $\dim X=[3]=1+2\cos\frac{2\pi}{k+2}$, $X$ is self-dual, $X\boxtimes X=\mathbf 1\oplus X\oplus Y$ with $Y$ simple ($Y=0$ if $k=3$), and $\theta_X$ is not real;
+\item[(b)] the Frobenius--Schur indicators defined above satisfy $\nu_2(X)=\nu_3(X)=1$.
+\end{enumerate}
+The meaning of (b) is geometric.  Morphisms in $\mathcal C$ can be drawn as planar diagrams with strands labelled $X$.  By (a), the spaces $\mathrm{Hom}(\mathbf1,X^{\boxtimes2})$ and $\mathrm{Hom}(\mathbf1,X^{\boxtimes3})$ are lines, spanned by an arc and by a vertex with three legs.  Moving one leg of such a diagram around to the other side multiplies it by a number, and this
+number is $\nu_2(X)$ for the arc and $\nu_3(X)$ for the vertex.  So (b) says that arcs and vertices can be rotated freely.
+
+\paragraph{The two cases.}  The \emph{class} of an object is the sum of its simple summands.  In the fusion ring put
+\[
+  X_0=\mathbf 1,\qquad X_1=X,\qquad X_{n+1}=XX_n-X_n-X_{n-1}.
+\]
+In the model, $X_n$ is $L(2n)$.  Let $\mathcal K\subset\mathcal C$ be the fusion subcategory generated by $X$.  We consider two cases.
+\begin{enumerate}
+\item \emph{The simple case.}  The classes $X_n$ with $0\le n\le\lfloor k/2\rfloor$ are distinct simple objects.  For the last one, $n=\lfloor k/2\rfloor$, we have $XX_n=X_n+X_{n-1}$ if $k$ is odd, and $XX_n=X_{n-1}$ if $k$ is even.
+\item \emph{The fixed-point case}, with $4\mid k$.  Put $m=k/4$.  The classes $X_n$ with $n<m$ are distinct simple objects, $X_m$ is the sum of two different further simple objects, $X_{2m-n}=X_n$ for $0\le n\le m$ (so $X_{2m}=\mathbf1$), and $XX_{2m}=X_{2m-1}$.
+\end{enumerate}
+The simple case describes the modules $L(\lambda)$ of $A_{1,k}$ with $\lambda$ even.  The fixed-point case describes the modules of $\Ex_{\Z_2}(A_{1,k})$: there $L(\lambda)$ and $L(k-\lambda)$ are identified, and the fixed point $L(k/2)$ gives two modules.
+
+\begin{lemma}\label{lem:trivalent}
+Let $X$ satisfy \textup{(a)} and \textup{(b)}, and let the simple or the fixed-point case hold.  Then $\mathcal K$ is determined as a fusion category, together with the object $X$, by $k$ and the case.
+\end{lemma}
+
+\noindent\emph{Idea of the proof.}  All diagrams that can be drawn with $X$-strands and trivalent vertices form a category that is known, by a theorem of Morrison, Peters and Snyder.  It maps to $\mathcal K$.  In the simple case the map is an equivalence.  In the fixed-point case it misses exactly the splitting of $X_m$ into two objects, and this splitting is determined as well.
+
+\begin{proof}
+\emph{Step 1: the category of diagrams.}  Let $\mathcal D\subset\mathcal C$ have the objects $X^{\boxtimes n}$ and, as morphisms, the linear combinations of planar trivalent graphs.  A morphism of $\mathcal D$ is \emph{negligible} if its composition with every morphism of $\mathcal D$ in the opposite direction has trace $0$.  Let $\mathcal N$ be the ideal of
+negligible morphisms.  The vertex is not negligible, because the pairing of the line $\mathrm{Hom}(\mathbf 1,X^{\boxtimes3})$ with its dual is non-degenerate.  By (b), arcs and vertices can be rotated freely, so a planar trivalent graph defines a morphism that does not depend on how it is drawn.  So $\mathcal D/\mathcal N$ is a \emph{trivalent category} in the sense of Morrison, Peters and Snyder: a category of planar diagrams generated by one trivalent vertex that is unchanged by rotation.  It has $\dim\mathrm{Hom}(\mathbf 1,X^{\boxtimes4})\le3$, because in $\mathcal C$ this is the dimension of $\mathrm{End}(X\boxtimes X)$ and $X\boxtimes X$ has at most three simple summands, all different;
+and a closed loop can be removed from a diagram at the cost of the factor $[3]=\dim X$, which is positive.  Their classification \cite[Theorem~A]{MorrisonPetersSnyder:2017} contains, under this bound, only the categories $SO(3)_t$, where the parameter $t$ is a complex number and a loop has the value $t^2+1+t^{-2}$, and one further category, in which a loop has a negative value, unlike $[3]>0$.  So we have $SO(3)_t$, and the value $[3]$ gives $t^2=\zeta^{\pm2}$.  The category $SO(3)_t$ depends only on the loop value $t^2+1+t^{-2}$, so all four solutions $t=\pm\zeta^{\pm1}$ give the same category, and we take $t=\zeta$.  (The subscript is now a number, not a level; for $\zeta=e^{\pi i/(k+2)}$ this category has the fusion rules of the modules $L(\lambda)$, $\lambda$ even, of $A_{1,k}$.)
+
+\emph{Step 2: its simple objects.}  To read them off, we check that a concrete category built from $\mathfrak{sl}_2$ is $SO(3)_\zeta$.  Consider the Temperley--Lieb category, whose morphisms are planar diagrams of strands without vertices, where a closed loop is removed at the cost of the factor $[2]$; the strand stands for the module $L(1)$ of $A_{1,k}$.  Its quotient by the negligible morphisms (defined as in Step 1) is semisimple.  It contains the Jones--Wenzl idempotents $p^{(n)}$, $0\le n\le k$, the projections of
+$n$ parallel strands onto $L(n)$.  We regard an idempotent $p$ as an object, its image; the morphisms from $p$ to $p'$ are the diagrams $g$ with $p'gp=g$.  Now take the full subcategory on the powers of the object $p^{(2)}$.  It is generated by the trivalent vertex, for the following reason.  A \emph{cap} is an arc that joins two neighbouring ends on one side of a diagram, and a \emph{cup} is such an arc on the other side.  Let $u$ be the diagram on two strands that consists of a cap and a cup, so that no strand passes through.  Then $p^{(2)}=\mathrm{id}-\frac1{[2]}\,u$, and
+the composition of $p^{(2)}$ with a cap is $0$.
+\begin{itemize}
+\item \emph{Morphisms are polygons.}  Mark each factor $p^{(2)}$ in the source and target of a morphism by a point on a circle.  Two strands start at each point, and they are joined inside the circle without crossings.  A strand that returns to its own point gives $0$, because it is a cap composed with $p^{(2)}$.  So the diagram is a disjoint union of polygons.  In a polygon $P_n$ there are $n$ points on a
+  circle, and neighbours are joined by one strand.  $P_2$ is the identity of $p^{(2)}$, and $P_3$ is the vertex.
+\item \emph{Polygons come from triangles.}  Join $P_{n-1}$ and $P_3$ by composing them at one point.  In the middle there are now two parallel strands with the projection $p^{(2)}=\mathrm{id}-\frac1{[2]}\,u$ on them.  The term $\mathrm{id}$ gives $P_n$.  The term $u$ cuts the two strands and gives $P_{n-2}$ next to $P_2$.  So $P_n$ is a combination of diagrams made
+  from vertices and of smaller polygons.
+\end{itemize}
+Hence this category is generated by one vertex, which can be rotated freely.  A loop in it has the value $[3]$, and $\mathrm{Hom}(\mathbf1,(p^{(2)})^{\boxtimes4})$ has dimension at most $3$.  So, by the classification used in Step~1, it is $SO(3)_\zeta$, that is, $\mathcal D/\mathcal N$.
+
+Now add the images of all idempotents of $SO(3)_\zeta$ as objects, as we did for $p$ above.  This is called the \emph{idempotent completion}.  The idempotent completion $\mathcal B$ of $\mathcal D/\mathcal N$ is a fusion category with the simple objects $p^{(2n)}$, $0\le2n\le k$.  It depends only on $k$.
+
+\emph{Step 3: idempotents lift to $\mathcal D$.}  The dimensions in $\mathcal C$ are positive, so a non-zero idempotent has positive trace, and a nilpotent endomorphism has trace $0$.  Hence the negligible elements of the finite-dimensional algebra $\mathrm{End}_{\mathcal D}(X^{\boxtimes n})$ form its Jacobson radical, its largest nilpotent ideal.  Idempotents, and isomorphisms between
+them, can be lifted from the quotient by a nilpotent ideal.  So the idempotent completion $\bar{\mathcal D}\subset\mathcal C$ of $\mathcal D$ has indecomposable objects that lift the $p^{(2n)}$.  Their classes in $\mathcal C$ satisfy the same recursion as the $X_n$, so they are the $X_n$, and we denote the objects by $X_n$ too.
+
+\emph{Step 4: there are no negligible morphisms.}  Since $X_n$ is indecomposable in $\bar{\mathcal D}$, the algebra $\mathrm{End}_{\bar{\mathcal D}}(X_n)$ has no idempotents besides $0$ and $1$.  It is contained in $\mathrm{End}_{\mathcal C}(X_n)$, which is $\C$ or $\C\times\C$.  So it is $\C$.  It remains to exclude non-zero morphisms $X_n\to X_{n'}$ in $\bar{\mathcal D}$ with $n\ne n'$.
+\begin{itemize}
+\item In the simple case the $X_n$ are pairwise non-isomorphic simple objects of $\mathcal C$, so there are none.
+\item In the fixed-point case such a morphism would need $n'=2m-n$, and it would be an isomorphism in $\mathcal C$.  Compose it with the dual morphism $X_{n'}\to X_n$, which lies in $\bar{\mathcal D}$ (both objects are self-dual).  This gives a non-zero element of $\mathrm{End}_{\bar{\mathcal D}}(X_n)=\C$.  So $X_n\cong X_{n'}$ already in $\bar{\mathcal D}$.  But $p^{(2n)}\not\cong p^{(2n')}$, a contradiction.
+\end{itemize}
+So $\bar{\mathcal D}$ is semisimple with simple objects of non-zero dimension, and $\mathcal N=0$.  Hence there is a \emph{tensor functor} $\mathcal B\to\mathcal K$, $p^{(2n)}\mapsto X_n$, that is, a map of objects and morphisms that respects composition and fusion.  It has one more property, which we need in the next step: every simple object of $\mathcal K$ is contained in the image of some object.  In the simple case it is bijective on morphisms, hence an equivalence.
+
+\emph{Step 5: the fixed-point case.}  A theorem of Brugui\`eres and Natale \cite[Prop.~5.1]{BruguieresNatale:2011} says the following.  If a tensor functor between fusion categories reaches every simple object of its target, as a summand of an image, then the target is the category of modules, in the source, of a commutative central algebra.  Our functor $\mathcal B\to\mathcal K$ has this property by Step~4.  So $\mathcal K$ is the category of modules in $\mathcal B$ of such an algebra $(E,\gamma)$.  Here $E$ is an algebra in $\mathcal B$, and $\gamma$ is a \emph{half-braiding}: a compatible family of isomorphisms $E\boxtimes Q\to Q\boxtimes E$ for
+all objects $Q$ of $\mathcal B$, with respect to which the product of $E$ is commutative.  We show that $(E,\gamma)$ is determined by $k$.
+\begin{itemize}
+\item \emph{The object.}  In that theorem $E$ is the object with $\mathrm{Hom}(Q,E)\cong\mathrm{Hom}(F(Q),\mathbf1)$ for all $Q$ in $\mathcal B$, where $F(Q)$ is the image of $Q$ in $\mathcal K$.  So $p^{(2n)}$, $0\le 2n\le k$, occurs in $E$ as often as $\mathbf1$ occurs in $X_n$.  Here $n\le 2m=\frac k2$, and $X_n$ contains $\mathbf 1$ only for $n=0$ and $n=2m$, once each.  So $E=p^{(0)}\oplus p^{(k)}$.
+\item \emph{The half-braiding is a sum.}  The objects of $\mathcal B$ with a half-braiding form a semisimple category, the Drinfeld centre of $\mathcal B$.  In it the unit of $E$ splits off, so $\gamma$ is a sum of half-braidings of $p^{(0)}$ and $p^{(k)}$.
+\item \emph{Each part is unique.}  The object $p^{(k)}$ is invertible.  Two half-braidings of it differ by a tensor automorphism of the identity functor of $\mathcal B$, that is, by a scalar for each simple object that is multiplicative under fusion.  The scalar of $p^{(2)}$ is $1$ because $p^{(2)}\subset p^{(2)}\boxtimes p^{(2)}$.  Since $p^{(2)}$ generates $\mathcal B$, all scalars are $1$.
+\item \emph{The product.}  It is determined by a map $p^{(k)}\boxtimes p^{(k)}\to p^{(0)}$, a vector in a line.  The vector is not zero, since $E$ is simple as a module over itself, and it can be rescaled.
+\end{itemize}
+So $(E,\gamma)$, and with it $\mathcal K$, depends only on $k$.
+\end{proof}
+
+\paragraph{From the fusion category to the modular category.}  If $X$ generates all of $\mathcal C$, only the braiding is left.
+
+\begin{lemma}\label{lem:evenspin}
+Suppose that $X$ satisfies \textup{(a)} and \textup{(b)}, and either the simple case with $k$ odd or the fixed-point case.  Suppose further that $\mathbf 1$ is the only invertible object of $\mathcal C$, and that every other simple object
+generates the whole fusion ring.  Then the datum of $\mathcal C$ determines its category.
+\end{lemma}
+\begin{proof}
+Now $\mathcal K=\mathcal C$, since $X\ne\mathbf1$ generates the whole fusion ring.  So the fusion category is determined by Lemma~\ref{lem:trivalent}.  It has no invertible object besides $\mathbf 1$ and no proper fusion subcategory.  Therefore it has exactly two braidings, that of $\mathcal C$ and its reverse \cite[Cor.~4.8]{Nikshych:2019}.  Let $\tilde{\mathcal C}$ be another category with the same datum.  It has the same fusion rules, dimensions and twists, hence by the formula for $\nu_n$ the same indicators.  So its object with the label of $X$, again called $X$, satisfies \textup{(a)} and \textup{(b)} in the same case, and Lemma~\ref{lem:trivalent} applies to $\tilde{\mathcal C}$ too.  The equivalence
+$\mathcal C\to\tilde{\mathcal C}$ that it gives maps $X$ to the object $X$ of $\tilde{\mathcal C}$, which has the same twist.  If the equivalence reversed the braiding, it would invert the twist, and $\theta_X$ would be real.  It is not, so the equivalence respects the braiding.
+\end{proof}
+
+\paragraph{Factors with a fermion.}  For $k\equiv2$ modulo $4$ the last object $X_{k/2}$ has twist $-1$ and centralises $\mathcal K$.  It is a fermion.  Then $\mathcal K$ is not modular, and $\mathcal C$ contains more than $\mathcal K$.  The central charge decides what is added.
+
+\begin{lemma}\label{lem:fermion}
+Suppose that $X$ satisfies \textup{(a)} and \textup{(b)} in the simple case, with $k\equiv2\bmod4$, $k\ge6$, that $f=X_{k/2}$ has twist $-1$, and that $\mathbf 1$ and $f$ are the only simple objects
+that centralise $\mathcal K$.  Then the datum of $\mathcal C$ and its central charge modulo $8$ determine the category.
+\end{lemma}
+\noindent (The datum fixes the central charge modulo $8$, through the sum $\sum_id_i^2\theta_i=D\,e^{2\pi ic/8}$ of Section~\ref{sec:background-datum}; we name it because it decides the last step.)
+\begin{proof}
+\emph{The braided category $\mathcal K$.}  By Lemma~\ref{lem:trivalent}, $\mathcal K$ is determined as a fusion category.  It is $SO(3)_\zeta$, generated by a trivalent vertex.  As $\zeta$ is a primitive root of unity of order $2(k+2)\ge16$, it has exactly two braidings, reverse to each other \cite[Cor.~8.8]{MorrisonPetersSnyder:2017}.  As $\theta_X$ is not real, the datum
+determines which one is present.
+
+\emph{The extensions of $\mathcal K$.}  The centraliser $\{\mathbf 1,f\}\subset\mathcal K$ is the category $\mathrm{sVec}$: the $\Z_2$-graded vector spaces, with a sign when two odd vectors are exchanged; $f$ is the odd line.  So $\mathcal C$ is a \emph{minimal modular extension} of $\mathcal K$: a modular category that contains $\mathcal K$ and in which the centraliser of $\mathcal K$ is no larger than the part $\mathrm{sVec}$
+that $\mathcal K$ itself contains.  The minimal modular extensions of $\mathrm{sVec}$ form a group of order $16$, whose elements have the central charges $\frac s2$, $s\in\Z/16\Z$.  This group acts simply transitively on the minimal modular extensions of $\mathcal K$ \cite[Thm.~5.4]{LanKongWen:2017}, \cite[Prop.~3.11]{BruillardEtAl:2017}.
+
+\emph{The central charge separates them.}  The element $s$ acts in two steps.  Let $\mathcal Q$ be one minimal modular extension of $\mathcal K$, and $\mathcal E_s$ the extension of $\mathrm{sVec}$ with central charge $\frac s2$.  Form the product $\mathcal Q\boxtimes\mathcal E_s$ and condense a boson in it, that is, pass to the local modules of $\mathbf1\oplus g$, where the invertible object $g$, of twist $1$, is the product of $f$ with the fermion of $\mathcal E_s$.  The result, $s$ applied to $\mathcal Q$, is again a minimal modular extension of $\mathcal K$, and its central charge is that of $\mathcal Q$ plus $\frac s2$.  Hence the $16$ extensions of $\mathcal K$ have different central charges modulo $8$.
+
+\emph{Conclusion.}  Let $\tilde{\mathcal C}$ be a second category with the datum of $\mathcal C$.  It has the same fusion rules, dimensions, twists and indicators, so its object with the label of $X$ satisfies \textup{(a)} and \textup{(b)} in the simple case.  By the first paragraph of the proof, it therefore contains $\mathcal K$ with the same braiding, as a minimal modular extension.  It also has the same central charge modulo $8$.  Since the extensions have different central charges, $\tilde{\mathcal C}$ is equivalent to $\mathcal C$.
+
+\emph{A remark on the hypotheses.}  The two cited results are stated for unitary categories.  The proof that the action is simply transitive uses only local modules over commutative algebras, not the unitarity.  The list of the $16$ extensions of $\mathrm{sVec}$ also needs only positive dimensions: a modular category of global dimension $4$ with positive dimensions that contains $\mathrm{sVec}$ is pointed or of Ising type
+\cite[App.~A, B]{DrinfeldGelakiNikshychOstrik:2010}, which gives the same $16$ classes.
+\end{proof}
+
+\subsubsection*{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:category}]
+\emph{Reduction to prime factors.}  As explained before the theorem, the datum determines the splitting that we have chosen, and the fusion rules and twists of the factors are parts of it.  Their central charges modulo $8$ follow from their Gauss sums $\sum_id_i^2\theta_i$.  So it suffices that every factor is determined.
+
+\emph{Pointed, Ising and the types related to $\mathfrak{sl}_2$.}  For pointed and Ising factors the claim is the cited classification.  For the three types related to $\mathfrak{sl}_2$ it follows from Lemmas~\ref{lem:evenspin} and~\ref{lem:fermion}, because a datum with the properties in the table satisfies their hypotheses: the fusion rules give the decomposition of $X\boxtimes X$ and the simple case (the even part with $k$ odd or with a fermion) or the fixed-point case (the extensions $\Ex_{\Z_2}(A_{1,k})$); they also determine the positive dimensions, so $\dim X=[3]$ as in the model; and the twist and indicator condition gives the rest of (a) and (b).
+
+\emph{Type $G_{2,k}$, $k=3,4$.}  Fix a bijection with the simple objects of $G_{2,k}$ that respects the fusion rules.  (There are three for $k=3$ and two for $k=4$, and any of them can be used.)  Let $X$ and $r_Y$ be as in the sign condition.  A ribbon category with the fusion rules of $G_{2,k}$ is determined by the number $r_Y$ for $Y=L(2\lambda_X)$, where $\lambda_X$ is the highest weight of the $7$-dimensional representation \cite[Thm.~6.6]{MartirosyanWenzl:2025} (levels $3$ and $4$ are the parameters $9$ and $12$ there).  By the sign condition the datum determines it.
+
+\emph{Type $Sp(6)_3/\Z_2$.}  Here we would like to take for $X$ the vector representation of the group $Sp(6)$, whose Lie algebra has type $C_3$.  But its highest weight does not lie in the root lattice, so it is not among the objects of the factor $\mathcal C$.  The product of $\mathcal C$ with a semion restores it: this product has the fusion rules of $C_{3,3}$, and $X$ is its object that corresponds to the vector representation.  The product is determined by the eigenvalues of $c_{X,X}$ \cite[Thm.~9.4]{TubaWenzl:2005}, and the datum determines them by the sign condition, as before.  We choose one of the two semions and use it for every category with this datum, so that the datum of the product is determined.  In that theorem the three eigenvalues, one for each summand of $X\boxtimes X$, have the form
+$x$, $-x^{-1}$, $y^{-1}$, with two parameters $x$ and $y$.  Here $x$ is a primitive $28$th root of unity, so the exceptional case $x\in\{\pm1,\pm i\}$ of the theorem does not occur.  $\mathcal C$ is recovered as the centraliser of the invertible objects of the product.
+
+\emph{Type $SU(3)_7/\Z_3$.}  Let $\mathcal C$ be the factor.  Its product with a pointed fusion category of rank $3$ has the fusion rules of $A_{2,7}$.  The simple objects of this product have a \emph{degree} in $\Z_3$, as the modules $L(\lambda)$ of $A_{2,7}$ do: the class of $\lambda$ modulo the root lattice.  Degrees add under fusion.  A fusion category with these fusion rules is determined by two things \cite{KazhdanWenzl:1993}, \cite[Thm.~5.1]{FengMingRowell:2023}.  The first is a primitive root of unity $\xi$ of order $10$, up to inversion; it determines the dimensions.  For each such $\xi$ there is a standard category with these fusion rules, constructed from the quantum group of $\mathfrak{sl}_3$, and every category with these fusion rules is obtained from a standard one by multiplying its associativity isomorphisms by a function of the three degrees.  The second thing is this function, taken up to an explicit equivalence; the equivalence classes form a group of order $3$, the third cohomology group of $\Z_3$ with values in $\C^\times$.  Positivity of the dimensions fixes $\{\xi,\xi^{-1}\}$.  $\mathcal C$ is the subcategory of degree $0$, on which this function can be taken to be $1$.  So $\mathcal C$ is determined as a fusion category.  It has two braidings, reverse to each other
+\cite[Thms.~5.4, 5.6]{FengMingRowell:2023}, and the list of twists of the datum is not equal to its complex conjugate, so they decide between the two.
+
+\emph{Checking the conditions for our data.}  The fusion rules and the twists are exact, and so are the prime factors, the fusion subcategories and their centralisers.  The dimensions are enclosed in balls: each is computed as an approximate value with a proved bound for the error.  The following quantities are obtained from them.
+\begin{itemize}
+\item \emph{The object $X$ and the number $k$.}  For the types related to $\mathfrak{sl}_2$ we do not compare fusion rules with those of the model.  We search the simple objects of the factor for an object $X$ that is self-dual, with $X\boxtimes X=\mathbf1\oplus X\oplus Y$, $\theta_X$ not real and $\nu_2(X)=\nu_3(X)=1$, for which the conditions of the simple or the fixed-point case hold.  If the factor has $N$ simple objects, $k=2N-1$ for the even part with $k$ odd and $k=4(N-2)$ for the extensions; with a fermion, $k=2(N-1)$, where $N$ now counts the simple objects of the subcategory generated by $X$.  The model with the same $k$ satisfies the same hypotheses, so by Lemma~\ref{lem:trivalent} the fusion rules are those of the model, as the table requires.
+\item \emph{The remaining hypotheses.}  Those of Lemma~\ref{lem:evenspin}, on invertible objects and on generation, are checked on the fusion rules of every factor.  (For $k=8$ the second one fails, because $\Ex_{\Z_2}(A_{1,8})$ is a product of two categories of rank $2$; so it is not prime, and the table begins with $k=12$.)  For a factor with a fermion we check that $f=X_{k/2}$ has twist $-1$ and that only $\mathbf1$ and $f$ centralise $\mathcal K$.
+\item \emph{$\dim X=[3]$ exactly, not only nearly.}  This follows from the conditions of the two cases.  Write $\dim X=1+2\cos\vartheta$.  The recursion gives $\dim X_n=\sin((2n+1)\frac\vartheta2)/\sin\frac\vartheta2$.  The condition at its end forces $\vartheta\in\frac{2\pi}{k+2}\Z$, and the ball leaves $\vartheta=\frac{2\pi}{k+2}$.
+\item \emph{The indicators.}  $\nu_2(X)\in\{0,\pm1\}$, and $\nu_3(X)$ is a cube root of unity.  They are enclosed in balls of radius below $10^{-20}$.
+\item \emph{The signs of the $r_Y$.}  The sums $\sum_Yr_Yd_Y-\theta_Xd_X$ exclude $0$ for all choices of signs but one.
+\item \emph{The central charge of a factor.}  Modulo $8$ it is a multiple of $\frac1{8n}$, with $n$ the smallest positive integer for which the $n$th powers of all twists are $1$, and the ball around the Gauss sum contains only one such value.
+\item \emph{The comparison of fusion rules.}  Bijections of the objects that carry the fusion rules to those of $G_{2,3}$, $G_{2,4}$, $A_{2,7}$ and $C_{3,3}$ are found by an exhaustive search.  The fusion rules of these four are computed from the Kac--Peterson matrices.\qedhere
+\end{itemize}
+\end{proof}
+
+\paragraph{The levels that occur.}  Among the data of the candidates that Section~\ref{sec:classification} classifies by the gluing principle or by the methods of Section~\ref{sec:clexplicit}, the following levels occur for the types related to $\mathfrak{sl}_2$: $k=3,5,\dots,17,21,23$ for the even part with $k$ odd; $k=12,16,20,24,32,36,40$ for $\Ex_{\Z_2}(A_{1,k})$; and with a fermion $k=6$ for \texttt{B07-00029}, \texttt{B07-00080} and \texttt{B07-00087}, and $k=10$ for \texttt{B10-00091}, \texttt{B10-00104}, \texttt{B10-00105}, \texttt{B11-00024} and \texttt{B11-00093}.
+
+\subsection{Simple currents in the double commutant}\label{sec:extremal}
+
+\paragraph{The question.}  Let $A$ be an affine algebra in a host $H$.  Its double commutant $\Com(\Com(A,H),H)$ is an extension of $A$, often by simple currents.  How do we show that a given simple current $L(\lambda)$ belongs to it?  In Section~\ref{sec:commutantfirst} we did this for $L(12)$ and $A_{1,12}\subset V_{E_8}$: a lattice vector gave a state whose whole conformal weight is already needed by $A$, so that nothing is left for the commutant.  This works in general.
+
+\begin{lemma}[vectors of minimal weight]\label{lem:extremal}
+Let $U$ be a unitary vertex operator algebra of CFT type, and let $\mathfrak g=\bigoplus_j\mathfrak g_j\subset U_1$ be a semisimple Lie algebra, with simple summands $\mathfrak g_j$ of levels $k_j$, that is stable under the involution of $U$.  It generates $A=\bigotimes_jL_{\mathfrak g_j}(k_j)$.  Let $\lambda=(\lambda_j)$ be a dominant weight of $\mathfrak g$, $h_\lambda$ the lowest weight of $L(\lambda)$, and $v\in U$ a non-zero vector of $\mathfrak g$-weight $\lambda$ and conformal weight $h_\lambda$.
+\begin{enumerate}
+\item[(a)] If $v$ is a highest-weight vector of $\mathfrak g$, then it generates a copy of $L(\lambda)$ under $A$, and it commutes with $\Com(A,U)$.  So the double commutant $\Com(\Com(A,U),U)$ contains $L(\lambda)$.
+\item[(b)] If $h_\lambda=\sum_j\frac{(\lambda_j,\lambda_j)}{2k_j}$, then $v$ is a highest-weight vector of $\mathfrak g$, so \textup{(a)} applies.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)}  The operator $L_0$ of $U$ is the sum of the operators $L_0^A$ of $A$ and $L_0^C$ of $C=\Com(A,U)$.  They commute with each other and with $\mathfrak g$, and by unitarity both have only eigenvalues $\ge0$.  So we may write $v$ as a sum of common eigenvectors, each of them a highest-weight vector of weight $\lambda$.  On such a vector $L_0^A$ is at least $h_\lambda$, with equality only if all modes $a_{(n)}$, $n\ge1$, of the currents $a\in\mathfrak g$ kill it (Section~\ref{sec:commutantconstruction}).  The sum of the two eigenvalues is $h_\lambda$.  So $L_0^A$ is $h_\lambda$ and $L_0^C$ is $0$ on every term, hence on $v$.  The first says that $v$ generates a copy of $L(\lambda)$.  The second says that $v$ commutes with $C$, by Lemma~\ref{lem:saturated}(a).
+
+\emph{(b)}  A state of $\mathfrak g$-weight $\mu=(\mu_j)$ has conformal weight at least $\sum_j\frac{(\mu_j,\mu_j)}{2k_j}$.  To see this, identify the Cartan subalgebra of each $\mathfrak g_j$ with its dual by the normalised form.  Then $\mu_j$ is also a current, of norm $\kappa=k_j(\mu_j,\mu_j)$, and the state has the charge $t=(\mu_j,\mu_j)$ under it.  By the bound $t^2\le2\kappa h$ of (I3) in Section~\ref{sec:identtheorems} the conformal vector of $L_{\mathfrak g_j}(k_j)$ alone contributes at least $\frac{(\mu_j,\mu_j)}{2k_j}$, and these contributions add up, because $L_0$ is the sum of the commuting operators $L_0$ of the factors $L_{\mathfrak g_j}(k_j)$ and of $\Com(A,U)$, all $\ge0$ by unitarity, as in (a).  Now let $\alpha$ be a positive root of $\mathfrak g_j$.  Its root vector maps $v$ to a vector of the same conformal weight and of the $\mathfrak g$-weight $\lambda+\alpha$.  Since $\lambda$ is dominant, $(\lambda_j+\alpha,\lambda_j+\alpha)>(\lambda_j,\lambda_j)$.  So the bound for this vector is larger than $h_\lambda$, and the vector is $0$.
+\end{proof}
+
+\noindent The condition in (b) holds for $L(k)$ over $A_{1,k}$, where both sides are $\frac k4$.  More generally it holds for $L(k\omega)$ over an algebra of type $A$, $D$ or $E$ at level $k$, when $L(\omega)$ is a simple current at level $1$.  At level $1$ the lowest weight of $L(\omega)$ is $\frac{(\omega,\omega)}2$, which means $(\omega,2\rho)=h^\vee(\omega,\omega)$, with $\rho$ half the sum of the positive roots and $h^\vee$ the dual Coxeter number.  This gives $h_{k\omega}=\frac{(k\omega,k\omega+2\rho)}{2(k+h^\vee)}=\frac{k(\omega,\omega)}2$.
+
+\paragraph{Partners for the data of $\Ex_{\Z_2}(A_{1,2m})$.}  The lemma gives dual pairs that we need for hosts of central charge $24$: one member is $\Ex_{\Z_2}(A_{1,2m})$, and the other, an extension of the affine algebra of $\mathfrak{so}(m)\oplus\mathfrak{so}(r)$, supplies the partner for the VOAs on the datum of the first.  (For $n=16$ the pair itself lies in a host of central charge $16$; Section~\ref{sec:clgluing24} combines the second member with a further factor.)  Let $n=16$ or $24$, and let $D_n^+$ be the even unimodular lattice that is the union of $D_n$ and the coset of $(\frac12,\dots,\frac12)$.  The currents of $V_{D_n^+}$ are $\mathfrak{so}(2n)$ at level $1$.  (For $n=24$, $D_{24}^+$ is the Niemeier lattice with root system $D_{24}$; the Niemeier lattices are the even unimodular lattices of rank $24$ that contain vectors of norm $2$, and each is determined by its root system.)  A decomposition $\C^{2n}=(\C^3\otimes\C^m)\oplus\C^r$ of the vector representation into orthogonal spaces gives commuting subalgebras $\mathfrak{so}(3)$, $\mathfrak{so}(m)$ and $\mathfrak{so}(r)$.
+
+\begin{corollary}\label{cor:so3}
+Let $(n,m,r)$ be $(24,16,0)$, $(24,12,12)$ or $(16,6,14)$.  Then $\mathfrak{so}(3)=\mathfrak{sl}_2$, $\mathfrak{so}(m)$ and $\mathfrak{so}(r)$ have the levels $2m$, $3$ and $1$.  Let $P=\Com(A_{1,2m},V_{D_n^+})$.  Then $P$ is a strongly rational extension of the affine algebra $B$ of $\mathfrak{so}(m)\oplus\mathfrak{so}(r)$, and $P$ and $\Ex_{\Z_2}(A_{1,2m})$ are a dual pair in $V_{D_n^+}$.  So their modular data are complex conjugates of each other.
+\end{corollary}
+\begin{proof}
+\emph{The levels.}  Each copy of $\C^3$ contributes $2$ to the level of $\mathfrak{so}(3)$, and $\C^3\otimes\C^m$ consists of three copies of the vector representation of $\mathfrak{so}(m)$.  We choose the unitary structure of $V_{D_n^+}$ so that its involution preserves the three subalgebras (Section~\ref{sec:commutantconstruction}).
+
+\emph{$P$ is an extension of $B$.}  The central charges of $A_{1,2m}$ and $B$ are $\frac{3m}{m+1}$ and $\frac{3m(m-1)}{2(m+1)}+\frac r2$, and their sum is $\frac{3m+r}2=n$.  So $B\subset P$ has the conformal vector of $P$, and $P$ is strongly rational by (I6)(b) in Section~\ref{sec:toolkit-commutants}.
+
+\emph{The simple current of $A_{1,2m}$.}  Let $u$ be a highest-weight vector of $\C^3$.  Choose the Cartan subalgebra of $\mathfrak{so}(2n)$ so that it contains the coroot of $\mathfrak{so}(3)$.  Then it preserves $u\otimes\C^m$, the eigenspace of this coroot in $\C^{2n}$ with eigenvalue $2$, which is therefore spanned by $m$ weight vectors.  The space is isotropic, so no two of their weights are opposite.  Let $\varepsilon_1,\dots,\varepsilon_n$ be the orthonormal basis of $\mathbb R^n\supset D_n$.  The weights are $m$ of the vectors $\pm\varepsilon_a$, with $m$ different indices $a$.  Their sum $x$ has norm $m$ and lies in $D_n$, because $m$ is even.  The vector $e^x$ has conformal weight $\frac m2$, and its $\mathfrak{sl}_2$-weight is $m\cdot2=2m$.  This $\frac m2$ is the lowest weight of the simple current $L(2m)$ of $A_{1,2m}$.  By Lemma~\ref{lem:extremal}, $L(2m)$ belongs to $\Com(P,V_{D_n^+})$.
+
+\emph{The dual pair.}  So $\Com(P,V_{D_n^+})$ is an extension of $\Ex_{\Z_2}(A_{1,2m})$ with the same conformal vector.  For $2m=12$, $24$ and $32$ this algebra has no proper extension \cite{KirillovOstrik:2002}, so the two are equal.  By definition $P$ is the commutant of $A_{1,2m}$, and hence of this extension.  The last statement is (I6)(c).
+\end{proof}
+
+\subsection{Hosts of central charge \texorpdfstring{$24$}{24}: the datum \texttt{B10-00303}}\label{sec:gluing24}
+
+\paragraph{What is proved here.}  We now apply the gluing principle to one datum, \datum{B10-00303}{\overline{\mathrm E_{8,4}}}, with $c=\frac{48}{17}$.  (The Atlas names it after the affine algebra of $\mathfrak e_8$ at level $4$; the bar denotes the complex conjugate.)  It is the datum of $\Ex_{\Z_2}(A_{1,32})$, the algebra with which candidate~\cand{312} is identified (Appendix~\ref{app:identifications}).  The partner that we use has central charge $\frac{360}{17}=24-\frac{48}{17}$, so the hosts have central charge $24$, and the enumeration of Section~\ref{sec:gluingstep1} does not apply.  There is a smaller partner, \voa{313} of central charge $\frac{88}{17}$, with the host $V_{E_8}$ (Section~\ref{sec:commutants}).  But it is not an extension of an affine algebra: its currents form $A_{2,2}$, of central charge only $\frac{16}5$.  So its embeddings into $V_{E_8}$ are not determined by Lie subalgebras alone.  Proposition~\ref{prop:b10} shows that a certain vector of characters on this datum belongs to no VOA.  It is one of the four further exclusions in Section~\ref{sec:fourmore}; this is why the vector is not on the list of candidates.  The three candidates on the datum, \cands{310}{312}, are not needed for this.  They are classified in Sections~\ref{sec:clcurrent} (\cand{312}) and~\ref{sec:clgluing24}.
+
+\paragraph{The vectors on this datum.}  The datum has ten simple objects.  Two of them have weight $\frac2{17}$ modulo $1$.  Let $a$ and $b$ be the dimensions of the spaces of weight $\frac2{17}$ in the corresponding modules; they can be $0$.  The vectors that occur differ only in $n_1=\dim V_1$ and $(a,b)$, and in what these numbers determine.  An automorphism of the datum exchanges
+the two objects, so $(n_1;a,b)$ and $(n_1;b,a)$ describe the same vector.  Table~\ref{tab:b10vectors} lists the vectors left by integrality and positivity (Section~\ref{sec:cand-integral}).
+
+\begin{table}[htp]\centering\small
+\begin{tabular}{@{}l l@{}}\toprule
+$(n_1;a,b)$ & status \\\midrule
+$(0;3,0)$ & candidate \cand{310}; $(0;0,3)$ is the same candidate \\
+$(1;1,1)$ & candidate \cand{311} \\
+$(3;0,0)$ & candidate \cand{312} \\\midrule
+$(0;1,2)$ & excluded by Proposition~\ref{prop:b10} \\
+$(1;2,0)$, $(2;1,0)$ & excluded by the tests on $V_1$ in Section~\ref{sec:candidates} \\\bottomrule
+\end{tabular}
+\caption{The vectors on the datum \texttt{B10-00303}.  The numbers $a$, $b$ are the dimensions of the spaces of weight $\frac2{17}$ in the two modules of this weight modulo $1$.}\label{tab:b10vectors}
+\end{table}
+
+\paragraph{The partner.}  Let $A=D_{8,3}$, the affine algebra of $\mathfrak{so}(16)$ at level $3$, and let $W=L(0)\oplus L(3\omega_8)$ be its extension by the simple current of weight $3$.  Here $\omega_7$ and $\omega_8$ are the highest weights of the two \emph{half-spin representations} of $\mathfrak{so}(16)$, irreducible representations of dimension $2^7=128$ whose weights are the vectors $(\pm\frac12,\dots,\pm\frac12)$ with an odd, respectively an even, number of minus signs; so $\omega_8=(\frac12,\dots,\frac12)$.  $W$ has central charge $\frac{360}{17}$ and ten simple modules.  The hosts have central charge $24$, but since $W$ extends an affine algebra, its embeddings are again given by Lie subalgebras.
+
+\emph{The modular datum of $W$ is the complex conjugate of \texttt{B10-00303}.}  By Corollary~\ref{cor:so3} with $(n,m,r)=(24,16,0)$ it is enough to show that $W$ is the algebra $P=\Com(A_{1,32},V_{D_{24}^+})$, which is an extension of $A$.  The subalgebra $\mathfrak{so}(16)$ is the \emph{diagonal} of $\mathfrak{so}(16)^{\oplus3}\subset\mathfrak{so}(48)$: it consists of the elements $(x,x,x)$.  Take $\beta=(\frac12,\dots,\frac12)$, with $24$ entries.  It lies in $D_{24}^+$ and has norm $6$.  So $e^\beta$ has conformal weight $3$, and its $\mathfrak{so}(16)$-weight is $3\omega_8$.  Since $\frac{(3\omega_8,3\omega_8)}{2\cdot3}=\frac{18}6=3$ is the lowest weight of $L(3\omega_8)$, Lemma~\ref{lem:extremal} says that $L(3\omega_8)$ lies in the double commutant of $A$.  This is $P$, because $A$ and $P$ have the same conformal vector and hence the same commutant.  So $P$ contains $A$ and $L(3\omega_8)$, which together form $W$, since a simple-current extension is unique (I2)(b).  And $W$ has no proper extension, because none of its non-trivial modules has an integral lowest weight.  Hence $P=W$.
+
+By Theorem~\ref{thm:category} the datum determines its category.  So the gluing principle applies to every VOA $V$ on this datum: \eqref{eq:gluing} is a holomorphic vertex operator algebra $H$ of central charge $24$.
+
+\subsubsection*{The excluded vector}
+
+\begin{proposition}\label{prop:b10}
+No VOA on the datum \texttt{B10-00303} has $n_1=0$ and two modules of weight $\frac2{17}$ whose lowest spaces have dimensions $1$ and $2$.
+\end{proposition}
+
+\noindent The idea is to compute the dimension of $H_1$ from the characters of $V$ and $W$.  The dimension of $H_1$ restricts the dual Coxeter numbers of its simple ideals so strongly that no such Lie algebra exists.
+
+\begin{proof}
+Let $V$ be such a VOA.  Among the vectors that integrality and positivity leave (Table~\ref{tab:b10vectors}), only one has these properties, up to the exchange of the two modules, and its coefficients are computed as in Section~\ref{sec:cand-space}.  (This uses only that enumeration, not the final list of candidates, so the argument is not circular.)  These coefficients give the lowest weights of its modules: for instance, the module of weight $\frac1{17}$ modulo $1$ has no state of weight $\frac1{17}$ and begins at $\frac{18}{17}$.  The module of lowest weight $\frac3{17}$ has a lowest space of dimension $2$.  The lowest weight of a module of $W$ is the smallest $h_\lambda$ in its orbit.  In \eqref{eq:gluing} each module of $V$ is paired with a module of $W$ so that the weights add up to an integer.  The lowest weights are:
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l c c c c c c c c c c@{}}\toprule
+module of $V$ & $0$ & $\frac3{17}$ & $\frac2{17}$ & $\frac2{17}$ & $\frac{18}{17}$ & $\frac6{17}$ & $\frac{10}{17}$ & $\frac{15}{17}$ & $\frac4{17}$ & $\frac{11}{17}$ \\
+module of $W$ & $0$ & $\frac{14}{17}$ & $\frac{15}{17}$ & $\frac{32}{17}$ & $\frac{16}{17}$ & $\frac{28}{17}$ & $\frac{24}{17}$ & $\frac{36}{17}$ & $\frac{30}{17}$ & $\frac{23}{17}$ \\\midrule
+sum & $0$ & $1$ & $1$ & $2$ & $2$ & $2$ & $2$ & $3$ & $2$ & $2$ \\\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The dimension of $H_1$.}  By the table, only the first three summands have states of weight one.
+\begin{itemize}
+\item $V\otimes W$ contributes $\dim W_1=\dim\mathfrak{so}(16)=120$, since $n_1=0$.
+\item The module of weight $\frac3{17}$ is paired with the $W$-module of weight $\frac{14}{17}$, whose lowest space is the adjoint representation of $\mathfrak{so}(16)$.  This contributes $2\cdot120$.
+\item One of the two modules of weight $\frac2{17}$ is paired with the $W$-module of weight $\frac{15}{17}$, whose lowest space is a half-spin representation.  This contributes $128$ or $2\cdot128$, since the lowest space of this module of $V$ has dimension $1$ or $2$.
+\end{itemize}
+Hence
+\[
+  \dim H_1=360+128=488\qquad\text{or}\qquad\dim H_1=360+256=616.
+\]
+
+\emph{The contradiction.}  For a holomorphic VOA of central charge $24$ with such an $H_1$, the Lie algebra $H_1$ is semisimple, and each simple ideal, of level $k_i\in\Z_{>0}$, has the dual Coxeter number $h^\vee_i=\frac{\dim H_1-24}{24}k_i$
+\cite[Thm.~3 and (1.1)]{DongMason:holomorphic}, \cite{DongMason:levels}.  The factor in front of $k_i$ is $\frac{58}3$ or $\frac{74}3$.  Since $h_i^\vee$ is an integer, $k_i$ is a multiple of $3$, so $h_i^\vee\ge58$.  A simple Lie algebra with $h^\vee\ge58$ has dimension at least $\dim D_{30}=1770$.  This is more than $\dim H_1$.
+\end{proof}

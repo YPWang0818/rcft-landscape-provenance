@@ -1,0 +1,488 @@
+\section{Finding the modules and computing the characters}\label{sec:ex-modules}
+
+After Sections~\ref{sec:ex-c2} and~\ref{sec:ex-rat} we know that $U$ is strongly rational.  So it has finitely many simple modules, they form a modular tensor category, and their characters transform into each other under $SL_2(\Z)$.  But which modules are there?  The construction shows only those that lie in modules of the ambient lattice algebra.  For \voa{297} these are five, and the candidate has ten.  This section explains how to get from the known modules to
+the modular datum, and from the datum to all characters.  These are steps (5), (6) and (7) of the plan in Section~\ref{sec:ex-roadmap}.
+
+\paragraph{The route for \cand{297}.}  The following chain of statements is the guideline.
+\begin{enumerate}
+\item The ambient algebra decomposes as $V_{A_6}=U\oplus N$ with $N$ simple, and its other modules stay simple when they are restricted to $U$ (Section~\ref{sec:ex-modules-split}).
+\item By Proposition~\ref{prop:ex-ng} the global dimension, a bound on the number of simple modules and a part of the $S$-matrix are then known, up to one integer $k\ge1$.
+\item All simple modules except $U$ have lowest weight at least $\frac1{29}$, also those that we have never seen (Section~\ref{sec:ex-modules-gap}).
+\item With this gap, an inequality between the first dimensions of $U$ excludes $k\ge2$ (Section~\ref{sec:ex-modules-moment}).
+\item With $k=1$ the global dimension and the bound on the number of simple modules are numbers.  The Atlas contains one datum that fits, and the datum determines the characters up to one integer, which is read off from $\dim U_1=3$ (Sections~\ref{sec:ex359-enclosure} and~\ref{sec:ex-modules-identify}).
+\end{enumerate}
+
+\paragraph{A second tool.}  Zhu's algebra gives information about all simple modules at once, through their lowest spaces (Section~\ref{sec:ex-modules-zhu}).  The argument for \cand{297} does not use it, so a reader who follows that route may go on to Section~\ref{sec:ex-modules-gap}.  It is needed for Nos.~\nr{163}, \nr{269}, \nr{298} and~\nr{399}, and for \cand{359} in the section on this algebra.  For \cand{163}, Section~\ref{sec:ex163} develops it into a method that finds the modular datum from a computation modulo one prime.
+
+\subsection{How the ambient algebra decomposes}\label{sec:ex-modules-split}
+
+\paragraph{The question.}  Let $V$ be the ambient algebra and $X$ one of its modules, for instance $X=V$.  Restricted to $U$, the module $X$ is a direct sum of simple $U$-modules.  We want to know which.  The space $X$ is infinite-dimensional, so we need an argument that reduces the question to finitely many computations.
+
+\paragraph{The idea.}  Every simple summand has a lowest space, and a lowest space is easy to recognise: it is annihilated by all modes of $U$ that lower the weight.  So we look for vectors annihilated by lowering modes, weight by weight.  This would be an endless search.  But the positive formula for the conformal vector bounds the weight of such a vector from above, and so only finitely many cases remain.
+
+\paragraph{Notation of the lemma.}  Here $\phi$ is the antilinear involution of the unitary structure of $V$, and $\langle\,,\rangle$ its positive definite Hermitian form.  As in Theorem~\ref{thm:ex-huang}, $e_i$ is the conformal vector of a regular subalgebra $\mathcal B_i$ of $U$, $\bar e_i$ is its average over a compact group $\Gamma_i$, and $t_i>0$ are the coefficients of the formula.  We single out the term of an affine $\mathfrak{sl}_2$, with coefficient $t_0>0$.  The \emph{Sugawara vector} $\omega_{\mathfrak g}$ is the conformal vector of an affine algebra $L_{\mathfrak g}(k_0)$; we write $k_0$ for the level, because $k$ is the integer of Proposition~\ref{prop:ex-ng}.  $X_h$ is the space of vectors of weight $h$ in $X$.  The
+\emph{commutant} of a set of operators on a space $T$ is here the space of all linear maps $T\to T$ that commute with them.
+
+\begin{lemma}[decomposition of the ambient algebra]\label{lem:ex-split}
+Let $V$ be a unitary vertex operator algebra, $U\subset V$ a conformal subalgebra with $\phi(U)=U$, and $X$ a unitary $V$-module.
+\begin{enumerate}\itemsep0pt
+\item[(a)] $X$ is a direct sum of irreducible $U$-modules.
+\item[(b)] The lowest spaces of the summands of lowest weight $h$ lie in the common kernel, in $X_h$, of any set of lowering modes
+  of elements of $U$.
+\item[(c)] Suppose that $\omega_U=\sum_it_i\bar e_i+t_0\,\omega_{\mathfrak g}$ as in Theorem~\ref{thm:ex-huang}, with $\omega_{\mathfrak g}$ the Sugawara vector of
+  $L_{\mathfrak{sl}_2}(k_0)\subseteq U$, and let $\kappa_i$ be an upper bound for the eigenvalues of $o(e_i)$ on the lowest spaces of the simple $\mathcal B_i$-modules, that is, for their lowest weights.  Let $v$ be a vector in the lowest space of a summand of lowest weight $h$, and suppose that $v$ is a highest-weight vector of weight $J$ for $\mathfrak{sl}_2$, that is, $x^+_{(0)}v=0$ and $x^0_{(0)}v=Jv$ in the standard basis $x^+,x^0,x^-$ of $\mathfrak{sl}_2$.  Then
+  \[
+    \frac{J(J+2)}{4(k_0+2)}\le h\le\sum_it_i\kappa_i+t_0\,\frac{J(J+2)}{4(k_0+2)} .
+  \]
+\item[(d)] Let $T\subseteq X_h$ be a subspace that is mapped to itself by the zero modes of $U$ and contains the lowest spaces of all summands of lowest weight $h$
+  (for instance the common kernel of (b), if the zero modes map it to itself).  If the zero modes of $U$ have a one-dimensional commutant on $T$, then $X$
+  has at most one summand of lowest weight $h$, and if it has one, its lowest space is $T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The adjoint of a mode of an element of $U$ is a combination of such modes, so the orthogonal complement of a $U$-submodule is a $U$-submodule.  The graded pieces of $X$ are finite-dimensional and the weights are bounded below.  Together this gives complete reducibility \cite{DongLin:2014}.
+
+(b) A lowering mode of $U$ maps the lowest space of a summand into the same summand, but to a smaller weight, where the summand is zero.
+
+(c) \emph{The lower bound.}  By Lemma~\ref{lem:ex-L0}(a), applied to the Hermitian Virasoro vector $\omega-\omega_{\mathfrak g}$, the operator $L_0-L_0^{\mathfrak g}$ is non-negative on $X$.  On $v$ the operator $L_0^{\mathfrak g}$ has the eigenvalue $\frac{J(J+2)}{4(k_0+2)}$.
+
+\emph{The upper bound.}  The vector $v$ is annihilated by all lowering modes of $U$, in particular by those of $g\cdot\mathcal B_i$ for $g\in\Gamma_i$.  So it is a sum of vectors in lowest spaces of simple $g\cdot\mathcal B_i$-modules, and $\langle v,o(g\cdot e_i)v\rangle\le\kappa_i\|v\|^2$.  Averaging over $g$ and adding the terms with the coefficients $t_i$ gives the bound, as in the proof of Theorem~\ref{thm:ex-huang}.
+
+(d) The adjoint of a zero mode of $U$ is a combination of zero modes of $U$.  So $T$ is a direct sum of simple modules of the algebra generated by the zero modes.  A one-dimensional commutant means that there is only one summand: $T$ is simple.  The lowest spaces of the summands of $X$ of lowest weight $h$ are submodules of $T$, and any two of them intersect in $0$.  So there is at most one, and it is $T$.
+\end{proof}
+
+\paragraph{The two decompositions that we need.}  In the applications $X$ is $V_\Lambda$ or one of its modules, and the outcome is always of the same kind.
+
+\begin{corollary}[$V_\Lambda=U\oplus N$]\label{cor:ex-split}
+Let $U\subset V_\Lambda$ be a conformal unitary subalgebra with $U_1=\mathfrak h$ and $U\ne V_\Lambda$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] Suppose that no summand of $V_\Lambda$ has a lowest weight $h\ge2$, and that on $\mathfrak h^\perp$ only the scalars commute with all zero modes of $U$.  Then $V_\Lambda=U\oplus N$ with a simple $U$-module $N$ of lowest weight $1$ and $N_1=\mathfrak h^\perp$.
+\item[(b)] Let $\lambda\in\Lambda^*\setminus\Lambda$.  Suppose that no summand of $V_{\Lambda+\lambda}$ has a lowest weight larger than that of $V_{\Lambda+\lambda}$, and that on the lowest space of $V_{\Lambda+\lambda}$ only the scalars commute with all zero modes of $U$.  Then $V_{\Lambda+\lambda}$ is a simple $U$-module.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:ex-split}(a) we have direct sums of simple $U$-modules.
+
+(a) In weight $0$ there is only the vacuum, which generates $U$.  So the other summands have lowest weight $1$, and there is at least one, since $U\ne V_\Lambda$.  The zero modes of $U$ and their adjoints map $\mathfrak h=U_1$ to itself, hence also $\mathfrak h^\perp$.  A current in the lowest space of a summand is annihilated by all $x_{(1)}$, $x\in\mathfrak h$, so it lies in $\mathfrak h^\perp$.  By Lemma~\ref{lem:ex-split}(d) with $T=\mathfrak h^\perp$ there is only one such summand, and its lowest space is $\mathfrak h^\perp$.
+
+(b) All summands have the lowest weight of $V_{\Lambda+\lambda}$, and by part (d) of the lemma, with $T$ the lowest space of $V_{\Lambda+\lambda}$, there is only one.
+\end{proof}
+
+\paragraph{How the hypotheses are checked.}  A weight $h$ is excluded as the lowest weight of a summand if the common kernel of some lowering modes of $U$ in weight $h$ is zero.  To have only finitely many weights to check one needs an upper bound: the positive formula of Lemma~\ref{lem:ex-split}(c), or a list of possible lowest weights (Proposition~\ref{prop:ex-tops}).  In the lemma, if $t_0<1$, the two bounds together give $\frac{J(J+2)}{4(k_0+2)}\le\frac{\sum_it_i\kappa_i}{1-t_0}$, and then $h\le\frac{\sum_it_i\kappa_i}{1-t_0}$ as well, so finitely many pairs $(h,J)$ remain.  Kernels and commutants may be computed modulo a prime ideal, where their dimensions are upper bounds for the true ones (Lemma~\ref{lem:ex-modp}(b)).
+
+For (a) it suffices that the commutant of the zero modes on all of $(V_\Lambda)_1=\mathfrak h\oplus\mathfrak h^\perp$ has dimension at most $2$, if $\mathfrak h\ne0$: it contains the projections to the two parts, so it is spanned by them, and a map on $\mathfrak h^\perp$ that commutes with the zero modes, extended by $0$ on $\mathfrak h$, lies in it.  For \cand{297} the bounds give $h\le12$ (Section~\ref{sec:ex297-split}).
+
+\paragraph{Which modes are used.}  The lowering modes are typically $x_{(1)},x_{(2)}$ for $x\in U_1$ and $y_{(2)},y_{(3)}$ for $y\in U_2$.  If they leave some vectors over, lowering modes of $U_3$ and $U_4$ are added, for instance $z_{(3)},z_{(4)},z_{(5)}$ for $z$ in a spanning set of $U_3$.  The computation is done separately on each block (weight and torus weight).
+
+\subsection{Zhu's algebra and the lowest spaces}\label{sec:ex-modules-zhu}
+
+\paragraph{Why look at lowest spaces.}  The decomposition of the previous subsection sees only modules that lie inside modules of the ambient algebra.  For some candidates we need information about all simple modules.  A simple $U$-module $M$ is infinite-dimensional, but it is determined by its lowest space $T$, which has finite dimension here.  The zero modes $o(a)$, $a\in U$, act on $T$.  Zhu found the algebra of these operators \cite{Zhu:1996}.  For homogeneous $a$ and any $b$ in $U$ define
+\[
+  a*b=\sum_{j\ge0}\binom{\operatorname{wt}a}j a_{(j-1)}b,\qquad a\circ b=\sum_{j\ge0}\binom{\operatorname{wt}a}j a_{(j-2)}b .
+\]
+On every lowest space these satisfy
+\[
+  o(a*b)=o(a)\,o(b),\qquad o(a\circ b)=0 .
+\]
+The reason is the following.  The product $o(a)o(b)$ of two zero modes can be written with the zero modes of the vectors $a_{(j)}b$, up to terms in which a lowering mode acts first.  On the lowest space these terms vanish, and what remains is $o(a*b)$.  A similar computation gives the second formula.  The simplest case is $a\circ\mathbf 1=L_{-1}a+L_0a$, whose zero mode is always $0$.
+
+\paragraph{Zhu's algebra.}  Let $O(U)$ be the span of all $a\circ b$.  The quotient $A(U)=U/O(U)$ is an associative algebra with the product $*$ and the class of $\mathbf 1$ as unit, and every lowest space is a module of it.  Zhu's theorem says that nothing is lost: $M\mapsto T$ is a bijection between the simple $U$-modules and the simple modules of $A(U)$, up to isomorphism.  The class of $\omega$ is special.  It acts on $T$ as $L_0$, that is, as multiplication by the lowest weight $h_M$.  So the simple modules of one associative
+algebra contain the lowest weights that we want.
+
+\paragraph{Example: $A_{1,1}$.}  Let $x^+,x^0,x^-$ be the standard basis of $\mathfrak{sl}_2$, with $[x^+,x^-]=x^0$ and $[x^0,x^\pm]=\pm2x^\pm$.  For currents, $x*x'-x'*x$ is the class of $[x,x']$, so the zero modes of the currents act on $T$ as $\mathfrak{sl}_2$ does.  The vector $x^+_{(-1)}x^+$ is zero in $A_{1,1}$ (Section~\ref{sec:ex-c2-algebra}), and it is equal to $x^+*x^+$.  So $o(x^+)^2=0$ on $T$.  Let $v\in T$ be a vector of the highest eigenvalue $\nu$ of $o(x^0)$.  Then $o(x^+)v=0$, and the commutation relations of $\mathfrak{sl}_2$ give
+\[
+  0=o(x^+)^2\,o(x^-)^2v=2\nu(\nu-1)\,v .
+\]
+So $\nu=0$ or $\nu=1$.  The operator $L_0$ acts on $v$ as $\frac{\nu(\nu+2)}{12}$, which is $0$ or $\frac14$.  We have found the possible lowest spaces of modules of $A_{1,1}$ and their weights without constructing the modules.
+
+\paragraph{The general method.}  The example shows the pattern.  Fix the highest weight $\nu$ of the lowest space, and consider only the operators that preserve the weight space of $\nu$.  Many of them are known to vanish there or are known multiples of others.  If what remains is small, there are few possibilities for the module.  We now state this in general.
+
+\paragraph{Notation.}  Let $\mathfrak t\subseteq U_1$ be an abelian Lie algebra that acts semisimply on $U$, for instance a Cartan subalgebra of $U_1$.  For a torus weight $\mu$, a linear form on $\mathfrak t$, let $U[\mu]$ be the space of all $a\in U$ with $x_{(0)}a=\mu(x)a$ for $x\in\mathfrak t$.  (In $U[\mu]$ the brackets refer to the torus weight, while the index in $U_n$ is the conformal weight.)  We use the same notation for modules.  For $b\in U[\mu]$ the operator $o(b)$ maps $T[\nu]$ to $T[\nu+\mu]$.  We also fix a total order on the
+torus weights that is compatible with addition.  So ``highest weight'' and ``$\mu>0$'' have a meaning.  The vectors in $U[0]$, of torus weight zero, are called \emph{torus-neutral}.  Their zero modes map each $T[\nu]$ to itself.
+
+\begin{proposition}[lowest spaces from above]\label{prop:ex-tops}
+Let $U$ be a vertex operator algebra of CFT type and $\mathfrak t\subseteq U_1$ an abelian subalgebra acting semisimply on $U$, so that
+$U=\bigoplus_\mu U[\mu]$.  Let $M$ be a $U$-module, not necessarily simple, graded by non-negative integers up to a shift, whose lowest space $T$, of weight $h_M$, is
+finite-dimensional and a direct sum of weight spaces for $\mathfrak t$.  Let $\nu$ be the highest
+weight of $T$.
+\begin{enumerate}
+\item[(a)] Let $E\subseteq U[0]$ be a finite-dimensional graded subspace containing $\mathbf 1$ and $\omega$.  Let $I(\nu)\subseteq E$ be the span of the
+  elements of $E$ of the following forms:
+  \begin{itemize}\itemsep0pt
+  \item $a\circ b$ with $a\in U[-\mu]$, $b\in U[\mu]$;
+  \item $a*b$ with $a\in U[-\mu]$, $b\in U[\mu]$ and $\mu>0$;
+  \item $x_{(-1)}z-\nu(x)z$ with $x\in\mathfrak t$, $z\in U[0]$;
+  \item $z*r$ and $r*z$ with $z\in U[0]$ and $r$ in the span of the elements above.
+  \end{itemize}
+  Then $o(z)$ is zero on $T[\nu]$ for $z\in I(\nu)$, and $o(\omega*z)=h_M\,o(z)$ on $T[\nu]$ for all $z\in U[0]$.
+
+  Consequently, let $z_1,z_2,\dots$ be finitely many elements of $E$ with $\omega*z_i\in E$.  Let $\mathsf B$ and
+  $\mathsf M_\omega$ be the matrices whose columns are the classes of the $z_i$, resp.\ of the $\omega*z_i$, in $E/I(\nu)$.  Then either
+  $\mathbf 1\in I(\nu)$ and no such $M$ exists, or $h=h_M$ is a common root of the minors of size $\dim E/I(\nu)$ of the matrix $\mathsf M_\omega-h\mathsf B$.
+\item[(b)] Let $M^i$, for $i$ in a finite set $\mathcal I$, be pairwise non-isomorphic simple modules as above, with lowest spaces $T^i$ that have the same highest weight $\nu$.  Let $A(U)[0]$ be the space of the classes of torus-neutral vectors in $A(U)$.  Suppose that its image
+  in $\operatorname{End}(\bigoplus_iT^i[\nu])$ is spanned by the images of $E$.  Then $|\mathcal I|\le\dim E/I(\nu)$.
+\item[(c)] Let $\Omega$ be a set of weights that contains every weight of $T$ (in (b), of every $T^i$), and call the weights outside $\Omega$ \emph{excluded}.  Then (a) and (b) hold with a larger space $I(\nu)$: the following elements may be added to the list: $a*b$ with $a\in U[-\mu]$, $b\in U[\mu]$ and $\nu+\mu$ excluded, and $a*b-b*a$ if both $\nu+\mu$ and $\nu-\mu$ are excluded.  For example, if $\nu'$ is the highest weight of $T$ for a second order, the weights larger than $\nu$ in the first order or larger than $\nu'$ in the second are excluded.  The same holds with more than two orders.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{How to read it.}  The space $E$ is a finite supply of operators on $T[\nu]$, and $I(\nu)$ consists of those that we know to be zero.  Part (a) says that the lowest weight $h_M$ solves polynomial equations that we can write down.  Part (b) says that the number of simple modules with highest weight $\nu$ is at most $\dim E/I(\nu)$, provided that $E$ is large enough to give all operators.  A second order on the weights, as in (c), shows that more weight spaces of $T$ are zero.  Then more products vanish on $T[\nu]$, and the quotient becomes smaller.  This is needed for \cand{399}.  In the example of $A_{1,1}$, if $E$ is large enough, $\mathbf 1$ lies in $I(\nu)$ for $\nu\ne0,1$, and the quotient $E/I(\nu)$ is one-dimensional for $\nu=0,1$.
+
+\begin{proof}
+(a) \emph{The elements of $I(\nu)$ act by zero.}  We go through the list.
+\begin{itemize}
+\item $o(a\circ b)=0$ on $T$ by Zhu's theorem.
+\item Let $b\in U[\mu]$ with $\mu>0$.  Then $o(b)T[\nu]\subseteq T[\nu+\mu]=0$, because $\nu$ is the highest weight.  So $o(a*b)=o(a)o(b)$ is zero on $T[\nu]$.  The same argument applies whenever $T[\nu+\mu]=0$, in particular when $\nu+\mu$ is excluded in the sense of (c).  If also $T[\nu-\mu]=0$, then $o(b)o(a)$ is zero on $T[\nu]$ as well, and so is $o(a*b-b*a)$.
+\item Let $x\in\mathfrak t$ and $z\in U[0]$.  Then $x_{(0)}z=0$, so $x*z=x_{(-1)}z$ and $o(x_{(-1)}z)=o(x)o(z)$.  The operator $o(z)$ maps $T[\nu]$ to itself, and $o(x)$ is multiplication by $\nu(x)$ there.
+\item If $r$ acts by zero on $T[\nu]$, so do $z*r$ and $r*z$, because $o(z)$ maps $T[\nu]$ to itself.
+\end{itemize}
+The formula for $\omega*z$ holds because $o(\omega)=h_M$ on $T$.
+
+\emph{The equations for $h_M$.}  Choose $v\in T[\nu]$ and a linear form $\xi$ on $T[\nu]$ with $\xi(v)=1$.  The linear form $\lambda(z)=\xi(o(z)v)$ on $E$ vanishes on $I(\nu)$, it satisfies $\lambda(\omega*z_i)=h_M\lambda(z_i)$, and $\lambda(\mathbf 1)=1$.  So $\mathbf 1\notin I(\nu)$.  Let $\vec\lambda$ be the row vector of the values of $\lambda$ on a basis of $E/I(\nu)$.  It is not zero, and
+$\vec\lambda\,(\mathsf M_\omega-h_M\mathsf B)=0$.  So the rows of $\mathsf M_\omega-h_M\mathsf B$ are linearly dependent, and all minors of size $\dim E/I(\nu)$ vanish.
+
+(b) \emph{Each $T^i[\nu]$ is a simple module of $A(U)[0]$.}  Let $T'\ne0$ be a submodule of $T^i[\nu]$.  It generates $T^i$ under $A(U)$, since $T^i$ is simple.  The part of torus weight $\nu$ in $A(U)T'$ is $A(U)[0]T'=T'$.  So $T'=T^i[\nu]$.
+
+\emph{They are pairwise non-isomorphic.}  Suppose that there is an isomorphism $T^i[\nu]\cong T^{i'}[\nu]$ with $i\ne i'$.  Its graph lies in $M^i\oplus M^{i'}$.  The $U$-submodule generated by the graph is proper, because its part of torus weight $\nu$ in the lowest space is only the graph.  It projects onto both summands.  This is possible only if $M^i\cong M^{i'}$.
+
+\emph{Counting.}  By assumption the image of $E$ in $\operatorname{End}(\bigoplus_iT^i[\nu])$ is the image of $A(U)[0]$, so it is an algebra.  By (a) its dimension is at most $\dim E/I(\nu)$.  It has the pairwise non-isomorphic simple modules $T^i[\nu]$, $i\in\mathcal I$.  By Wedderburn's theorem the dimension of an algebra is at least the number of its simple modules.
+\end{proof}
+
+\paragraph{Computation modulo a prime.}  We usually compute $I(\nu)$ modulo a prime ideal $\mathfrak p$.  Then $\dim E/I(\nu)$ is replaced by an upper bound (Lemma~\ref{lem:ex-modp}(b)), which is what (b) needs.  If this bound is $0$, then $\mathbf 1\in I(\nu)$ over $K$ too, and $\nu$ is excluded.  The roots $h$ of the minors are known only modulo $\mathfrak p$.  Each section says how the lowest weights are then recovered: by an exact computation over the number field $K$, or as rational numbers with bounded numerators and denominators.  
+
+\paragraph{The choice of $E$.}  If $E$ is enlarged, $I(\nu)$ grows as well.  This can only sharpen the conclusion of (a), because a linear form as in the proof, with $\lambda(\mathbf 1)=1$, restricts to one for the smaller space.  In (b) a larger $E$ helps to satisfy the assumption on the image, but the bound $\dim E/I(\nu)$ need not become smaller.
+
+\subsection{Bounds for all lowest weights}\label{sec:ex-modules-gap}
+
+\paragraph{Why they are needed.}  We return to the route for \cand{297}.  Its next step uses a \emph{gap}: an explicit number $h_{\min}>0$ such that all simple modules except $U$ have lowest weights $\ge h_{\min}$.  For a module inside a module of $V_\Lambda$ we can compute the lowest weight.  But the gap must also hold for the modules that we have not found.  We begin with what positivity alone gives, and end with an upper bound.
+
+\begin{lemma}[positive dimensions]\label{lem:ex-posdim}
+Let $U$ be a strongly rational vertex operator algebra of CFT type whose simple modules other than $U$ have positive lowest weights.  Write $S_{MM'}$ for the entries of its $S$-matrix; the index $\mathbf 1$ stands for the module $U$ itself.  Then for every simple $U$-module $M$:
+\[
+  S_{\mathbf 1M}>0,\qquad d_M=S_{\mathbf 1M}/S_{\mathbf 1\mathbf 1}\ge1 .
+\]
+So $\mathrm{Rep}(U)$ is a modular category with positive dimensions, as Hypothesis~\ref{hyp:atlas} requires, and the number of simple modules is at most $D^2$.
+\end{lemma}
+\begin{proof}
+By the transformation law $\operatorname{ch}_M(i/y)=\sum_{M'}S_{MM'}\operatorname{ch}_{M'}(iy)$ for $y>0$, where $M'$ runs over the simple modules.  The left side is positive.  For $y\to\infty$ the term with $M'=U$ dominates the right side, because all other modules have positive lowest weight.  So $S_{M\mathbf 1}\ge0$.  It is not zero, since $S_{M\mathbf 1}/S_{\mathbf 1\mathbf 1}$ is the quantum dimension of $M$.  And $S$ is symmetric.  So all dimensions are positive.  The product of $M$ and its dual contains $U$, so $d_M^2\ge1$, and $D^2=\sum_Md_M^2$.
+\end{proof}
+
+\paragraph{The idea for the gap.}  Split the conformal vector as $\omega=\omega'+\omega''$ into two commuting Virasoro vectors of $U$, with $\omega'$ well understood; for \cand{297}, $\omega'$ belongs to the currents.  Let $L_0'$ and $L_0''$ be the operators $L_0$ of the two parts.  If $M$ is a unitary module, then $L_0''\ge0$ on $M$, and so the lowest weight of $M$ is at least the eigenvalue of $L_0'$.  But we do not know that $M$ is unitary.  The lemma proves $L_0''\ge0$ without unitarity of $M$.  The argument is this.  If $L_0''$ had a negative eigenvalue on
+some $M$, then by the transformation $\tau\mapsto-1/\tau$ the number of states of $U$ would grow faster than the number of states of $V$.  But $U$ is contained in $V$.
+
+\begin{lemma}[a gap from the ambient algebra]\label{lem:ex-gap}
+Let $V$ be a strongly rational unitary vertex operator algebra whose simple modules are unitary.  Let $U\subset V$ be a
+conformal subalgebra with $\phi(U)=U$ that is strongly rational and whose simple modules other than $U$ have positive lowest weights.
+Let $\omega=\omega'+\omega''$ with commuting Hermitian Virasoro vectors $\omega',\omega''\in U$ of central charges $c'$ and $c''$, and suppose one of the following:
+\begin{enumerate}\itemsep0pt
+\item[(i)] $\omega'$ is the Sugawara vector of an affine subalgebra $L_{\mathfrak g}(k_0)\subseteq U$; or $\omega'$ is the conformal vector of the Heisenberg
+  subalgebra generated by one current $\beta\in U_1$, whose zero mode $\beta_{(0)}$ has its eigenvalues in a lattice (a discrete subgroup of $\mathbb R$) on every $U$-module and on $V$; or
+\item[(ii)] the traces in two variables $\operatorname{Tr}_Mq_1^{L'_0-c'/24}q_2^{L''_0-c''/24}$ converge for all $\tau_1,\tau_2$ in the upper half-plane, for the simple $U$-modules $M$, where $q_j=e^{2\pi i\tau_j}$, and the eigenvalues of $L_0'$ on these modules are real (for example, because $\omega'$ is the conformal vector of a regular subalgebra with real lowest weights).
+\end{enumerate}
+Then $L''_0\ge0$ on every $U$-module.  In particular the lowest weight of a simple $U$-module is at least every eigenvalue of $L'_0$
+on its lowest space.  In case (i) for $\beta$ this says that $L_0\ge\frac{\beta_{(0)}^2}{2(\beta,\beta)}$ on its lowest space.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: positivity.}  $S_{\mathbf 1M}>0$ for every simple $U$-module $M$, by Lemma~\ref{lem:ex-posdim}, whose notation we use.
+
+\emph{Step 2: case (ii).}  Let $F_M(\tau_1,\tau_2)$ be the trace in two variables.  Theorem~\ref{thm:ex-km} asks for the convergence of these traces, and also of those in which the vectors obtained from $\mathbf 1$ by the two Virasoro algebras are inserted.  The latter arise from $F_M$ by differential operators in $\tau_1,\tau_2$ with holomorphic coefficients, as in the proof of Proposition~\ref{prop:ex-dualpair}, so they converge too.  The theorem, applied to $U$, gives
+$F_U(-1/\tau_1,-1/\tau_2)=\sum_{M'}S_{\mathbf 1M'}F_{M'}(\tau_1,\tau_2)$.  Let $M$ contain a vector with the eigenvalues $h'$ of $L_0'$ and $h''$ of $L''_0$.  All eigenvalues are real, by the assumption on $L_0'$ and because $L_0$ has rational eigenvalues \cite{DongLiMason:2000}.  Take $y_1>0$ and $y_2\ge1$.  All coefficients of the series $F_{M'}$ are non-negative and all $S_{\mathbf 1M'}$ are positive.  So
+\begin{align*}
+S_{\mathbf 1M}\,e^{-2\pi y_1(h'-c'/24)}e^{-2\pi y_2(h''-c''/24)}&\le\sum_{M'}S_{\mathbf 1M'}F_{M'}(iy_1,iy_2)=F_U(\tfrac i{y_1},\tfrac i{y_2})\\
+&\le F_V(\tfrac i{y_1},\tfrac i{y_2})=\sum_Xs_{V,X}F_X(iy_1,iy_2)\le \mathrm{const}(y_1)\,e^{2\pi y_2c''/24}.
+\end{align*}
+The first inequality keeps one term of a sum of non-negative ones.  The second holds coefficient by coefficient, because $U\subset V$.  Then we apply Theorem~\ref{thm:ex-km} to $V$, with $X$ running over the simple $V$-modules and $s_{V,X}$ the entries of the $S$-matrix of $V$.  (Every $X$ is a finite sum of simple $U$-modules, so the traces of $X$ converge as well.)  The last inequality holds because the finitely many $X$ are unitary, so $L''_0\ge0$ on them.  Now fix $y_1$ and let $y_2\to\infty$.  If $h''<0$, the left side grows faster than the right side.  So $h''\ge0$.
+
+\emph{Step 3: case (i), the affine algebra.}  The argument is the same, with one variable.  As a module of the affine algebra, $M$ is a direct sum of tensor products $P\otimes M_P$, one for each simple module $P$ of this algebra.  The \emph{multiplicity space} $M_P$ counts the copies of $P$, and $L_0''$ acts on it.  Let the \emph{branching function} $b^M_P(\tau)$ be the trace of $q^{L_0''-c''/24}$ on $M_P$.  These functions are the coefficients of the characters of the modules $P$ in the trace with an additional variable, $\operatorname{Tr}_Mq^{L_0-c/24}e^{2\pi iz_{(0)}}$, as a function of $\tau$ and of $z$ in a Cartan subalgebra $\mathfrak c$ of $\mathfrak g$; for fixed $\tau$ the characters of the different $P$ are linearly independent functions of $z\in\mathfrak c$, by the Weyl--Kac formula.
+
+Let $S^{\mathfrak g}$ be the $S$-matrix of the affine algebra.  These traces transform with $S$ and the affine characters with $S^{\mathfrak g}$; the exponential factor in $z$ is the same for both and cancels.  So the coefficients transform with $S$ and the inverse of $S^{\mathfrak g}$.  Since $S^{\mathfrak g}$ is symmetric and unitary, this is the matrix
+$S\otimes\overline{S^{\mathfrak g}}$ \cite{KrauelMason:2015}.  (The theorem that we cite gives the law on each line $\C x$ where $x_{(0)}$ has integral eigenvalues.  The real multiples of these $x$ are dense in their real span, and both sides are holomorphic in $z$, so the law holds for all $z\in\mathfrak c$.  If $\mathfrak g$ has rank one, one line is all of $\mathfrak c$.)  In particular
+\[
+  b^U_0(-1/\tau)=\sum_{M',P}S_{\mathbf 1M'}\,\overline{S^{\mathfrak g}_{0P}}\;b^{M'}_P(\tau),
+\]
+where $0$ stands for the vacuum module of the affine algebra.
+
+The coefficients are positive, by Step 1 for $U$ and for $L_{\mathfrak g}(k_0)$.  Moreover $b^U_0\le b^V_0$ coefficient by coefficient.  By the same formula for $V$, whose modules are unitary, $b^V_0(i/y)$ grows at most like
+$e^{2\pi yc''/24}$ for $y\to\infty$.  As in Step 2, no $b^{M'}_P$ can contain a negative eigenvalue of $L_0''$.
+
+\emph{Step 4: case (i), the Heisenberg algebra.}  This algebra has infinitely many simple modules, one for each eigenvalue $a$ of $\beta_{(0)}$, and we argue with integrals.  Let $\beta_{(0)}$ have its eigenvalues in $r_0\Z$ with $r_0>0$, let $\eta$ be Dedekind's function, and write
+\[
+  F_M(\tau,w)=\operatorname{Tr}_Mq^{L_0-c/24}e^{2\pi iw\beta_{(0)}}=\frac1{\eta(\tau)}\sum_{a\in r_0\Z}b^M_a(\tau)\,q^{\frac{a^2}{2(\beta,\beta)}}e^{2\pi iwa},
+\]
+with the branching functions $b^M_a$ defined as in Step 3.  The transformation law is $F_U(-1/\tau,w)=e^{\pi i(\beta,\beta)w^2\tau}\sum_{M'}S_{\mathbf 1M'}F_{M'}(\tau,w\tau)$ \cite{KrauelMason:2015}.  The left side is periodic in $w$ with period $1/r_0$.  Its constant Fourier coefficient is $b^U_0(-1/\tau)/\eta(-1/\tau)$.  For $\tau=iy$ we use $\eta(\frac iy)=\sqrt y\,\eta(iy)$ and complete the square in the exponent.  This gives
+\[
+  b^U_0(\tfrac iy)=\sqrt y\,r_0\int_{\mathcal P}\sum_{M',a}S_{\mathbf 1M'}\,b^{M'}_a(iy)\,e^{-\pi(\beta,\beta)y\left(w+\frac a{(\beta,\beta)}\right)^2}dw,
+\]
+where $\mathcal P$ is any interval of length $1/r_0$.  All terms are non-negative.  Suppose that a multiplicity space of the eigenvalue $a$ in $M'$ has an eigenvalue $h''$ of $L''_0$.  Choose $\mathcal P$ with centre $-\frac a{(\beta,\beta)}$.  Then this single term gives $b^U_0(\frac iy)\ge\mathrm{const}\cdot e^{-2\pi y(h''-c''/24)}$ for $y\ge1$, with a positive constant.  On the other hand $b^U_0\le b^V_0$.  The formula for $V$, with $L_0''\ge0$ on the $V$-modules, gives $b^V_0(\frac iy)\le\mathrm{const}\cdot\sqrt y\,e^{2\pi yc''/24}$.  For $y\to\infty$ it follows that $h''\ge0$.
+
+For the Heisenberg algebra, $L'_0=\frac{\beta_{(0)}^2}{2(\beta,\beta)}$ on every vector that is annihilated by the positive modes of $\beta$, and the lowest space consists of such vectors.
+\end{proof}
+
+\paragraph{The gap for one $\mathfrak{sl}_2$.}  Let the currents contain an $\mathfrak{sl}_2$, called $\mathfrak s$, that generates an affine algebra $A_{1,k_0}$.  Lemma~\ref{lem:ex-gap}(i) bounds the lowest weight of a module $M$ from below as soon as $\mathfrak s$ acts non-trivially on the lowest space.  The bound depends on the smallest non-zero charge that can occur, so we first show that all charges are even.  When $\mathfrak s$ acts trivially on the lowest space, the positive formula for $\omega$ takes over.
+
+\begin{lemma}[even charges]\label{lem:ex-even}
+Suppose that Proposition~\ref{prop:ex-ng} applies to $\mathcal C=\mathrm{Rep}(U)$ and a condensable algebra $A=U\oplus N$, with all its hypotheses, including that $N$ is not invertible (Lemma~\ref{lem:ex-notinvertible}).  Let $\mathfrak s\subseteq U_1$ be an $\mathfrak{sl}_2$ with the standard basis $x^+,x^0,x^-$, and suppose that all charges of $U$, the eigenvalues of $x^0_{(0)}$, are even; for instance because this holds in the ambient algebra.  Then all charges on all $U$-modules are even.
+\end{lemma}
+\begin{proof}
+The charges on a $U$-module are integers, because its weight spaces are finite-dimensional representations of $\mathfrak{sl}_2$.  A simple $U$-module is generated by any one of its non-zero vectors, and the modes of $U$ change the charge by even numbers.  So on a simple module the charges are either all even or all odd.  In a fusion product the charges add, because intertwining operators respect the action of $x^0_{(0)}$.  So the parity is a grading of $\mathrm{Rep}(U)$ by $\Z_2$.  By Corollary~\ref{cor:ex-ng-invertible} it is trivial.
+\end{proof}
+
+\begin{corollary}[the gap for one $\mathfrak{sl}_2$]\label{cor:ex-gap}
+Suppose the following.
+\begin{enumerate}\itemsep0pt
+\item[(1)] \emph{The hypotheses of Lemma~\ref{lem:ex-gap}.}  $V$ is a strongly rational unitary vertex operator algebra whose simple modules are unitary, and $U\subset V$ is a conformal subalgebra, mapped to itself by the involution, that is strongly rational and whose simple modules other than $U$ have positive lowest weights.
+\item[(2)] $\mathfrak s\subseteq U_1$ is an $\mathfrak{sl}_2$ of level $k_0$, mapped to itself by the involution, and all charges on all $U$-modules are even (Lemma~\ref{lem:ex-even}).
+\item[(3)] There is a formula
+\[
+  \omega=t_0\,\omega_{\mathfrak s}+\sum_{i=1}^rt_i\,\bar e_i,\qquad t_i>0\ (i\ge1),
+\]
+where $\bar e_i$ is the average, over the compact group generated by $\mathfrak s$, of a Hermitian Virasoro vector $e_i\in U_2$ that is the conformal vector of a unitary minimal model or of a regular extension of one, $\mathcal B_i\subseteq U$.
+\item[(4)] The $e_i$ commute with each other: $(e_i)_{(n)}e_j=0$ for $i\ne j$ and $n\ge0$.
+\end{enumerate}
+Let $M\not\cong U$ be a simple $U$-module with lowest space $T$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] If $\mathfrak s$ acts non-trivially on $T$, then $h_M\ge\frac{2(2+2)}{4(k_0+2)}=\frac2{k_0+2}$.
+\item[(b)] If $\mathfrak s$ acts trivially on $T$, then $h_M=\sum_{i\ge1}t_ib_i$, where $b_i$ is the lowest weight of a simple $\mathcal B_i$-module, and not all $b_i$ are zero.
+\end{enumerate}
+So $h_M\ge\min\bigl(\frac2{k_0+2},t_1b_1^{\min},\dots,t_rb_r^{\min}\bigr)$, where $b_i^{\min}$ is the smallest positive lowest weight of a simple $\mathcal B_i$-module.
+\end{corollary}
+\begin{proof}
+All lowering modes of $U$ annihilate $T$.  So $T$ consists of lowest-weight vectors for $A_{1,k_0}$ and for the $\mathcal B_i$.
+
+(a) $T$ contains an irreducible representation of $\mathfrak s$ of some highest weight $J>0$, and $J\ge2$ because $J$ is even.  On it $o(\omega_{\mathfrak s})$ has the eigenvalue $\frac{J(J+2)}{4(k_0+2)}$.  Apply Lemma~\ref{lem:ex-gap}(i) with $\omega'=\omega_{\mathfrak s}$.
+
+(b) Here $o(\omega_{\mathfrak s})=0$ on $T$.  An element $g$ of the group acts on $M$ with $o(g\cdot e_i)=g\,o(e_i)\,g^{-1}$, it is the identity on $T$, and $o(e_i)$ maps $T$ to itself.  So $o(\bar e_i)=o(e_i)$ on $T$, and $h_M=\sum_it_i\,o(e_i)$ there.  Each $o(e_i)$ is diagonalisable on $T$, and its eigenvalues are lowest weights of simple $\mathcal B_i$-modules.  The operators commute, so $T$ contains a common eigenvector.  This gives the formula, and the $b_i$ are not all zero because $h_M>0$.
+\end{proof}
+
+\noindent The two applications are these.
+\begin{center}\small
+\begin{tabular}{@{}l c c l c@{}}\toprule
+ & $k_0$ & $\frac2{k_0+2}$ & the numbers $t_ib_i^{\min}$ & $h_{\min}$ \\\midrule
+\cand{297} & $56$ & $\frac1{29}$ & $\frac{90}{11}\cdot\frac1{16}=\frac{45}{88}$ & $\frac1{29}$ \\[2pt]
+\cand{401} & $120$ & $\frac1{61}$ & $\frac{112}{13}\cdot\frac1{16}=\frac7{13}$, $\ \frac{35}{13}\cdot\frac1{15}=\frac7{39}$ & $\frac1{61}$ \\\bottomrule
+\end{tabular}
+\end{center}
+(For \cand{401} the second subalgebra is not $\mathcal M(6,5)$ but its extension $\mathcal M(6,5)_D$, whose smallest positive lowest weight is $\frac1{15}$; see Proposition~\ref{prop:ex401-potts}.)
+
+\paragraph{An upper bound.}  This is not needed for \cand{297}, but for \cand{163}, \cand{298} and \cand{359}, where all possible lowest weights must be listed.  Few modules cannot have large lowest weights.  Let the \emph{Wronskian} of linearly independent functions be the determinant of the functions and their derivatives.  For a basis of the space of characters it is a modular form, and the number of zeros of a modular form is limited by its weight.
+
+\begin{lemma}[an upper bound for lowest weights]\label{lem:ex-hmax}
+Let $U$ be a strongly rational vertex operator algebra of central charge $c>0$ all of whose lowest weights are $\ge0$.  If the characters of the simple $U$-modules span a space of dimension at most $r$, for instance if there are at most $r$ simple modules, then every lowest weight is at most
+\[
+  \frac{r(r-1)}{12}+\frac{rc}{24} .
+\]
+\end{lemma}
+\begin{proof}
+Let $r'\le r$ be the dimension of the span.  $SL_2(\Z)$ maps it to itself \cite{Zhu:1996,Huang:2008}.  Choose a basis in echelon form.  Its members begin with $r'$ distinct exponents $\alpha_j$, all $\ge-\frac c{24}$, and the leading exponent $h-\frac c{24}$ of every character is one of them.  The Wronskian of the basis is a non-zero modular form of weight $r'(r'-1)$, holomorphic on the upper half-plane, except that under $SL_2(\Z)$ it may also be multiplied by roots of unity, which does not matter for the count of zeros.  It begins with the exponent $\sum_j\alpha_j$.  The valence formula, which counts the zeros of a modular form, gives $\sum_j\alpha_j\le\frac{r'(r'-1)}{12}$ \cite{MathurMukhiSen:1988}.  We bound all $\alpha_j$ except one from below by $-\frac c{24}$.  This gives
+$h-\frac c{24}\le\frac{r'(r'-1)}{12}+(r'-1)\frac c{24}$, and the right side grows with $r'$.
+\end{proof}
+
+\subsection{The moment certificate}\label{sec:ex-modules-moment}
+
+\paragraph{The question.}  Proposition~\ref{prop:ex-ng} gives the global dimension and a part of the $S$-matrix of $U$ in terms of an integer $k\ge1$.  We must show that $k=1$.  Recall that $V=U\oplus N$, that the simple modules of the ambient algebra $V$ form the group $G$, whose order was called $n$ there (here $n$ is a conformal weight), and that
+\[ d_N=1+k\,\frac{|G|k+\sqrt{|G|^2k^2+4|G|}}2,\qquad D^2=|G|(1+d_N)^2 . \]
+The integer enters the $S$-matrix through the number $\sigma=(d_N-1)/D$.  By part (d) of that proposition, $\sigma^2=k^2/(|G|k^2+4)$.  So $\sigma^2=\frac1{|G|+4}$ if $k=1$, and $\frac1{|G|+1}\le\sigma^2<\frac1{|G|}$ if $k\ge2$.  So it suffices to show that $\sigma^2$ does not lie in the closed interval $[\frac1{|G|+1},\frac1{|G|}]$, which is slightly more than we need.
+
+\paragraph{The idea.}  Consider the difference $f=\operatorname{ch}_U-\operatorname{ch}_N$.  Its coefficients are $\dim U_n-\dim N_n=2\dim U_n-\dim V_n$.  The first of them are known, and the others are bounded by $\dim V_n$.  We shall see that the transformation $\tau\mapsto-1/\tau$ gives
+\[
+  f(-1/\tau)+\sigma f(\tau)=2\,\Pi(\tau),
+\]
+where $\Pi$ is a combination, with positive coefficients, of the characters of modules that we do not know.  At the fixed point $\tau=i$ this gives the inequality $(1+\sigma)f(i)=2\Pi(i)\ge0$.  This is one condition on the coefficients of $f$, but it is too weak to decide the value of $\sigma$.  We can also take derivatives at $\tau=i$ and combine them.  A good combination uses the gap.  It counts every state of weight $h\ge h_{\min}$ with a factor $\ge0$, so the right side stays $\ge0$.  The vacuum does not occur in $\Pi$ but only in $f$, on the left side, and there it may be counted with a negative factor.  For the wrong values of $\sigma$ such a combination can be found for which the known coefficients of $f$ make the left side negative.  This is a contradiction.
+
+The inequality that we use is a little more involved than this sketch.  On the left, each coefficient of $f$ is counted twice, once through $\sigma f(\tau)$ and once through $f(-1/\tau)$.  In the second case the derivatives of odd order enter with the opposite sign, so the coefficient gets a different factor.  Only the factor from $\sigma f(\tau)$ is automatically negative at the vacuum.  The combination of derivatives must therefore be chosen so that the whole left side is negative.
+
+\paragraph{Notation.}  The derivative that fits the transformation is $\tau\partial_\tau=\tau\frac{d}{d\tau}$, because it changes its sign under $\tau\mapsto-1/\tau$.  Its powers act on $q^x$ as follows.  The \emph{Touchard polynomials} $\mathsf T_0=1$, $\mathsf T_1=z$, $\mathsf T_2=z^2+z$, \dots\ are defined by $(z\partial_z)^r e^z=\mathsf T_r(z)e^z$.  Since $q^x=e^{2\pi ix\tau}$,
+\[
+  (\tau\partial_\tau)^r q^x\big|_{\tau=i}=\mathsf T_r(z)\,e^z\qquad\text{with }z=-2\pi x .
+\]
+A state of weight $h$ contributes $q^x$ with $x=h-\frac c{24}$ to a character.  So a combination of these derivatives with coefficients $a_r$ counts the state with the factor $\sum_r a_r\mathsf T_r(z)$, times $e^z$.  By the choice of the $a_r$ this factor can be any polynomial in $h$.
+
+\begin{proposition}[moment certificate]\label{prop:ex-moment}
+Let $V$ be a vertex operator algebra and $U\subset V$ a conformal subalgebra with $V=U\oplus N$, $N$ a simple $U$-module.  Let $U$ be simple,
+unitary and strongly rational, of central charge $c$, and suppose that every simple $U$-module $M\not\cong U$ has lowest weight
+$h_M\ge h_{\min}>0$.  Write $\mathbf 1$ for the module $U$ as an index of the $S$-matrix.  Suppose that $S_{NN}=S_{\mathbf 1\mathbf 1}$, and $S_{Nj}=\pm S_{\mathbf 1j}$ for every simple $j\ne\mathbf 1,N$.  Let $\mathcal Q$ be the set of the $j$
+with the sign $-$, $D=1/S_{\mathbf 1\mathbf 1}$ and $\sigma=(d_N-1)/D$.  Put $f=\operatorname{ch}_U-\operatorname{ch}_N=\sum_nf_nq^{n-c/24}$, so that $f_n=2\dim U_n-\dim V_n$.  Then
+\begin{equation}\label{eq:ex-feq}
+  f(-1/\tau)+\sigma f(\tau)=2\Pi(\tau),\qquad \Pi=\sum_{j\in\mathcal Q}S_{\mathbf 1j}\operatorname{ch}_j=\sum_{h\ge h_{\min}}m_hq^{h-c/24},\quad m_h\ge0 .
+\end{equation}
+Let $\psi$ be a real polynomial.  Write the polynomial $(h-h_{\min})\,\psi(h)^2$ in the variable $z=-2\pi(h-\frac c{24})$ as $\Psi(z)=\sum_r a_r\mathsf T_r(z)$, and put $\Psi^-(z)=\sum_r(-1)^r a_r\mathsf T_r(z)$.  Let $\alpha$ be the functional
+\[\alpha(F)=\sum_r a_r\,(\tau\partial_\tau)^r F\big|_{\tau=i}\]
+on $q$-series converging near $\tau=i$.  Let $z_n=-2\pi(n-\frac c{24})$ be the value of $z$ at $h=n$, and let $w_n(\sigma)=\bigl(\Psi^-(z_n)+\sigma\Psi(z_n)\bigr)e^{z_n}$, the factor with which $f_n$ is counted on the left side.  Then
+\begin{equation}\label{eq:ex-moment-sum}
+\sum_{n\ge0}f_n\,w_n(\sigma)=2\alpha(\Pi)=2\sum_hm_h\,(h-h_{\min})\,\psi(h)^2\,e^{-2\pi(h-c/24)}\ \ge\ 0 .
+\end{equation}
+Consequently, suppose that bounds $f_n\in[f_n^-,f_n^+]$ are given (for instance from the dimensions of $U$ for small $n$, and from $|f_n|\le\dim V_n$ for the others).  If the
+maximum of $\sum_nf_nw_n(\sigma)$ over all $f_n$ within these bounds is negative at $\sigma_0$ and at $\sigma_1$, then $\sigma\notin[\sigma_0,\sigma_1]$.
+\end{proposition}
+
+\paragraph{The name.}  Whether a positive measure, here the numbers $m_h$ on $[h_{\min},\infty)$, exists with given integrals of the powers of $h$ is a classical moment problem.
+
+\begin{proof}
+\emph{The equation \eqref{eq:ex-feq}.}  By Lemma~\ref{lem:ex-posdim}, $S_{\mathbf 1M}>0$ for all $M$.  So $d_M=S_{\mathbf 1M}/S_{\mathbf 1\mathbf 1}>0$ and $S_{\mathbf 1N}=S_{N\mathbf 1}=d_N/D$.  By modular
+invariance \cite{Zhu:1996,Huang:2008},
+\[
+  f(-1/\tau)=\sum_j(S_{\mathbf 1j}-S_{Nj})\operatorname{ch}_j(\tau).
+\]
+The terms $j=\mathbf 1$ and $j=N$ have the coefficients $\frac{1-d_N}D$ and $\frac{d_N-1}D$, and together they give $-\sigma f$.  The terms with $S_{Nj}=S_{\mathbf 1j}$ vanish.  The others give $2\Pi$.
+
+\emph{The identity \eqref{eq:ex-moment-sum}.}  By definition $\alpha(q^x)=\Psi(z)e^z$ for $z=-2\pi x$.  The operator $\tau\partial_\tau$ changes its sign under $\tau\mapsto-1/\tau$, and $i$ is a fixed point.  So if $\alpha$ is applied to the function $\tau\mapsto F(-1/\tau)$, each term $q^x$ of $F$ contributes $\Psi^-(z)e^z$ instead.  We apply $\alpha$ to \eqref{eq:ex-feq}; this can be done term by term, because the series converge
+absolutely near $\tau=i$.  The right side is $\ge0$, since $m_h\ge0$ and $h\ge h_{\min}$ for all terms.
+
+\emph{The conclusion.}  For fixed bounds, the maximum over the $f_n$ is a maximum of functions that are affine in $\sigma$.  So it is a convex function of $\sigma$.  If it is negative at both ends of $[\sigma_0,\sigma_1]$, it is negative on the whole interval.  This contradicts \eqref{eq:ex-moment-sum} for every $\sigma$ in the interval.
+\end{proof}
+
+\paragraph{The conclusion that we need.}  Together with Proposition~\ref{prop:ex-ng} this decides the value of $k$.
+
+\begin{corollary}[$k=1$]\label{cor:ex-k1}
+Let $U\subset V$ be a conformal subalgebra that is simple, unitary and strongly rational, with $V=U\oplus N$, and let all simple $U$-modules except $U$ have lowest weight at least $h_{\min}>0$.  Suppose that Proposition~\ref{prop:ex-ng} applies to $\mathcal C=\mathrm{Rep}(U)$ and $A=V$, with a group $G$.  Let bounds for the numbers $f_n=2\dim U_n-\dim V_n$ be given.  If for some real polynomial $\psi$ the maximum of $\sum_nf_nw_n(\sigma)$ within these bounds, with $w_n$ as in Proposition~\ref{prop:ex-moment}, is negative at $\sigma^2=\frac1{|G|+1}$ and at $\sigma^2=\frac1{|G|}$, then $k=1$.  So $N$ occurs once in $N\otimes N$, $\mathcal C_A$ is a near-group category of type $G{+}|G|$, and $d_N$, the global dimension $D^2$ and the bound for the rank are those of Table~\ref{tab:ex-ng}.
+\end{corollary}
+\begin{proof}
+The hypotheses of Proposition~\ref{prop:ex-moment} on the $S$-matrix hold by Proposition~\ref{prop:ex-ng}(c), and the set $\mathcal Q$ consists of the non-local objects.  So $\sigma^2\notin[\frac1{|G|+1},\frac1{|G|}]$.  By Proposition~\ref{prop:ex-ng}(d) this excludes $k\ge2$.
+\end{proof}
+
+\paragraph{The certificates.}  A polynomial $\psi$ is found numerically, with the help of linear programming.  The dimensions of $U$ are known for small $n$, and for the others we use only $|f_n|\le\dim V_n$.  The maximum is evaluated in ball arithmetic, with the infinite tail bounded by means of $\dim V_n$.  Table~\ref{tab:ex-k1} contains all applications.  For \cand{298} a variant is used in which $d_A$ is not known in advance (Proposition~\ref{prop:ex298-dA}).
+
+\begin{table}[htp]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l c c c c c c@{}}\toprule
+ & $h_{\min}$ & $\deg\psi$ & $\dim U_n$ used & interval for $\sigma^2$ & max.\ at left end & at right end \\\midrule
+\cand{297} & $\frac1{29}$ & $6$ & $n\le5$ & $[\frac18,\frac17]$ & $<-6.6\cdot10^{-6}$ & $<-1.6\cdot10^{-5}$ \\[2pt]
+\cand{401} & $\frac1{61}$ & $6$ & $n\le5$ & $[\frac1{10},\frac19]$ & $<-4.94\cdot10^{-6}$ & $<-1.81\cdot10^{-5}$ \\[2pt]
+\cand{399} & $\frac2{13}$ & $5$ & $n\le4$ & $[\frac1{10},\frac19]$ & $<-2.645\cdot10^{-4}$ & $<-4.306\cdot10^{-4}$ \\[2pt]
+\cand{333} & $\frac1{10}$ & $5$ & $n\le5$ & $[\frac2{13},\frac16]$ & $<-3.78\cdot10^{-5}$ & $<-5.78\cdot10^{-5}$ \\\bottomrule
+\end{tabular}
+\caption{The moment certificates.  Both bounds are negative, so $\sigma^2$ does not lie in the interval.  For \cand{333} the group is $\Z_6$, and the interval comes from Section~\ref{sec:ex333-category} instead of Proposition~\ref{prop:ex-ng}.  For \cand{399} the gap is $\frac29$, by Proposition~\ref{prop:ex399-tops}; any smaller positive number may be used.}\label{tab:ex-k1}
+\end{table}
+
+\paragraph{Why the gap is important.}  A module of very small lowest weight looks almost like the vacuum: it can contribute to $\Pi$ nearly the same term as the vacuum contributes to $f$.  Then a factor that is negative at the vacuum and non-negative for all other modules is no longer available.  So we do not expect the method to decide $k$ without a gap.
+
+\subsection{A certificate for spaces of modular functions}\label{sec:ex359-enclosure}
+
+\paragraph{What is needed.}  For the last step we must know the space of all vector-valued modular functions with a given transformation law and given smallest exponents: how large it is, and what the coefficients of its elements are.  This subsection explains how both are proved in ball arithmetic.  All later sections use the method through Lemma~\ref{lem:ex-enclosure}.
+
+\paragraph{The idea.}  A modular function is determined by its first few coefficients, because the transformation $\tau\mapsto-1/\tau$ relates its values near the real axis to values where the series converges fast.  We turn this into a finite system of linear equations for the first coefficients, with explicit bounds for the errors.  If the system has an inverse that is not too large, a few chosen coefficients determine all others.
+
+\paragraph{The setting.}  Let $\mathsf S$ be the $S$-matrix of a modular datum (or the matrix that takes its place in another representation of $SL_2(\Z)$), let the real number $\delta_i$ be the smallest exponent that is allowed in the $i$-th component, and let $k_F$ be $0$ or $2$.  Let $\mathfrak V$ be a space of vector-valued functions $F=(F_i)$, holomorphic on the upper half-plane, with
+\[
+  F_i=\sum_{m\ge0}a_{i,m}q^{m+\delta_i},\qquad F(\tau)=\tau^{-k_F}\,\mathsf S^{-1}F(-1/\tau) .
+\]
+For characters, and in this section, the weight $k_F$ is $0$; weight $2$ is needed elsewhere, when functions are multiplied with the characters to forms of weight $2$, whose residues vanish (Section~\ref{sec:residue}); the representation is then the dual one.  Components that are known to be equal, such as those of dual objects, are identified, and $\mathsf S$ is replaced by the matrix that acts on the remaining ones.  Put $u_{i,m}=a_{i,m}e^{-\pi(m+\delta_i)}$, whose absolute value is the size of the term on the line $\operatorname{Im}\tau=\frac12$.
+
+\paragraph{Step 1: a bound for all coefficients.}  Let $\|F\|$ be the maximum of $\max_i|F_i|$ on the line $\operatorname{Im}\tau=\frac14$.  The formula for Fourier coefficients on this line gives
+\[
+  |a_{i,m}|\le e^{\pi(m+\delta_i)/2}\|F\| .
+\]
+For $\operatorname{Im}\tau=\frac14$ and $|\operatorname{Re}\tau|\le\frac12$ the imaginary part of $-1/\tau$ lies between $\frac45$ and $4$, where the series converges fast, and $|\tau|^{-k_F}\le4^{k_F}$.  Fix a number $n_0$ of orders.  In the transformation law the terms with $m\ge n_0$ are bounded by the inequality just stated, and their contribution is a small multiple of $\|F\|$, which can be moved to the left side.  This gives
+\[
+  \|F\|\le B\max_{i,\ m<n_0}|u_{i,m}|
+\]
+with an explicit constant $B$.  In particular $F$ is determined by its coefficients of order $<n_0$.
+
+\paragraph{Step 2: linear equations.}  Take the transformation law at $2n_0+8$ equally spaced points of the line $\operatorname{Im}\tau=\frac12$, and apply the discrete Fourier transform.  For every component $i$ and every order $m<n_0$ we get an equation
+\[
+  (\mathsf Lu)_{i,m}=\mathsf e_{i,m},\qquad|\mathsf e_{i,m}|\le\varsigma \|F\|,
+\]
+for the unknowns $u_{i,m}$ with $m<n_0$.  Here $(\mathsf Lu)_{i,m}$ is $u_{i,m}$ minus the $m$-th discrete Fourier coefficient of the $i$-th component of $\tau^{-k_F}\mathsf S^{-1}F(-1/\tau)$ on these points, with each $F_i$ cut off after the orders $<n_0$.  The matrix $\mathsf L$ is computed in ball arithmetic; the points $-1/\tau$ have rational coordinates.  The errors $\mathsf e_{i,m}$ come from the use of finitely many points and finitely many orders, and $\varsigma$ is an explicit bound.  For $k_F=2$ the exact factor $\tau^{-2}$ at each point enters $\mathsf L$, and only its bound $4$ on this line enters $\varsigma$, as the bound $16$ on the line of Step 1 enters $B$.
+
+\begin{lemma}[chosen coefficients determine the others]\label{lem:ex-enclosure}
+In this setting let $\mathcal K$ be any set of $d$ pairs $(i,m)$ with $m<n_0$, in any components; the coefficients $a_{i,m}$ with $(i,m)\in\mathcal K$ are the \emph{chosen coefficients}.  Leave out the $d$ columns of $\mathsf L$ that belong to $\mathcal K$, keep all others, and choose as many rows as there are columns left.  Suppose that the square matrix $\mathsf L'$ obtained in this way is invertible, and that
+\[
+  \vartheta=\|\mathsf L'^{-1}\|_\infty\,B\,\varsigma<1 ,
+\]
+where $\|\cdot\|_\infty$ is the largest sum of absolute values in a row.  Then:
+\begin{enumerate}\itemsep0pt
+\item[(a)] an element of $\mathfrak V$ whose chosen coefficients are zero is zero; so $\dim\mathfrak V\le d$, and an element is determined by its chosen coefficients;
+\item[(b)] if the chosen coefficients of $F\in\mathfrak V$ are given, let $\mathsf v$ be their contribution to the chosen rows of $\mathsf Lu$, let $\mathsf m_0$ be the largest $|u_{i,m}|$ with $(i,m)\in\mathcal K$, $\mathsf m_1=\|\mathsf L'^{-1}\mathsf v\|_\infty$ and $\mathsf m=\max\bigl(\mathsf m_0,\frac{\mathsf m_1}{1-\vartheta}\bigr)$.  Then all $|u_{i,m}|$ with $m<n_0$ are at most $\mathsf m$, and every other $u_{i,m}$ with $m<n_0$ lies in the ball of radius $\vartheta\,\mathsf m$ around the corresponding entry of $-\mathsf L'^{-1}\mathsf v$;
+\item[(c)] the coefficients of order $m\ge n_0$ are bounded by $|a_{i,m}|\le e^{\pi(m+\delta_i)/2}B\,\mathsf m$, but not enclosed in small balls.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $u'$ be the vector of the unknowns outside $\mathcal K$, let $\mathsf v$ be the contribution of the chosen coefficients to the chosen rows of $\mathsf Lu$, and let $\mathsf e'$ be the vector of the errors in these rows.  Then
+\[
+  \mathsf L'u'=-\mathsf v+\mathsf e',\qquad\text{hence}\qquad u'=-\mathsf L'^{-1}\mathsf v+\mathsf L'^{-1}\mathsf e' .
+\]
+By the two steps $|\mathsf e'|\le\varsigma \|F\|\le\varsigma B\max|u_{i,m}|$ in every entry, so the entries of $\mathsf L'^{-1}\mathsf e'$ are at most $\vartheta\max|u_{i,m}|$, where the maximum is over all $m<n_0$.
+
+(a) If the chosen coefficients are zero, then $\mathsf v=0$ and $\max|u_{i,m}|\le\vartheta\max|u_{i,m}|$.  So all $u_{i,m}$ with $m<n_0$ are zero, and $F=0$ by Step 1.
+
+(b) The formula gives $\max|u_{i,m}|\le\max(\mathsf m_0,\mathsf m_1+\vartheta\max|u_{i,m}|)$, hence $\max|u_{i,m}|\le\mathsf m$.  So each entry of $u'$ differs from that of $-\mathsf L'^{-1}\mathsf v$ by at most $\vartheta\,\mathsf m$.
+
+(c) This is Step 1, with $\|F\|\le B\,\mathsf m$.
+\end{proof}
+
+\paragraph{How it is applied.}  An application states the space, the chosen coefficients, $n_0$, the precision and a bound for $\vartheta$.  The coefficients that we want to know are integers, and when a ball contains only one integer, the coefficient is known exactly.  One more remark is used every time.  A candidate is given by finitely many coefficients of its characters.  By definition its full series are the vector-valued modular function that has these first coefficients.  Now let $F\in\mathfrak V$ have integral coefficients (for instance, a vector of characters) and the same chosen coefficients as the candidate.  Its coefficients lie in the computed balls.  If each given coefficient of the candidate is the only integer in its ball, then $F$ has all the given coefficients.  So $F$ is the candidate, and the two agree in all orders.
+
+\subsection{From the category to the characters}\label{sec:ex-modules-identify}
+
+\paragraph{The last two steps.}  Now we look up the datum in the Atlas, and then compute the characters.  The proposition states both steps.  Recall that a term $q^x$ of a character with $x\le0$ belongs to the principal part, and that by Lemma~\ref{lem:principal} the principal parts determine the characters once the representation of $SL_2(\Z)$ is known.  We write $\rho_U$ for this representation; it is given by the datum and the central charge.  The datum contains the lowest weights only modulo $1$, so the proposition also needs lower bounds $\varepsilon_i$ for them.  All lowest weights except that of $U$ are positive.  So for $i\ne0$ we can always take for $\varepsilon_i$ the number in $(0,1]$ with the right residue modulo $1$.  If a better bound is known, we use it.
+
+\begin{proposition}[from the category to the characters]\label{prop:ex-identify}
+Let $U$ be a simple strongly rational vertex operator algebra of CFT type and central charge $c$ whose simple modules other than $U$ have
+positive lowest weights.
+\begin{enumerate}
+\item[(a)] $\mathrm{Rep}(U)$ is a modular category with positive dimensions, its twists are the $e^{2\pi ih_M}$, and its central charge is
+  $c$ modulo $8$.  Assume Hypothesis~\ref{hyp:atlas}, in the form of Section~\ref{sec:identhyp}: the Atlas data with positive quantum
+  dimensions are the modular data of all modular tensor categories of rank $\le12$ with positive quantum dimensions.  Suppose that the global
+  dimension, a bound on the rank of at most $12$, $c$ modulo $8$ and the twists of some known simple modules leave a single datum among the Atlas
+  data of rank $\le12$ with positive quantum dimensions \cite{AnyonAtlas}.  Then $\mathrm{Rep}(U)$ has this datum.
+\item[(b)] Suppose that the datum of $\mathrm{Rep}(U)$ is known.  Label the simple modules $M_i$ by its simple objects, with $M_0=U$.  Let $\varepsilon_i\le h_{M_i}$ be lower bounds with $h_{M_i}\equiv \varepsilon_i$
+  modulo $1$ and $\varepsilon_0=0$.  Then $(\operatorname{ch}_{M_i})_i$ lies in the space $\mathfrak V(\rho_U;\varepsilon)$ of vector-valued modular functions for $\rho_U$
+  whose $i$-th component is $q^{\varepsilon_i-c/24}$ times a power series in $q$.  This space is finite-dimensional, and its elements, in particular the characters, are determined by their principal parts (Lemma~\ref{lem:principal}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\mathrm{Rep}(U)$ is modular \cite{Huang:2008}.  The dimensions are positive by Lemma~\ref{lem:ex-posdim}.  The twists and the
+central charge are read off from the behaviour of the characters under $\tau\mapsto\tau+1$ \cite{Zhu:1996,Huang:2008}.  The rest is Hypothesis~\ref{hyp:atlas},
+which applies since the dimensions are positive.
+
+(b) The
+characters form a vector-valued modular function for the representation $\rho_U$ \cite{Zhu:1996,Huang:2008}, and they have the stated exponents.  A principal part has finitely many coefficients, so the space is finite-dimensional by
+Lemma~\ref{lem:principal}.
+\end{proof}
+
+\paragraph{From the principal parts to the characters.}  The space $\mathfrak V(\rho_U;\varepsilon)$ is that of Section~\ref{sec:ex359-enclosure} for the $S$-matrix of the datum, with $\delta_i=\varepsilon_i-\frac c{24}$ and $k_F=0$.  In the applications its dimension is at most $3$, by Lemma~\ref{lem:ex-enclosure}.  If the dimension is $1$, the condition that the vacuum character begins with $1\cdot q^{-c/24}$ fixes the characters.  Often it is $2$, and then one integer remains.
+
+\begin{lemma}[the last integer]\label{lem:ex-line}
+In the situation of Proposition~\ref{prop:ex-identify}(b) with $c\le8$, let $j\ne0$ be a simple object with $0\le\varepsilon_j\le\frac c{24}$, and let $\ell\ge0$ be the dimension of the space of weight $\varepsilon_j$ in $M_j$.  Suppose that Lemma~\ref{lem:ex-enclosure} applies to $\mathfrak V(\rho_U;\varepsilon)$ with two chosen coefficients: that of $q^{-c/24}$ in the vacuum component and that of $q^{\varepsilon_j-c/24}$ in the component $j$.  For the characters of $U$ these are $1$ and $\ell$.
+
+Let $X$ and $X'$ be two candidates on the datum, with the chosen coefficients $(1,0)$ and $(1,1)$ and with $n_1$ and $n_1'\ge n_1+11$ currents.  For the chosen values $(1,0)$, and again for $(0,1)$, the formulas of Lemma~\ref{lem:ex-enclosure}(b) give a ball for every coefficient $a_{i,m}$ with $m<n_0$: the ball for $u_{i,m}$, multiplied by $e^{\pi(m+\delta_i)}$.  (The formulas make sense whether or not an element with these values exists.)  Suppose:
+\begin{itemize}\itemsep0pt
+\item the largest radius of the balls for $(1,0)$ and the largest radius of those for $(0,1)$ have a sum less than $\frac15$;
+\item the lowest weights of $X$ and $X'$ are the $\varepsilon_i$ plus non-negative integers, and their given coefficients have orders $m<n_0$;
+\item each given coefficient of $X$ lies in its ball for $(1,0)$, and each given coefficient of $X'$ lies in the sum of its two balls.
+\end{itemize}
+Then:
+\begin{enumerate}\itemsep0pt
+\item[(a)] if $\dim U_1=n_1$, then $\ell=0$ and the characters of $U$ are those of $X$;
+\item[(b)] if $\dim U_1=n_1'$, then $\ell=1$ and the characters of $U$ are those of $X'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The centres of the balls in Lemma~\ref{lem:ex-enclosure}(b) depend linearly on the chosen coefficients.  The numbers $\mathsf m_0$ and $\mathsf m_1$ there are norms of linear functions of the chosen coefficients.  So $\mathsf m$ for $(1,\ell)$ is at most $\mathsf m$ for $(1,0)$ plus $\ell$ times $\mathsf m$ for $(0,1)$, and the same holds for the radii.  The vector of characters of $U$ lies in $\mathfrak V(\rho_U;\varepsilon)$ and has the chosen coefficients $(1,\ell)$.  So each of its coefficients of order less than $n_0$ lies in the ball for $(1,0)$ plus $\ell$ times the ball for $(0,1)$.
+
+For $\dim U_1$ this gives $\ell$.  The centres for $(1,0)$ and $(1,1)$ differ from $n_1$ and $n_1'$ by less than $\frac15$.  The centre for $(1,\ell)$ is $1-\ell$ times the first plus $\ell$ times the second, so it differs from $n_1+\ell(n_1'-n_1)$ by less than $\frac{|1-\ell|+\ell}5$.  And $\dim U_1$ differs from this centre by less than $\frac{1+\ell}5$.  Together
+\[
+  |\dim U_1-n_1-\ell(n_1'-n_1)|<\tfrac{2+3\ell}5 .
+\]
+In (a) the left side is at least $11\ell$, so $55\ell<2+3\ell$, and $\ell=0$.  In (b) it is at least $11|1-\ell|$.  For $\ell=0$ this would give $11<\frac25$, and for $\ell\ge2$ it would give $55(\ell-1)<2+3\ell$, that is, $\ell<\frac{57}{52}$.  So $\ell=1$.
+
+Now each given coefficient of the candidate and the same coefficient of the characters of $U$ are integers in one ball of radius less than $\frac15$: the ball for $(1,0)$ in (a), the sum of the two balls in (b).  So they are equal.  By the remark at the end of Section~\ref{sec:ex359-enclosure} the two agree in all orders.
+\end{proof}
+
+\noindent So $\dim U_1$ gives $\ell$, and with it the characters.  We never have to know which vectors of functions exist: the characters of $U$ exist, and the lemma compares them with the given coefficients of a candidate.  There are three data of this kind among those of Table~\ref{tab:ex-cat}, with two candidates each.  For all three the hypotheses were verified with $n_0=20$ orders and $256$ bits.  The last column bounds the sum of the two largest radii.
+\begin{center}\small
+\begin{tabular}{@{}l c c l l l@{}}\toprule
+datum & $\frac c{24}$ & $\varepsilon_j$ & $X$ and $X'$ & $n_1$ and $n_1'$ & radii \\\midrule
+\texttt{B10-00224} & $\frac14$ & $\frac1{11}$ & \cand{297}, \cand{298} & $3$, $14$ & $0.03$ \\
+\texttt{B12-00282} & $\frac13$ & $\frac2{13}$ & \cand{401}, \cand{402} & $3$, $16$ & $0.17$ \\
+\texttt{B12-00281} & $\frac13$ & $\frac2{13}$ & \cand{399}, \cand{400} & $9$, $22$ & $0.18$ \\\bottomrule
+\end{tabular}
+\end{center}
+(No VOA has the characters of \cand{402}, but we need only its numbers.)  One integer also remains for \cand{163}, but there $\dim U_1$ does not depend on it, and another argument is needed (Proposition~\ref{prop:ex163-cert}).  We do not have to appeal to the completeness of our list of candidates, statement~\eqref{eq:completeness}, unless a section says otherwise.
+
+\begin{remark}[unitarity is not used]\label{rem:ex-identify-sr}
+Theorem~\ref{thm:ex-ambient} and Proposition~\ref{prop:ex-identify} ask for positive lowest weights and not for unitarity.  This matters for \cand{400}: its algebra is unitary, but we do not know that all its simple modules are.
+\end{remark}
+
+\paragraph{What has been achieved.}  Starting from explicit generators inside a known algebra, we can bound the size of $U$, prove that it is strongly rational, find its modular datum with the help of the Atlas, and compute all its characters.  The following sections carry this out for the eleven algebras that we construct.  They begin with the example of this part, \voa{297}.
